@@ -1,0 +1,147 @@
+# Normative statements and examples from SMART App Launch v2.2.0,
+# https://hl7.org/fhir/smart-app-launch/scopes-and-launch-context.html (plus related pages).
+# Each statement must be linked to at least one test via @pytest.mark.smart("<id>").
+
+[[statement]]
+id = "SMART-SCOPES-01"
+level = "SHALL"
+section = "scopes-and-launch-context.html#scopes-for-requesting-fhir-resources"
+text = "Resource scopes follow `(patient|user|system)/(ResourceType|*).<permissions>`; contexts are lowercase."
+
+[[statement]]
+id = "SMART-SCOPES-02"
+level = "SHALL"
+section = "scopes-and-launch-context.html#scopes-for-requesting-fhir-resources"
+text = "v2 permissions are a non-empty subset of the in-order string `cruds`."
+
+[[statement]]
+id = "SMART-SCOPES-03"
+level = "MAY"
+section = "scopes-and-launch-context.html#scopes-for-requesting-fhir-resources"
+text = "Undefined or out-of-order permission strings may be ignored, replaced or rejected by the server."
+
+[[statement]]
+id = "SMART-SCOPES-04"
+level = "SHALL"
+section = "scopes-and-launch-context.html#scopes-for-requesting-fhir-resources"
+text = "Permission semantics: c=create, r=read/vread/instance history, u=update/patch, d=delete, s=search/type & system history."
+
+[[statement]]
+id = "SMART-SCOPES-05"
+level = "SHALL"
+section = "scopes-and-launch-context.html#wildcard-scopes"
+text = "`*` as resource type covers all resource types, including future ones."
+
+[[statement]]
+id = "SMART-SCOPES-06"
+level = "SHALL"
+section = "scopes-and-launch-context.html#scope-equivalence"
+text = "Write access does not imply read access (e.g. `patient/Observation.c` does not grant read)."
+
+[[statement]]
+id = "SMART-SCOPES-07"
+level = "SHALL"
+section = "scopes-and-launch-context.html#scope-equivalence"
+text = "Scopes combine as a union; `Observation.rs` is equivalent to `Observation.r Observation.s`."
+
+[[statement]]
+id = "SMART-SCOPES-08"
+level = "SHOULD"
+section = "scopes-and-launch-context.html#scope-equivalence"
+text = "Factor scopes to the shortest equivalent form to reduce token size."
+
+[[statement]]
+id = "SMART-SCOPES-09"
+level = "MAY"
+section = "scopes-and-launch-context.html#finer-grained-resource-constraints-using-search-parameters"
+text = "Granular scopes append `?param=value(&param=value)*`, e.g. `patient/Observation.rs?category=...|laboratory`."
+
+[[statement]]
+id = "SMART-SCOPES-10"
+level = "MAY"
+section = "scopes-and-launch-context.html#finer-grained-resource-constraints-using-search-parameters"
+text = "Search modifiers, chaining and `_filter` in granular scopes are experimental."
+
+[[statement]]
+id = "SMART-SCOPES-11"
+level = "SHOULD"
+section = "scopes-and-launch-context.html#scopes-for-requesting-fhir-resources"
+text = "Servers supporting v1 process `.read` as `.rs`, `.write` as `.cud`, `.*` as `.cruds`."
+
+[[statement]]
+id = "SMART-SCOPES-12"
+level = "SHOULD"
+section = "scopes-and-launch-context.html#scopes-for-requesting-fhir-resources"
+text = "Servers return v1 scopes when v1 scopes are requested and granted."
+
+[[statement]]
+id = "SMART-SCOPES-13"
+level = "SHALL"
+section = "scopes-and-launch-context.html#patient-specific-scopes"
+text = "Patient scopes grant access only in patient context; contexts (patient/user/system) are not interchangeable."
+
+[[statement]]
+id = "SMART-SCOPES-14"
+level = "SHALL"
+section = "scopes-and-launch-context.html#scopes-for-requesting-context-data"
+text = "`launch` requests the EHR launch context; `launch/patient` and `launch/encounter` request patient/encounter context."
+
+[[statement]]
+id = "SMART-SCOPES-15"
+level = "SHALL"
+section = "scopes-and-launch-context.html#scopes-for-requesting-context-data"
+text = "Launch context type names are always lowercase (e.g. `launch/imagingstudy`)."
+
+[[statement]]
+id = "SMART-SCOPES-16"
+level = "SHALL"
+section = "scopes-and-launch-context.html#requesting-context-with-roles"
+text = "A launch scope carries at most one `role`; roles are absolute URIs unless defined by the IG."
+
+[[statement]]
+id = "SMART-SCOPES-17"
+level = "SHALL"
+section = "scopes-and-launch-context.html#scopes-for-requesting-identity-data"
+text = "`openid fhirUser` request an ID token carrying the fhirUser claim."
+
+[[statement]]
+id = "SMART-SCOPES-18"
+level = "MAY"
+section = "scopes-and-launch-context.html#scopes-for-requesting-a-refresh-token"
+text = "`offline_access` and `online_access` request refresh tokens."
+
+[[statement]]
+id = "SMART-SCOPES-19"
+level = "SHALL"
+section = "scopes-and-launch-context.html#extensions"
+text = "Extension scopes use a full URI or a token beginning with two underscores."
+
+[[statement]]
+id = "SMART-SCOPES-20"
+level = "MAY"
+section = "scopes-and-launch-context.html#scopes-as-uris"
+text = "SMART scopes may be expressed as URIs with prefix `http://smarthealthit.org/fhir/scopes/`; OIDC with `http://openid.net/specs/openid-connect-core-1_0#`."
+
+[[statement]]
+id = "SMART-SCOPES-21"
+level = "SHALL"
+section = "scopes-and-launch-context.html#patient-specific-scopes"
+text = "If a patient-specific scope is granted, the server SHALL establish a patient in context."
+
+[[statement]]
+id = "SMART-SCOPES-22"
+level = "SHALL"
+section = "scopes-and-launch-context.html#scopes-for-requesting-fhir-resources"
+text = "The granted scope may differ from the requested scope; the response `scope` is authoritative."
+
+[[statement]]
+id = "SMART-SCOPES-23"
+level = "SHALL"
+section = "app-launch.html#refresh-access-token"
+text = "A refresh request `scope` must be a subset of the original grant; no new permissions at refresh time."
+
+[[statement]]
+id = "SMART-SCOPES-24"
+level = "SHALL"
+section = "RFC 6749 §3.3"
+text = "Scope tokens are printable ASCII excluding space, double quote and backslash, separated by spaces."
