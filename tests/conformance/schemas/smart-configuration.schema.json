@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fracm:test:smart-configuration",
+  "title": "SMART App Launch v2.2.0 .well-known/smart-configuration (conformance.html field table)",
+  "type": "object",
+  "required": ["token_endpoint", "grant_types_supported", "capabilities", "code_challenge_methods_supported"],
+  "additionalProperties": true,
+  "$defs": {
+    "httpsUrl": {"type": "string", "format": "uri", "pattern": "^https://"},
+    "stringArray": {"type": "array", "items": {"type": "string"}},
+    "capability": {
+      "anyOf": [
+        {
+          "enum": [
+            "launch-ehr", "launch-standalone", "authorize-post",
+            "client-public", "client-confidential-symmetric", "client-confidential-asymmetric",
+            "sso-openid-connect", "context-banner", "context-style",
+            "context-ehr-patient", "context-ehr-encounter",
+            "context-standalone-patient", "context-standalone-encounter",
+            "permission-offline", "permission-online", "permission-patient", "permission-user",
+            "permission-v1", "permission-v2", "smart-app-state"
+          ]
+        },
+        {"type": "string", "format": "uri", "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:"}
+      ]
+    }
+  },
+  "properties": {
+    "issuer": {"$ref": "#/$defs/httpsUrl"},
+    "jwks_uri": {"$ref": "#/$defs/httpsUrl"},
+    "authorization_endpoint": {"$ref": "#/$defs/httpsUrl"},
+    "token_endpoint": {"$ref": "#/$defs/httpsUrl"},
+    "registration_endpoint": {"$ref": "#/$defs/httpsUrl"},
+    "management_endpoint": {"$ref": "#/$defs/httpsUrl"},
+    "introspection_endpoint": {"$ref": "#/$defs/httpsUrl"},
+    "revocation_endpoint": {"$ref": "#/$defs/httpsUrl"},
+    "user_access_brand_bundle": {"$ref": "#/$defs/httpsUrl"},
+    "user_access_brand_identifier": {"type": "object", "required": ["value"]},
+    "grant_types_supported": {"$ref": "#/$defs/stringArray"},
+    "token_endpoint_auth_methods_supported": {"$ref": "#/$defs/stringArray"},
+    "token_endpoint_auth_signing_alg_values_supported": {"$ref": "#/$defs/stringArray"},
+    "scopes_supported": {"$ref": "#/$defs/stringArray"},
+    "response_types_supported": {"$ref": "#/$defs/stringArray"},
+    "capabilities": {"type": "array", "items": {"$ref": "#/$defs/capability"}},
+    "code_challenge_methods_supported": {
+      "type": "array",
+      "items": {"type": "string"},
+      "contains": {"const": "S256"},
+      "not": {"contains": {"const": "plain"}}
+    },
+    "associated_endpoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["url", "capabilities"],
+        "properties": {"url": {"$ref": "#/$defs/httpsUrl"}, "capabilities": {"$ref": "#/$defs/stringArray"}}
+      }
+    },
+    "smart_app_state_endpoint": false
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"capabilities": {"contains": {"const": "sso-openid-connect"}}}},
+      "then": {"required": ["issuer", "jwks_uri"]}
+    },
+    {
+      "if": {"properties": {"capabilities": {"contains": {"enum": ["launch-ehr", "launch-standalone"]}}}},
+      "then": {"required": ["authorization_endpoint"]}
+    },
+    {
+      "if": {"properties": {"token_endpoint_auth_methods_supported": {"contains": {"const": "private_key_jwt"}}}, "required": ["token_endpoint_auth_methods_supported"]},
+      "then": {
+        "required": ["token_endpoint_auth_signing_alg_values_supported"],
+        "properties": {"token_endpoint_auth_signing_alg_values_supported": {"contains": {"enum": ["RS384", "ES384"]}}}
+      }
+    }
+  ]
+}

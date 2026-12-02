@@ -29,3 +29,36 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   - `canonicalize` / `render_scopes` produce deterministic, minimal output, optionally in URI form.
 - `fracm.fhir`: `FhirVersion` (R4, R5) and a resource-type registry generated from
   `fhir.resources`. R4 accepts the R4B names plus the 4.0.1-only names.
+- `fracm.config`: validated, frozen server settings. They support multiple FHIR base URLs sharing
+  one authorization server, all 20 SMART capabilities, derived grant types and auth methods,
+  and registration policy profiles. An inconsistent configuration raises one
+  `ConfigurationError` that lists every problem.
+- `fracm.discovery`: `build_smart_configuration` and `discovery_router`, which serves
+  `{base}/.well-known/smart-configuration` with `ETag`/304, `Cache-Control` and CORS.
+- `fracm.clients`: the client registry.
+  - Strict validation with stable `ClientValidationCode`s.
+  - Argon2id client secrets with rotation grace periods and rehash-on-verify.
+  - Optimistic concurrency, lifecycle events, and an in-memory backend.
+- `fracm.admin`: the administrative API (problem+json, `If-Match`, initial access tokens). It
+  requires an authorizer.
+- `fracm.registration`: RFC 7591 dynamic registration and RFC 7592 client configuration.
+  - Access by initial access token (the default), opt-in open registration, or trusted
+    software statements.
+  - Policy profiles narrow scopes, grant types and audiences.
+  - An optional `before_register` guard, for example for rate limiting.
+- `fracm.jose`:
+  - public JWK Set validation;
+  - an SSRF-safe JWKS fetcher (connects only to the validated IP, no redirects, size and
+    time limits, `Cache-Control`-aware, single-flight, throttled refetch);
+  - software statement verification;
+  - `fracm.jose.resolver.ClientKeyResolver`, which implements the IG `jku` algorithm.
+- `fracm.db`: PostgreSQL repositories (SQLAlchemy Core and asyncpg), and Alembic migrations
+  `0001` and `0002` with a dedicated `fracm_alembic_version` table. Run them with
+  `python -m fracm.db upgrade|downgrade|check`.
+- `fracm.web` (shared problem+json and OAuth error responses), `fracm.oauth` (shared OAuth
+  enums) and `fracm.errors.FracmError`.
+
+### Changed
+
+- `fracm.scopes.ScopeError` now also derives from `fracm.errors.FracmError`. It is still a
+  `ValueError`.

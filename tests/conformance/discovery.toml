@@ -1,0 +1,100 @@
+# SMART App Launch v2.2.0 conformance.html (discovery document) and related statements.
+# Each statement must be linked to at least one test via @pytest.mark.smart("<id>").
+
+feature = "002-discovery-client-registry"
+
+[[statement]]
+id = "SMART-CONF-01"
+level = "SHALL"
+section = "conformance.html#using-well-known"
+text = "Servers SHALL serve JSON at `{base}/.well-known/smart-configuration`, appending the path segment even when the base has a path."
+
+[[statement]]
+id = "SMART-CONF-02"
+level = "SHALL"
+section = "conformance.html#request"
+text = "The response SHALL be JSON with `Content-Type: application/json`, regardless of the Accept header."
+
+[[statement]]
+id = "SMART-CONF-03"
+level = "SHALL"
+section = "conformance.html#response"
+text = "All endpoint URLs in the response SHALL be absolute."
+
+[[statement]]
+id = "SMART-CONF-04"
+level = "SHALL"
+section = "conformance.html#metadata"
+text = "`token_endpoint`, `grant_types_supported`, `capabilities` and `code_challenge_methods_supported` are REQUIRED."
+
+[[statement]]
+id = "SMART-CONF-05"
+level = "SHALL"
+section = "conformance.html#metadata"
+text = "`authorization_endpoint` is required with launch-ehr or launch-standalone; `issuer` and `jwks_uri` are required with sso-openid-connect."
+
+[[statement]]
+id = "SMART-CONF-06"
+level = "SHALL"
+section = "conformance.html#metadata"
+text = "`code_challenge_methods_supported` SHALL include `S256` and SHALL NOT include `plain`."
+
+[[statement]]
+id = "SMART-CONF-07"
+level = "SHALL"
+section = "conformance.html#metadata"
+text = "`grant_types_supported` includes `authorization_code` for App Launch and `client_credentials` for Backend Services."
+
+[[statement]]
+id = "SMART-CONF-08"
+level = "SHALL"
+section = "conformance.html#metadata"
+text = "Servers SHALL support all scopes listed in `scopes_supported`."
+
+[[statement]]
+id = "SMART-CONF-09"
+level = "SHALL"
+section = "client-confidential-asymmetric.html#advertising-server-support-for-this-profile"
+text = "Servers supporting private_key_jwt advertise it in `token_endpoint_auth_methods_supported` and list RS384 and/or ES384 in `token_endpoint_auth_signing_alg_values_supported`."
+
+[[statement]]
+id = "SMART-CONF-10"
+level = "SHALL"
+section = "conformance.html#capabilities"
+text = "Servers convey supported optional SMART features in `capabilities`."
+
+[[statement]]
+id = "SMART-CONF-11"
+level = "SHALL"
+section = "conformance.html#capabilities"
+text = "Simple capability strings are reserved for SMART; capabilities defined elsewhere SHALL be full URIs."
+
+[[statement]]
+id = "SMART-CONF-12"
+level = "SHOULD"
+section = "conformance.html#metadata"
+text = "`smart_app_state_endpoint` is deprecated in favour of `associated_endpoints`."
+
+[[statement]]
+id = "SMART-CONF-13"
+level = "MAY"
+section = "conformance.html#metadata"
+text = "`associated_endpoints` is an array of objects with `url` and `capabilities` (experimental)."
+
+[[statement]]
+id = "SMART-CONF-14"
+level = "SHOULD"
+section = "brands.html#discovery-of-user-access-brands"
+text = "Servers SHOULD advertise `user_access_brand_bundle` and `user_access_brand_identifier` when they publish brands."
+
+[[statement]]
+id = "SMART-CONF-15"
+level = "SHALL"
+section = "conformance.html#metadata"
+text = "Optional fields are included only when supported; unsupported fields are omitted."
+
+[[statement]]
+id = "SMART-CONF-16"
+level = "SHOULD"
+section = "conformance.html#capability-sets"
+text = "Servers SHOULD support one or more Capability Sets (patient/clinician, standalone/EHR launch)."

@@ -1,0 +1,478 @@
+"""Server configuration: the single source for discovery, validation and policy (FR-001…FR-010).
+
+All models are frozen. A single after-validator on :class:`AuthorizationServerSettings` checks
+every consistency rule and raises one :class:`ConfigurationError` listing **all** problems.
+
+Example:
+    >>> s = AuthorizationServerSettings(
+    ...     token_endpoint="https://auth.example.org/token",
+    ...     capabilities={"client-confidential-asymmetric"},
+    ...     backend_services_enabled=True,
+    ...     endpoints=[FhirEndpointSettings(base_url="https://ehr.example.org/fhir")],
+    ... )
+    >>> s.grant_types_supported(s.endpoints[0])
+    ('client_credentials',)
+"""
+
+from __future__ import annotations
+
+from datetime import timedelta
+from typing import TYPE_CHECKING, Final, Self, cast
+from urllib.parse import urlsplit, urlunsplit
+
+from pydantic import BaseModel, ConfigDict, Field, JsonValue, field_validator, model_validator
+
+from fracm.config.capabilities import (
+    CLIENT_CAPABILITIES,
+    LAUNCH_CAPABILITIES,
+    Capability,
+    parse_capability,
+)
+from fracm.config.errors import ConfigurationError
+from fracm.fhir import FhirVersion
+from fracm.oauth import ClientType, GrantType, TokenEndpointAuthMethod
+from fracm.scopes import ParseOptions, ScopeSet, parse_scopes
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable
+
+__all__ = [
+    "OPEN_PROFILE",
+    "SIGNING_ALGORITHMS",
+    "STANDARD_DISCOVERY_FIELDS",
+    "AssociatedEndpoint",
+    "AuthorizationServerSettings",
+    "FhirEndpointSettings",
+    "JwksFetchSettings",
+    "PolicyProfile",
+    "RegistrationSettings",
+    "TrustedIssuer",
+    "normalize_base_url",
+]
+
+_FROZEN = ConfigDict(frozen=True, extra="forbid", arbitrary_types_allowed=True)
+
+SIGNING_ALGORITHMS: Final = frozenset(
+    {"RS256", "RS384", "RS512", "PS256", "PS384", "PS512", "ES256", "ES384", "ES512"}
+)
+"""Algorithms allowed for ``private_key_jwt`` and software statements."""
+
+STANDARD_DISCOVERY_FIELDS: Final = frozenset(
+    {
+        "issuer",
+        "jwks_uri",
+        "authorization_endpoint",
+        "grant_types_supported",
+        "token_endpoint",
+        "token_endpoint_auth_methods_supported",
+        "token_endpoint_auth_signing_alg_values_supported",
+        "registration_endpoint",
+        "smart_app_state_endpoint",
+        "associated_endpoints",
+        "user_access_brand_bundle",
+        "user_access_brand_identifier",
+        "scopes_supported",
+        "response_types_supported",
+        "management_endpoint",
+        "introspection_endpoint",
+        "revocation_endpoint",
+        "capabilities",
+        "code_challenge_methods_supported",
+    }
+)
+"""Fields defined by conformance.html. Extensions must not use these names."""
+
+_DERIVED_AUTH_METHODS: Final = {
+    Capability.CLIENT_PUBLIC: TokenEndpointAuthMethod.NONE,
+    Capability.CLIENT_CONFIDENTIAL_SYMMETRIC: TokenEndpointAuthMethod.CLIENT_SECRET_BASIC,
+    Capability.CLIENT_CONFIDENTIAL_ASYMMETRIC: TokenEndpointAuthMethod.PRIVATE_KEY_JWT,
+}
+_EXTRA_AUTH_REQUIRES: Final = {
+    TokenEndpointAuthMethod.CLIENT_SECRET_POST.value: Capability.CLIENT_CONFIDENTIAL_SYMMETRIC,
+    "client_secret_jwt": Capability.CLIENT_CONFIDENTIAL_SYMMETRIC,
+}
+_LOOPBACK_HOSTS: Final = frozenset({"localhost", "127.0.0.1", "::1"})
+
+
+def normalize_base_url(url: str) -> str:
+    """Lowercase the scheme and host, and drop a trailing slash, query and fragment."""
+    parts = urlsplit(url.strip())
+    path = parts.path.rstrip("/")
+    return urlunsplit((parts.scheme.lower(), parts.netloc.lower(), path, "", ""))
+
+
+def _url_problem(name: str, url: str, *, allow_http_loopback: bool) -> str | None:
+    parts = urlsplit(url)
+    if parts.scheme == "https" and parts.netloc:
+        return None
+    if allow_http_loopback and parts.scheme == "http" and (parts.hostname or "") in _LOOPBACK_HOSTS:
+        return None
+    return f"{name} must be an absolute https URL: {url!r}"
+
+
+class AssociatedEndpoint(BaseModel):
+    """An endpoint that shares this server's authorization (experimental)."""
+
+    model_config = _FROZEN
+
+    url: str
+    capabilities: tuple[str, ...]
+
+
+class PolicyProfile(BaseModel):
+    """Rules that authorize, narrow and default dynamic registrations (FR-025).
+
+    Attributes:
+        client_types: The client types that may be registered.
+        grant_types: The grant types that may be registered. Others are removed.
+        scope_ceiling: The broadest scopes that may be granted. None means no ceiling.
+        audience_ceiling: The FHIR base URLs that may be granted. None means all.
+        secret_lifetime: The lifetime of issued client secrets. None means they never expire.
+        require: Metadata fields that must be present.
+        defaults: Metadata values filled in when absent.
+    """
+
+    model_config = _FROZEN
+
+    client_types: frozenset[ClientType] = frozenset(ClientType)
+    grant_types: frozenset[GrantType] = frozenset(GrantType)
+    scope_ceiling: ScopeSet | None = None
+    audience_ceiling: frozenset[str] | None = None
+    secret_lifetime: timedelta | None = None
+    require: frozenset[str] = frozenset()
+    defaults: dict[str, JsonValue] = Field(default_factory=dict)
+
+    @field_validator("scope_ceiling", mode="before")
+    @classmethod
+    def _parse_ceiling(cls, value: object) -> object:
+        return parse_scopes(value) if isinstance(value, str) else value
+
+    @field_validator("audience_ceiling", mode="before")
+    @classmethod
+    def _normalize_audiences(cls, value: object) -> object:
+        if isinstance(value, set | frozenset | list | tuple):
+            items = cast("Iterable[object]", value)
+            return frozenset(normalize_base_url(str(v)) for v in items)
+        return value
+
+
+OPEN_PROFILE: Final = PolicyProfile(
+    client_types=frozenset({ClientType.PUBLIC}),
+    grant_types=frozenset({GrantType.AUTHORIZATION_CODE, GrantType.REFRESH_TOKEN}),
+    scope_ceiling=parse_scopes(
+        "launch launch/patient openid fhirUser offline_access online_access patient/*.rs"
+    ),
+)
+"""The restrictive profile for open registration (research R7)."""
+
+
+class TrustedIssuer(BaseModel):
+    """A trusted issuer of software statements (RFC 7591 §2.3).
+
+    Exactly one of ``jwks`` and ``jwks_uri`` must be set.
+    """
+
+    model_config = _FROZEN
+
+    iss: str
+    jwks: dict[str, JsonValue] | None = None
+    jwks_uri: str | None = None
+    algorithms: tuple[str, ...] = ("RS384", "ES384")
+    profile: str = "default"
+
+
+class JwksFetchSettings(BaseModel):
+    """Limits for fetching client JWK Sets (FR-029, FR-030)."""
+
+    model_config = _FROZEN
+
+    default_ttl: int = Field(default=300, ge=0)
+    """Cache lifetime in seconds when the response has no caching headers."""
+    max_ttl: int = Field(default=3600, ge=0)
+    """Upper bound for any cache lifetime, in seconds."""
+    min_refetch_interval: int = Field(default=60, ge=0)
+    """Minimum seconds between refetches triggered by an unknown ``kid``."""
+    timeout: float = Field(default=5.0, gt=0)
+    """Request timeout in seconds."""
+    max_bytes: int = Field(default=65536, gt=0)
+    """Maximum response size."""
+    allow_private_networks: bool = False
+    """Allow loopback, private and link-local destinations (development only)."""
+
+
+class RegistrationSettings(BaseModel):
+    """Dynamic client registration settings (FR-021…FR-027, FR-024 access models)."""
+
+    model_config = _FROZEN
+
+    enabled: bool = False
+    initial_access_tokens: bool = True
+    open_registration: bool = False
+    open_profile: str = "open"
+    trusted_statement_issuers: tuple[TrustedIssuer, ...] = ()
+    profiles: dict[str, PolicyProfile] = Field(
+        default_factory=lambda: {"default": PolicyProfile(), "open": OPEN_PROFILE}
+    )
+    registration_access_token_rotation: bool = False
+
+
+class FhirEndpointSettings(BaseModel):
+    """One FHIR base URL served by this deployment (FR-033).
+
+    Attributes:
+        base_url: The FHIR base URL, normalised.
+        capabilities: Overrides the deployment-wide capabilities when set.
+        scopes_supported: The scopes advertised in discovery. A string is parsed with
+            :func:`fracm.scopes.parse_scopes`.
+        fhir_version: The FHIR release served.
+        user_access_brand_bundle: URL of the brand bundle, when configured.
+        user_access_brand_identifier: The primary brand identifier (a FHIR Identifier).
+        associated_endpoints: Endpoints sharing this server's authorization (experimental).
+        extensions: Additional discovery fields. Keys must not collide with standard fields.
+    """
+
+    model_config = _FROZEN
+
+    base_url: str
+    capabilities: frozenset[str] | None = None
+    scopes_supported: ScopeSet | None = None
+    fhir_version: FhirVersion = FhirVersion.R4
+    user_access_brand_bundle: str | None = None
+    user_access_brand_identifier: dict[str, str] | None = None
+    associated_endpoints: tuple[AssociatedEndpoint, ...] = ()
+    extensions: dict[str, JsonValue] = Field(default_factory=dict)
+
+    @field_validator("base_url", mode="after")
+    @classmethod
+    def _normalize(cls, value: str) -> str:
+        return normalize_base_url(value)
+
+    @model_validator(mode="before")
+    @classmethod
+    def _parse_scopes(cls, data: object) -> object:
+        """Parse a ``scopes_supported`` string against this endpoint's FHIR version."""
+        if not isinstance(data, dict):
+            return data
+        values = cast("dict[str, object]", data)
+        raw = values.get("scopes_supported")
+        if not isinstance(raw, str):
+            return values
+        version = FhirVersion(str(values.get("fhir_version", FhirVersion.R4)))
+        options = ParseOptions(fhir_version=version)
+        return {**values, "scopes_supported": parse_scopes(raw, options=options)}
+
+    @property
+    def path(self) -> str:
+        """Return the path component of ``base_url`` (empty for a root URL)."""
+        return urlsplit(self.base_url).path
+
+
+class AuthorizationServerSettings(BaseModel):
+    """The authorization server shared by one or more FHIR endpoints (FR-001…FR-010, FR-033)."""
+
+    model_config = _FROZEN
+
+    token_endpoint: str
+    issuer: str | None = None
+    authorization_endpoint: str | None = None
+    jwks_uri: str | None = None
+    registration_endpoint: str | None = None
+    introspection_endpoint: str | None = None
+    revocation_endpoint: str | None = None
+    management_endpoint: str | None = None
+    capabilities: frozenset[str] = frozenset()
+    backend_services_enabled: bool = False
+    token_endpoint_auth_signing_alg_values_supported: tuple[str, ...] = ("RS384", "ES384")
+    extra_grant_types: tuple[str, ...] = ()
+    extra_auth_methods: tuple[str, ...] = ()
+    response_types_supported: tuple[str, ...] = ("code",)
+    discovery_max_age: int = Field(default=3600, ge=0)
+    endpoints: tuple[FhirEndpointSettings, ...] = Field(min_length=1)
+    registration: RegistrationSettings = Field(default_factory=RegistrationSettings)
+    jwks_fetch: JwksFetchSettings = Field(default_factory=JwksFetchSettings)
+    allow_http_loopback: bool = False
+    """Accept ``http://localhost`` URLs (development only; the IG requires TLS)."""
+    allow_non_system_scopes_for_backend: bool = False
+    """Let backend-services clients hold ``patient/`` or ``user/`` scopes."""
+
+    # ------------------------------------------------------------------ derived values
+    def effective_capabilities(self, endpoint: FhirEndpointSettings) -> frozenset[str]:
+        """Return the endpoint's capabilities, falling back to the deployment default."""
+        caps = endpoint.capabilities if endpoint.capabilities is not None else self.capabilities
+        return frozenset(caps)
+
+    def grant_types_supported(self, endpoint: FhirEndpointSettings) -> tuple[str, ...]:
+        """Return the sorted grant types for ``endpoint`` (data-model.md §1)."""
+        caps = self.effective_capabilities(endpoint)
+        grants = set(self.extra_grant_types)
+        if caps & LAUNCH_CAPABILITIES:
+            grants.add(GrantType.AUTHORIZATION_CODE)
+        if caps & {Capability.PERMISSION_OFFLINE, Capability.PERMISSION_ONLINE}:
+            grants.add(GrantType.REFRESH_TOKEN)
+        if self.backend_services_enabled:
+            grants.add(GrantType.CLIENT_CREDENTIALS)
+        return tuple(sorted(str(g) for g in grants))
+
+    def token_endpoint_auth_methods_supported(
+        self, endpoint: FhirEndpointSettings
+    ) -> tuple[str, ...]:
+        """Return the sorted client authentication methods for ``endpoint``."""
+        caps = self.effective_capabilities(endpoint)
+        methods = {str(m) for c, m in _DERIVED_AUTH_METHODS.items() if c in caps}
+        methods.update(self.extra_auth_methods)
+        return tuple(sorted(methods))
+
+    @property
+    def code_challenge_methods_supported(self) -> tuple[str, ...]:
+        """Return the PKCE methods. Always ``("S256",)``: SMART forbids ``plain``."""
+        return ("S256",)
+
+    def endpoint_for(self, base_url: str) -> FhirEndpointSettings | None:
+        """Return the endpoint whose normalised base URL equals ``base_url``, if any."""
+        wanted = normalize_base_url(base_url)
+        return next((e for e in self.endpoints if e.base_url == wanted), None)
+
+    # ------------------------------------------------------------------ validation
+    @model_validator(mode="after")
+    def _validate(self) -> Self:
+        problems = [*self._url_problems(), *self._endpoint_problems(), *self._global_problems()]
+        if problems:
+            raise ConfigurationError(tuple(problems))
+        return self
+
+    def _url_problems(self) -> list[str]:
+        urls = {
+            "token_endpoint": self.token_endpoint,
+            "issuer": self.issuer,
+            "authorization_endpoint": self.authorization_endpoint,
+            "jwks_uri": self.jwks_uri,
+            "registration_endpoint": self.registration_endpoint,
+            "introspection_endpoint": self.introspection_endpoint,
+            "revocation_endpoint": self.revocation_endpoint,
+            "management_endpoint": self.management_endpoint,
+        }
+        for endpoint in self.endpoints:
+            urls[f"endpoint {endpoint.base_url!r} base_url"] = endpoint.base_url
+            urls[f"endpoint {endpoint.base_url!r} user_access_brand_bundle"] = (
+                endpoint.user_access_brand_bundle
+            )
+        return [
+            problem
+            for name, url in urls.items()
+            if url is not None
+            and (problem := _url_problem(name, url, allow_http_loopback=self.allow_http_loopback))
+        ]
+
+    def _endpoint_problems(self) -> list[str]:
+        problems: list[str] = []
+        seen: set[str] = set()
+        for endpoint in self.endpoints:
+            label = f"endpoint {endpoint.base_url!r}"
+            if endpoint.base_url in seen:
+                problems.append(f"{label}: duplicate base_url")
+            seen.add(endpoint.base_url)
+            caps = self.effective_capabilities(endpoint)
+            problems.extend(f"{label}: {p}" for p in self._capability_problems(caps))
+            if endpoint.scopes_supported is not None:
+                problems.extend(
+                    f"{label}: invalid scope {issue.token!r} in scopes_supported ({issue.code})"
+                    for issue in endpoint.scopes_supported.errors
+                )
+            problems.extend(
+                f"{label}: extension field {key!r} collides with a standard discovery field"
+                for key in sorted(endpoint.extensions)
+                if key in STANDARD_DISCOVERY_FIELDS
+            )
+        return problems
+
+    def _capability_problems(self, caps: frozenset[str]) -> list[str]:
+        problems: list[str] = []
+        for cap in sorted(caps):
+            try:
+                parse_capability(cap)
+            except ValueError as exc:
+                problems.append(str(exc))
+        if not caps & CLIENT_CAPABILITIES:
+            problems.append("enable at least one client-* capability")
+        if caps & LAUNCH_CAPABILITIES and self.authorization_endpoint is None:
+            problems.append("launch-ehr/launch-standalone require authorization_endpoint")
+        if Capability.SSO_OPENID_CONNECT in caps:
+            if self.issuer is None:
+                problems.append("sso-openid-connect requires issuer")
+            if self.jwks_uri is None:
+                problems.append("sso-openid-connect requires jwks_uri")
+        if Capability.CLIENT_CONFIDENTIAL_ASYMMETRIC in caps and not (
+            {"RS384", "ES384"} & set(self.token_endpoint_auth_signing_alg_values_supported)
+        ):
+            problems.append(
+                "private_key_jwt requires RS384 or ES384 in "
+                "token_endpoint_auth_signing_alg_values_supported"
+            )
+        for extra in self.extra_auth_methods:
+            needed = _EXTRA_AUTH_REQUIRES.get(extra)
+            if needed is not None and needed not in caps:
+                problems.append(f"extra auth method {extra!r} requires {needed}")
+        return problems
+
+    def _global_problems(self) -> list[str]:
+        problems: list[str] = []
+        all_caps = set[str]().union(*(self.effective_capabilities(e) for e in self.endpoints))
+        if self.backend_services_enabled and (
+            Capability.CLIENT_CONFIDENTIAL_ASYMMETRIC not in all_caps
+        ):
+            problems.append(
+                "backend_services_enabled requires an endpoint with client-confidential-asymmetric"
+            )
+        unknown_algs = set(self.token_endpoint_auth_signing_alg_values_supported) - (
+            SIGNING_ALGORITHMS
+        )
+        if unknown_algs:
+            problems.append(f"unsupported signing algorithms: {sorted(unknown_algs)}")
+        problems.extend(
+            f"extra_grant_types: {g!r} is derived from capabilities and cannot be added"
+            for g in self.extra_grant_types
+            if g in {str(v) for v in GrantType}
+        )
+        problems.extend(
+            f"extra_auth_methods: {m!r} is derived from capabilities and cannot be added"
+            for m in self.extra_auth_methods
+            if m in {str(v) for v in _DERIVED_AUTH_METHODS.values()}
+        )
+        if self.response_types_supported != ("code",):
+            problems.append("response_types_supported must be exactly ['code']")
+        problems.extend(self._registration_problems())
+        return problems
+
+    def _registration_problems(self) -> list[str]:
+        reg = self.registration
+        problems: list[str] = []
+        if reg.enabled and self.registration_endpoint is None:
+            problems.append("registration.enabled requires registration_endpoint")
+        needed = {"default", reg.open_profile} | {i.profile for i in reg.trusted_statement_issuers}
+        problems.extend(
+            f"registration profile {name!r} is not defined"
+            for name in sorted(needed - set(reg.profiles))
+        )
+        for issuer in reg.trusted_statement_issuers:
+            if (issuer.jwks is None) == (issuer.jwks_uri is None):
+                problems.append(
+                    f"trusted issuer {issuer.iss!r}: set exactly one of jwks and jwks_uri"
+                )
+            bad = set(issuer.algorithms) - SIGNING_ALGORITHMS
+            if bad:
+                problems.append(
+                    f"trusted issuer {issuer.iss!r}: unsupported algorithms {sorted(bad)}"
+                )
+        for name, profile in sorted(reg.profiles.items()):
+            if profile.scope_ceiling is not None:
+                problems.extend(
+                    f"registration profile {name!r}: invalid scope {issue.token!r}"
+                    for issue in profile.scope_ceiling.errors
+                )
+            if profile.audience_ceiling is not None:
+                known = {e.base_url for e in self.endpoints}
+                problems.extend(
+                    f"registration profile {name!r}: unknown audience {aud!r}"
+                    for aud in sorted(profile.audience_ceiling - known)
+                )
+        return problems

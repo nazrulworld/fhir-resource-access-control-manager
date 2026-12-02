@@ -10,6 +10,8 @@ from dataclasses import dataclass
 from enum import StrEnum
 from typing import TYPE_CHECKING
 
+from fracm.errors import FracmError
+
 if TYPE_CHECKING:
     from fracm.scopes.model import Scope
     from fracm.scopes.negotiation import Drop
@@ -90,7 +92,7 @@ class ScopeIssue:
     message: str
 
 
-class ScopeError(ValueError):
+class ScopeError(FracmError, ValueError):
     """Base class for all scope errors."""
 
 

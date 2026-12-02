@@ -1,0 +1,49 @@
+"""Server configuration for SMART discovery, the client registry and dynamic registration.
+
+Settings are validated when they are constructed. An inconsistent configuration raises one
+:class:`ConfigurationError` that lists every problem (FR-007).
+"""
+
+from fracm.config.capabilities import (
+    CLIENT_CAPABILITIES,
+    EXPERIMENTAL_CAPABILITIES,
+    LAUNCH_CAPABILITIES,
+    Capability,
+    is_absolute_uri,
+    parse_capability,
+)
+from fracm.config.errors import ConfigurationError
+from fracm.config.settings import (
+    OPEN_PROFILE,
+    SIGNING_ALGORITHMS,
+    STANDARD_DISCOVERY_FIELDS,
+    AssociatedEndpoint,
+    AuthorizationServerSettings,
+    FhirEndpointSettings,
+    JwksFetchSettings,
+    PolicyProfile,
+    RegistrationSettings,
+    TrustedIssuer,
+    normalize_base_url,
+)
+
+__all__ = [
+    "CLIENT_CAPABILITIES",
+    "EXPERIMENTAL_CAPABILITIES",
+    "LAUNCH_CAPABILITIES",
+    "OPEN_PROFILE",
+    "SIGNING_ALGORITHMS",
+    "STANDARD_DISCOVERY_FIELDS",
+    "AssociatedEndpoint",
+    "AuthorizationServerSettings",
+    "Capability",
+    "ConfigurationError",
+    "FhirEndpointSettings",
+    "JwksFetchSettings",
+    "PolicyProfile",
+    "RegistrationSettings",
+    "TrustedIssuer",
+    "is_absolute_uri",
+    "normalize_base_url",
+    "parse_capability",
+]

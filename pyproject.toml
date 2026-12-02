@@ -27,7 +27,16 @@ classifiers = [
     "Typing :: Typed",
 ]
 dynamic = ["version"]
-dependencies = []
+dependencies = [
+    "fastapi>=0.165",
+    "pydantic>=2.14",
+    "sqlalchemy[asyncio]>=2.1",
+    "asyncpg>=0.32",
+    "alembic>=1.20",
+    "joserfc>=1.8",
+    "cryptography>=51",
+    "httpx>=0.29,<1",
+]
 
 [project.urls]
 Specification = "https://hl7.org/fhir/smart-app-launch/"
@@ -37,6 +46,7 @@ dev = [
     "ruff>=0.17",
     "mypy>=2.4",
     "pyright>=1.1.414",
+    "uvicorn>=0.30",
 ]
 test = [
     "pytest>=9.2",
@@ -44,6 +54,10 @@ test = [
     "hypothesis>=6.170",
     "pytest-benchmark>=5.3",
     "fhir.resources>=8.4,<9",
+    "testcontainers[postgres]>=4.15",
+    "respx>=0.23",
+    "asgi-lifespan>=2.1",
+    "jsonschema>=4.23",
 ]
 
 [tool.uv]
@@ -67,7 +81,7 @@ include = ["src/fracm", "tests", "tools", "README.md", "CHANGELOG.md", "LICENSE"
 [tool.ruff]
 target-version = "py311"
 line-length = 100
-src = ["src", "tests", "tools"]
+src = ["src", "tests", "tools", "examples"]
 extend-exclude = [".specify", ".claude", "specs"]
 
 [tool.ruff.lint]
@@ -81,30 +95,44 @@ ignore = [
     "PLR0917",
 ]
 
+[tool.ruff.lint.flake8-type-checking]
+# Pydantic and FastAPI resolve annotations at runtime.
+runtime-evaluated-base-classes = ["pydantic.BaseModel"]
+runtime-evaluated-decorators = ["fastapi.APIRouter.get", "fastapi.APIRouter.post"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Body"]
+
 [tool.ruff.lint.pydocstyle]
 convention = "google"
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S101", "S311", "D100", "D101", "D102", "D103", "D104", "PLR0913", "ANN401"]
+"tests/**" = ["S101", "S105", "S106", "S311", "D100", "D101", "D102", "D103", "D104", "PLR0913", "ANN401"]
 "tools/**" = ["S603", "T201"]
 # "token" here means an OAuth scope token, not a credential.
 "src/fracm/scopes/**" = ["S105"]
+"src/fracm/oauth.py" = ["S105"]  # OAuth vocabulary, not credentials
+"src/fracm/clients/model.py" = ["S105"]  # event names, not credentials
+"src/fracm/registration/errors.py" = ["S105"]  # OAuth error codes, not credentials
+# FastAPI resolves route annotations at runtime; keep those imports at module level.
+"src/fracm/**/router.py" = ["TC001", "TC002", "TC003"]
 
 # --------------------------------------------------------------------------- typing
 [tool.mypy]
 strict = true
 python_version = "3.11"
-files = ["src", "tests", "tools"]
+files = ["src", "tests", "tools", "examples"]
 mypy_path = "src"
+plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
-module = ["fhir.*", "fhir_core.*"]
+module = ["fhir.*", "fhir_core.*", "docker.*", "testcontainers.*", "jsonschema.*"]
 ignore_missing_imports = true
 
 [tool.pyright]
 typeCheckingMode = "strict"
 pythonVersion = "3.11"
-include = ["src", "tests", "tools"]
+include = ["src", "tests", "tools", "examples"]
 venvPath = "."
 venv = ".venv"
 reportMissingTypeStubs = false
@@ -114,21 +142,28 @@ reportMissingTypeStubs = false
 testpaths = ["tests", "src/fracm"]
 addopts = [
     "--strict-markers",
-    "--cov=fracm",
+    "--cov=src/fracm",
     "--cov-branch",
     "--cov-report=term-missing",
     "--doctest-modules",
+    "--ignore=src/fracm/db/migrations",
     "-m", "not benchmark",
 ]
 markers = [
     "benchmark: performance benchmarks (run with -m benchmark --benchmark-only)",
     "smart(statement_id): links a test to a SMART App Launch IG statement for traceability",
+    "postgres: needs Docker/PostgreSQL (testcontainers)",
+]
+filterwarnings = [
+    "error",
 ]
 xfail_strict = true
 
 [tool.coverage.run]
 branch = true
-source = ["fracm"]
+# SQLAlchemy's asyncio layer runs synchronous code (e.g. Alembic's env.py) inside greenlets.
+concurrency = ["thread", "greenlet"]
+source = ["src/fracm"]
 omit = ["src/fracm/_version.py"]
 
 [tool.coverage.report]
