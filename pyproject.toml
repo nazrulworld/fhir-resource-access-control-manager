@@ -1,0 +1,140 @@
+[build-system]
+requires = ["hatchling>=1.33", "hatch-vcs>=0.5"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fhir-resource-access-control-manager"
+description = "A Python toolkit implementing HL7 SMART App Launch (authorization server, scopes, resource-server guard) for FHIR servers."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "fracm contributors" }]
+keywords = ["fhir", "smart-on-fhir", "smart-app-launch", "oauth2", "openid-connect", "healthcare"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Healthcare Industry",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Security",
+    "Topic :: Software Development :: Libraries",
+    "Typing :: Typed",
+]
+dynamic = ["version"]
+dependencies = []
+
+[project.urls]
+Specification = "https://hl7.org/fhir/smart-app-launch/"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17",
+    "mypy>=2.4",
+    "pyright>=1.1.414",
+]
+test = [
+    "pytest>=9.2",
+    "pytest-cov>=7",
+    "hypothesis>=6.170",
+    "pytest-benchmark>=5.3",
+    "fhir.resources>=8.4,<9",
+]
+
+[tool.uv]
+default-groups = ["dev", "test"]
+
+# --------------------------------------------------------------------------- build
+[tool.hatch.version]
+source = "vcs"
+fallback-version = "0.0.0"
+
+[tool.hatch.build.hooks.vcs]
+version-file = "src/fracm/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fracm"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/fracm", "tests", "tools", "README.md", "CHANGELOG.md", "LICENSE"]
+
+# --------------------------------------------------------------------------- lint
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests", "tools"]
+extend-exclude = [".specify", ".claude", "specs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "D", "ANN", "S", "PT", "PL", "TC"]
+ignore = [
+    "D105",    # magic methods are self-explanatory
+    "D107",    # __init__ documented on the class
+    "PLR2004", # magic values are fine in a grammar module / tests
+    "PLR0911", # parsers legitimately have many return points
+    "PLR0913", # explicit keyword arguments are preferred over option bags internally
+    "PLR0917",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S311", "D100", "D101", "D102", "D103", "D104", "PLR0913", "ANN401"]
+"tools/**" = ["S603", "T201"]
+# "token" here means an OAuth scope token, not a credential.
+"src/fracm/scopes/**" = ["S105"]
+
+# --------------------------------------------------------------------------- typing
+[tool.mypy]
+strict = true
+python_version = "3.11"
+files = ["src", "tests", "tools"]
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = ["fhir.*", "fhir_core.*"]
+ignore_missing_imports = true
+
+[tool.pyright]
+typeCheckingMode = "strict"
+pythonVersion = "3.11"
+include = ["src", "tests", "tools"]
+venvPath = "."
+venv = ".venv"
+reportMissingTypeStubs = false
+
+# --------------------------------------------------------------------------- tests
+[tool.pytest.ini_options]
+testpaths = ["tests", "src/fracm"]
+addopts = [
+    "--strict-markers",
+    "--cov=fracm",
+    "--cov-branch",
+    "--cov-report=term-missing",
+    "--doctest-modules",
+    "-m", "not benchmark",
+]
+markers = [
+    "benchmark: performance benchmarks (run with -m benchmark --benchmark-only)",
+    "smart(statement_id): links a test to a SMART App Launch IG statement for traceability",
+]
+xfail_strict = true
+
+[tool.coverage.run]
+branch = true
+source = ["fracm"]
+omit = ["src/fracm/_version.py"]
+
+[tool.coverage.report]
+fail_under = 100
+show_missing = true
+exclude_also = [
+    "if TYPE_CHECKING:",
+    "@overload",
+]
