@@ -29,6 +29,34 @@ jobs:
       - run: uv run pyright
       - run: uv run python tools/traceability.py --check
 
+  migrations:
+    name: Migrations (alembic check)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: fracm
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      FRACM_DATABASE_URL: postgresql+asyncpg://postgres:fracm@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.11"
+      - run: uv sync --locked --all-groups
+      - run: uv run python -m fracm.db upgrade
+      - run: uv run python -m fracm.db check
+
   test:
     name: Test (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest

@@ -2,6 +2,8 @@
 # https://hl7.org/fhir/smart-app-launch/scopes-and-launch-context.html (plus related pages).
 # Each statement must be linked to at least one test via @pytest.mark.smart("<id>").
 
+feature = "001-smart-scope-parser"
+
 [[statement]]
 id = "SMART-SCOPES-01"
 level = "SHALL"

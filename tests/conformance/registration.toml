@@ -1,0 +1,106 @@
+# RFC 7591 / RFC 7592 and SMART App Launch v2.2.0 client-confidential-asymmetric.html
+# registration statements. Each must be linked to a test via @pytest.mark.smart("<id>").
+
+feature = "002-discovery-client-registry"
+
+[[statement]]
+id = "RFC7591-01"
+level = "MUST"
+section = "RFC 7591 §3.2.1"
+text = "A successful registration returns HTTP 201 with the client_id and all registered metadata."
+
+[[statement]]
+id = "RFC7591-02"
+level = "MAY"
+section = "RFC 7591 §2, §3.2.1"
+text = "The server may reject or replace requested metadata; the response contains the values actually registered."
+
+[[statement]]
+id = "RFC7591-03"
+level = "MUST"
+section = "RFC 7591 §3.2.1"
+text = "client_id_issued_at is returned; confidential clients receive client_secret and client_secret_expires_at (0 = never)."
+
+[[statement]]
+id = "RFC7591-04"
+level = "MUST"
+section = "RFC 7591 §3.2.2"
+text = "Errors are HTTP 400 JSON with invalid_redirect_uri, invalid_client_metadata, invalid_software_statement or unapproved_software_statement."
+
+[[statement]]
+id = "RFC7591-05"
+level = "MAY"
+section = "RFC 7591 §3"
+text = "The registration endpoint may require an initial access token sent as an OAuth 2.0 bearer token."
+
+[[statement]]
+id = "RFC7591-06"
+level = "MUST"
+section = "RFC 7591 §2.3, §3.1.1"
+text = "Values in a verified software statement take precedence over the same values sent as plain JSON metadata."
+
+[[statement]]
+id = "RFC7591-07"
+level = "MUST"
+section = "RFC 7591 §2"
+text = "Client metadata the server does not understand has no effect on processing."
+
+[[statement]]
+id = "RFC7591-08"
+level = "MUST"
+section = "RFC 7591 §3.2.1"
+text = "Responses carrying credentials use Cache-Control: no-store and Pragma: no-cache."
+
+[[statement]]
+id = "RFC7592-01"
+level = "MUST"
+section = "RFC 7592 §2.1"
+text = "GET on registration_client_uri with the registration access token returns the current registration."
+
+[[statement]]
+id = "RFC7592-02"
+level = "MUST"
+section = "RFC 7592 §2.2"
+text = "PUT replaces the registration; the body includes a matching client_id and omits server-managed fields."
+
+[[statement]]
+id = "RFC7592-03"
+level = "MUST"
+section = "RFC 7592 §2.3"
+text = "DELETE removes the client (204) and invalidates the registration access token."
+
+[[statement]]
+id = "RFC7592-04"
+level = "MUST"
+section = "RFC 7592 §2.1"
+text = "An invalid registration access token yields HTTP 401 without revealing whether the client exists."
+
+[[statement]]
+id = "SMART-ASYM-01"
+level = "SHALL"
+section = "client-confidential-asymmetric.html#registering-a-client-communicating-public-keys"
+text = "The client SHALL register its public key as a JWK Set, by URL or by value."
+
+[[statement]]
+id = "SMART-ASYM-02"
+level = "SHALL"
+section = "client-confidential-asymmetric.html#registering-a-client-communicating-public-keys"
+text = "Servers SHALL support both JWK Set URL and direct JWK Set registration."
+
+[[statement]]
+id = "SMART-ASYM-03"
+level = "SHALL"
+section = "client-confidential-asymmetric.html#registering-a-client-communicating-public-keys"
+text = "A JWK Set URL SHALL be TLS-protected."
+
+[[statement]]
+id = "SMART-ASYM-04"
+level = "SHALL"
+section = "client-confidential-asymmetric.html#registering-a-client-communicating-public-keys"
+text = "Each JWK SHALL include kty and a kid unique within the set (bare public keys)."
+
+[[statement]]
+id = "SMART-ASYM-05"
+level = "SHALL"
+section = "client-confidential-asymmetric.html#registering-a-client-communicating-public-keys"
+text = "The client SHALL protect its private key; only public keys are registered."
