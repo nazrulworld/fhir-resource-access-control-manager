@@ -7,6 +7,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- `fracm.scopes.canonicalize` (and so `render_scopes` and token issuance) keeps an explicit
+  `patient/` scope for a type outside the Patient compartment beside a `patient/` wildcard:
+  `patient/*.rs patient/Medication.rs` is no longer reduced to `patient/*.rs`, so the
+  resource-server guard can read the shared type. `keeps_shared_scope` exposes the rule.
+
 ### Added
 
 - `fracm.scopes`: SMART App Launch v2.2.0 scope handling.

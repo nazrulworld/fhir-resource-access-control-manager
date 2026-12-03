@@ -197,7 +197,9 @@ yield an equivalent set, and rendering must be idempotent.
 1. **Given** `patient/Observation.r patient/Observation.s patient/Observation.rs`, **When**
    canonicalized, **Then** the output is `patient/Observation.rs`.
 2. **Given** `patient/*.rs patient/Observation.r`, **When** canonicalized, **Then** the output is
-   `patient/*.rs`. The specific scope is subsumed.
+   `patient/*.rs`. The specific scope is subsumed. (Amended 2026-12-03, feature 005 FR-014:
+   `patient/*.rs patient/Medication.rs` stays as both scopes, because a `patient/` wildcard does
+   not reach resource types outside the Patient compartment at a resource server.)
 3. **Given** any valid scope set, **When** it is rendered twice, **Then** both outputs are
    byte-identical regardless of input order.
 4. **Given** `patient/*.r openid`, **When** rendered as URIs, **Then** the output is
@@ -360,7 +362,9 @@ yield an equivalent set, and rendering must be idempotent.
 - **FR-020**: The library MUST render a scope set deterministically and in canonical form:
   - duplicates removed;
   - same-target permissions merged (`r` + `s` → `rs`);
-  - subsumed scopes removed;
+  - subsumed scopes removed, except an explicit `patient/` scope for a resource type outside the
+    Patient compartment, which a `patient/` wildcard does not absorb (amended 2026-12-03 for
+    feature 005 FR-014);
   - stable ordering: by category, then context, then resource type, then constraints.
 - **FR-021**: Parse → render → parse MUST yield an equivalent scope set for every valid input.
 - **FR-022**: The library MUST be able to render scopes in their URI representation.

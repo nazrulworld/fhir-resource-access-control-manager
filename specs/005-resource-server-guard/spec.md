@@ -341,7 +341,11 @@ access context the FHIR server receives.
   kind MUST be refused, never allowed unchecked.
 - **FR-016a**: The guard MUST NOT parse or filter FHIR response bodies; enforcement of required
   constraints on stored data is the FHIR server's responsibility through the enforcement
-  interface. Request bodies are read only to check writes (FR-013a).
+  interface. Request bodies (of POST, PUT and PATCH requests to a guarded base URL) are read
+  only to check writes (FR-013a), to find form-body tokens (FR-001), to read the parameters of
+  `POST [type]/_search` forms, and to tell a batch from a transaction. They are forwarded
+  unchanged, except that an enabled form-body token is removed and a narrowed `_search` form
+  carries the narrowed parameters (FR-012, FR-015).
 
 **Integration**
 
