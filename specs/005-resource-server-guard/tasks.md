@@ -415,13 +415,12 @@ Task: "T023 [US3] tests/unit/guard/test_middleware.py (acknowledgement)"
 | `pytest -m benchmark` | guard overhead p95 0.13-0.16 ms (in-process and local JWT), SC-005 met |
 | Conformance kit | passes against the reference server; catches servers that ignore patient membership, drop granular constraints, or apply nothing |
 
-**Known limitation (needs a product decision)**: canonical scope rendering at token issuance
-(features 001/003) drops an explicit shared-type scope that a patient wildcard subsumes, so
-`patient/*.rs patient/Medication.rs` is issued as `patient/*.rs`. FR-014 then refuses Medication
-reads (fail closed), because the token no longer names the type. Clients that need shared types
-must not combine them with a patient wildcard. Fixing it means keeping explicitly named shared
-types during canonicalisation, a change to features 001/003. Pinned by
-`tests/unit/guard/test_patient.py::test_a_wildcard_absorbs_explicit_shared_scopes_at_issuance`.
+**Resolved limitation**: canonical scope rendering at token issuance used to drop an explicit
+shared-type scope subsumed by a patient wildcard (`patient/*.rs patient/Medication.rs` became
+`patient/*.rs`), so FR-014 refused Medication reads. Fixed after merge: `canonicalize` now keeps
+explicit `patient/` scopes for types outside the Patient compartment
+(`fracm.scopes.render.keeps_shared_scope`). Covered by
+`tests/unit/guard/test_patient.py::test_explicit_shared_scopes_survive_a_patient_wildcard_at_issuance`.
 
 **Deviations and refinements**
 
@@ -446,3 +445,7 @@ types during canonicalisation, a change to features 001/003. Pinned by
   flaky: `int()` truncation could pull a "61 s in the future" assertion under the 60 s tolerance.
   The margin is now 65 s. The same flaky test exists on the 004 branch (PR #1).
 
+
+## Phase 9: Convergence
+
+- [X] T040 Reconcile FR-016a with the body handling in `src/fracm/guard/asgi.py` and `src/fracm/guard/decision.py`: the guard buffers the bodies of all POST/PUT/PATCH requests to guarded paths (form tokens per FR-001, `POST _search` forms, batch vs transaction detection), not only writes, so amend the FR-016a sentence "Request bodies are read only to check writes (FR-013a)" in `specs/005-resource-server-guard/spec.md` to list these uses, keeping "never parses or filters response bodies" unchanged, per FR-016a (contradicts)

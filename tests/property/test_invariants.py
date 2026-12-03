@@ -18,6 +18,7 @@ from fracm.scopes import (
     parse_scopes,
     render_scopes,
 )
+from fracm.scopes.render import keeps_shared_scope
 from tests.property.strategies import (
     TYPES,
     render_noncanonical,
@@ -95,7 +96,10 @@ def test_canonical_is_minimal_and_equivalent(scopes: ScopeSet) -> None:
     canonical = canonicalize(scopes)
     resources = canonical.resource_scopes()
     for r in resources:
-        assert not any(o != r and o.covers(r) for o in resources)
+        absorbing = [o for o in resources if o != r and o.covers(r)]
+        # The only covered scopes kept are explicit patient/ scopes for shared types, which
+        # a patient wildcard does not reach under the guard's rules (feature 005 FR-014).
+        assert all(keeps_shared_scope(o, r) for o in absorbing)
     assert _access_profile(canonical) == _access_profile(scopes)
     assert canonical.covers(scopes)
     assert scopes.covers(canonical)
