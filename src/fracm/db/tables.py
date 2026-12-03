@@ -38,6 +38,7 @@ __all__ = [
     "refresh_family",
     "refresh_token",
     "registration_access_token",
+    "resource_server",
     "signing_key",
 ]
 
@@ -249,6 +250,8 @@ access_token = Table(
 Index("ix_fracm_access_token_code_id", access_token.c.code_id)
 Index("ix_fracm_access_token_refresh_family_id", access_token.c.refresh_family_id)
 Index("ix_fracm_access_token_expires_at", access_token.c.expires_at)
+Index("ix_fracm_access_token_user_id", access_token.c.user_id)
+Index("ix_fracm_access_token_client_id", access_token.c.client_id)
 
 refresh_family = Table(
     "fracm_refresh_family",
@@ -272,6 +275,8 @@ refresh_family = Table(
 )
 Index("ix_fracm_refresh_family_code_id", refresh_family.c.code_id)
 Index("ix_fracm_refresh_family_session_id", refresh_family.c.session_id)
+Index("ix_fracm_refresh_family_user_id", refresh_family.c.user_id)
+Index("ix_fracm_refresh_family_client_id", refresh_family.c.client_id)
 
 refresh_token = Table(
     "fracm_refresh_token",
@@ -307,4 +312,22 @@ consent = Table(
     Column("granted_at", _TZ, nullable=False),
     Column("expires_at", _TZ, nullable=False),
     PrimaryKeyConstraint("user_id", "client_id"),
+)
+Index("ix_fracm_consent_client_id", consent.c.client_id)
+
+resource_server = Table(
+    "fracm_resource_server",
+    metadata,
+    Column("id", Text, primary_key=True),
+    Column("name", Text, nullable=False),
+    Column("fhir_base_urls", ARRAY(Text), nullable=False),
+    Column("status", Text, nullable=False),
+    Column("credential_digest", LargeBinary, nullable=False, unique=True),
+    Column("previous_digest", LargeBinary, unique=True),
+    Column("previous_valid_until", _TZ),
+    Column("created_at", _TZ, nullable=False),
+    Column("updated_at", _TZ, nullable=False),
+    Column("version", Integer, nullable=False),
+    CheckConstraint("cardinality(fhir_base_urls) > 0", name="fhir_base_urls"),
+    CheckConstraint("status IN ('active', 'disabled')", name="status"),
 )

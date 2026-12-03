@@ -17,6 +17,7 @@ from fracm.db.repositories.registration import (
     SqlInitialAccessTokenRepository,
     SqlRegistrationTokenRepository,
 )
+from fracm.db.repositories.resource_servers import SqlResourceServerRepository
 from fracm.db.repositories.tokens import (
     SqlAccessTokenRepository,
     SqlAssertionJtiRepository,
@@ -45,3 +46,4 @@ class SqlUnitOfWork:
         self.refresh_tokens = SqlRefreshTokenRepository(connection)
         self.assertion_jtis = SqlAssertionJtiRepository(connection)
         self.consents = SqlConsentRepository(connection)
+        self.resource_servers = SqlResourceServerRepository(connection)

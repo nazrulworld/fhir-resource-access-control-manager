@@ -1,4 +1,4 @@
-r"""A runnable SMART authorization server built with fracm (feature 003 demo).
+r"""A runnable SMART authorization server built with fracm (features 003 and 004 demo).
 
 Run it::
 
@@ -13,6 +13,16 @@ Run it::
 
 Then register a public client through ``POST /admin/clients`` and point a SMART app at
 ``http://localhost:8000/fhir``. The sign-in page accepts the demo users.
+
+Backend services, introspection and revocation are enabled too:
+
+- register a backend service with ``POST /admin/clients`` (``grant_types:
+  ["client_credentials"]``, a ``system/`` scope and a ``jwks``) and request tokens at ``/token``;
+- register the FHIR server that will introspect with ``POST /admin/resource-servers``
+  (``{"name": "FHIR", "fhir_base_urls": ["http://localhost:8000/fhir"]}``). The response holds
+  its credential, shown only once; the FHIR server sends it to ``/introspect`` as
+  ``Authorization: Bearer <credential>``;
+- clients revoke tokens at ``/revoke``; ``POST /admin/grants/revoke`` revokes in bulk.
 
 **Development only**: the demo authenticator, the static admin token and plain HTTP on
 localhost are refused or unsafe in production.
@@ -70,6 +80,9 @@ settings = AuthorizationServerSettings(
     authorization_endpoint=f"{BASE}/authorize",
     token_endpoint=f"{BASE}/token",
     registration_endpoint=f"{BASE}/register",
+    introspection_endpoint=f"{BASE}/introspect",
+    revocation_endpoint=f"{BASE}/revoke",
+    backend_services_enabled=True,
     capabilities=frozenset(
         {
             "launch-standalone",
@@ -201,5 +214,14 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
 app = FastAPI(title="fracm SMART server", lifespan=lifespan)
 for router in server.routers:
     app.include_router(router)
-app.include_router(admin_router(server.clients, registration, authorize=authorize), prefix="/admin")
+app.include_router(
+    admin_router(
+        server.clients,
+        registration,
+        authorize=authorize,
+        resource_servers=server.resource_servers,
+        grants=server.grants,
+    ),
+    prefix="/admin",
+)
 app.include_router(registration_router(registration))

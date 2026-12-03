@@ -12,9 +12,12 @@ build your own SMART-enabled FHIR **authorization server** and **resource server
 >   administrative API.
 > - `fracm.registration`: RFC 7591/7592 dynamic registration.
 > - `fracm.jose`: JWK validation, SSRF-safe JWKS fetching and key resolution.
+> - `fracm.server`, `fracm.authz`, `fracm.tokens` and `fracm.keys`: the authorization server
+>   (authorization code flow, EHR and standalone launch, OIDC, default UI).
+> - Backend services, token introspection (`fracm.introspection`) and revocation
+>   (`fracm.revocation`).
 >
-> The authorization and token endpoints, the resource-server guard, App State and user-access
-> brands are planned.
+> The resource-server guard, App State and user-access brands are planned.
 
 ## Install
 
@@ -168,6 +171,46 @@ The default pages (sign-in, patient picker, consent, errors) use no JavaScript, 
 - Clients marked `fracm_pre_authorized` by an administrator skip the consent page.
 
 See `examples/smart_server.py` for a runnable demo server.
+
+### Backend services, introspection and revocation
+
+Enable them in the settings and `smart_server` wires them:
+
+```python
+settings = AuthorizationServerSettings(
+    ...,
+    backend_services_enabled=True,  # grant_type=client_credentials at /token
+    introspection_endpoint="https://auth.example.org/introspect",  # RFC 7662
+    revocation_endpoint="https://auth.example.org/revoke",  # RFC 7009
+)
+server = smart_server(settings=settings, ...)
+app.include_router(
+    admin_router(
+        server.clients,
+        None,
+        authorize=my_admin_authorizer,
+        resource_servers=server.resource_servers,  # register FHIR servers that introspect
+        grants=server.grants,  # list and bulk-revoke grants
+    ),
+    prefix="/admin",
+)
+```
+
+- **Backend services** (`backend-services.html`) authenticate only with `private_key_jwt`
+  assertions and receive `system/` tokens of at most 300 seconds
+  (`TokenSettings.backend_access_token_lifetime`), with no refresh or ID token. A client allowed
+  several FHIR servers names one with `resource` (RFC 8707) or `aud`.
+- **Introspection** is for registered **resource servers** only. `POST /admin/resource-servers`
+  returns a credential once; the FHIR server sends it as `Authorization: Bearer <credential>`
+  or HTTP Basic with its id. Each resource server learns about tokens for its own FHIR base URLs
+  only; every other answer is exactly `{"active":false}`. Credentials rotate with a grace period.
+- **Revocation**: clients revoke their own tokens with the same authentication as `/token`.
+  Revoking a refresh token ends the whole grant. Responses never reveal whether a token existed.
+  Administrators can revoke all grants of a user or a client, or one grant, with
+  `POST /admin/grants/revoke`; this also forgets the remembered consent.
+- **Individual mounting**: `introspection_router` and `revocation_router` can be mounted on
+  their own. Discovery advertises `introspection_endpoint` and `revocation_endpoint` whenever
+  they are configured, so set them only for endpoints you mount.
 
 ## Development
 

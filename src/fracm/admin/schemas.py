@@ -17,9 +17,18 @@ __all__ = [
     "ClientCreated",
     "ClientPage",
     "ClientView",
+    "GrantRevokeRequest",
+    "GrantRevokeResponse",
+    "GrantViewModel",
     "InitialAccessTokenCreate",
     "InitialAccessTokenIssued",
     "InitialAccessTokenView",
+    "ResourceServerCreate",
+    "ResourceServerIssued",
+    "ResourceServerPatch",
+    "ResourceServerView",
+    "RotateCredentialRequest",
+    "RotateCredentialResponse",
     "RotateSecretRequest",
     "RotateSecretResponse",
 ]
@@ -115,3 +124,89 @@ class InitialAccessTokenIssued(InitialAccessTokenView):
     """The issuing response. ``token`` is shown once and never stored in clear."""
 
     token: str
+
+
+# --- resource servers (feature 004, contracts/http-api.md "Resource servers") ------------------
+
+
+class ResourceServerView(BaseModel):
+    """A registered resource server. Credentials and digests are never included."""
+
+    id: str
+    name: str
+    fhir_base_urls: list[str]
+    status: str
+    created_at: datetime
+    updated_at: datetime
+    previous_valid_until: datetime | None = None
+
+
+class ResourceServerCreate(BaseModel):
+    """Register a resource server bound to configured FHIR base URLs."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    name: str
+    fhir_base_urls: list[str]
+
+
+class ResourceServerPatch(BaseModel):
+    """Change the name or FHIR base URLs. ``If-Match`` is required."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    name: str | None = None
+    fhir_base_urls: list[str] | None = None
+
+
+class ResourceServerIssued(BaseModel):
+    """A new resource server and its credential, which is returned only once."""
+
+    resource_server: ResourceServerView
+    credential: str
+
+
+class RotateCredentialRequest(BaseModel):
+    """How long the replaced credential keeps working (0 to 30 days, default 24 hours)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    grace_seconds: int = Field(default=86400, ge=0, le=2592000)
+
+
+class RotateCredentialResponse(ResourceServerIssued):
+    """A new credential, returned once, and the end of the previous one's grace period."""
+
+    previous_valid_until: datetime | None
+
+
+# --- grants (feature 004, contracts/http-api.md "Grants") ---------------------------------------
+
+
+class GrantViewModel(BaseModel):
+    """An active grant. Token values and digests are never included."""
+
+    id: str
+    kind: str
+    client_id: str
+    user_id: str | None
+    aud: str
+    scopes: str
+    created_at: datetime
+    expires_at: datetime
+
+
+class GrantRevokeRequest(BaseModel):
+    """Exactly one of: ``grant_id``; ``user_id`` (optionally with ``client_id``); ``client_id``."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    grant_id: str | None = None
+    user_id: str | None = None
+    client_id: str | None = None
+
+
+class GrantRevokeResponse(BaseModel):
+    """How many grants were revoked."""
+
+    revoked: int
