@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from typing import cast
 
 import pytest
 
@@ -33,7 +34,9 @@ CONTRACT_EXAMPLE = {
         "system/*.rs",
     ],
     "code_challenge_methods_supported": ["S256"],
+    "authorization_response_iss_parameter_supported": True,
     "capabilities": [
+        "authorize-post",
         "client-confidential-asymmetric",
         "client-confidential-symmetric",
         "client-public",
@@ -60,7 +63,12 @@ def test_capability_sets(name: str) -> None:
     settings = capability_set(name)
     doc = build_smart_configuration(settings, settings.endpoints[0])
     assert None not in doc.values()
-    assert doc["capabilities"] == sorted(CAPABILITY_SETS[name])
+    launches = bool(CAPABILITY_SETS[name] & {"launch-ehr", "launch-standalone"})
+    expected = set(CAPABILITY_SETS[name])
+    if launches:
+        expected.add("authorize-post")
+    assert doc["capabilities"] == sorted(expected)
+    assert ("authorization_response_iss_parameter_supported" in doc) is launches
     assert doc["code_challenge_methods_supported"] == ["S256"]
     assert "issuer" not in doc
     assert "registration_endpoint" not in doc
@@ -103,3 +111,12 @@ def test_two_endpoints_differ_only_where_configured() -> None:
     assert r5["scopes_supported"] == ["patient/*.rs", "user/ActorDefinition.rs"]
     assert "permission-v2" in r5["capabilities"]  # type: ignore[operator]
     assert "permission-patient" in r4["capabilities"]  # type: ignore[operator]
+
+
+def test_no_authorize_post_without_authorization_endpoint() -> None:
+    settings = capability_set("clinician-standalone").model_copy(
+        update={"authorization_endpoint": None}
+    )
+    doc = build_smart_configuration(settings, settings.endpoints[0])
+    assert "authorize-post" not in cast("list[str]", doc["capabilities"])
+    assert "authorization_response_iss_parameter_supported" not in doc

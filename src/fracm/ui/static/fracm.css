@@ -1,0 +1,61 @@
+/* fracm default UI. Override any --fracm-* property through UiSettings.theme. */
+:root {
+  --fracm-color-primary: #0b5cad;
+  --fracm-color-primary-contrast: #ffffff;
+  --fracm-color-text: #1a1a1a;
+  --fracm-color-muted: #4d4d4d;
+  --fracm-color-bg: #f4f6f8;
+  --fracm-color-surface: #ffffff;
+  --fracm-color-border: #8a8f96;
+  --fracm-color-error: #b00020;
+  --fracm-color-focus: #ffbf47;
+  --fracm-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fracm-radius: 6px;
+  --fracm-max-width: 36rem;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 100%; }
+body {
+  margin: 0;
+  font-family: var(--fracm-font);
+  line-height: 1.5;
+  color: var(--fracm-color-text);
+  background: var(--fracm-color-bg);
+}
+.fracm-skip {
+  position: absolute; left: -999px; top: 0; padding: .5rem 1rem;
+  background: var(--fracm-color-surface); color: var(--fracm-color-text);
+}
+.fracm-skip:focus { left: 1rem; }
+.fracm-header, .fracm-footer { max-width: var(--fracm-max-width); margin: 0 auto; padding: 1rem; }
+.fracm-logo { max-height: 2.5rem; }
+.fracm-product { font-weight: 700; font-size: 1.25rem; }
+.fracm-main { max-width: var(--fracm-max-width); margin: 0 auto; padding: 0 1rem; }
+.fracm-main:focus { outline: none; }
+.fracm-card {
+  background: var(--fracm-color-surface);
+  border: 1px solid var(--fracm-color-border);
+  border-radius: var(--fracm-radius);
+  padding: 1.5rem;
+}
+.fracm-muted, .fracm-footer { color: var(--fracm-color-muted); }
+.fracm-field { margin-bottom: 1rem; }
+.fracm-field label { display: block; font-weight: 600; margin-bottom: .25rem; }
+.fracm-field input[type="text"], .fracm-field input[type="password"],
+.fracm-field input[type="email"], .fracm-field input[type="search"] {
+  width: 100%; padding: .6rem; font: inherit;
+  border: 1px solid var(--fracm-color-border); border-radius: var(--fracm-radius);
+}
+.fracm-error { color: var(--fracm-color-error); font-weight: 600; }
+.fracm-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.fracm-button {
+  min-height: 44px; padding: .6rem 1.2rem; font: inherit; font-weight: 600; cursor: pointer;
+  border-radius: var(--fracm-radius); border: 2px solid var(--fracm-color-primary);
+  background: var(--fracm-color-primary); color: var(--fracm-color-primary-contrast);
+}
+.fracm-button--secondary { background: var(--fracm-color-surface); color: var(--fracm-color-primary); }
+a { color: var(--fracm-color-primary); }
+:focus-visible { outline: 3px solid var(--fracm-color-focus); outline-offset: 2px; }
+.fracm-list { list-style: none; padding: 0; }
+.fracm-list li { padding: .5rem 0; border-bottom: 1px solid var(--fracm-color-border); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Sign in") }}{% endblock %}
+{% block content %}
+<section class="fracm-card" aria-labelledby="fracm-login-title">
+  <h1 id="fracm-login-title">{{ _("Sign in") }}</h1>
+  <p>{{ _("%(app)s wants to access your health information.", app=view.client.client_name or view.client.client_id) }}</p>
+  {% if view.error %}<p id="fracm-login-error" class="fracm-error" role="alert">{{ gettext_text(view.error) }}</p>{% endif %}
+  {% if view.current_user %}
+  <form method="post" action="{{ prefix }}/login?tx={{ view.tx }}">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="account" value="continue">
+    <div class="fracm-actions">
+      <button class="fracm-button" type="submit">{{ _("Continue as %(name)s", name=view.current_user.display_name) }}</button>
+    </div>
+  </form>
+  <h2>{{ _("Use another account") }}</h2>
+  {% endif %}
+  <form method="post" action="{{ prefix }}/login?tx={{ view.tx }}" novalidate>
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    {% for field in view.fields %}
+    <div class="fracm-field">
+      <label for="fracm-{{ field.name }}">{{ gettext_text(field.label) }}</label>
+      <input id="fracm-{{ field.name }}" name="{{ field.name }}" type="{{ field.type }}"{% if field.autocomplete %} autocomplete="{{ field.autocomplete }}"{% endif %}{% if field.required %} required aria-required="true"{% endif %}{% if field.value %} value="{{ field.value }}"{% endif %}{% if view.error %} aria-invalid="true" aria-describedby="fracm-login-error"{% endif %}>
+    </div>
+    {% endfor %}
+    <div class="fracm-actions">
+      <button class="fracm-button" type="submit">{{ _("Sign in") }}</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

@@ -57,6 +57,39 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `python -m fracm.db upgrade|downgrade|check`.
 - `fracm.web` (shared problem+json and OAuth error responses), `fracm.oauth` (shared OAuth
   enums) and `fracm.errors.FracmError`.
+- `fracm.server.smart_server`: one-call wiring of discovery, `/jwks`, `/authorize` with the
+  default UI, `/token` and optionally `POST /launches`, with a lifespan that loads the UI and
+  checks signing keys periodically.
+- `fracm.authz`: the authorization code flow.
+  - `AuthorizationService`: request validation (research R10), sessions, browser-bound
+    transactions, EHR launch consumption, scope negotiation, patient and encounter selection,
+    consent with memory, single-use 60-second codes and replay revocation.
+  - Hooks: `UserAuthenticator`, `UserDirectory`, `ConsentPolicy`, `ScopePolicy`,
+    `LaunchAuthorizer`, plus `DevUserAuthenticator` for development.
+  - `LaunchService` and `IssuedLaunch` for EHR launches; `ConsentService` and
+    `DefaultConsentPolicy`; audit `AuthorizationEvent`s that never carry secrets.
+- `fracm.context`: `LaunchContext` and `FhirContextItem` (re-exported from `fracm.authz`).
+- `fracm.tokens`: RS256 JWT access tokens (RFC 9068), ID tokens with `at_hash` and `fhirUser`,
+  refresh-token families with rotation, reuse detection, offline/online lifetimes, and
+  `TokenService`.
+- `fracm.token_endpoint`: `ClientAuthenticator` (`none`, `client_secret_basic`,
+  `client_secret_post`, `private_key_jwt`), `PrivateKeyJwtVerifier` with `jti` replay
+  protection, `GrantHandler` (`authorization_code`, `refresh_token`) and `token_router`.
+- `fracm.keys`: `KeyProvider`, `DatabaseKeyProvider` (RSA-3072, AES-256-GCM at rest, rotation
+  with pre-publishing, fail-closed startup, `rewrap`), `StaticKeyProvider` and `jwks_router`.
+- `fracm.ui`: the default UI (sign-in, patient picker, consent, errors) with Jinja2 templates
+  loaded at startup, gettext catalogues (`en` and the `x_test` pseudo-locale), theming, template
+  overrides, CSRF protection, strict security headers, `describe_scopes` and `ui_router`.
+- `fracm.storage`: the storage Protocols, records and in-memory backend, shared by every
+  package (`fracm.clients.ports` and `fracm.clients.memory` re-export the previous names).
+- `fracm.db`: migrations `0003` (`fracm_client.pre_authorized`) and `0004` (signing keys,
+  sessions, transactions, launches, codes, access tokens, refresh families and tokens,
+  assertion `jti`s, consents); `fracm.db.repositories` is now a package.
+- Clients: the administrator-only `fracm_pre_authorized` field, which skips consent. Dynamic
+  registration rejects it.
+- Discovery: `authorize-post` and `authorization_response_iss_parameter_supported` when the
+  authorization endpoint is served.
+- Build: a hatch build hook compiles the translation catalogues into the wheel.
 
 ### Changed
 

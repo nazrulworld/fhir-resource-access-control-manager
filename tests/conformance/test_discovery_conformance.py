@@ -117,7 +117,9 @@ def test_private_key_jwt_advertising() -> None:
 def test_capabilities_conveyed(name: str) -> None:
     settings = capability_set(name)
     doc = build_smart_configuration(settings, settings.endpoints[0])
-    assert set(cast("list[str]", doc["capabilities"])) == CAPABILITY_SETS[name]
+    # authorize-post is added automatically when fracm serves the authorization endpoint.
+    conveyed = set(cast("list[str]", doc["capabilities"])) - {"authorize-post"}
+    assert conveyed == CAPABILITY_SETS[name]
 
 
 @pytest.mark.smart("SMART-CONF-12")

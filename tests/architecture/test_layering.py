@@ -34,11 +34,58 @@ def _roots(names: set[str]) -> set[str]:
 
 
 @pytest.mark.parametrize(
-    "package", ["scopes", "fhir", "config", "clients", "jose", "oauth", "errors"]
+    "package",
+    [
+        "scopes",
+        "fhir",
+        "config",
+        "clients",
+        "jose",
+        "oauth",
+        "errors",
+        "context",
+        "storage",
+        "keys",
+        "tokens",
+        "authz",
+        "token_endpoint",
+    ],
 )
 def test_pure_packages_avoid_web_and_db_frameworks(package: str) -> None:
     for module in _modules(package):
-        assert not (_roots(_imports(module)) & FRAMEWORKS), module
+        if module.name == "router.py":
+            continue
+        assert not (_roots(_imports(module)) & (FRAMEWORKS | {"jinja2"})), module
+
+
+def test_only_ui_server_and_routers_use_jinja_or_starlette() -> None:
+    for module in SRC.rglob("*.py"):
+        rel = module.relative_to(SRC).parts
+        if rel[0] in {"ui", "server.py", "web", "db"} or module.name == "router.py":
+            continue
+        roots = _roots(_imports(module))
+        assert not (roots & {"jinja2", "starlette"}), module
+
+
+def test_storage_is_a_neutral_layer() -> None:
+    allowed = (
+        "fracm.scopes",
+        "fracm.oauth",
+        "fracm.errors",
+        "fracm.clients.model",
+        "fracm.storage",
+    )
+    for module in _modules("storage"):
+        internal = {n for n in _imports(module) if n.startswith("fracm")}
+        assert all(n.startswith(allowed) for n in internal), module
+
+
+def test_clients_never_import_authorization_layers() -> None:
+    for module in _modules("clients"):
+        internal = {n for n in _imports(module) if n.startswith("fracm.")}
+        assert not any(
+            n.startswith(("fracm.tokens", "fracm.authz", "fracm.keys")) for n in internal
+        ), module
 
 
 def test_only_db_imports_sqlalchemy_or_alembic() -> None:

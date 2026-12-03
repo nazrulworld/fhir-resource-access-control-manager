@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Something went wrong") }}{% endblock %}
+{% block content %}
+<section class="fracm-card" aria-labelledby="fracm-error-title">
+  <h1 id="fracm-error-title">{{ _("Something went wrong") }}</h1>
+  <p role="alert">{{ gettext_text(message) }}</p>
+  {% if error %}<p class="fracm-muted">{{ _("Error code:") }} <code>{{ error }}</code></p>{% endif %}
+  {% if description is defined and description %}<p class="fracm-muted">{{ _("Details:") }} <code lang="en">{{ description }}</code></p>{% endif %}
+  <p>{{ _("You can close this window and return to the application.") }}</p>
+</section>
+{% endblock %}

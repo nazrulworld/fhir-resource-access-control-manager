@@ -104,6 +104,71 @@ app.include_router(registration_router(registration))  # POST /register (RFC 759
   registration, and software statements from trusted issuers.
 - See `examples/minimal_server.py` for a runnable server.
 
+## Authorization server
+
+`fracm.server.smart_server` wires discovery, `/jwks`, `/authorize` with its default UI, and
+`/token` in one call. You supply the user-facing parts as small Protocols; fracm owns the
+protocol, sessions, consent memory, codes, tokens and keys.
+
+```python
+from fastapi import FastAPI
+
+from fracm.config import KeySettings
+from fracm.db import create_engine, session_provider
+from fracm.keys import DatabaseKeyProvider
+from fracm.server import smart_server
+
+sessions = session_provider(create_engine("postgresql+asyncpg://user:password@db/app"))
+server = smart_server(
+    settings=settings,  # with issuer, jwks_uri, authorization_endpoint and keys=KeySettings(...)
+    sessions=sessions,
+    keys=DatabaseKeyProvider(settings=settings.keys, sessions=sessions),
+    authenticator=MyAuthenticator(),  # fracm.authz.UserAuthenticator
+    directory=MyDirectory(),  # fracm.authz.UserDirectory
+)
+app = FastAPI(lifespan=server.lifespan)  # loads the UI, ensures keys, rotates them periodically
+for router in server.routers:
+    app.include_router(router)
+```
+
+- **Flows**: standalone and EHR launch, PKCE S256 only, `aud`/`resource` checks, RFC 9207 `iss`
+  on every redirect, OIDC `nonce`, `prompt` (`none`, `login`, `consent`, `select_account`),
+  `max_age` and `login_hint`. Untrusted errors are shown on a page and never redirected.
+- **Hooks** (`fracm.authz`): `UserAuthenticator` (sign-in form and credential check),
+  `UserDirectory` (`fhirUser`, patient picker, encounters), and optional `ConsentPolicy`,
+  `ScopePolicy` and `LaunchAuthorizer`. `DevUserAuthenticator` is for development only and
+  refuses to start unless explicitly allowed on a loopback issuer.
+- **EHR launch**: `server.authz.launches.create(client_id, LaunchContext(...), user_id=...)` in
+  process, or `POST /launches` (pass `launch_api_authorizer`). A launch value is single-use,
+  expires after 5 minutes, and never authenticates anyone.
+- **Tokens**: RS256 JWT access tokens (RFC 9068) backed by revocable records, ID tokens with
+  `fhirUser`, and refresh tokens (`offline_access` / `online_access`) with rotation and family
+  revocation on reuse. A replayed code revokes everything issued from it.
+- **Client authentication**: `none`, `client_secret_basic`, `client_secret_post` and
+  `private_key_jwt` (RS384/ES384, inline JWKS or `jwks_uri`, `jti` replay protection).
+- **Keys**: `DatabaseKeyProvider` generates RSA-3072 keys, encrypts them with AES-256-GCM under
+  your master key, pre-publishes the next key, rotates, and refuses to start if a key cannot be
+  decrypted. `StaticKeyProvider` signs with a key you manage.
+- **Multi-instance safe**: all state lives in the shared database and every single-use
+  operation is an atomic conditional update.
+
+### Customising the UI
+
+The default pages (sign-in, patient picker, consent, errors) use no JavaScript, are WCAG 2.1 AA
+(audited with axe-core in CI), send a strict CSP, and are CSRF-protected.
+
+- `UiSettings.theme` sets `--fracm-*` CSS variables, `logo_url` and `product_name` brand the
+  pages, and `extra_stylesheet` adds your stylesheet.
+- `UiSettings.template_dirs` are searched before the built-in templates, so any page or the base
+  layout can be replaced.
+- Translations are gettext catalogues under `fracm/ui/locales`. Add a locale to
+  `UiSettings.locales`; the user's language comes from `ui_locales`, then `Accept-Language`.
+  `python tools/i18n.py` regenerates the catalogues, and the `x_test` pseudo-locale reveals any
+  untranslated text.
+- Clients marked `fracm_pre_authorized` by an administrator skip the consent page.
+
+See `examples/smart_server.py` for a runnable demo server.
+
 ## Development
 
 ```bash

@@ -29,3 +29,6 @@ Thumbs.db
 *.swp
 *.tmp
 .env*
+
+# Compiled gettext catalogues (built by hatch_build.py)
+*.mo

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from fracm.errors import FracmError
+from fracm.storage.errors import ClientConflictError, DuplicateClientError
 
 __all__ = [
     "ClientConflictError",
@@ -30,23 +31,6 @@ class ClientUnavailable(FracmError):
 
     def __init__(self) -> None:
         super().__init__("client unavailable")
-
-
-class ClientConflictError(FracmError):
-    """A concurrent update changed the client first (FR-017)."""
-
-    def __init__(self, client_id: str, expected_version: int) -> None:
-        super().__init__(f"client {client_id!r} is not at version {expected_version}")
-        self.client_id = client_id
-        self.expected_version = expected_version
-
-
-class DuplicateClientError(FracmError):
-    """A client with this identifier already exists."""
-
-    def __init__(self, client_id: str) -> None:
-        super().__init__(f"client {client_id!r} already exists")
-        self.client_id = client_id
 
 
 class InvalidCursorError(FracmError, ValueError):
