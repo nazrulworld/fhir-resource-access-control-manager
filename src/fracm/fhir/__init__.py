@@ -8,7 +8,8 @@ Example:
     False
 """
 
+from fracm.fhir.compartments import patient_compartment
 from fracm.fhir.registry import is_resource_type, resource_types
 from fracm.fhir.versions import FhirVersion
 
-__all__ = ["FhirVersion", "is_resource_type", "resource_types"]
+__all__ = ["FhirVersion", "is_resource_type", "patient_compartment", "resource_types"]

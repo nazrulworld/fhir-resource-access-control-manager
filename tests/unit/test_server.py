@@ -127,3 +127,26 @@ async def test_periodic_key_check_logs_failures(caplog: pytest.LogCaptureFixture
     server.key_check_interval = None
     async with server.lifespan(FastAPI()):
         pass
+
+
+def test_guard_validates_in_process_for_the_server_endpoints() -> None:
+    from fracm.config import ConfigurationError, GuardEndpoint  # noqa: PLC0415
+    from fracm.guard import Guard, RefuseAll  # noqa: PLC0415
+    from fracm.server import SmartServer  # noqa: PLC0415
+
+    server = build()
+    assert isinstance(server, SmartServer)
+    guard = server.guard()
+    assert isinstance(guard, Guard)
+    assert [e.base_url for e in guard.settings.endpoints] == [
+        "https://ehr.example.org/r4",
+        "https://ehr.example.org/r5",
+    ]
+    assert guard.settings.validation == "in-process"
+    only = server.guard(
+        [GuardEndpoint(base_url="https://ehr.example.org/r4")], operation_policy=RefuseAll()
+    )
+    assert len(only.settings.endpoints) == 1
+    bare = SmartServer(server.clients, server.tokens, server.authz, server.keys, server.ui)
+    with pytest.raises(ConfigurationError, match="smart_server"):
+        bare.guard()

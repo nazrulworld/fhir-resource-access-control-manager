@@ -1,0 +1,100 @@
+# SMART App Launch v2.2.0 scopes-and-launch-context.html (resource-server side) and RFC 6750
+# statements implemented by feature 005, the resource-server guard.
+
+feature = "005-resource-server-guard"
+
+[[statement]]
+id = "SMART-GUARD-01"
+level = "SHALL"
+section = "scopes-and-launch-context.html#scopes-for-requesting-fhir-resources"
+text = "A resource scope grants only the interactions its permissions name (c, r, u, d, s) on its resource type."
+
+[[statement]]
+id = "SMART-GUARD-02"
+level = "SHALL"
+section = "scopes-and-launch-context.html#scopes-for-requesting-fhir-resources"
+text = "v1 scopes (.read, .write, .*) grant the same access as their v2 equivalents."
+
+[[statement]]
+id = "SMART-GUARD-03"
+level = "SHALL"
+section = "scopes-and-launch-context.html#patient-specific-scopes"
+text = "patient/ scopes grant access only to data about the patient in context."
+
+[[statement]]
+id = "SMART-GUARD-04"
+level = "SHALL"
+section = "scopes-and-launch-context.html#finer-grained-resource-constraints-using-search-parameters"
+text = "Granular scopes (?param=value) grant access only to resources matching the search parameters."
+
+[[statement]]
+id = "SMART-GUARD-05"
+level = "SHALL"
+section = "scopes-and-launch-context.html#wildcard-scopes"
+text = "Wildcard resource scopes (*) cover every resource type in their context and nothing outside it."
+
+[[statement]]
+id = "SMART-GUARD-06"
+level = "SHALL"
+section = "scopes-and-launch-context.html#user-level-scopes"
+text = "user/ scopes grant access only to what the authorized user may access."
+
+[[statement]]
+id = "SMART-GUARD-07"
+level = "SHALL"
+section = "scopes-and-launch-context.html#system-level-scopes"
+text = "system/ scopes grant access defined by the client's pre-authorization, not limited to one patient."
+
+[[statement]]
+id = "SMART-GUARD-08"
+level = "SHALL"
+section = "scopes-and-launch-context.html#launch-context-arrives-with-your-access_token"
+text = "The launch context issued with the token (patient, encounter, fhirContext, fhirUser) governs the requests made with it."
+
+[[statement]]
+id = "RFC6750-01"
+level = "MUST"
+section = "RFC 6750 §2.1"
+text = "Resource servers MUST support the Authorization request header field with the Bearer scheme."
+
+[[statement]]
+id = "RFC6750-02"
+level = "MUST"
+section = "RFC 6750 §2"
+text = "Clients MUST NOT use more than one method to transmit the token in each request; such requests are invalid."
+
+[[statement]]
+id = "RFC6750-03"
+level = "SHOULD"
+section = "RFC 6750 §2.3"
+text = "The URI query parameter method SHOULD NOT be used; it is disabled unless explicitly enabled."
+
+[[statement]]
+id = "RFC6750-04"
+level = "MUST"
+section = "RFC 6750 §3"
+text = "A request without valid credentials gets 401 with a WWW-Authenticate Bearer challenge including the realm."
+
+[[statement]]
+id = "RFC6750-05"
+level = "SHOULD"
+section = "RFC 6750 §3.1"
+text = "A request without any authentication information carries no error code in the challenge."
+
+[[statement]]
+id = "RFC6750-06"
+level = "SHOULD"
+section = "RFC 6750 §3.1"
+text = "An expired, revoked, malformed or otherwise invalid token gets 401 with error invalid_token."
+
+[[statement]]
+id = "RFC6750-07"
+level = "SHOULD"
+section = "RFC 6750 §3.1"
+text = "A request needing more privileges than the token grants gets 403 with error insufficient_scope and the scope attribute."
+
+[[statement]]
+id = "RFC6750-08"
+level = "SHOULD"
+section = "RFC 6750 §3.1"
+text = "A malformed request (for example several token presentations) gets 400 with error invalid_request."
