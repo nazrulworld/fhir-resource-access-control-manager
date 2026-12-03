@@ -196,8 +196,9 @@ class ResourceServerService:
     async def delete(self, rs_id: str) -> None:
         """Delete a resource server; its credentials stop working at once."""
         async with self._sessions() as uow:
-            if not await uow.resource_servers.delete(rs_id):
-                raise ResourceServerNotFound(rs_id)
+            deleted = await uow.resource_servers.delete(rs_id)
+        if not deleted:
+            raise ResourceServerNotFound(rs_id)
 
     # --- authentication --------------------------------------------------------------------
 
