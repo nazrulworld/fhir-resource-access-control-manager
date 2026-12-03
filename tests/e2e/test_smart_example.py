@@ -52,6 +52,16 @@ def load(monkeypatch: pytest.MonkeyPatch, url: str, *, master: bool = True) -> o
     return module
 
 
+async def check_guarded_fhir(browser: Browser, access: str) -> None:
+    """The example's /fhir is guarded: only the launch patient's data comes back."""
+    guarded = await browser.http.get(
+        "/fhir/Observation", headers={"Authorization": f"Bearer {access}"}
+    )
+    assert guarded.status_code == 200, guarded.text
+    assert [e["resource"]["id"] for e in guarded.json()["entry"]] == ["obs-p1"]
+    assert (await browser.http.get("/fhir/Observation")).status_code == 401
+
+
 async def test_example_runs_a_full_flow(
     monkeypatch: pytest.MonkeyPatch, postgres_server: PostgresServer, engine_pool: EnginePool
 ) -> None:
@@ -117,6 +127,7 @@ async def test_example_runs_a_full_flow(
             assert token.status_code == 200, token.text
             assert token.json()["patient"] == "p1"
             access = token.json()["access_token"]
+            await check_guarded_fhir(browser, access)
             bearer = {"Authorization": f"Bearer {credential}"}
             active = await browser.http.post("/introspect", data={"token": access}, headers=bearer)
             assert active.json()["active"] is True

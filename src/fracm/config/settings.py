@@ -53,6 +53,9 @@ __all__ = [
     "AssociatedEndpoint",
     "AuthorizationServerSettings",
     "FhirEndpointSettings",
+    "GuardEndpoint",
+    "GuardSettings",
+    "GuardValidation",
     "JwksFetchSettings",
     "KeySettings",
     "PolicyProfile",
@@ -608,3 +611,102 @@ class AuthorizationServerSettings(BaseModel):
                     for aud in sorted(profile.audience_ceiling - known)
                 )
         return problems
+
+
+# --- resource-server guard (feature 005, data-model.md §1) --------------------------------------
+
+_MIB = 1024 * 1024
+
+GuardValidation = Literal["in-process", "introspection", "local-jwt"]
+"""How the guard validates tokens (research R4). There is deliberately no default."""
+
+
+class GuardEndpoint(BaseModel):
+    """A FHIR base URL protected by the guard."""
+
+    model_config = _FROZEN
+
+    base_url: str
+    fhir_version: FhirVersion = FhirVersion.R4
+
+    @field_validator("base_url", mode="after")
+    @classmethod
+    def _normalize(cls, value: str) -> str:
+        return normalize_base_url(value)
+
+    @property
+    def path(self) -> str:
+        """Return the path component of ``base_url`` (empty for a root URL)."""
+        return urlsplit(self.base_url).path
+
+
+class GuardSettings(BaseModel):
+    """Configuration of the resource-server guard (feature 005, FR-001 to FR-006, FR-019).
+
+    It is independent of :class:`AuthorizationServerSettings`, because the guard may run in a
+    FHIR server without the authorization server.
+    """
+
+    model_config = _FROZEN
+
+    issuer: str
+    endpoints: tuple[GuardEndpoint, ...] = Field(min_length=1)
+    validation: GuardValidation
+    introspection_endpoint: str | None = None
+    resource_server_credential: SecretStr | None = None
+    jwks_uri: str | None = None
+    introspection_cache_seconds: int = Field(default=0, ge=0, le=60)
+    """Reuse an active introspection answer for at most this long (FR-003; 0 = never)."""
+    leeway_seconds: int = Field(default=0, ge=0, le=60)
+    """Accept tokens this long after ``exp`` (local JWT validation only)."""
+    timeout_seconds: float = Field(default=2.0, gt=0, le=30)
+    max_body_bytes: int = Field(default=10 * _MIB, ge=1024)
+    allow_query_token: bool = False
+    """Accept ``access_token`` in the query string (RFC 6750 §2.3; discouraged)."""
+    allow_form_token: bool = False
+    """Accept ``access_token`` in a form body (RFC 6750 §2.2)."""
+    allow_http_loopback: bool = False
+    """Accept ``http://localhost`` URLs (development only)."""
+
+    def endpoint_for_path(self, path: str) -> GuardEndpoint | None:
+        """Return the endpoint whose base path is ``path`` or a prefix of it, if any.
+
+        The longest matching base path wins, so nested base URLs are told apart.
+        """
+        matches = [
+            e
+            for e in self.endpoints
+            if path == e.path or path.startswith(f"{e.path}/") or (not e.path and path)
+        ]
+        return max(matches, key=lambda e: len(e.path), default=None)
+
+    @model_validator(mode="after")
+    def _validate(self) -> Self:
+        problems: list[str] = []
+        urls = {"issuer": self.issuer}
+        urls |= {
+            name: value
+            for name, value in (
+                ("introspection_endpoint", self.introspection_endpoint),
+                ("jwks_uri", self.jwks_uri),
+            )
+            if value is not None
+        }
+        urls |= {f"endpoint {e.base_url!r}": e.base_url for e in self.endpoints}
+        problems += [
+            problem
+            for name, url in urls.items()
+            if (problem := _url_problem(name, url, allow_http_loopback=self.allow_http_loopback))
+        ]
+        seen = [e.base_url for e in self.endpoints]
+        problems += [
+            f"duplicate endpoint {u!r}" for u in sorted({u for u in seen if seen.count(u) > 1})
+        ]
+        if self.validation == "introspection":
+            if self.introspection_endpoint is None:
+                problems.append("validation 'introspection' requires introspection_endpoint")
+            if self.resource_server_credential is None:
+                problems.append("validation 'introspection' requires resource_server_credential")
+        if problems:
+            raise ConfigurationError(tuple(problems))
+        return self
