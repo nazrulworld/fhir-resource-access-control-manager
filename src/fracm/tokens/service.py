@@ -8,6 +8,7 @@ from uuid import uuid4
 
 from fracm.clients.secrets import token_digest
 from fracm.config import ConfigurationError
+from fracm.context import LaunchContext
 from fracm.scopes import (
     IdentityScopeName,
     InvalidScopeError,
@@ -151,6 +152,51 @@ class TokenService:
             refresh_token=refresh_token,
         )
 
+    # --- client credentials ------------------------------------------------------------------
+
+    async def issue_for_client(
+        self,
+        client: Client,
+        *,
+        aud: str,
+        scopes: ScopeSet,
+        syntax: ScopeSyntax | None = None,
+    ) -> IssuedTokens:
+        """Issue a backend-service access token (backend-services.html#response).
+
+        The client is the subject (RFC 9068 §2.2). The token carries no user, launch context
+        or ``auth_time``, lives ``tokens.backend_access_token_lifetime`` seconds (at most 300),
+        and comes without a refresh token or ID token. Its record is revocable and
+        introspectable like any other access token (FR-006).
+        """
+        now = self._clock.now()
+        scope = render_scopes(scopes, syntax=syntax)
+        lifetime = self._tokens.backend_access_token_lifetime
+        access = await mint_access_token(
+            self._keys,
+            issuer=self._issuer,
+            subject=client.client_id,
+            audience=aud,
+            client_id=client.client_id,
+            scope=scope,
+            issued_at=now,
+            lifetime=lifetime,
+        )
+        async with self._sessions() as uow:
+            await uow.access_tokens.add(
+                AccessTokenRecord(
+                    jti=access.jti,
+                    client_id=client.client_id,
+                    aud=aud,
+                    scopes=scope,
+                    issued_at=now,
+                    expires_at=access.expires_at,
+                )
+            )
+        return IssuedTokens(
+            access_token=access.token, expires_in=lifetime, scope=scope, context=LaunchContext()
+        )
+
     # --- refresh -----------------------------------------------------------------------------
 
     async def refresh(
@@ -248,6 +294,23 @@ class TokenService:
             for family_id in families:
                 await uow.access_tokens.revoke_by_family(family_id, now)
         return len(families)
+
+    async def revoke_access_token(self, jti: str) -> bool:
+        """Revoke one access token (RFC 7009 §2.1); return False if unknown or already revoked."""
+        async with self._sessions() as uow:
+            return await uow.access_tokens.revoke(jti, self._clock.now())
+
+    async def revoke_grant(self, family_id: UUID) -> bool:
+        """Revoke a refresh family and every access token issued from it (RFC 7009 §2.1).
+
+        Returns:
+            False if the family is unknown or was already revoked.
+        """
+        now = self._clock.now()
+        async with self._sessions() as uow:
+            revoked = await uow.refresh_tokens.revoke_family(family_id, now)
+            await uow.access_tokens.revoke_by_family(family_id, now)
+        return revoked
 
     # --- helpers -----------------------------------------------------------------------------
 

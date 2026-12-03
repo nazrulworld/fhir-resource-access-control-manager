@@ -90,6 +90,32 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Discovery: `authorize-post` and `authorization_response_iss_parameter_supported` when the
   authorization endpoint is served.
 - Build: a hatch build hook compiles the translation catalogues into the wheel.
+- Backend services (`backend-services.html`): the `client_credentials` grant at `/token`
+  (`fracm.token_endpoint.ClientCredentialsGrant`), `private_key_jwt` only, RFC 8707
+  `resource`/`aud` selection with `invalid_target`, `system/`-only scopes, and
+  `TokenSettings.backend_access_token_lifetime` (default and maximum 300 s). Wired by
+  `smart_server` when `backend_services_enabled` is set.
+- `fracm.tokens.TokenInspector`: recognises this server's access and refresh tokens and decides
+  whether they are active (signature with a published key, issuer, expiry, revocation, client
+  status). `TokenService` gains `issue_for_client`, `revoke_access_token` and `revoke_grant`.
+- `fracm.introspection`: RFC 7662 introspection (`IntrospectionService`,
+  `introspection_router`) with SMART launch context, `fhirUser`, audience binding, and one
+  byte-identical `{"active":false}` for every inactive token.
+- `fracm.resource_servers`: the registry of resource servers allowed to introspect, bound to
+  their FHIR base URLs, with opaque `frs_` credentials stored as SHA-256 digests and rotation
+  with a grace period.
+- `fracm.revocation`: RFC 7009 revocation (`RevocationService`, `revocation_router`); revoking a
+  refresh token ends its whole grant. `GrantAdministration` lists a user's grants and revokes
+  one grant, a user's grants or a client's grants, removing remembered consent.
+- `fracm.admin.admin_router`: optional `resource_servers=` (`/resource-servers` routes) and
+  `grants=` (`GET /grants`, `POST /grants/revoke`).
+- `smart_server`: mounts the introspection and revocation endpoints when their URLs are
+  configured; new `resource_servers` and `negotiation_policy` arguments; `SmartServer` gains
+  `inspector`, `resource_servers`, `revocation` and `grants`.
+- `fracm.authz.AuthorizationEventType`: `TOKEN_INTROSPECTED`, `TOKEN_REVOKED`,
+  `GRANTS_REVOKED`.
+- `fracm.web.forms`: the shared form parsing and error responses of the back-channel endpoints.
+- `fracm.db`: migration `0005` (`fracm_resource_server` and bulk-revocation indexes).
 
 ### Changed
 

@@ -107,3 +107,24 @@ def public_draft(**overrides: object) -> ClientDraft:
     }
     data.update(overrides)
     return ClientDraft(**data)  # type: ignore[arg-type]
+
+
+def backend_draft(**overrides: object) -> ClientDraft:
+    """Return a backend-service client (``private_key_jwt``) for the R4 endpoint.
+
+    Its inline JWK Set holds :func:`tests.support.keys.rsa_key` ``"backend-rsa"`` and
+    :func:`tests.support.keys.ec_key` ``"backend-ec"``.
+    """
+    from tests.support.keys import ec_key, public_jwks, rsa_key  # noqa: PLC0415
+
+    data: dict[str, object] = {
+        "client_type": ClientType.CONFIDENTIAL_ASYMMETRIC,
+        "grant_types": ("client_credentials",),
+        "redirect_uris": (),
+        "scope": "system/Observation.rs system/Patient.rs",
+        "allowed_audiences": (R4,),
+        "jwks": public_jwks(rsa_key("backend-rsa"), ec_key("backend-ec")),
+        "client_name": "Analytics",
+    }
+    data.update(overrides)
+    return ClientDraft(**data)  # type: ignore[arg-type]

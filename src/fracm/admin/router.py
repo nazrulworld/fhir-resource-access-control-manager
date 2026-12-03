@@ -7,15 +7,17 @@ argument and runs as a router-wide dependency on every route. Errors are RFC 945
 
 from __future__ import annotations
 
-import json
 from collections.abc import Awaitable, Callable
 from datetime import timedelta
-from typing import TYPE_CHECKING, Annotated, TypeAlias, cast
+from typing import TYPE_CHECKING, Annotated, TypeAlias
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query, Request, Response
 from fastapi.responses import JSONResponse
 
+from fracm.admin._http import Problem, expected_version, json_object
+from fracm.admin.grants import add_grant_routes
+from fracm.admin.resource_servers import add_resource_server_routes
 from fracm.admin.schemas import (
     AdminPrincipal,
     ClientCreated,
@@ -48,6 +50,8 @@ if TYPE_CHECKING:
     from fracm.clients import Client, ClientService
     from fracm.clients.ports import InitialAccessToken
     from fracm.registration import RegistrationService
+    from fracm.resource_servers import ResourceServerService
+    from fracm.revocation import GrantAdministration
 
 __all__ = ["AdminAuthorizer", "admin_router"]
 
@@ -55,37 +59,8 @@ AdminAuthorizer: TypeAlias = Callable[[Request], Awaitable[AdminPrincipal]]
 """Authenticates the administrator. Raise ``HTTPException(401 or 403)`` to reject."""
 
 
-class _Problem(Exception):
-    def __init__(self, response: Response) -> None:
-        self.response = response
-
-
 def _etag(client: Client) -> str:
     return f'"{client.version}"'
-
-
-def _expected_version(request: Request) -> int:
-    header = request.headers.get("if-match")
-    if header is None:
-        raise _Problem(problem_response(428, "if-match-required", "send If-Match with the ETag"))
-    try:
-        return int(header.strip().removeprefix("W/").strip('"'))
-    except ValueError:
-        raise _Problem(
-            problem_response(412, "version-mismatch", "If-Match is not a client version")
-        ) from None
-
-
-async def _json_object(request: Request) -> dict[str, JsonValue]:
-    try:
-        body = json.loads(await request.body())
-    except ValueError:
-        raise _Problem(
-            problem_response(400, "invalid-json", "the body is not valid JSON")
-        ) from None
-    if not isinstance(body, dict):
-        raise _Problem(problem_response(400, "invalid-json", "the body must be a JSON object"))
-    return cast("dict[str, JsonValue]", body)
 
 
 def _validation_problem(exc: ClientValidationError) -> Response:
@@ -124,7 +99,7 @@ async def _guard(call: Callable[[], Awaitable[Response]]) -> Response:
     """Run a handler and map fracm errors to problem responses."""
     try:
         return await call()
-    except _Problem as problem:
+    except Problem as problem:
         return problem.response
     except ClientValidationError as exc:
         return _validation_problem(exc)
@@ -143,6 +118,8 @@ def admin_router(
     registration: RegistrationService | None,
     *,
     authorize: AdminAuthorizer,
+    resource_servers: ResourceServerService | None = None,
+    grants: GrantAdministration | None = None,
 ) -> APIRouter:
     """Return the administrative router.
 
@@ -152,6 +129,10 @@ def admin_router(
             are added.
         authorize: **Required.** Authenticates and authorizes the administrator on every
             route. Raise ``fastapi.HTTPException(401 or 403)`` to reject the request.
+        resource_servers: When given, the ``/resource-servers`` routes are added
+            (feature 004).
+        grants: When given, ``GET /grants`` and ``POST /grants/revoke`` are added
+            (feature 004).
 
     Returns:
         A router with the client routes, plus the initial access token routes when
@@ -166,6 +147,10 @@ def admin_router(
     _add_client_routes(router, clients, principal)
     if registration is not None:
         _add_initial_access_token_routes(router, registration, principal)
+    if resource_servers is not None:
+        add_resource_server_routes(router, resource_servers)
+    if grants is not None:
+        add_grant_routes(router, grants, principal)
     return router
 
 
@@ -182,7 +167,7 @@ def _add_client_routes(
         """Register a client. A symmetric client's secret is in the response, once."""
 
         async def run() -> Response:
-            draft = draft_from_metadata(await _json_object(request), admin=True)
+            draft = draft_from_metadata(await json_object(request), admin=True)
             client, issued = await clients.create(draft, actor=admin.id)
             extra: dict[str, JsonValue] | None = None
             if issued is not None:
@@ -233,8 +218,8 @@ def _add_client_routes(
         """Replace a client. ``If-Match`` with the current ``ETag`` is required."""
 
         async def run() -> Response:
-            version = _expected_version(request)
-            draft = draft_from_metadata(await _json_object(request), admin=True)
+            version = expected_version(request)
+            draft = draft_from_metadata(await json_object(request), admin=True)
             client = await clients.replace(
                 client_id, draft, expected_version=version, actor=admin.id
             )
@@ -249,8 +234,8 @@ def _add_client_routes(
         """Apply a JSON Merge Patch (RFC 7396). ``If-Match`` is required."""
 
         async def run() -> Response:
-            version = _expected_version(request)
-            changes = await _json_object(request)
+            version = expected_version(request)
+            changes = await json_object(request)
             client = await clients.patch(
                 client_id, changes, expected_version=version, actor=admin.id
             )

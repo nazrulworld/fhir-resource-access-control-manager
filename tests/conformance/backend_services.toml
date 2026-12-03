@@ -1,0 +1,206 @@
+# SMART App Launch v2.2.0 backend-services.html and token-introspection.html, RFC 7662,
+# RFC 7009 and RFC 8707 statements implemented by feature 004.
+
+feature = "004-backend-services-introspection"
+
+# --- backend-services.html ---------------------------------------------------------------
+
+[[statement]]
+id = "SMART-BACKEND-01"
+level = "SHALL"
+section = "backend-services.html#obtain-access-token"
+text = "Backend services obtain access tokens with `grant_type=client_credentials` at the token endpoint."
+
+[[statement]]
+id = "SMART-BACKEND-02"
+level = "SHALL"
+section = "backend-services.html#obtain-access-token"
+text = "`client_assertion_type` is `urn:ietf:params:oauth:client-assertion-type:jwt-bearer` and `client_assertion` is a signed JWT."
+
+[[statement]]
+id = "SMART-BACKEND-03"
+level = "SHALL"
+section = "client-confidential-asymmetric.html#signature-verification"
+text = "Servers SHALL support RS384 and ES384 for client assertions."
+
+[[statement]]
+id = "SMART-BACKEND-04"
+level = "SHALL"
+section = "client-confidential-asymmetric.html#authenticating-to-the-token-endpoint"
+text = "A `jti` value SHALL NOT be accepted twice before the assertion expires (replay protection)."
+
+[[statement]]
+id = "SMART-BACKEND-05"
+level = "SHALL"
+section = "client-confidential-asymmetric.html#authenticating-to-the-token-endpoint"
+text = "The assertion `exp` SHALL be no more than five minutes in the future."
+
+[[statement]]
+id = "SMART-BACKEND-06"
+level = "SHALL"
+section = "client-confidential-asymmetric.html#authenticating-to-the-token-endpoint"
+text = "The assertion `aud` SHALL be the token endpoint URL."
+
+[[statement]]
+id = "SMART-BACKEND-07"
+level = "SHALL"
+section = "client-confidential-asymmetric.html#signature-verification"
+text = "Invalid assertions (signature, issuer, key, expiry, replay) are rejected with `invalid_client`."
+
+[[statement]]
+id = "SMART-BACKEND-08"
+level = "SHOULD"
+section = "backend-services.html#response"
+text = "Backend-service access tokens SHOULD have a lifetime of no more than five minutes."
+
+[[statement]]
+id = "SMART-BACKEND-09"
+level = "SHALL"
+section = "backend-services.html#response"
+text = "No refresh token is issued with the client credentials grant."
+
+[[statement]]
+id = "SMART-BACKEND-10"
+level = "SHALL"
+section = "backend-services.html#obtain-access-token"
+text = "The client SHALL request scopes; requests without `scope` fail with `invalid_scope`."
+
+[[statement]]
+id = "SMART-BACKEND-11"
+level = "SHALL"
+section = "backend-services.html#scopes"
+text = "Backend services are granted `system/` scopes only; launch, identity and refresh scopes are never granted."
+
+[[statement]]
+id = "SMART-BACKEND-12"
+level = "SHALL"
+section = "backend-services.html#registering-a-smart-backend-service"
+text = "Backend services register a public key and authenticate with asymmetric client authentication only."
+
+[[statement]]
+id = "SMART-BACKEND-13"
+level = "SHALL"
+section = "client-confidential-asymmetric.html#signature-verification"
+text = "When the key set URL is used and the `kid` is unknown, the server refetches the key set (key rotation)."
+
+# --- token-introspection.html ------------------------------------------------------------
+
+[[statement]]
+id = "SMART-INTROSPECT-01"
+level = "SHALL"
+section = "token-introspection.html#required-fields-in-the-introspection-response"
+text = "Active responses include `active`, `scope`, `client_id` and `exp`."
+
+[[statement]]
+id = "SMART-INTROSPECT-02"
+level = "SHALL"
+section = "token-introspection.html#conditional-fields-in-the-introspection-response"
+text = "Launch context parameters issued with the token (`patient`, `encounter`, `fhirContext`, ...) are included."
+
+[[statement]]
+id = "SMART-INTROSPECT-03"
+level = "SHALL"
+section = "token-introspection.html#conditional-fields-in-the-introspection-response"
+text = "When `fhirUser` was granted, the response includes `fhirUser`; with `openid`, `iss` and `sub` are included."
+
+[[statement]]
+id = "SMART-INTROSPECT-04"
+level = "SHALL"
+section = "token-introspection.html#inactive-tokens"
+text = "Inactive tokens are reported as `{\"active\": false}`."
+
+# --- RFC 7662 ----------------------------------------------------------------------------
+
+[[statement]]
+id = "RFC7662-01"
+level = "MUST"
+section = "RFC 7662 §2.1"
+text = "The endpoint accepts POST with a form-encoded `token` and an optional `token_type_hint`."
+
+[[statement]]
+id = "RFC7662-02"
+level = "MUST"
+section = "RFC 7662 §2.1"
+text = "The endpoint MUST require some form of authorization to prevent token scanning."
+
+[[statement]]
+id = "RFC7662-03"
+level = "MUST"
+section = "RFC 7662 §2.2"
+text = "The response includes the REQUIRED `active` member."
+
+[[statement]]
+id = "RFC7662-04"
+level = "SHOULD"
+section = "RFC 7662 §2.2"
+text = "For inactive tokens the server SHOULD NOT include any additional information."
+
+[[statement]]
+id = "RFC7662-05"
+level = "MUST"
+section = "RFC 7662 §2.3"
+text = "Unauthorized callers receive 401 and the token is not examined."
+
+[[statement]]
+id = "RFC7662-06"
+level = "SHOULD"
+section = "RFC 7662 §4"
+text = "Introspection responses are not cached (`Cache-Control: no-store`)."
+
+[[statement]]
+id = "RFC7662-07"
+level = "MUST"
+section = "RFC 7662 §2.2"
+text = "An expired, revoked or otherwise invalid token is reported inactive."
+
+# --- RFC 7009 ----------------------------------------------------------------------------
+
+[[statement]]
+id = "RFC7009-01"
+level = "MUST"
+section = "RFC 7009 §2.1"
+text = "The client authenticates to the revocation endpoint as at the token endpoint."
+
+[[statement]]
+id = "RFC7009-02"
+level = "MUST"
+section = "RFC 7009 §2.1"
+text = "The server verifies that the token was issued to the requesting client; other clients' tokens are not revoked."
+
+[[statement]]
+id = "RFC7009-03"
+level = "SHOULD"
+section = "RFC 7009 §2.1"
+text = "Revoking a refresh token SHOULD also invalidate all access tokens based on the same grant."
+
+[[statement]]
+id = "RFC7009-04"
+level = "MUST"
+section = "RFC 7009 §2.1"
+text = "`token_type_hint` is only a hint; the server extends its search to all supported token types."
+
+[[statement]]
+id = "RFC7009-05"
+level = "MUST"
+section = "RFC 7009 §2.2"
+text = "The server responds 200 also when the client submitted an invalid token."
+
+[[statement]]
+id = "RFC7009-06"
+level = "MUST"
+section = "RFC 7009 §2.1"
+text = "Revoking an access token invalidates that token immediately."
+
+# --- RFC 8707 ----------------------------------------------------------------------------
+
+[[statement]]
+id = "RFC8707-01"
+level = "MUST"
+section = "RFC 8707 §2"
+text = "`resource` is an absolute URI naming the target service; the token's audience is that resource."
+
+[[statement]]
+id = "RFC8707-02"
+level = "MUST"
+section = "RFC 8707 §2"
+text = "A resource the client may not access is rejected with `invalid_target`."

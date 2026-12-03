@@ -14,7 +14,11 @@ from typing import TYPE_CHECKING
 
 import anyio
 
-from fracm.storage.errors import ClientConflictError, DuplicateClientError
+from fracm.storage.errors import (
+    ClientConflictError,
+    DuplicateClientError,
+    ResourceServerVersionConflict,
+)
 from fracm.storage.records import AtomicResult
 
 if TYPE_CHECKING:
@@ -32,6 +36,7 @@ if TYPE_CHECKING:
         LaunchRecord,
         RefreshFamily,
         RefreshTokenRecord,
+        ResourceServerRecord,
         StoredSigningKey,
         TransactionRecord,
     )
@@ -63,6 +68,12 @@ class InMemoryStore:
         self.refresh_tokens: dict[bytes, RefreshTokenRecord] = {}
         self.assertion_jtis: dict[tuple[str, str], datetime] = {}
         self.consents: dict[tuple[str, str], ConsentRecord] = {}
+        self.resource_servers: dict[str, ResourceServerRecord] = {}
+
+    def client_active(self, client_id: str) -> bool:
+        """Return whether the client exists and is active (mirrors the SQL ``LEFT JOIN``)."""
+        client = self.clients.get(client_id)
+        return client is not None and client.status.value == "active"
 
     def copy(self) -> InMemoryStore:
         """Return a shallow copy of every table."""
@@ -326,6 +337,53 @@ class _AccessTokens:
     async def revoke_by_family(self, family_id: UUID, now: datetime) -> int:
         return self._revoke_where(now, code_id=None, family=family_id)
 
+    async def inspect(self, jti: str) -> tuple[AccessTokenRecord, bool] | None:
+        token = self._s.access_tokens.get(jti)
+        return None if token is None else (token, self._s.client_active(token.client_id))
+
+    async def revoke(self, jti: str, now: datetime) -> bool:
+        token = self._s.access_tokens.get(jti)
+        if token is None or token.revoked_at is not None:
+            return False
+        self._s.access_tokens[jti] = replace(token, revoked_at=now)
+        return True
+
+    def _standalone(
+        self, user_id: str | None, client_id: str | None, now: datetime
+    ) -> list[AccessTokenRecord]:
+        return sorted(
+            (
+                t
+                for t in self._s.access_tokens.values()
+                if t.refresh_family_id is None
+                and t.revoked_at is None
+                and t.expires_at > now
+                and user_id in (None, t.user_id)
+                and client_id in (None, t.client_id)
+            ),
+            key=lambda t: (t.issued_at, t.jti),
+        )
+
+    async def revoke_standalone(
+        self, *, user_id: str | None, client_id: str | None, now: datetime
+    ) -> int:
+        _require_filter(user_id, client_id)
+        matching = self._standalone(user_id, client_id, now)
+        for token in matching:
+            self._s.access_tokens[token.jti] = replace(token, revoked_at=now)
+        return len(matching)
+
+    async def list_standalone_active(
+        self, *, user_id: str | None, client_id: str | None, now: datetime
+    ) -> list[AccessTokenRecord]:
+        return self._standalone(user_id, client_id, now)
+
+
+def _require_filter(user_id: str | None, client_id: str | None) -> None:
+    if user_id is None and client_id is None:
+        msg = "a user_id or client_id filter is required"
+        raise ValueError(msg)
+
 
 class _RefreshTokens:
     def __init__(self, store: InMemoryStore) -> None:
@@ -372,6 +430,40 @@ class _RefreshTokens:
         ]
         return await self._revoke_matching(now, ids)
 
+    async def inspect(self, digest: bytes) -> tuple[RefreshTokenRecord, RefreshFamily, bool] | None:
+        token = self._s.refresh_tokens.get(digest)
+        if token is None:
+            return None
+        family = self._s.refresh_families[token.family_id]
+        return token, family, self._s.client_active(family.client_id)
+
+    def _families(
+        self, user_id: str | None, client_id: str | None, now: datetime
+    ) -> list[RefreshFamily]:
+        return sorted(
+            (
+                f
+                for f in self._s.refresh_families.values()
+                if f.revoked_at is None
+                and f.absolute_expires_at > now
+                and user_id in (None, f.user_id)
+                and client_id in (None, f.client_id)
+            ),
+            key=lambda f: (f.created_at, str(f.id)),
+        )
+
+    async def revoke_families(
+        self, *, user_id: str | None, client_id: str | None, now: datetime
+    ) -> list[UUID]:
+        _require_filter(user_id, client_id)
+        ids = [f.id for f in self._families(user_id, client_id, now)]
+        return await self._revoke_matching(now, ids)
+
+    async def list_active_families(
+        self, *, user_id: str | None, client_id: str | None, now: datetime
+    ) -> list[RefreshFamily]:
+        return self._families(user_id, client_id, now)
+
 
 class _AssertionJtis:
     def __init__(self, store: InMemoryStore) -> None:
@@ -407,6 +499,45 @@ class _Consents:
             del self._s.consents[key]
         return len(keys)
 
+    async def delete_for_client(self, client_id: str) -> int:
+        keys = [k for k in self._s.consents if k[1] == client_id]
+        for key in keys:
+            del self._s.consents[key]
+        return len(keys)
+
+
+class _ResourceServers:
+    def __init__(self, store: InMemoryStore) -> None:
+        self._s = store
+
+    async def add(self, record: ResourceServerRecord) -> None:
+        self._s.resource_servers[record.id] = record
+
+    async def get(self, rs_id: str) -> ResourceServerRecord | None:
+        return self._s.resource_servers.get(rs_id)
+
+    async def list(self) -> list[ResourceServerRecord]:
+        return sorted(self._s.resource_servers.values(), key=lambda r: (r.created_at, r.id))
+
+    async def update(self, record: ResourceServerRecord, *, expected_version: int) -> None:
+        current = self._s.resource_servers.get(record.id)
+        if current is None or current.version != expected_version:
+            raise ResourceServerVersionConflict(record.id, expected_version)
+        self._s.resource_servers[record.id] = record
+
+    async def delete(self, rs_id: str) -> bool:
+        return self._s.resource_servers.pop(rs_id, None) is not None
+
+    async def find_by_digest(self, digest: bytes) -> ResourceServerRecord | None:
+        return next(
+            (
+                r
+                for r in self._s.resource_servers.values()
+                if digest in (r.credential_digest, r.previous_digest)
+            ),
+            None,
+        )
+
 
 class _UnitOfWork:
     def __init__(self, store: InMemoryStore) -> None:
@@ -422,6 +553,7 @@ class _UnitOfWork:
         self.refresh_tokens = _RefreshTokens(store)
         self.assertion_jtis = _AssertionJtis(store)
         self.consents = _Consents(store)
+        self.resource_servers = _ResourceServers(store)
 
 
 class InMemorySessionProvider:

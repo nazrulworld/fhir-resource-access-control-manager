@@ -24,6 +24,7 @@ def test_token_defaults_and_bounds() -> None:
     assert t.offline_refresh_idle == 30 * 86400
     assert t.access_token_alg == "RS256"
     assert t.assertion_max_lifetime == 300
+    assert t.backend_access_token_lifetime == 300
     for field, value in [
         ("code_lifetime", 61),
         ("code_lifetime", 9),
@@ -31,10 +32,13 @@ def test_token_defaults_and_bounds() -> None:
         ("access_token_lifetime", 86401),
         ("id_token_lifetime", 3601),
         ("assertion_max_lifetime", 301),
+        ("backend_access_token_lifetime", 301),
+        ("backend_access_token_lifetime", 59),
     ]:
         with pytest.raises(ValidationError):
             TokenSettings.model_validate({field: value})
     assert TokenSettings(code_lifetime=30).code_lifetime == 30
+    assert TokenSettings(backend_access_token_lifetime=120).backend_access_token_lifetime == 120
 
 
 def test_session_defaults() -> None:

@@ -364,3 +364,8 @@ class SqlConsentRepository:
             stmt = stmt.where(consent_t.c.client_id == client_id)
         result = await self._c.execute(stmt)
         return result.rowcount
+
+    async def delete_for_client(self, client_id: str) -> int:
+        """Delete every user's consent for a client."""
+        result = await self._c.execute(delete(consent_t).where(consent_t.c.client_id == client_id))
+        return result.rowcount
