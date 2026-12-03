@@ -340,12 +340,13 @@ class ClientService:
         document = client_to_metadata(current, admin=False)
         document["client_type"] = str(current.client_type)
         document["status"] = str(current.status)
+        document["fracm_pre_authorized"] = current.pre_authorized
         merged = apply_merge_patch(document, dict(changes))
         if not isinstance(merged, dict):  # pragma: no cover - a dict patch yields a dict
             msg = "patch must be a JSON object"
             raise TypeError(msg)
         merged.pop("response_types", None)
-        draft = draft_from_metadata(merged)
+        draft = draft_from_metadata(merged, admin=True)
         return await self.replace(client_id, draft, expected_version=expected_version, actor=actor)
 
     async def set_status(

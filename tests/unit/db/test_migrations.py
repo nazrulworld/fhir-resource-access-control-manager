@@ -26,6 +26,18 @@ if TYPE_CHECKING:
 pytestmark = [pytest.mark.anyio, pytest.mark.postgres]
 
 TABLES = {"fracm_client", "fracm_registration_access_token", "fracm_initial_access_token"}
+AUTHZ_TABLES = {
+    "fracm_signing_key",
+    "fracm_auth_session",
+    "fracm_authorization_transaction",
+    "fracm_launch",
+    "fracm_authorization_code",
+    "fracm_access_token",
+    "fracm_refresh_family",
+    "fracm_refresh_token",
+    "fracm_client_assertion_jti",
+    "fracm_consent",
+}
 
 
 async def _tables(engine: AsyncEngine) -> set[str]:
@@ -43,6 +55,38 @@ async def test_upgrade_creates_tables_and_matches_metadata(pg_engine: AsyncEngin
         "ix_fracm_client_status_type",
         "ix_fracm_client_created",
     }
+
+
+async def _columns(engine: AsyncEngine, table: str) -> set[str]:
+    async with engine.connect() as connection:
+        columns = await connection.run_sync(lambda c: inspect(c).get_columns(table))
+    return {c["name"] for c in columns}
+
+
+async def test_feature_003_schema(pg_engine: AsyncEngine) -> None:
+    assert await _tables(pg_engine) >= AUTHZ_TABLES
+    assert "pre_authorized" in await _columns(pg_engine, "fracm_client")
+    async with pg_engine.connect() as connection:
+        indexes = await connection.run_sync(lambda c: inspect(c).get_indexes("fracm_access_token"))
+    assert {i["name"] for i in indexes} == {
+        "ix_fracm_access_token_code_id",
+        "ix_fracm_access_token_refresh_family_id",
+        "ix_fracm_access_token_expires_at",
+    }
+
+
+async def test_feature_003_downgrade_round_trip(postgres_server: PostgresServer) -> None:
+    engine = create_engine(postgres_server.url())
+    try:
+        await upgrade(engine)
+        await downgrade(engine, "0002")
+        assert not (AUTHZ_TABLES & await _tables(engine))
+        assert "pre_authorized" not in await _columns(engine, "fracm_client")
+        await upgrade(engine)
+        assert await _tables(engine) >= AUTHZ_TABLES
+        await check(engine)
+    finally:
+        await engine.dispose()
 
 
 async def test_downgrade_and_upgrade_round_trip(postgres_server: PostgresServer) -> None:

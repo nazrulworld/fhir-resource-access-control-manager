@@ -52,6 +52,7 @@ class ClientView(BaseModel):
     jwks_uri: str | None = None
     jwks: dict[str, JsonValue] | None = None
     client_name: str | None = None
+    fracm_pre_authorized: bool = False
     fhir_audiences: list[str] | None = None
 
 

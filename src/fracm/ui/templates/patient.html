@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Choose a patient") }}{% endblock %}
+{% block content %}
+<section class="fracm-card" aria-labelledby="fracm-patient-title">
+  <h1 id="fracm-patient-title">{{ _("Choose a patient") }}</h1>
+  <form method="get" action="{{ prefix }}/patient" role="search">
+    <input type="hidden" name="tx" value="{{ view.tx }}">
+    <div class="fracm-field">
+      <label for="fracm-q">{{ _("Search by name") }}</label>
+      <input id="fracm-q" name="q" type="search" value="{{ view.query or '' }}">
+    </div>
+    <button class="fracm-button fracm-button--secondary" type="submit">{{ _("Search") }}</button>
+  </form>
+  {% if view.error %}<p id="fracm-patient-error" class="fracm-error" role="alert">{{ gettext_text(view.error) }}</p>{% endif %}
+  <form method="post" action="{{ prefix }}/patient?tx={{ view.tx }}">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <fieldset>
+      <legend>{{ _("Patients") }}</legend>
+      {% if view.patients %}
+      <ul class="fracm-list">
+        {% for patient in view.patients %}
+        <li>
+          <input id="fracm-patient-{{ loop.index }}" type="radio" name="patient_id" value="{{ patient.id }}" required>
+          <label for="fracm-patient-{{ loop.index }}">{{ patient.display_name }}{% if patient.birth_date %} ({{ patient.birth_date.isoformat() }}){% endif %}</label>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p>{{ _("No patients match your search.") }}</p>
+      {% endif %}
+    </fieldset>
+    <div class="fracm-actions">
+      <button class="fracm-button" type="submit">{{ _("Continue") }}</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

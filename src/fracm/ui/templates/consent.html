@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Allow access") }}{% endblock %}
+{% block content %}
+<section class="fracm-card" aria-labelledby="fracm-consent-title">
+  <h1 id="fracm-consent-title">{{ _("Allow %(app)s to access your information?", app=view.client.client_name or view.client.client_id) }}</h1>
+  <p>{{ _("Signed in as %(name)s.", name=view.user.display_name) }}</p>
+  {% if view.patient_id %}<p>{{ _("Patient record: %(patient)s", patient=view.patient_id) }}</p>{% endif %}
+  <form method="post" action="{{ prefix }}/consent?tx={{ view.tx }}">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    {% if view.no_data_access %}
+    <p class="fracm-muted">{{ _("This application has not requested access to any health data.") }}</p>
+    {% else %}
+    <input type="hidden" name="scopes_present" value="1">
+    <fieldset>
+      <legend>{{ _("The application will be able to:") }}</legend>
+      <ul class="fracm-list">
+        {% for line in describe_scopes(view.scopes) %}
+        <li>
+          <input id="fracm-scope-{{ loop.index }}" type="checkbox" name="scopes" value="{{ line.scope }}" checked>
+          <label for="fracm-scope-{{ loop.index }}">{{ line.text }}</label>
+        </li>
+        {% endfor %}
+      </ul>
+    </fieldset>
+    {% if view.scopes.has_refresh("offline_access") %}
+    <p class="fracm-muted">{{ _("This application can keep access when you are not using it. You can revoke access at any time.") }}</p>
+    {% endif %}
+    {% endif %}
+    <div class="fracm-actions">
+      <button class="fracm-button" type="submit" name="decision" value="approve">{{ _("Allow") }}</button>
+      <button class="fracm-button fracm-button--secondary" type="submit" name="decision" value="deny">{{ _("Deny") }}</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

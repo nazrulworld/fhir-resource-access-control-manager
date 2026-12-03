@@ -24,7 +24,16 @@ if TYPE_CHECKING:
 
     from fracm.clients.model import Client
 
-__all__ = ["SERVER_MANAGED_FIELDS", "client_to_metadata", "draft_from_metadata"]
+__all__ = [
+    "ADMIN_ONLY_FIELDS",
+    "SERVER_MANAGED_FIELDS",
+    "client_to_metadata",
+    "draft_from_metadata",
+]
+
+PRE_AUTHORIZED: Final = "fracm_pre_authorized"
+ADMIN_ONLY_FIELDS: Final = frozenset({PRE_AUTHORIZED})
+"""Fields only an administrator may set; rejected in dynamic registration."""
 
 SERVER_MANAGED_FIELDS: Final = frozenset(
     {
@@ -59,6 +68,7 @@ _MAPPED: Final = frozenset(
         "jwks",
         "status",
         "software_statement",
+        PRE_AUTHORIZED,
     }
 )
 _TYPE_FOR_METHOD: Final = {
@@ -121,7 +131,7 @@ def _enum_field(
 
 
 def draft_from_metadata(
-    data: Mapping[str, JsonValue], *, client_type: ClientType | None = None
+    data: Mapping[str, JsonValue], *, client_type: ClientType | None = None, admin: bool = False
 ) -> ClientDraft:
     """Build a :class:`ClientDraft` from RFC 7591 metadata (plus fracm's admin fields).
 
@@ -132,6 +142,8 @@ def draft_from_metadata(
             ``client_secret_*`` methods mean symmetric, and ``private_key_jwt`` means
             asymmetric. Without either, a client that sends keys is asymmetric and any other
             client is public.
+        admin: Accept administrator-only fields such as ``fracm_pre_authorized``. Otherwise
+            they are rejected.
 
     Raises:
         ClientValidationError: When a field has the wrong JSON type or a server-managed field
@@ -152,6 +164,14 @@ def draft_from_metadata(
     if jwks is not None and not isinstance(jwks, Mapping):
         issues.append(_issue("jwks", "jwks must be a JSON object"))
         jwks = None
+    pre_authorized = raw.get(PRE_AUTHORIZED, False)
+    if not admin:
+        issues.extend(
+            _issue(name, f"{name} can only be set by an administrator")
+            for name in sorted(ADMIN_ONLY_FIELDS & set(raw))
+        )
+    elif not isinstance(pre_authorized, bool):
+        issues.append(_issue(PRE_AUTHORIZED, f"{PRE_AUTHORIZED} must be a boolean"))
     if lists.get("response_types", ("code",)) != ("code",):
         issues.append(_issue("response_types", "only ['code'] is supported"))
     if issues:
@@ -179,6 +199,7 @@ def draft_from_metadata(
         metadata=extras,
         client_id=strings.get("client_id"),
         status=status or ClientStatus.ACTIVE,
+        pre_authorized=pre_authorized is True,
     )
 
 
@@ -188,7 +209,7 @@ def client_to_metadata(client: Client, *, admin: bool = False) -> dict[str, Json
     Args:
         client: The client.
         admin: Also include fracm's administrative fields (``client_type``, ``status``,
-            ``origin``, timestamps and ``version``).
+            ``origin``, timestamps, ``version`` and ``fracm_pre_authorized``).
 
     Returns:
         A JSON object. It never contains secrets or verifiers.
@@ -222,6 +243,7 @@ def client_to_metadata(client: Client, *, admin: bool = False) -> dict[str, Json
                 "created_at": client.created_at.isoformat(),
                 "updated_at": client.updated_at.isoformat(),
                 "version": client.version,
+                PRE_AUTHORIZED: client.pre_authorized,
             }
         )
         if client.secret_expires_at is not None:

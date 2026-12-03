@@ -1,0 +1,201 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+#, python-format
+msgid "%(actions)s %(type)s records (system access)"
+msgstr ""
+
+#, python-format
+msgid "%(actions)s %(type)s records you can access"
+msgstr ""
+
+#, python-format
+msgid "%(actions)s all health records (system access)"
+msgstr ""
+
+#, python-format
+msgid "%(actions)s all health records you can access"
+msgstr ""
+
+#, python-format
+msgid "%(actions)s all of the patient's health records"
+msgstr ""
+
+#, python-format
+msgid "%(actions)s the patient's %(type)s records"
+msgstr ""
+
+#, python-format
+msgid "%(app)s wants to access your health information."
+msgstr ""
+
+#, python-format
+msgid "%(first)s and %(last)s"
+msgstr ""
+
+#, python-format
+msgid "%(text)s, limited to %(constraints)s"
+msgstr ""
+
+msgid "Allow"
+msgstr ""
+
+#, python-format
+msgid "Allow %(app)s to access your information?"
+msgstr ""
+
+msgid "Allow access"
+msgstr ""
+
+msgid "Choose a patient"
+msgstr ""
+
+msgid "Choose a patient from the list."
+msgstr ""
+
+msgid "Confirm who you are"
+msgstr ""
+
+msgid "Continue"
+msgstr ""
+
+#, python-format
+msgid "Continue as %(name)s"
+msgstr ""
+
+msgid "Deny"
+msgstr ""
+
+msgid "Details:"
+msgstr ""
+
+msgid "Error code:"
+msgstr ""
+
+msgid "Keep access when you are not using the application, until you revoke it"
+msgstr ""
+
+msgid "Keep access while you stay signed in"
+msgstr ""
+
+#, python-format
+msgid "Know which %(type)s is selected"
+msgstr ""
+
+msgid "Know which encounter is selected"
+msgstr ""
+
+msgid "Know which patient is selected"
+msgstr ""
+
+msgid "Know which person you are in the health record system"
+msgstr ""
+
+msgid "No patients match your search."
+msgstr ""
+
+#, python-format
+msgid "Other access: %(scope)s"
+msgstr ""
+
+msgid "Password"
+msgstr ""
+
+#, python-format
+msgid "Patient record: %(patient)s"
+msgstr ""
+
+msgid "Patients"
+msgstr ""
+
+msgid "Read your basic profile"
+msgstr ""
+
+msgid "Search"
+msgstr ""
+
+msgid "Search by name"
+msgstr ""
+
+#, python-format
+msgid "Secured by %(product)s"
+msgstr ""
+
+msgid "Sign in"
+msgstr ""
+
+#, python-format
+msgid "Signed in as %(name)s."
+msgstr ""
+
+msgid "Signed out"
+msgstr ""
+
+msgid "Skip to main content"
+msgstr ""
+
+msgid "Something went wrong"
+msgstr ""
+
+msgid "The application is no longer available."
+msgstr ""
+
+msgid "The application sent a request that cannot be accepted. Please return to the application and try again."
+msgstr ""
+
+msgid "The application will be able to:"
+msgstr ""
+
+msgid "The form has expired. Please go back to the application and try again."
+msgstr ""
+
+msgid "The sign-in details are not correct."
+msgstr ""
+
+msgid "The sign-in service is starting. Please try again shortly."
+msgstr ""
+
+msgid "This application can keep access when you are not using it. You can revoke access at any time."
+msgstr ""
+
+msgid "This application has not requested access to any health data."
+msgstr ""
+
+msgid "This sign-in has expired or was opened in another browser. Please start again."
+msgstr ""
+
+msgid "Use another account"
+msgstr ""
+
+msgid "Use the context of your current session in the health record system"
+msgstr ""
+
+msgid "Username"
+msgstr ""
+
+msgid "You can close this window and return to the application."
+msgstr ""
+
+msgid "You have been signed out. You can close this window."
+msgstr ""
+
+msgid "Your session has ended. Please sign in."
+msgstr ""
+
+msgid "create"
+msgstr ""
+
+msgid "delete"
+msgstr ""
+
+msgid "read"
+msgstr ""
+
+msgid "search"
+msgstr ""
+
+msgid "update"
+msgstr ""
+

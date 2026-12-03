@@ -126,6 +126,7 @@ class ClientDraft:
     metadata: Mapping[str, JsonValue] = field(default_factory=_empty_metadata)
     client_id: str | None = None
     status: ClientStatus = ClientStatus.ACTIVE
+    pre_authorized: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -176,6 +177,8 @@ class Client:
     updated_at: datetime
     version: int
     secret_expires_at: datetime | None = None
+    pre_authorized: bool = False
+    """Administrator-set: approve this client's requests without asking for consent."""
 
     @property
     def is_backend_service(self) -> bool:

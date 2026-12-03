@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="{{ html_lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>{% block title %}{{ ui.product_name }}{% endblock %} – {{ ui.product_name }}</title>
+  <link rel="stylesheet" href="{{ static_url }}/fracm.css">
+  <link rel="stylesheet" href="{{ static_url }}/theme.css">
+  {% if ui.extra_stylesheet %}<link rel="stylesheet" href="{{ ui.extra_stylesheet }}">{% endif %}
+</head>
+<body>
+  <a class="fracm-skip" href="#main">{{ _("Skip to main content") }}</a>
+  <header class="fracm-header" role="banner">
+    {% if ui.logo_url %}<img class="fracm-logo" src="{{ ui.logo_url }}" alt="{{ ui.product_name }}">{% else %}<span class="fracm-product">{{ ui.product_name }}</span>{% endif %}
+  </header>
+  <main id="main" class="fracm-main" role="main" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="fracm-footer" role="contentinfo">
+    {% block footer %}<p>{{ _("Secured by %(product)s", product=ui.product_name) }}</p>{% endblock %}
+  </footer>
+</body>
+</html>

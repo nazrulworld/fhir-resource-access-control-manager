@@ -1,0 +1,129 @@
+from __future__ import annotations
+
+import base64
+
+import pytest
+from fastapi import FastAPI
+from pydantic import SecretStr
+
+from fracm.config import ConfigurationError, KeySettings
+from fracm.keys import DatabaseKeyProvider
+from fracm.server import smart_server
+from fracm.storage import InMemorySessionProvider
+from tests.support.authz import KEYS, FakeAuthenticator, FakeDirectory
+from tests.support.clients import FakeClock, registry_settings
+
+pytestmark = pytest.mark.anyio
+
+
+def build(**overrides: object) -> object:
+    return smart_server(
+        settings=registry_settings(**overrides),
+        sessions=InMemorySessionProvider(),
+        keys=KEYS,
+        authenticator=FakeAuthenticator(FakeClock()),
+        directory=FakeDirectory(),
+    )
+
+
+def test_custom_assertion_verifier_is_used() -> None:
+    class Custom:
+        async def verify(self, assertion: str, *, assertion_type: str | None) -> object:
+            raise NotImplementedError
+
+    server = smart_server(
+        settings=registry_settings(),
+        sessions=InMemorySessionProvider(),
+        keys=KEYS,
+        authenticator=FakeAuthenticator(FakeClock()),
+        directory=FakeDirectory(),
+        assertions=Custom(),  # type: ignore[arg-type]
+    )
+    assert len(server.routers) == 4
+
+
+def test_routes_follow_configured_urls() -> None:
+    server = smart_server(
+        settings=registry_settings(
+            authorization_endpoint="https://auth.example.org/oauth/authorize",
+            token_endpoint="https://auth.example.org/oauth/token",
+            jwks_uri="https://auth.example.org/keys",
+        ),
+        sessions=InMemorySessionProvider(),
+        keys=KEYS,
+        authenticator=FakeAuthenticator(FakeClock()),
+        directory=FakeDirectory(),
+    )
+    paths = {getattr(route, "path", "") for router in server.routers for route in router.routes}
+    assert {"/oauth/authorize", "/oauth/token", "/keys", "/oauth/authorize/login"} <= paths
+
+
+@pytest.mark.parametrize("missing", ["jwks_uri", "authorization_endpoint"])
+def test_missing_urls_are_configuration_errors(missing: str) -> None:
+    with pytest.raises(ConfigurationError, match=missing):
+        build(
+            **{
+                missing: None,
+                "capabilities": frozenset({"client-public"}),
+                "backend_services_enabled": False,
+            }
+        )
+
+
+async def test_lifespan_loads_ui_and_keys() -> None:
+    sessions = InMemorySessionProvider()
+    keys = DatabaseKeyProvider(
+        settings=KeySettings(
+            master_keys={"m": SecretStr(base64.b64encode(b"m" * 32).decode())},
+            active_master_key_id="m",
+        ),
+        sessions=sessions,
+    )
+    server = smart_server(
+        settings=registry_settings(),
+        sessions=sessions,
+        keys=keys,
+        authenticator=FakeAuthenticator(FakeClock()),
+        directory=FakeDirectory(),
+    )
+    app = FastAPI(lifespan=server.lifespan)
+    async with server.lifespan(app):
+        assert server.ui.runtime is not None
+        assert len(await keys.public_keys()) == 2
+
+
+async def test_periodic_key_check_logs_failures(caplog: pytest.LogCaptureFixture) -> None:
+    from datetime import timedelta  # noqa: PLC0415
+
+    import anyio  # noqa: PLC0415
+
+    calls: list[int] = []
+
+    class Flaky:
+        async def signing_key(self) -> object:
+            raise NotImplementedError
+
+        async def public_keys(self) -> list[object]:
+            return []
+
+        async def ensure_current(self) -> None:
+            calls.append(1)
+            if len(calls) == 2:
+                raise RuntimeError("database down")
+
+    server = smart_server(
+        settings=registry_settings(),
+        sessions=InMemorySessionProvider(),
+        keys=Flaky(),  # type: ignore[arg-type]
+        authenticator=FakeAuthenticator(FakeClock()),
+        directory=FakeDirectory(),
+    )
+    server.key_check_interval = timedelta(milliseconds=1)
+    async with server.lifespan(FastAPI()):
+        with anyio.fail_after(5):
+            while len(calls) < 4:
+                await anyio.sleep(0.001)
+    assert "periodic signing key check failed" in caplog.text
+    server.key_check_interval = None
+    async with server.lifespan(FastAPI()):
+        pass

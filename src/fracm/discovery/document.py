@@ -16,6 +16,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
+from fracm.config.capabilities import LAUNCH_CAPABILITIES, Capability
 from fracm.oauth import TokenEndpointAuthMethod
 from fracm.scopes import render_scopes
 
@@ -39,6 +40,13 @@ def build_smart_configuration(
     do not collide with standard fields.
     """
     auth_methods = settings.token_endpoint_auth_methods_supported(endpoint)
+    capabilities = set(settings.effective_capabilities(endpoint))
+    authorizes = settings.authorization_endpoint is not None and bool(
+        capabilities & LAUNCH_CAPABILITIES
+    )
+    if authorizes:
+        # fracm's authorization endpoint accepts POST (feature 003, app-launch.html).
+        capabilities.add(Capability.AUTHORIZE_POST.value)
     doc: dict[str, object] = {
         "issuer": settings.issuer,
         "jwks_uri": settings.jwks_uri,
@@ -74,8 +82,10 @@ def build_smart_configuration(
         "management_endpoint": settings.management_endpoint,
         "introspection_endpoint": settings.introspection_endpoint,
         "revocation_endpoint": settings.revocation_endpoint,
-        "capabilities": sorted(settings.effective_capabilities(endpoint)),
+        "capabilities": sorted(capabilities),
         "code_challenge_methods_supported": list(settings.code_challenge_methods_supported),
+        # RFC 9207: authorization responses carry ``iss``.
+        "authorization_response_iss_parameter_supported": True if authorizes else None,
     }
     result = cast("dict[str, JsonValue]", {k: v for k, v in doc.items() if v is not None})
     result.update(endpoint.extensions)

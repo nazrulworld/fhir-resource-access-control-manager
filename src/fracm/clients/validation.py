@@ -411,6 +411,7 @@ def validate_client(
         jwks=dict(draft.jwks) if isinstance(draft.jwks, Mapping) else None,
         token_endpoint_auth_signing_alg=draft.token_endpoint_auth_signing_alg,
         client_name=draft.client_name,
+        pre_authorized=draft.pre_authorized,
         metadata=dict(draft.metadata),
         status=ClientStatus(draft.status),
         origin=origin,

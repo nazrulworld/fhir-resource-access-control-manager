@@ -16,11 +16,21 @@ Example:
 
 from __future__ import annotations
 
+import base64
+import binascii
 from datetime import timedelta
-from typing import TYPE_CHECKING, Final, Self, cast
+from typing import TYPE_CHECKING, Final, Literal, Self, cast
 from urllib.parse import urlsplit, urlunsplit
 
-from pydantic import BaseModel, ConfigDict, Field, JsonValue, field_validator, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    JsonValue,
+    SecretStr,
+    field_validator,
+    model_validator,
+)
 
 from fracm.config.capabilities import (
     CLIENT_CAPABILITIES,
@@ -44,9 +54,13 @@ __all__ = [
     "AuthorizationServerSettings",
     "FhirEndpointSettings",
     "JwksFetchSettings",
+    "KeySettings",
     "PolicyProfile",
     "RegistrationSettings",
+    "SessionSettings",
+    "TokenSettings",
     "TrustedIssuer",
+    "UiSettings",
     "normalize_base_url",
 ]
 
@@ -267,6 +281,105 @@ class FhirEndpointSettings(BaseModel):
         return urlsplit(self.base_url).path
 
 
+_DAY = 86400
+
+
+class TokenSettings(BaseModel):
+    """Token lifetimes and algorithms (feature 003, data-model.md §1). Durations are seconds."""
+
+    model_config = _FROZEN
+
+    access_token_lifetime: int = Field(default=3600, ge=60, le=86400)
+    id_token_lifetime: int = Field(default=300, ge=60, le=3600)
+    code_lifetime: int = Field(default=60, ge=10, le=60)
+    """Authorization code lifetime. It may be lowered but never exceed 60 s (FR-013)."""
+    offline_refresh_lifetime: int = Field(default=90 * _DAY, ge=3600)
+    offline_refresh_idle: int = Field(default=30 * _DAY, ge=60)
+    access_token_alg: Literal["RS256"] = "RS256"
+    assertion_max_lifetime: int = Field(default=300, ge=10, le=300)
+    """Maximum ``exp`` horizon of ``private_key_jwt`` assertions (the IG fixes 5 minutes)."""
+
+
+class SessionSettings(BaseModel):
+    """Authorization session, transaction, launch and consent lifetimes. Durations are seconds."""
+
+    model_config = _FROZEN
+
+    idle_timeout: int = Field(default=1800, ge=60)
+    absolute_timeout: int = Field(default=12 * 3600, ge=300)
+    transaction_lifetime: int = Field(default=600, ge=60, le=3600)
+    launch_lifetime: int = Field(default=300, ge=10, le=3600)
+    consent_lifetime: int = Field(default=90 * _DAY, ge=60)
+    cookie_secure: bool = True
+    """Mark cookies ``Secure``. Forced off only when ``allow_http_loopback`` is set."""
+
+
+class KeySettings(BaseModel):
+    """Settings of the built-in :class:`fracm.keys.DatabaseKeyProvider` (FR-020b)."""
+
+    model_config = _FROZEN
+
+    rotation_interval: int = Field(default=90 * _DAY, ge=3600)
+    rsa_bits: int = Field(default=3072, ge=3072)
+    master_keys: dict[str, SecretStr]
+    """Master key id → base64 of 32 bytes. Old ids still decrypt; the active one encrypts."""
+    active_master_key_id: str
+
+    @model_validator(mode="after")
+    def _check_master_keys(self) -> Self:
+        problems = [
+            f"master key {kid!r} must be base64 of exactly 32 bytes"
+            for kid, value in sorted(self.master_keys.items())
+            if len(_b64(value.get_secret_value())) != 32
+        ]
+        if self.active_master_key_id not in self.master_keys:
+            problems.append(f"active_master_key_id {self.active_master_key_id!r} is not configured")
+        if problems:
+            raise ConfigurationError(tuple(problems))
+        return self
+
+    def master_key(self, key_id: str) -> bytes:
+        """Return the decoded master key ``key_id``. Raises ``KeyError`` if unknown."""
+        return _b64(self.master_keys[key_id].get_secret_value())
+
+
+def _b64(value: str) -> bytes:
+    try:
+        return base64.b64decode(value, validate=True)
+    except (binascii.Error, ValueError):
+        return b""
+
+
+class UiSettings(BaseModel):
+    """The default UI: locales, theming and overrides (FR-024a/b)."""
+
+    model_config = _FROZEN
+
+    default_locale: str = "en"
+    locales: tuple[str, ...] = ("en",)
+    product_name: str = Field(default="fracm", max_length=100)
+    logo_url: str | None = None
+    theme: dict[str, str] = Field(default_factory=dict)
+    """CSS custom properties. Every key must start with ``--fracm-``."""
+    extra_stylesheet: str | None = None
+    template_dirs: tuple[str, ...] = ()
+    """Directories searched before the built-in templates (override any page or partial)."""
+    allow_insecure_dev_authenticator: bool = False
+
+    @field_validator("theme", mode="after")
+    @classmethod
+    def _theme_keys(cls, value: dict[str, str]) -> dict[str, str]:
+        bad = sorted(k for k in value if not k.startswith("--fracm-"))
+        if bad:
+            msg = f"theme keys must start with '--fracm-': {bad}"
+            raise ValueError(msg)
+        unsafe = sorted(k for k, v in value.items() if any(c in v for c in ";{}<>"))
+        if unsafe:
+            msg = f"theme values must not contain ';{{}}<>': {unsafe}"
+            raise ValueError(msg)
+        return value
+
+
 class AuthorizationServerSettings(BaseModel):
     """The authorization server shared by one or more FHIR endpoints (FR-001…FR-010, FR-033)."""
 
@@ -294,6 +407,16 @@ class AuthorizationServerSettings(BaseModel):
     """Accept ``http://localhost`` URLs (development only; the IG requires TLS)."""
     allow_non_system_scopes_for_backend: bool = False
     """Let backend-services clients hold ``patient/`` or ``user/`` scopes."""
+    tokens: TokenSettings = Field(default_factory=TokenSettings)
+    session: SessionSettings = Field(default_factory=SessionSettings)
+    keys: KeySettings | None = None
+    """Required only by :class:`fracm.keys.DatabaseKeyProvider`."""
+    ui: UiSettings = Field(default_factory=UiSettings)
+
+    @property
+    def cookie_secure(self) -> bool:
+        """Return whether cookies are marked ``Secure`` (never in http loopback development)."""
+        return self.session.cookie_secure and not self.allow_http_loopback
 
     # ------------------------------------------------------------------ derived values
     def effective_capabilities(self, endpoint: FhirEndpointSettings) -> frozenset[str]:
@@ -438,6 +561,12 @@ class AuthorizationServerSettings(BaseModel):
             for m in self.extra_auth_methods
             if m in {str(v) for v in _DERIVED_AUTH_METHODS.values()}
         )
+        if self.tokens.offline_refresh_idle > self.tokens.offline_refresh_lifetime:
+            problems.append("tokens.offline_refresh_idle must not exceed offline_refresh_lifetime")
+        if self.session.idle_timeout > self.session.absolute_timeout:
+            problems.append("session.idle_timeout must not exceed session.absolute_timeout")
+        if self.ui.default_locale not in self.ui.locales:
+            problems.append(f"ui.default_locale {self.ui.default_locale!r} is not in ui.locales")
         if self.response_types_supported != ("code",):
             problems.append("response_types_supported must be exactly ['code']")
         problems.extend(self._registration_problems())

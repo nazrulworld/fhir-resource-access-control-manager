@@ -7,6 +7,7 @@ environment. All fracm tables are prefixed ``fracm_``.
 from __future__ import annotations
 
 from sqlalchemy import (
+    Boolean,
     CheckConstraint,
     Column,
     DateTime,
@@ -15,6 +16,7 @@ from sqlalchemy import (
     Integer,
     LargeBinary,
     MetaData,
+    PrimaryKeyConstraint,
     Table,
     Text,
     Uuid,
@@ -22,7 +24,22 @@ from sqlalchemy import (
 )
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 
-__all__ = ["client", "initial_access_token", "metadata", "registration_access_token"]
+__all__ = [
+    "access_token",
+    "auth_session",
+    "authorization_code",
+    "authorization_transaction",
+    "client",
+    "client_assertion_jti",
+    "consent",
+    "initial_access_token",
+    "launch",
+    "metadata",
+    "refresh_family",
+    "refresh_token",
+    "registration_access_token",
+    "signing_key",
+]
 
 metadata = MetaData(
     naming_convention={
@@ -61,6 +78,7 @@ client = Table(
     Column("created_at", _TZ, nullable=False),
     Column("updated_at", _TZ, nullable=False),
     Column("version", Integer, nullable=False),
+    Column("pre_authorized", Boolean, nullable=False, server_default=text("false")),
     CheckConstraint(
         "client_type IN ('public', 'confidential-symmetric', 'confidential-asymmetric')",
         name="client_type",
@@ -106,4 +124,187 @@ initial_access_token = Table(
     Column("created_by", Text),
     CheckConstraint("max_uses >= 1", name="max_uses"),
     CheckConstraint("uses >= 0", name="uses"),
+)
+
+
+def _client_fk() -> Column[str]:
+    return Column(
+        "client_id",
+        Text,
+        ForeignKey("fracm_client.client_id", ondelete="CASCADE"),
+        nullable=False,
+    )
+
+
+# --- feature 003 (migration 0004) -------------------------------------------------------------
+
+signing_key = Table(
+    "fracm_signing_key",
+    metadata,
+    Column("kid", Text, primary_key=True),
+    Column("alg", Text, nullable=False),
+    Column("status", Text, nullable=False),
+    Column("public_jwk", JSONB, nullable=False),
+    Column("encrypted_private_key", LargeBinary, nullable=False),
+    Column("nonce", LargeBinary, nullable=False),
+    Column("master_key_id", Text, nullable=False),
+    Column("created_at", _TZ, nullable=False),
+    Column("activated_at", _TZ),
+    Column("demoted_at", _TZ),
+    Column("retire_after", _TZ),
+    CheckConstraint("status IN ('next', 'active', 'retiring', 'retired')", name="status"),
+)
+Index(
+    "uq_fracm_signing_key_one_active",
+    signing_key.c.status,
+    unique=True,
+    postgresql_where=text("status = 'active'"),
+)
+
+auth_session = Table(
+    "fracm_auth_session",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("session_digest", LargeBinary, nullable=False, unique=True),
+    Column("user_id", Text, nullable=False),
+    Column("auth_time", _TZ, nullable=False),
+    Column("amr", ARRAY(Text), nullable=False),
+    Column("created_at", _TZ, nullable=False),
+    Column("last_seen", _TZ, nullable=False),
+    Column("idle_expires_at", _TZ, nullable=False),
+    Column("expires_at", _TZ, nullable=False),
+    Column("ended_at", _TZ),
+)
+
+authorization_transaction = Table(
+    "fracm_authorization_transaction",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("browser_digest", LargeBinary, nullable=False),
+    _client_fk(),
+    Column("request", JSONB, nullable=False),
+    Column("granted_scopes", Text),
+    Column("context", JSONB),
+    Column("user_id", Text),
+    Column("session_id", Uuid),
+    Column("status", Text, nullable=False),
+    Column("created_at", _TZ, nullable=False),
+    Column("expires_at", _TZ, nullable=False),
+    CheckConstraint(
+        "status IN ('pending', 'authenticated', 'context-ready', 'completed', 'denied')",
+        name="status",
+    ),
+)
+Index("ix_fracm_authorization_transaction_expires", authorization_transaction.c.expires_at)
+
+launch = Table(
+    "fracm_launch",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("launch_digest", LargeBinary, nullable=False, unique=True),
+    _client_fk(),
+    Column("user_id", Text),
+    Column("context", JSONB, nullable=False),
+    Column("created_at", _TZ, nullable=False),
+    Column("expires_at", _TZ, nullable=False),
+    Column("used_at", _TZ),
+)
+
+authorization_code = Table(
+    "fracm_authorization_code",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("code_digest", LargeBinary, nullable=False, unique=True),
+    _client_fk(),
+    Column("redirect_uri", Text, nullable=False),
+    Column("code_challenge", Text, nullable=False),
+    Column("aud", Text, nullable=False),
+    Column("scopes", Text, nullable=False),
+    Column("requested_syntax", Text),
+    Column("context", JSONB, nullable=False),
+    Column("user_id", Text, nullable=False),
+    Column("session_id", Uuid, nullable=False),
+    Column("auth_time", _TZ, nullable=False),
+    Column("nonce", Text),
+    Column("created_at", _TZ, nullable=False),
+    Column("expires_at", _TZ, nullable=False),
+    Column("used_at", _TZ),
+)
+
+access_token = Table(
+    "fracm_access_token",
+    metadata,
+    Column("jti", Text, primary_key=True),
+    Column("client_id", Text, nullable=False),
+    Column("user_id", Text),
+    Column("aud", Text, nullable=False),
+    Column("scopes", Text, nullable=False),
+    Column("context", JSONB, nullable=False),
+    Column("issued_at", _TZ, nullable=False),
+    Column("expires_at", _TZ, nullable=False),
+    Column("revoked_at", _TZ),
+    Column("code_id", Uuid),
+    Column("refresh_family_id", Uuid),
+)
+Index("ix_fracm_access_token_code_id", access_token.c.code_id)
+Index("ix_fracm_access_token_refresh_family_id", access_token.c.refresh_family_id)
+Index("ix_fracm_access_token_expires_at", access_token.c.expires_at)
+
+refresh_family = Table(
+    "fracm_refresh_family",
+    metadata,
+    Column("id", Uuid, primary_key=True),
+    Column("client_id", Text, nullable=False),
+    Column("user_id", Text, nullable=False),
+    Column("aud", Text, nullable=False),
+    Column("scopes", Text, nullable=False),
+    Column("requested_syntax", Text),
+    Column("context", JSONB, nullable=False),
+    Column("kind", Text, nullable=False),
+    Column("session_id", Uuid),
+    Column("code_id", Uuid, nullable=False),
+    Column("auth_time", _TZ, nullable=False),
+    Column("nonce", Text),
+    Column("created_at", _TZ, nullable=False),
+    Column("absolute_expires_at", _TZ, nullable=False),
+    Column("revoked_at", _TZ),
+    CheckConstraint("kind IN ('offline', 'online')", name="kind"),
+)
+Index("ix_fracm_refresh_family_code_id", refresh_family.c.code_id)
+Index("ix_fracm_refresh_family_session_id", refresh_family.c.session_id)
+
+refresh_token = Table(
+    "fracm_refresh_token",
+    metadata,
+    Column("token_digest", LargeBinary, primary_key=True),
+    Column(
+        "family_id",
+        Uuid,
+        ForeignKey("fracm_refresh_family.id", ondelete="CASCADE"),
+        nullable=False,
+    ),
+    Column("issued_at", _TZ, nullable=False),
+    Column("idle_expires_at", _TZ, nullable=False),
+    Column("rotated_at", _TZ),
+)
+
+client_assertion_jti = Table(
+    "fracm_client_assertion_jti",
+    metadata,
+    Column("client_id", Text, nullable=False),
+    Column("jti", Text, nullable=False),
+    Column("expires_at", _TZ, nullable=False),
+    PrimaryKeyConstraint("client_id", "jti"),
+)
+Index("ix_fracm_client_assertion_jti_expires_at", client_assertion_jti.c.expires_at)
+
+consent = Table(
+    "fracm_consent",
+    metadata,
+    Column("user_id", Text, nullable=False),
+    _client_fk(),
+    Column("scopes", Text, nullable=False),
+    Column("granted_at", _TZ, nullable=False),
+    Column("expires_at", _TZ, nullable=False),
+    PrimaryKeyConstraint("user_id", "client_id"),
 )

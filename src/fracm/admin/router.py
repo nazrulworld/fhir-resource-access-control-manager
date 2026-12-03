@@ -182,7 +182,7 @@ def _add_client_routes(
         """Register a client. A symmetric client's secret is in the response, once."""
 
         async def run() -> Response:
-            draft = draft_from_metadata(await _json_object(request))
+            draft = draft_from_metadata(await _json_object(request), admin=True)
             client, issued = await clients.create(draft, actor=admin.id)
             extra: dict[str, JsonValue] | None = None
             if issued is not None:
@@ -234,7 +234,7 @@ def _add_client_routes(
 
         async def run() -> Response:
             version = _expected_version(request)
-            draft = draft_from_metadata(await _json_object(request))
+            draft = draft_from_metadata(await _json_object(request), admin=True)
             client = await clients.replace(
                 client_id, draft, expected_version=version, actor=admin.id
             )

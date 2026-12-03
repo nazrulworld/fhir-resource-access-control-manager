@@ -1,0 +1,201 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: x_test\n"
+
+#, python-format
+msgid "%(actions)s %(type)s records (system access)"
+msgstr "⟦%(actions)s %(type)s records (system access)⟧"
+
+#, python-format
+msgid "%(actions)s %(type)s records you can access"
+msgstr "⟦%(actions)s %(type)s records you can access⟧"
+
+#, python-format
+msgid "%(actions)s all health records (system access)"
+msgstr "⟦%(actions)s all health records (system access)⟧"
+
+#, python-format
+msgid "%(actions)s all health records you can access"
+msgstr "⟦%(actions)s all health records you can access⟧"
+
+#, python-format
+msgid "%(actions)s all of the patient's health records"
+msgstr "⟦%(actions)s all of the patient's health records⟧"
+
+#, python-format
+msgid "%(actions)s the patient's %(type)s records"
+msgstr "⟦%(actions)s the patient's %(type)s records⟧"
+
+#, python-format
+msgid "%(app)s wants to access your health information."
+msgstr "⟦%(app)s wants to access your health information.⟧"
+
+#, python-format
+msgid "%(first)s and %(last)s"
+msgstr "⟦%(first)s and %(last)s⟧"
+
+#, python-format
+msgid "%(text)s, limited to %(constraints)s"
+msgstr "⟦%(text)s, limited to %(constraints)s⟧"
+
+msgid "Allow"
+msgstr "⟦Allow⟧"
+
+#, python-format
+msgid "Allow %(app)s to access your information?"
+msgstr "⟦Allow %(app)s to access your information?⟧"
+
+msgid "Allow access"
+msgstr "⟦Allow access⟧"
+
+msgid "Choose a patient"
+msgstr "⟦Choose a patient⟧"
+
+msgid "Choose a patient from the list."
+msgstr "⟦Choose a patient from the list.⟧"
+
+msgid "Confirm who you are"
+msgstr "⟦Confirm who you are⟧"
+
+msgid "Continue"
+msgstr "⟦Continue⟧"
+
+#, python-format
+msgid "Continue as %(name)s"
+msgstr "⟦Continue as %(name)s⟧"
+
+msgid "Deny"
+msgstr "⟦Deny⟧"
+
+msgid "Details:"
+msgstr "⟦Details:⟧"
+
+msgid "Error code:"
+msgstr "⟦Error code:⟧"
+
+msgid "Keep access when you are not using the application, until you revoke it"
+msgstr "⟦Keep access when you are not using the application, until you revoke it⟧"
+
+msgid "Keep access while you stay signed in"
+msgstr "⟦Keep access while you stay signed in⟧"
+
+#, python-format
+msgid "Know which %(type)s is selected"
+msgstr "⟦Know which %(type)s is selected⟧"
+
+msgid "Know which encounter is selected"
+msgstr "⟦Know which encounter is selected⟧"
+
+msgid "Know which patient is selected"
+msgstr "⟦Know which patient is selected⟧"
+
+msgid "Know which person you are in the health record system"
+msgstr "⟦Know which person you are in the health record system⟧"
+
+msgid "No patients match your search."
+msgstr "⟦No patients match your search.⟧"
+
+#, python-format
+msgid "Other access: %(scope)s"
+msgstr "⟦Other access: %(scope)s⟧"
+
+msgid "Password"
+msgstr "⟦Password⟧"
+
+#, python-format
+msgid "Patient record: %(patient)s"
+msgstr "⟦Patient record: %(patient)s⟧"
+
+msgid "Patients"
+msgstr "⟦Patients⟧"
+
+msgid "Read your basic profile"
+msgstr "⟦Read your basic profile⟧"
+
+msgid "Search"
+msgstr "⟦Search⟧"
+
+msgid "Search by name"
+msgstr "⟦Search by name⟧"
+
+#, python-format
+msgid "Secured by %(product)s"
+msgstr "⟦Secured by %(product)s⟧"
+
+msgid "Sign in"
+msgstr "⟦Sign in⟧"
+
+#, python-format
+msgid "Signed in as %(name)s."
+msgstr "⟦Signed in as %(name)s.⟧"
+
+msgid "Signed out"
+msgstr "⟦Signed out⟧"
+
+msgid "Skip to main content"
+msgstr "⟦Skip to main content⟧"
+
+msgid "Something went wrong"
+msgstr "⟦Something went wrong⟧"
+
+msgid "The application is no longer available."
+msgstr "⟦The application is no longer available.⟧"
+
+msgid "The application sent a request that cannot be accepted. Please return to the application and try again."
+msgstr "⟦The application sent a request that cannot be accepted. Please return to the application and try again.⟧"
+
+msgid "The application will be able to:"
+msgstr "⟦The application will be able to:⟧"
+
+msgid "The form has expired. Please go back to the application and try again."
+msgstr "⟦The form has expired. Please go back to the application and try again.⟧"
+
+msgid "The sign-in details are not correct."
+msgstr "⟦The sign-in details are not correct.⟧"
+
+msgid "The sign-in service is starting. Please try again shortly."
+msgstr "⟦The sign-in service is starting. Please try again shortly.⟧"
+
+msgid "This application can keep access when you are not using it. You can revoke access at any time."
+msgstr "⟦This application can keep access when you are not using it. You can revoke access at any time.⟧"
+
+msgid "This application has not requested access to any health data."
+msgstr "⟦This application has not requested access to any health data.⟧"
+
+msgid "This sign-in has expired or was opened in another browser. Please start again."
+msgstr "⟦This sign-in has expired or was opened in another browser. Please start again.⟧"
+
+msgid "Use another account"
+msgstr "⟦Use another account⟧"
+
+msgid "Use the context of your current session in the health record system"
+msgstr "⟦Use the context of your current session in the health record system⟧"
+
+msgid "Username"
+msgstr "⟦Username⟧"
+
+msgid "You can close this window and return to the application."
+msgstr "⟦You can close this window and return to the application.⟧"
+
+msgid "You have been signed out. You can close this window."
+msgstr "⟦You have been signed out. You can close this window.⟧"
+
+msgid "Your session has ended. Please sign in."
+msgstr "⟦Your session has ended. Please sign in.⟧"
+
+msgid "create"
+msgstr "⟦create⟧"
+
+msgid "delete"
+msgstr "⟦delete⟧"
+
+msgid "read"
+msgstr "⟦read⟧"
+
+msgid "search"
+msgstr "⟦search⟧"
+
+msgid "update"
+msgstr "⟦update⟧"
+
