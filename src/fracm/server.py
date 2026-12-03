@@ -13,6 +13,15 @@ Example:
         app = FastAPI(lifespan=server.lifespan)
         for router in server.routers:
             app.include_router(router)
+
+Mounting endpoints individually (FR-021):
+    Every endpoint is also available on its own: ``token_router`` with
+    ``GrantHandler(..., client_credentials=ClientCredentialsGrant(...))`` for backend services,
+    :func:`fracm.introspection.router.introspection_router` and
+    :func:`fracm.revocation.router.revocation_router`. Discovery advertises
+    ``introspection_endpoint`` and ``revocation_endpoint`` whenever the settings name them, so
+    set those URLs only for endpoints you actually mount. :func:`smart_server` follows that rule
+    automatically.
 """
 
 from __future__ import annotations
@@ -30,12 +39,23 @@ from fracm.authz import AuthorizationService
 from fracm.clients import ClientService
 from fracm.config import ConfigurationError
 from fracm.discovery import discovery_router
+from fracm.introspection import IntrospectionService
+from fracm.introspection.router import introspection_router
 from fracm.jose import JwksFetcher
 from fracm.jose.resolver import ClientKeyResolver
 from fracm.keys.router import jwks_router
-from fracm.token_endpoint import ClientAuthenticator, GrantHandler, PrivateKeyJwtVerifier
+from fracm.resource_servers import ResourceServerService
+from fracm.revocation import GrantAdministration, RevocationService
+from fracm.revocation.router import revocation_router
+from fracm.scopes import NegotiationPolicy
+from fracm.token_endpoint import (
+    ClientAuthenticator,
+    ClientCredentialsGrant,
+    GrantHandler,
+    PrivateKeyJwtVerifier,
+)
 from fracm.token_endpoint.router import token_router
-from fracm.tokens import TokenService
+from fracm.tokens import TokenInspector, TokenService
 from fracm.ui.environment import UiState
 from fracm.ui.launch_router import launch_router
 from fracm.ui.router import ui_router
@@ -79,6 +99,13 @@ class SmartServer:
     Attributes:
         key_check_interval: How often :meth:`lifespan` calls the key provider's
             ``ensure_current`` (rotation and retirement). None disables the timer.
+        inspector: Recognises this server's tokens (shared by introspection, revocation and
+            resource-server guards).
+        resource_servers: The resource-server registry; set when ``introspection_endpoint``
+            is configured. Pass it to :func:`fracm.admin.admin_router` to manage it.
+        revocation: Client-initiated revocation (RFC 7009), framework-free.
+        grants: Administrative grant listing and bulk revocation; pass it to
+            :func:`fracm.admin.admin_router`.
     """
 
     clients: ClientService
@@ -88,6 +115,10 @@ class SmartServer:
     ui: UiState
     routers: list[APIRouter] = field(default_factory=list["APIRouter"])
     key_check_interval: timedelta | None = timedelta(hours=1)
+    inspector: TokenInspector | None = None
+    resource_servers: ResourceServerService | None = None
+    revocation: RevocationService | None = None
+    grants: GrantAdministration | None = None
 
     async def _ensure_keys(self) -> None:
         ensure = getattr(self.keys, "ensure_current", None)
@@ -138,8 +169,10 @@ def smart_server(
     launch_authorizer: LaunchAuthorizer | None = None,
     assertions: AssertionVerifier | None = None,
     launch_api_authorizer: AdminAuthorizer | None = None,
+    resource_servers: ResourceServerService | None = None,
     jwks_transport: httpx.AsyncBaseTransport | None = None,
     events: Sequence[AuthorizationEventListener] = (),
+    negotiation_policy: NegotiationPolicy = NegotiationPolicy.LENIENT,
     clock: Clock | None = None,
 ) -> SmartServer:
     """Wire discovery, ``/jwks``, ``/authorize`` with its UI, and ``/token``.
@@ -149,6 +182,15 @@ def smart_server(
     is given. ``private_key_jwt`` is verified with a :class:`PrivateKeyJwtVerifier` unless
     ``assertions`` is given; ``jwks_transport`` overrides the SSRF-safe transport used to
     fetch client ``jwks_uri`` documents (tests only).
+
+    The ``client_credentials`` grant is wired when ``settings.backend_services_enabled`` is
+    true. ``negotiation_policy`` applies to both user-facing and backend scope negotiation.
+
+    The introspection endpoint is mounted at the path of ``introspection_endpoint`` when it is
+    set, authenticating callers against ``resource_servers`` (a new in-storage registry by
+    default). The revocation endpoint is mounted at the path of ``revocation_endpoint`` when it
+    is set, authenticating clients exactly as ``/token`` does. Discovery advertises exactly the
+    endpoints mounted here (FR-020).
     """
     registry = clients or ClientService(settings=settings, sessions=sessions, clock=clock)
     tokens = TokenService(settings=settings, keys=keys, sessions=sessions, clock=clock)
@@ -163,6 +205,7 @@ def smart_server(
         scope_policy=scope_policy,
         launch_authorizer=launch_authorizer,
         events=events,
+        negotiation_policy=negotiation_policy,
         clock=clock,
     )
     if assertions is None:
@@ -174,6 +217,18 @@ def smart_server(
             sessions=sessions,
             clock=clock,
         )
+    backend = (
+        ClientCredentialsGrant(
+            settings=settings,
+            tokens=tokens,
+            negotiation_policy=negotiation_policy,
+            events=events,
+            clock=clock,
+        )
+        if settings.backend_services_enabled
+        else None
+    )
+    client_auth = ClientAuthenticator(clients=registry, assertions=assertions)
     ui = UiState(settings.ui)
     routers = [
         discovery_router(settings),
@@ -182,11 +237,46 @@ def smart_server(
             authz, ui, prefix=_path(settings.authorization_endpoint, "authorization_endpoint")
         ),
         token_router(
-            GrantHandler(authz=authz, tokens=tokens),
-            ClientAuthenticator(clients=registry, assertions=assertions),
+            GrantHandler(authz=authz, tokens=tokens, client_credentials=backend),
+            client_auth,
             path=_path(settings.token_endpoint, "token_endpoint"),
         ),
     ]
     if launch_api_authorizer is not None:
         routers.append(launch_router(authz.launches, authorize=launch_api_authorizer))
-    return SmartServer(registry, tokens, authz, keys, ui, routers)
+    inspector = TokenInspector(settings=settings, keys=keys, sessions=sessions, clock=clock)
+    if settings.introspection_endpoint is not None:
+        resource_servers = resource_servers or ResourceServerService(
+            settings=settings, sessions=sessions, clock=clock
+        )
+        introspection = IntrospectionService(
+            settings=settings, inspector=inspector, events=events, clock=clock
+        )
+        routers.append(
+            introspection_router(
+                introspection,
+                resource_servers,
+                path=_path(settings.introspection_endpoint, "introspection_endpoint"),
+            )
+        )
+    revocation = RevocationService(inspector=inspector, tokens=tokens, events=events, clock=clock)
+    if settings.revocation_endpoint is not None:
+        routers.append(
+            revocation_router(
+                revocation,
+                client_auth,
+                path=_path(settings.revocation_endpoint, "revocation_endpoint"),
+            )
+        )
+    return SmartServer(
+        registry,
+        tokens,
+        authz,
+        keys,
+        ui,
+        routers,
+        inspector=inspector,
+        resource_servers=resource_servers,
+        revocation=revocation,
+        grants=GrantAdministration(sessions=sessions, events=events, clock=clock),
+    )

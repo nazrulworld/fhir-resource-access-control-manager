@@ -49,6 +49,9 @@ def _roots(names: set[str]) -> set[str]:
         "tokens",
         "authz",
         "token_endpoint",
+        "resource_servers",
+        "introspection",
+        "revocation",
     ],
 )
 def test_pure_packages_avoid_web_and_db_frameworks(package: str) -> None:

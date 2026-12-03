@@ -26,6 +26,7 @@ if TYPE_CHECKING:
         LaunchRecord,
         RefreshFamily,
         RefreshTokenRecord,
+        ResourceServerRecord,
         StoredSigningKey,
         TransactionRecord,
     )
@@ -44,6 +45,7 @@ __all__ = [
     "LaunchRepository",
     "RefreshTokenRepository",
     "RegistrationTokenRepository",
+    "ResourceServerRepository",
     "SessionProvider",
     "SigningKeyRepository",
     "SystemClock",
@@ -271,6 +273,33 @@ class AccessTokenRepository(Protocol):
         """Revoke every token issued from a refresh family; return the count."""
         ...
 
+    async def inspect(self, jti: str) -> tuple[AccessTokenRecord, bool] | None:
+        """Return the record and whether its client exists and is active, in one query."""
+        ...
+
+    async def revoke(self, jti: str, now: datetime) -> bool:
+        """Revoke one token. Return False if unknown or already revoked (RFC 7009)."""
+        ...
+
+    async def revoke_standalone(
+        self, *, user_id: str | None, client_id: str | None, now: datetime
+    ) -> int:
+        """Revoke the unexpired tokens that belong to no refresh family and match the filter.
+
+        Raises:
+            ValueError: When both ``user_id`` and ``client_id`` are None.
+        """
+        ...
+
+    async def list_standalone_active(
+        self, *, user_id: str | None, client_id: str | None, now: datetime
+    ) -> list[AccessTokenRecord]:
+        """Return the unrevoked, unexpired tokens without a family that match the filter.
+
+        A None filter matches everything; the result is ordered by issue time.
+        """
+        ...
+
 
 class RefreshTokenRepository(Protocol):
     """Persistence of refresh-token families and their tokens."""
@@ -306,6 +335,26 @@ class RefreshTokenRepository(Protocol):
         """Revoke the ``online`` families bound to a session; return their ids."""
         ...
 
+    async def inspect(self, digest: bytes) -> tuple[RefreshTokenRecord, RefreshFamily, bool] | None:
+        """Return a token, its family and whether the client is active, in one query."""
+        ...
+
+    async def revoke_families(
+        self, *, user_id: str | None, client_id: str | None, now: datetime
+    ) -> list[UUID]:
+        """Revoke the unrevoked, unexpired families that match the filter; return their ids.
+
+        Raises:
+            ValueError: When both ``user_id`` and ``client_id`` are None.
+        """
+        ...
+
+    async def list_active_families(
+        self, *, user_id: str | None, client_id: str | None, now: datetime
+    ) -> list[RefreshFamily]:
+        """Return the unrevoked, unexpired families that match the filter, oldest first."""
+        ...
+
 
 class AssertionJtiRepository(Protocol):
     """Replay protection for ``private_key_jwt`` client assertions."""
@@ -332,6 +381,42 @@ class ConsentRepository(Protocol):
 
     async def delete(self, user_id: str, client_id: str | None) -> int:
         """Delete one consent, or every consent of the user when ``client_id`` is None."""
+        ...
+
+    async def delete_for_client(self, client_id: str) -> int:
+        """Delete every user's consent for a client."""
+        ...
+
+
+class ResourceServerRepository(Protocol):
+    """Persistence of registered resource servers (feature 004)."""
+
+    async def add(self, record: ResourceServerRecord) -> None:
+        """Insert a resource server."""
+        ...
+
+    async def get(self, rs_id: str) -> ResourceServerRecord | None:
+        """Return the resource server, or None."""
+        ...
+
+    async def list(self) -> list[ResourceServerRecord]:
+        """Return every resource server ordered by creation time and id."""
+        ...
+
+    async def update(self, record: ResourceServerRecord, *, expected_version: int) -> None:
+        """Replace a resource server.
+
+        Raises:
+            ResourceServerVersionConflict: If it is missing or not at ``expected_version``.
+        """
+        ...
+
+    async def delete(self, rs_id: str) -> bool:
+        """Delete a resource server. Return False if it did not exist."""
+        ...
+
+    async def find_by_digest(self, digest: bytes) -> ResourceServerRecord | None:
+        """Return the resource server whose current or previous credential has ``digest``."""
         ...
 
 
@@ -396,6 +481,11 @@ class UnitOfWork(Protocol):
     @property
     def consents(self) -> ConsentRepository:
         """The consent repository."""
+        ...
+
+    @property
+    def resource_servers(self) -> ResourceServerRepository:
+        """The resource server repository."""
         ...
 
 

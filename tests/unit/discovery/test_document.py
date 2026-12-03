@@ -120,3 +120,36 @@ def test_no_authorize_post_without_authorization_endpoint() -> None:
     doc = build_smart_configuration(settings, settings.endpoints[0])
     assert "authorize-post" not in cast("list[str]", doc["capabilities"])
     assert "authorization_response_iss_parameter_supported" not in doc
+
+
+def test_backend_services_advertising() -> None:
+    """US4-1: backend services enabled or disabled (feature 004)."""
+    settings = full_featured()
+    enabled = build_smart_configuration(settings, settings.endpoints[0])
+    assert "client_credentials" in cast("list[str]", enabled["grant_types_supported"])
+    assert "private_key_jwt" in cast("list[str]", enabled["token_endpoint_auth_methods_supported"])
+    assert {"RS384", "ES384"} <= set(
+        cast("list[str]", enabled["token_endpoint_auth_signing_alg_values_supported"])
+    )
+    assert "client-confidential-asymmetric" in cast("list[str]", enabled["capabilities"])
+    assert "system/*.rs" in cast("list[str]", enabled["scopes_supported"])
+    off = settings.model_copy(update={"backend_services_enabled": False})
+    disabled = build_smart_configuration(off, off.endpoints[0])
+    assert "client_credentials" not in cast("list[str]", disabled["grant_types_supported"])
+
+
+def test_introspection_and_revocation_endpoints_only_when_configured() -> None:
+    """US4-2: the endpoint fields appear exactly when the URLs are configured."""
+    settings = full_featured()
+    absent = build_smart_configuration(settings, settings.endpoints[0])
+    assert "introspection_endpoint" not in absent
+    assert "revocation_endpoint" not in absent
+    both = settings.model_copy(
+        update={
+            "introspection_endpoint": "https://auth.example.org/introspect",
+            "revocation_endpoint": "https://auth.example.org/revoke",
+        }
+    )
+    present = build_smart_configuration(both, both.endpoints[0])
+    assert present["introspection_endpoint"] == "https://auth.example.org/introspect"
+    assert present["revocation_endpoint"] == "https://auth.example.org/revoke"

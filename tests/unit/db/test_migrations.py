@@ -68,7 +68,7 @@ async def test_feature_003_schema(pg_engine: AsyncEngine) -> None:
     assert "pre_authorized" in await _columns(pg_engine, "fracm_client")
     async with pg_engine.connect() as connection:
         indexes = await connection.run_sync(lambda c: inspect(c).get_indexes("fracm_access_token"))
-    assert {i["name"] for i in indexes} == {
+    assert {i["name"] for i in indexes} >= {
         "ix_fracm_access_token_code_id",
         "ix_fracm_access_token_refresh_family_id",
         "ix_fracm_access_token_expires_at",
@@ -84,6 +84,41 @@ async def test_feature_003_downgrade_round_trip(postgres_server: PostgresServer)
         assert "pre_authorized" not in await _columns(engine, "fracm_client")
         await upgrade(engine)
         assert await _tables(engine) >= AUTHZ_TABLES
+        await check(engine)
+    finally:
+        await engine.dispose()
+
+
+async def _index_names(engine: AsyncEngine, table: str) -> set[str]:
+    async with engine.connect() as connection:
+        indexes = await connection.run_sync(lambda c: inspect(c).get_indexes(table))
+    return {str(i["name"]) for i in indexes}
+
+
+async def test_feature_004_schema(pg_engine: AsyncEngine) -> None:
+    assert "fracm_resource_server" in await _tables(pg_engine)
+    assert await _index_names(pg_engine, "fracm_access_token") >= {
+        "ix_fracm_access_token_user_id",
+        "ix_fracm_access_token_client_id",
+    }
+    assert await _index_names(pg_engine, "fracm_refresh_family") >= {
+        "ix_fracm_refresh_family_user_id",
+        "ix_fracm_refresh_family_client_id",
+    }
+    assert "ix_fracm_consent_client_id" in await _index_names(pg_engine, "fracm_consent")
+
+
+async def test_feature_004_downgrade_round_trip(postgres_server: PostgresServer) -> None:
+    engine = create_engine(postgres_server.url())
+    try:
+        await upgrade(engine)
+        await downgrade(engine, "0004")
+        assert "fracm_resource_server" not in await _tables(engine)
+        assert "ix_fracm_access_token_user_id" not in await _index_names(
+            engine, "fracm_access_token"
+        )
+        await upgrade(engine)
+        assert "fracm_resource_server" in await _tables(engine)
         await check(engine)
     finally:
         await engine.dispose()

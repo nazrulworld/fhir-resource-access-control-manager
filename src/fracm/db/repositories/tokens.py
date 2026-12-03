@@ -8,6 +8,7 @@ from sqlalchemy import delete, insert, select, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 
 from fracm.db.tables import access_token as at_t
+from fracm.db.tables import client as client_t
 from fracm.db.tables import client_assertion_jti as jti_t
 from fracm.db.tables import refresh_family as family_t
 from fracm.db.tables import refresh_token as rt_t
@@ -38,6 +39,32 @@ def _json(value: object) -> dict[str, JsonValue]:
     return cast("dict[str, JsonValue]", value)
 
 
+def _require_filter(user_id: str | None, client_id: str | None) -> None:
+    if user_id is None and client_id is None:
+        msg = "a user_id or client_id filter is required"
+        raise ValueError(msg)
+
+
+_CLIENT_ACTIVE = (client_t.c.status == "active").label("client_active")
+"""``LEFT JOIN`` the client: a deleted client gives NULL, which is not active."""
+
+
+def _access(m: RowMapping) -> AccessTokenRecord:
+    return AccessTokenRecord(
+        jti=m["jti"],
+        client_id=m["client_id"],
+        aud=m["aud"],
+        scopes=m["scopes"],
+        issued_at=m["issued_at"],
+        expires_at=m["expires_at"],
+        user_id=m["user_id"],
+        context=_json(m["context"]),
+        revoked_at=m["revoked_at"],
+        code_id=m["code_id"],
+        refresh_family_id=m["refresh_family_id"],
+    )
+
+
 class SqlAccessTokenRepository:
     """Access-token metadata in ``fracm_access_token``."""
 
@@ -66,21 +93,7 @@ class SqlAccessTokenRepository:
         """Return the record, or None."""
         result = await self._c.execute(select(at_t).where(at_t.c.jti == jti))
         m = result.mappings().first()
-        if m is None:
-            return None
-        return AccessTokenRecord(
-            jti=m["jti"],
-            client_id=m["client_id"],
-            aud=m["aud"],
-            scopes=m["scopes"],
-            issued_at=m["issued_at"],
-            expires_at=m["expires_at"],
-            user_id=m["user_id"],
-            context=_json(m["context"]),
-            revoked_at=m["revoked_at"],
-            code_id=m["code_id"],
-            refresh_family_id=m["refresh_family_id"],
-        )
+        return None if m is None else _access(m)
 
     async def _revoke(self, condition: ColumnElement[bool], now: datetime) -> int:
         result = await self._c.execute(
@@ -95,6 +108,53 @@ class SqlAccessTokenRepository:
     async def revoke_by_family(self, family_id: UUID, now: datetime) -> int:
         """Revoke the tokens issued from a refresh family."""
         return await self._revoke(at_t.c.refresh_family_id == family_id, now)
+
+    async def inspect(self, jti: str) -> tuple[AccessTokenRecord, bool] | None:
+        """Return the record and the client's activity in one ``SELECT … LEFT JOIN``."""
+        result = await self._c.execute(
+            select(at_t, _CLIENT_ACTIVE)
+            .select_from(at_t.outerjoin(client_t, client_t.c.client_id == at_t.c.client_id))
+            .where(at_t.c.jti == jti)
+        )
+        m = result.mappings().first()
+        return None if m is None else (_access(m), bool(m["client_active"]))
+
+    async def revoke(self, jti: str, now: datetime) -> bool:
+        """Revoke one token."""
+        return bool(await self._revoke(at_t.c.jti == jti, now))
+
+    @staticmethod
+    def _standalone(
+        user_id: str | None, client_id: str | None, now: datetime
+    ) -> ColumnElement[bool]:
+        condition = (
+            at_t.c.refresh_family_id.is_(None)
+            & at_t.c.revoked_at.is_(None)
+            & (at_t.c.expires_at > now)
+        )
+        if user_id is not None:
+            condition &= at_t.c.user_id == user_id
+        if client_id is not None:
+            condition &= at_t.c.client_id == client_id
+        return condition
+
+    async def revoke_standalone(
+        self, *, user_id: str | None, client_id: str | None, now: datetime
+    ) -> int:
+        """Revoke the live tokens without a family that match the filter."""
+        _require_filter(user_id, client_id)
+        return await self._revoke(self._standalone(user_id, client_id, now), now)
+
+    async def list_standalone_active(
+        self, *, user_id: str | None, client_id: str | None, now: datetime
+    ) -> list[AccessTokenRecord]:
+        """Return the live tokens without a family that match the filter."""
+        result = await self._c.execute(
+            select(at_t)
+            .where(self._standalone(user_id, client_id, now))
+            .order_by(at_t.c.issued_at, at_t.c.jti)
+        )
+        return [_access(m) for m in result.mappings()]
 
 
 def _family(m: RowMapping) -> RefreshFamily:
@@ -216,6 +276,57 @@ class SqlRefreshTokenRepository:
         return await self._revoke(
             (family_t.c.session_id == session_id) & (family_t.c.kind == "online"), now
         )
+
+    async def inspect(self, digest: bytes) -> tuple[RefreshTokenRecord, RefreshFamily, bool] | None:
+        """Return the token, its family and the client's activity in one query."""
+        token_cols = [c.label(f"t_{c.name}") for c in rt_t.c]
+        result = await self._c.execute(
+            select(*token_cols, family_t, _CLIENT_ACTIVE)
+            .select_from(
+                rt_t.join(family_t, family_t.c.id == rt_t.c.family_id).outerjoin(
+                    client_t, client_t.c.client_id == family_t.c.client_id
+                )
+            )
+            .where(rt_t.c.token_digest == digest)
+        )
+        m = result.mappings().first()
+        if m is None:
+            return None
+        token = RefreshTokenRecord(
+            token_digest=m["t_token_digest"],
+            family_id=m["t_family_id"],
+            issued_at=m["t_issued_at"],
+            idle_expires_at=m["t_idle_expires_at"],
+            rotated_at=m["t_rotated_at"],
+        )
+        return token, _family(m), bool(m["client_active"])
+
+    @staticmethod
+    def _live(user_id: str | None, client_id: str | None, now: datetime) -> ColumnElement[bool]:
+        condition = family_t.c.revoked_at.is_(None) & (family_t.c.absolute_expires_at > now)
+        if user_id is not None:
+            condition &= family_t.c.user_id == user_id
+        if client_id is not None:
+            condition &= family_t.c.client_id == client_id
+        return condition
+
+    async def revoke_families(
+        self, *, user_id: str | None, client_id: str | None, now: datetime
+    ) -> list[UUID]:
+        """Revoke the live families that match the filter."""
+        _require_filter(user_id, client_id)
+        return await self._revoke(self._live(user_id, client_id, now), now)
+
+    async def list_active_families(
+        self, *, user_id: str | None, client_id: str | None, now: datetime
+    ) -> list[RefreshFamily]:
+        """Return the live families that match the filter, oldest first."""
+        result = await self._c.execute(
+            select(family_t)
+            .where(self._live(user_id, client_id, now))
+            .order_by(family_t.c.created_at, family_t.c.id)
+        )
+        return [_family(m) for m in result.mappings()]
 
 
 class SqlAssertionJtiRepository:

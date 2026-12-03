@@ -26,6 +26,8 @@ __all__ = [
     "RefreshFamily",
     "RefreshKind",
     "RefreshTokenRecord",
+    "ResourceServerRecord",
+    "ResourceServerState",
     "StoredSigningKey",
     "TransactionRecord",
     "TransactionStatus",
@@ -36,6 +38,7 @@ T = TypeVar("T")
 KeyStatus = Literal["next", "active", "retiring", "retired"]
 TransactionStatus = Literal["pending", "authenticated", "context-ready", "completed", "denied"]
 RefreshKind = Literal["offline", "online"]
+ResourceServerState = Literal["active", "disabled"]
 
 
 def _no_json() -> dict[str, JsonValue]:
@@ -202,3 +205,23 @@ class ConsentRecord:
     scopes: str
     granted_at: datetime
     expires_at: datetime
+
+
+@dataclass(frozen=True, slots=True)
+class ResourceServerRecord:
+    """A registered resource server (feature 004, data-model.md §2).
+
+    Credentials are represented only by their SHA-256 digests. ``previous_digest`` is accepted
+    while ``now < previous_valid_until`` (rotation grace).
+    """
+
+    id: str
+    name: str
+    fhir_base_urls: frozenset[str]
+    status: ResourceServerState
+    credential_digest: bytes = field(repr=False)
+    created_at: datetime
+    updated_at: datetime
+    version: int
+    previous_digest: bytes | None = field(default=None, repr=False)
+    previous_valid_until: datetime | None = None

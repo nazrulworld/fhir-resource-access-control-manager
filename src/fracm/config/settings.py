@@ -298,6 +298,9 @@ class TokenSettings(BaseModel):
     access_token_alg: Literal["RS256"] = "RS256"
     assertion_max_lifetime: int = Field(default=300, ge=10, le=300)
     """Maximum ``exp`` horizon of ``private_key_jwt`` assertions (the IG fixes 5 minutes)."""
+    backend_access_token_lifetime: int = Field(default=300, ge=60, le=300)
+    """Lifetime of ``client_credentials`` access tokens. It may be lowered but never exceed
+    300 s (backend-services.html#response; Constitution V)."""
 
 
 class SessionSettings(BaseModel):
