@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+import time
 import warnings
 from typing import TYPE_CHECKING, Any
 
@@ -78,3 +79,63 @@ async def test_authlib_client_obtains_and_validates_tokens(server: TestServer) -
     )
     claims.validate()
     assert claims["fhirUser"] == "Practitioner/alice"
+
+
+@pytest.mark.smart("SMART-BACKEND-01")
+@pytest.mark.smart("SMART-BACKEND-03")
+async def test_backend_service_client_credentials() -> None:
+    """SC-001: Authlib's private_key_jwt client gets a backend token and uses it."""
+    from authlib.oauth2.rfc7523 import PrivateKeyJWT  # type: ignore[import-untyped]  # noqa: PLC0415
+
+    from fracm.resource_servers import ResourceServerDraft  # noqa: PLC0415
+    from tests.support.clients import backend_draft, registry_settings  # noqa: PLC0415
+    from tests.support.keys import rsa_key  # noqa: PLC0415
+
+    server = await build_app(
+        InMemorySessionProvider(), registry_settings(introspection_endpoint=f"{AUTH}/introspect")
+    )
+    assert server.server.resource_servers is not None
+    fhir = await server.server.resource_servers.register(
+        ResourceServerDraft("FHIR", frozenset({R4}))
+    )
+    await server.server.clients.create(backend_draft(client_id="svc"), actor=None)
+    private = rsa_key("backend-rsa").as_dict(private=True)
+    transport = httpx.ASGITransport(server.app)
+    async with AsyncOAuth2Client(
+        client_id="svc",
+        client_secret=private,
+        # The IG caps assertion lifetime at five minutes; Authlib defaults to one hour.
+        token_endpoint_auth_method=PrivateKeyJWT(
+            f"{AUTH}/token",
+            alg="RS384",
+            headers={"kid": "backend-rsa"},
+            claims={"exp": int(time.time()) + 240},
+        ),
+        scope="system/Observation.rs",
+        transport=transport,
+        base_url=AUTH,
+    ) as client:
+        token = await client.fetch_token(f"{AUTH}/token", grant_type="client_credentials")
+        jwks: dict[str, Any] = (await client.get(f"{AUTH}/jwks")).json()
+    async with httpx.AsyncClient(transport=transport, base_url=AUTH) as resource_server:
+        introspected = (
+            await resource_server.post(
+                "/introspect",
+                data={"token": token["access_token"]},
+                headers={"Authorization": f"Bearer {fhir.credential}"},
+            )
+        ).json()
+    assert introspected["active"] is True
+    assert introspected["client_id"] == "svc"
+    assert introspected["scope"] == "system/Observation.rs"
+    assert token["token_type"] == "Bearer"
+    assert token["scope"] == "system/Observation.rs"
+    assert "refresh_token" not in token
+    claims = JsonWebToken(["RS256"]).decode(
+        token["access_token"],
+        JsonWebKey.import_key_set(jwks),
+        claims_options={"iss": {"essential": True, "value": AUTH}},
+    )
+    claims.validate()
+    assert claims["client_id"] == "svc"
+    assert claims["aud"] == R4

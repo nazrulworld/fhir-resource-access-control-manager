@@ -35,6 +35,13 @@ class AuthorizationEventType(StrEnum):
     TOKEN_ISSUED = "token-issued"
     REFRESH_ROTATED = "refresh-rotated"
     REFRESH_REPLAYED = "refresh-replayed"
+    TOKEN_INTROSPECTED = "token-introspected"
+    """A resource server introspected a token (RFC 7662). ``client_id`` is the token's client
+    when it is active and ``""`` otherwise; ``details`` names the resource server."""
+    TOKEN_REVOKED = "token-revoked"
+    """A client revoked one of its tokens (RFC 7009)."""
+    GRANTS_REVOKED = "grants-revoked"
+    """An administrator revoked grants in bulk."""
 
 
 def _no_details() -> dict[str, JsonValue]:

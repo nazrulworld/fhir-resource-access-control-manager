@@ -217,3 +217,139 @@ async def test_single_use_across_instances(
         assert sorted(refreshes) == [200, 400, 400, 400, 400, 400]
         for http in clients:
             await http.aclose()
+
+
+# --- feature 004: revocation, introspection and assertions across instances ---------------------
+
+
+@pytest.fixture
+async def lifecycle(
+    pg_engine: AsyncEngine, monkeypatch: pytest.MonkeyPatch
+) -> AsyncIterator[tuple[TestServer, TestServer, str, str]]:
+    """Two instances with introspection and revocation; yields them, a client and a credential."""
+    from fracm.db import session_provider  # noqa: PLC0415
+    from fracm.db import tables as t  # noqa: PLC0415
+    from fracm.resource_servers import ResourceServerDraft  # noqa: PLC0415
+    from tests.support.clients import R4, backend_draft, registry_settings  # noqa: PLC0415
+
+    real = key_database.generate_rsa_key
+
+    def fast(bits: int) -> tuple[RSAKey, bytes]:
+        del bits
+        return real(2048)
+
+    monkeypatch.setattr(key_database, "generate_rsa_key", fast)
+    settings = registry_settings(
+        introspection_endpoint=f"{AUTH}/introspect", revocation_endpoint=f"{AUTH}/revoke"
+    )
+    suffix = uuid4().hex[:8]
+    client_id, backend_id = f"lc-{suffix}", f"svc-{suffix}"
+    servers: list[TestServer] = []
+    for _ in range(2):
+        sessions = session_provider(pg_engine)
+        keys = DatabaseKeyProvider(
+            settings=KeySettings(master_keys=MASTER, active_master_key_id="m"), sessions=sessions
+        )
+        servers.append(await build_app(sessions, settings, keys=keys, register_client=False))
+    a, b = servers
+    await a.server.clients.create(public_draft(client_id=client_id, scope=SCOPE), actor=None)
+    await a.server.clients.create(backend_draft(client_id=backend_id), actor=None)
+    assert a.server.resource_servers is not None
+    fhir = await a.server.resource_servers.register(ResourceServerDraft("FHIR", frozenset({R4})))
+    try:
+        yield a, b, client_id, fhir.credential
+    finally:
+        async with pg_engine.begin() as connection:
+            for owner in (client_id, backend_id):
+                for table in (t.access_token, t.refresh_family, t.client_assertion_jti):
+                    await connection.execute(table.delete().where(table.c.client_id == owner))
+                await connection.execute(t.client.delete().where(t.client.c.client_id == owner))
+            await connection.execute(
+                t.resource_server.delete().where(t.resource_server.c.id == fhir.resource_server.id)
+            )
+            await connection.execute(t.auth_session.delete())
+            await connection.execute(t.signing_key.delete())
+
+
+async def _tokens(app: FastAPI, client_id: str) -> dict[str, Any]:
+    async with Browser(app, base_url=AUTH, stop_at=REDIRECT) as browser:
+        code = (await flow(browser, client_id, scope=PARAMS["scope"] + " offline_access"))["code"]
+        return await exchange(
+            browser.http,
+            client_id,
+            grant_type="authorization_code",
+            code=code,
+            redirect_uri=REDIRECT,
+            code_verifier=VERIFIER,
+        )
+
+
+async def _active(app: FastAPI, credential: str, token: str) -> bool:
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app), base_url=AUTH) as http:
+        response = await http.post(
+            "/introspect", data={"token": token}, headers={"Authorization": f"Bearer {credential}"}
+        )
+    return bool(response.json()["active"])
+
+
+@pytest.mark.smart("RFC7009-06")
+async def test_revocation_on_one_instance_is_seen_by_the_other(
+    lifecycle: tuple[TestServer, TestServer, str, str],
+) -> None:
+    """SC-004, FR-018."""
+    a, b, client_id, credential = lifecycle
+    issued = await _tokens(a.app, client_id)
+    assert await _active(b.app, credential, issued["access_token"])
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(a.app), base_url=AUTH) as http:
+        revoked = await http.post(
+            "/revoke", data={"token": issued["refresh_token"], "client_id": client_id}
+        )
+    assert revoked.status_code == 200
+    assert not await _active(b.app, credential, issued["access_token"])
+    assert not await _active(b.app, credential, issued["refresh_token"])
+
+
+async def test_admin_cut_off_is_immediate_everywhere(
+    lifecycle: tuple[TestServer, TestServer, str, str],
+) -> None:
+    """SC-008a: one administrative request ends a user's access on every instance."""
+    from fracm.revocation import GrantFilter  # noqa: PLC0415
+
+    a, b, client_id, credential = lifecycle
+    first, second = await _tokens(a.app, client_id), await _tokens(b.app, client_id)
+    assert a.server.grants is not None
+    assert await a.server.grants.revoke(GrantFilter(user_id="alice"), actor="ops") >= 2
+    for issued in (first, second):
+        for token in (issued["access_token"], issued["refresh_token"]):
+            assert not await _active(b.app, credential, token)
+            assert not await _active(a.app, credential, token)
+
+
+@pytest.mark.smart("SMART-BACKEND-04")
+async def test_an_assertion_succeeds_once_across_instances(
+    lifecycle: tuple[TestServer, TestServer, str, str],
+) -> None:
+    from fracm.token_endpoint import JWT_BEARER  # noqa: PLC0415
+    from tests.support.assertions import assertion  # noqa: PLC0415
+    from tests.support.keys import rsa_key  # noqa: PLC0415
+
+    a, b, client_id, _ = lifecycle
+    backend_id = client_id.replace("lc-", "svc-")
+    signed = assertion(rsa_key("backend-rsa"), backend_id)
+    form = {
+        "grant_type": "client_credentials",
+        "scope": "system/Observation.rs",
+        "client_assertion_type": JWT_BEARER,
+        "client_assertion": signed,
+    }
+    statuses: list[int] = []
+
+    async def present(app: FastAPI) -> None:
+        transport = httpx.ASGITransport(app)
+        async with httpx.AsyncClient(transport=transport, base_url=AUTH) as http:
+            statuses.append((await http.post("/token", data=form)).status_code)
+
+    async with anyio.create_task_group() as group:
+        for app in (a.app, b.app, a.app, b.app):
+            group.start_soon(present, app)
+    assert sorted(statuses) == [200, 401, 401, 401]

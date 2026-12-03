@@ -13,6 +13,7 @@ if TYPE_CHECKING:
 
     from fracm.authz.service import AuthorizationService
     from fracm.clients.model import Client
+    from fracm.token_endpoint.client_credentials import ClientCredentialsGrant
     from fracm.tokens import IssuedTokens, TokenService
 
 __all__ = ["GrantHandler"]
@@ -26,11 +27,25 @@ def _required(form: Mapping[str, str], name: str) -> str:
 
 
 class GrantHandler:
-    """Dispatches token requests by ``grant_type``."""
+    """Dispatches token requests by ``grant_type``.
 
-    def __init__(self, *, authz: AuthorizationService, tokens: TokenService) -> None:
+    Args:
+        authz: Redeems authorization codes.
+        tokens: Issues and refreshes tokens.
+        client_credentials: The backend-services grant. Without it, ``client_credentials``
+            requests get ``unsupported_grant_type``.
+    """
+
+    def __init__(
+        self,
+        *,
+        authz: AuthorizationService,
+        tokens: TokenService,
+        client_credentials: ClientCredentialsGrant | None = None,
+    ) -> None:
         self._authz = authz
         self._tokens = tokens
+        self._client_credentials = client_credentials
 
     async def handle(self, form: Mapping[str, str], client: Client) -> IssuedTokens:
         """Run the grant and return the issued tokens."""
@@ -39,6 +54,8 @@ class GrantHandler:
             return await self._authorization_code(form, client)
         if grant_type == GrantType.REFRESH_TOKEN:
             return await self._refresh_token(form, client)
+        if grant_type == GrantType.CLIENT_CREDENTIALS and self._client_credentials is not None:
+            return await self._client_credentials.handle(form, client)
         raise TokenEndpointError(
             "unsupported_grant_type", f"grant_type {grant_type!r} is not supported"
         )

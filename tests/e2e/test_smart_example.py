@@ -67,6 +67,18 @@ async def test_example_runs_a_full_flow(
         ):
             doc = (await browser.http.get("/fhir/.well-known/smart-configuration")).json()
             assert "authorize-post" in doc["capabilities"]
+            assert "client_credentials" in doc["grant_types_supported"]
+            assert doc["introspection_endpoint"] == f"{BASE}/introspect"
+            assert doc["revocation_endpoint"] == f"{BASE}/revoke"
+            admin = {"Authorization": "Bearer demo-token"}
+            fhir = await browser.http.post(
+                "/admin/resource-servers",
+                json={"name": "FHIR", "fhir_base_urls": [f"{BASE}/fhir"]},
+                headers=admin,
+            )
+            assert fhir.status_code == 201, fhir.text
+            rs_id = fhir.json()["resource_server"]["id"]
+            credential = fhir.json()["credential"]
             assert len((await browser.http.get("/jwks")).json()["keys"]) == 2
             created = await browser.http.post(
                 "/admin/clients",
@@ -74,7 +86,7 @@ async def test_example_runs_a_full_flow(
                     "redirect_uris": [REDIRECT],
                     "scope": "launch/patient patient/*.rs openid",
                 },
-                headers={"Authorization": "Bearer demo-token"},
+                headers=admin,
             )
             client_id = created.json()["client_id"]
             verifier = "v" * 50
@@ -102,8 +114,23 @@ async def test_example_runs_a_full_flow(
                     "client_id": client_id,
                 },
             )
-        assert token.status_code == 200, token.text
-        assert token.json()["patient"] == "p1"
+            assert token.status_code == 200, token.text
+            assert token.json()["patient"] == "p1"
+            access = token.json()["access_token"]
+            bearer = {"Authorization": f"Bearer {credential}"}
+            active = await browser.http.post("/introspect", data={"token": access}, headers=bearer)
+            assert active.json()["active"] is True
+            revoked = await browser.http.post(
+                "/revoke", data={"token": access, "client_id": client_id}
+            )
+            assert revoked.status_code == 200
+            after = await browser.http.post("/introspect", data={"token": access}, headers=bearer)
+            assert after.content == b'{"active":false}'
+            grants = await browser.http.get(
+                "/admin/grants", params={"user_id": "alice"}, headers=admin
+            )
+            assert grants.status_code == 200
+            await browser.http.delete(f"/admin/resource-servers/{rs_id}", headers=admin)
     finally:
         from fracm.db import tables as t  # noqa: PLC0415
 
