@@ -280,18 +280,20 @@ async def test_patient_isolation_through_the_reference_server() -> None:
     assert sorted(e["resource"]["id"] for e in posted.json()["entry"]) == ["o1"]
 
 
-async def test_a_wildcard_absorbs_explicit_shared_scopes_at_issuance() -> None:
-    """Known limitation: a patient wildcard absorbs explicit shared scopes.
+async def test_explicit_shared_scopes_survive_a_patient_wildcard_at_issuance() -> None:
+    """An explicit shared-type scope survives a patient wildcard at issuance.
 
-    Canonical scope rendering drops ``patient/Medication.rs`` beside ``patient/*.rs``, so the
-    token no longer names the shared type and the guard refuses (fail closed). Recorded in the
-    feature's implementation notes.
+    ``patient/*.rs patient/Medication.rs`` keeps both scopes, so the guard reads Medication
+    while the wildcard still does not reach other shared types.
     """
     f = await token_factory()
     token = await f.user("patient/*.rs patient/Medication.rs", patient="p1")
-    decision = await decide(guarded_app(f).guard, token, "GET", "/r4/Medication/med1")
-    assert isinstance(decision, Refuse)
-    assert decision.reason is ReasonCode.INSUFFICIENT_SCOPE
+    guard = guarded_app(f).guard
+    assert isinstance(await decide(guard, token, "GET", "/r4/Medication/med1"), Allow)
+    practitioner = await decide(guard, token, "GET", "/r4/Practitioner/dr")
+    assert isinstance(practitioner, Refuse)
+    assert practitioner.reason is ReasonCode.INSUFFICIENT_SCOPE
+    assert isinstance(await decide(guard, token, "GET", "/r4/Observation/o1"), Allow)
 
 
 async def test_include_targets_in_system_context() -> None:

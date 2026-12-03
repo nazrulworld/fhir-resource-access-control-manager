@@ -18,6 +18,31 @@ def test_story4_scenario2_subsumption() -> None:
     assert render_scopes(parse_scopes("patient/*.rs patient/Observation.r")) == "patient/*.rs"
 
 
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ("patient/*.rs patient/Medication.rs", "patient/*.rs patient/Medication.rs"),
+        ("patient/*.rs patient/Practitioner.r", "patient/*.rs patient/Practitioner.r"),
+        (
+            "patient/*.rs patient/Medication.rs?code=x",
+            "patient/*.rs patient/Medication.rs?code=x",
+        ),
+        ("patient/*.cruds patient/Observation.rs", "patient/*.cruds"),
+        ("patient/*.cruds patient/Encounter.r", "patient/*.cruds"),
+        ("user/*.rs user/Medication.rs", "user/*.rs"),
+        ("system/*.rs system/Practitioner.rs", "system/*.rs"),
+        ("patient/Medication.rs patient/Medication.r", "patient/Medication.rs"),
+    ],
+)
+def test_patient_wildcards_keep_explicit_shared_types(raw: str, expected: str) -> None:
+    """A ``patient/`` wildcard does not absorb a scope for a shared type.
+
+    Types outside the Patient compartment are read by the guard only with an explicit scope
+    (feature 005 FR-014), so the explicit scope must survive canonicalisation.
+    """
+    assert render_scopes(parse_scopes(raw)) == expected
+
+
 def test_story4_scenario3_order_independent() -> None:
     tokens = [
         "user/Observation.rs",
