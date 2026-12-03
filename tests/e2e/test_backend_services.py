@@ -124,8 +124,10 @@ async def test_every_assertion_rejection_is_invalid_client_and_issues_nothing() 
     hmac_key = OctKey.import_key(b"k" * 32)
     cases = {
         "expired": assertion(key, "svc", now=now - 600),
-        "iat-future": assertion(key, "svc", now=now + 61, exp=int(now) + 200),
-        "nbf-future": assertion(key, "svc", nbf=int(now) + 61),
+        # 65 s, not 61 s: int() truncation and the time between signing and checking must not
+        # pull the lead back under the 60 s tolerance (that made this test flaky).
+        "iat-future": assertion(key, "svc", now=now + 65, exp=int(now) + 200),
+        "nbf-future": assertion(key, "svc", nbf=int(now) + 65),
         "exp-too-far": assertion(key, "svc", exp=int(now) + 310),
         "replayed": replayed,
         "wrong-aud": assertion(key, "svc", aud=f"{AUTH}/other"),
