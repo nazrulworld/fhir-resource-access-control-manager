@@ -9,8 +9,10 @@ Example:
 from __future__ import annotations
 
 from collections import defaultdict
+from functools import cache
 from typing import Final
 
+from fracm.fhir import FhirVersion, patient_compartment, resource_types
 from fracm.scopes._grammar import OIDC_URI_PREFIX, SMART_URI_PREFIX
 from fracm.scopes.model import (
     Constraint,
@@ -29,7 +31,7 @@ from fracm.scopes.model import (
 )
 from fracm.scopes.scope_set import ScopeSet
 
-__all__ = ["canonicalize", "render_scopes", "sort_key"]
+__all__ = ["canonicalize", "keeps_shared_scope", "render_scopes", "sort_key"]
 
 _IDENTITY_ORDER: Final = {n: i for i, n in enumerate(IdentityScopeName)}
 _REFRESH_ORDER: Final = {n: i for i, n in enumerate(RefreshScopeName)}
@@ -64,12 +66,45 @@ def sort_key(scope: Scope) -> tuple[object, ...]:
             return (5, value)
 
 
+@cache
+def _shared_types() -> frozenset[str]:
+    """Resource types outside the Patient compartment of at least one FHIR version."""
+    return frozenset(
+        t
+        for version in FhirVersion
+        for t in resource_types(version)
+        if t != "Patient" and not all(t in patient_compartment(v) for v in FhirVersion)
+    )
+
+
+def keeps_shared_scope(absorber: ResourceScope, scope: ResourceScope) -> bool:
+    """Return whether ``absorber`` must not absorb ``scope`` although it covers it.
+
+    A ``patient/`` wildcard does not absorb an explicit ``patient/`` scope for a type outside
+    the Patient compartment (for example ``patient/Medication.rs`` beside ``patient/*.rs``).
+    Under feature 001's access rules the explicit scope is redundant, but the resource-server
+    guard reads shared types only with an explicitly named scope (feature 005 FR-014), so it
+    must survive canonicalisation and token issuance.
+    """
+    return (
+        absorber.is_wildcard
+        and not scope.is_wildcard
+        and scope.context is ScopeContext.PATIENT
+        and (scope.resource_type in _shared_types() or not _known_type(scope.resource_type))
+    )
+
+
+def _known_type(resource_type: str) -> bool:
+    return any(resource_type in resource_types(v) for v in FhirVersion)
+
+
 def canonicalize(scopes: ScopeSet) -> ScopeSet:
     """Return an equivalent, minimal scope set.
 
     Duplicates are removed, permissions on the same (context, type, constraints) are merged
     (for example ``r`` + ``s`` becomes ``rs``), and resource scopes covered by another scope are
-    dropped. ``issues`` and ``requested_syntax`` are kept.
+    dropped, except explicit ``patient/`` scopes for types outside the Patient compartment
+    (see :func:`keeps_shared_scope`). ``issues`` and ``requested_syntax`` are kept.
     """
     merged: dict[tuple[ScopeContext, str, frozenset[Constraint]], Permission] = defaultdict(
         lambda: Permission.NONE
@@ -94,7 +129,11 @@ def canonicalize(scopes: ScopeSet) -> ScopeSet:
         )
         for (ctx, rtype, constraints), perms in merged.items()
     ]
-    minimal = [r for r in resources if not any(o != r and o.covers(r) for o in resources)]
+    minimal = [
+        r
+        for r in resources
+        if not any(o != r and o.covers(r) and not keeps_shared_scope(o, r) for o in resources)
+    ]
     return ScopeSet(frozenset([*minimal, *others]), scopes.issues, scopes.requested_syntax)
 
 
