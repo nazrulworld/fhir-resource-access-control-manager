@@ -17,7 +17,10 @@ build your own SMART-enabled FHIR **authorization server** and **resource server
 > - Backend services, token introspection (`fracm.introspection`) and revocation
 >   (`fracm.revocation`).
 >
-> The resource-server guard, App State and user-access brands are planned.
+> - `fracm.guard`: the resource-server guard (token, scope, patient-context and granular
+>   enforcement for FHIR servers) and its conformance kit.
+>
+> App State and user-access brands are planned.
 
 ## Install
 
@@ -211,6 +214,47 @@ app.include_router(
 - **Individual mounting**: `introspection_router` and `revocation_router` can be mounted on
   their own. Discovery advertises `introspection_endpoint` and `revocation_endpoint` whenever
   they are configured, so set them only for endpoints you mount.
+
+## Protecting a FHIR server (resource-server guard)
+
+`fracm.guard` enforces SMART tokens and scopes in front of your own FHIR application. It is raw
+ASGI middleware, so it works with FastAPI, Starlette or any ASGI server, and it covers whole FHIR
+base paths, so no route can be forgotten.
+
+```python
+from fracm.guard import EnforcementCapabilities, GuardMiddleware
+
+guard = server.guard()  # in-process validation against the authorization server's records
+app.add_middleware(
+    GuardMiddleware,
+    guard=guard,
+    capabilities=EnforcementCapabilities(patient_membership=True, search_constraints=True),
+)
+```
+
+- **Tokens**: `Authorization: Bearer` only by default. Validation is in process (immediate
+  revocation), by RFC 7662 introspection (no caching by default, at most 60 s opt-in) or by
+  local JWT signature checks (revocation seen only at expiry). Every failure answers 401 with
+  the RFC 6750 challenge; an unreachable authorization server answers 503 (fail closed).
+- **Scopes**: each FHIR interaction is decided from the granted v1/v2 scopes; refusals are 403
+  `insufficient_scope` naming a scope that would allow the request. Operations, batches,
+  transactions and requests allowed only by `user/` scopes need an integrator policy and are
+  refused without one.
+- **Patient context**: `patient/` searches are narrowed to the launch patient; other patients
+  named in the URL, the search or a write body are refused. Shared types (`Medication`,
+  `Practitioner`) are readable only when the scope names them explicitly.
+- **Granular scopes**: `patient/Observation.rs?category=laboratory` narrows searches to the
+  granted values.
+- **Required constraints**: what needs stored data (does this Observation belong to the
+  patient? is it in the granted category?) is handed to your FHIR server in
+  `access_context(scope).required`. Apply each one in your data access and call
+  `context.acknowledge(constraint)`; a forgotten constraint turns the response into a 500
+  before any byte leaves, and a server that did not declare a kind of constraint never
+  receives a request that needs it.
+- **Conformance kit**: `fracm.guard.testing` ships a reference FHIR server and
+  `run_conformance(app, seeder=..., tokens=..., base_url=...)`: implement a seeder for your
+  store and a token source, and the kit reports every scenario where data of another patient
+  or category leaked.
 
 ## Development
 

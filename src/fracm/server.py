@@ -37,8 +37,9 @@ import anyio
 
 from fracm.authz import AuthorizationService
 from fracm.clients import ClientService
-from fracm.config import ConfigurationError
+from fracm.config import ConfigurationError, GuardEndpoint, GuardSettings
 from fracm.discovery import discovery_router
+from fracm.guard import Guard, InProcessValidator
 from fracm.introspection import IntrospectionService
 from fracm.introspection.router import introspection_router
 from fracm.jose import JwksFetcher
@@ -76,6 +77,12 @@ if TYPE_CHECKING:
         UserDirectory,
     )
     from fracm.config import AuthorizationServerSettings
+    from fracm.guard import (
+        GuardEventListener,
+        OperationPolicy,
+        SharedResourcePolicy,
+        UserAccessPolicy,
+    )
     from fracm.keys import KeyProvider
     from fracm.storage.ports import Clock, SessionProvider
     from fracm.token_endpoint import AssertionVerifier
@@ -106,6 +113,7 @@ class SmartServer:
         revocation: Client-initiated revocation (RFC 7009), framework-free.
         grants: Administrative grant listing and bulk revocation; pass it to
             :func:`fracm.admin.admin_router`.
+        settings: The settings the server was built with (used by :meth:`guard`).
     """
 
     clients: ClientService
@@ -119,6 +127,53 @@ class SmartServer:
     resource_servers: ResourceServerService | None = None
     revocation: RevocationService | None = None
     grants: GrantAdministration | None = None
+    settings: AuthorizationServerSettings | None = None
+
+    def guard(
+        self,
+        endpoints: Sequence[GuardEndpoint] | None = None,
+        *,
+        operation_policy: OperationPolicy | None = None,
+        user_access_policy: UserAccessPolicy | None = None,
+        shared_resource_policy: SharedResourcePolicy | None = None,
+        events: Sequence[GuardEventListener] = (),
+    ) -> Guard:
+        """Return a resource-server guard validating against this server's own token records.
+
+        Validation is in process (feature 004 ``TokenInspector``), so revocation is immediate.
+        Wrap the FHIR application with :class:`fracm.guard.GuardMiddleware` using it.
+
+        Args:
+            endpoints: The FHIR base URLs to protect; defaults to this server's endpoints.
+            operation_policy: See :class:`fracm.guard.Guard`.
+            user_access_policy: See :class:`fracm.guard.Guard`.
+            shared_resource_policy: See :class:`fracm.guard.Guard`.
+            events: Receive a guard event per decision.
+
+        Raises:
+            ConfigurationError: If the server was not built by :func:`smart_server`.
+        """
+        if self.settings is None or self.inspector is None or self.settings.issuer is None:
+            msg = "SmartServer.guard requires a server built by smart_server"
+            raise ConfigurationError((msg,))
+        chosen = endpoints or tuple(
+            GuardEndpoint(base_url=e.base_url, fhir_version=e.fhir_version)
+            for e in self.settings.endpoints
+        )
+        guard_settings = GuardSettings(
+            issuer=self.settings.issuer,
+            endpoints=tuple(chosen),
+            validation="in-process",
+            allow_http_loopback=self.settings.allow_http_loopback,
+        )
+        return Guard(
+            settings=guard_settings,
+            validator=InProcessValidator(self.inspector),
+            operation_policy=operation_policy,
+            user_access_policy=user_access_policy,
+            shared_resource_policy=shared_resource_policy,
+            events=events,
+        )
 
     async def _ensure_keys(self) -> None:
         ensure = getattr(self.keys, "ensure_current", None)
@@ -279,4 +334,5 @@ def smart_server(
         resource_servers=resource_servers,
         revocation=revocation,
         grants=GrantAdministration(sessions=sessions, events=events, clock=clock),
+        settings=settings,
     )

@@ -10,7 +10,7 @@ from fracm.guard import GuardMiddleware, EnforcementCapabilities, access_context
 app = FastAPI()                      # or any ASGI FHIR application
 app.add_middleware(                  # Starlette-style; or GuardMiddleware(app, ...) directly
     GuardMiddleware,
-    guard=Guard(settings=guard_settings, validator=InProcessValidator(inspector)),
+    guard=Guard(settings=guard_settings, validator=InProcessValidator(inspector)),  # or server.guard()
     capabilities=EnforcementCapabilities(patient_membership=True, search_constraints=True),
 )
 
@@ -26,6 +26,7 @@ async def read(id: str, request: Request):
 
 ```python
 class Guard:
+    settings: GuardSettings
     def __init__(self, *, settings: GuardSettings, validator: TokenValidator,
                  operation_policy: OperationPolicy | None = None,
                  user_access_policy: UserAccessPolicy | None = None,
@@ -33,23 +34,33 @@ class Guard:
                  request_parser: RequestParser = parse_fhir_request,
                  events: Sequence[GuardEventListener] = (),
                  clock: Clock | None = None) -> None: ...
-    async def decide(self, request: FhirRequest, *, authorization: str | None,
-                     body: bytes | None, content_type: str | None,
-                     capabilities: EnforcementCapabilities) -> GuardDecision: ...
+    def endpoint_for(self, path: str) -> GuardEndpoint | None: ...
+    async def decide(self, request: HttpRequest, *,
+                     capabilities: EnforcementCapabilities) -> GuardDecision | None: ...
+        # None: the path is under no guarded FHIR base URL
+    async def constraint_not_applied(self, context: AccessContext) -> None: ...
+
+@dataclass(frozen=True)
+class HttpRequest: method: str; path: str; query: str; headers: Mapping[str, str]; body: bytes | None
+GuardDecision = Allow | Refuse   # Allow(context, query, body) / Refuse(status, issue, reason, challenge, retry_after)
 
 def parse_fhir_request(method: str, path: str, query: str, *, endpoint: GuardEndpoint,
-                       form: Mapping[str, str] | None = None) -> FhirRequest: ...   # MalformedRequest
+                       form: Mapping[str, str] | None = None, body: bytes | None = None,
+                       headers: Mapping[str, str] | None = None) -> FhirRequest: ...   # MalformedRequest
 
-class RequestParser(Protocol):      # FR-020: replace the request-to-interaction mapping
-    def __call__(self, method: str, path: str, query: str, *, endpoint: GuardEndpoint,
-                 form: Mapping[str, str] | None = None) -> FhirRequest: ...
+class RequestParser(Protocol):   # FR-020: same signature as parse_fhir_request
+    ...
 
-class GuardMiddleware:   # ASGI
+class GuardMiddleware:   # raw ASGI
     def __init__(self, app: ASGIApp, *, guard: Guard,
-                 capabilities: EnforcementCapabilities = EnforcementCapabilities()) -> None: ...
+                 capabilities: EnforcementCapabilities | None = None) -> None: ...
 
 def access_context(scope: Mapping[str, object]) -> AccessContext: ...   # GuardNotRun
 ```
+
+*Changed during implementation*: `decide` takes the raw `HttpRequest` (token extraction and
+parsing happen inside), and the parser also receives `body` (batch vs transaction) and
+`headers` (conditional create).
 
 ## Token validation
 
@@ -94,15 +105,19 @@ See data-model.md §4–§5: `AccessContext`, `PatientMembership`, `SearchConstr
 
 ```python
 class ReferenceFhirServer:          # in-memory ASGI FHIR server, both capabilities enforced
-    def __init__(self, *, fhir_version: FhirVersion = FhirVersion.R4) -> None: ...
+    capabilities: EnforcementCapabilities
+    def __init__(self, *, endpoint: GuardEndpoint) -> None: ...
     def seed(self, resources: Iterable[Mapping[str, JsonValue]]) -> None: ...
 
-class Seeder(Protocol):             # integrators load the kit's fixtures into their own store
+class Seeder(Protocol):
     async def seed(self, resources: Sequence[Mapping[str, JsonValue]]) -> None: ...
+class TokenSource(Protocol):
+    async def token(self, scope: str, *, patient: str) -> str: ...
 
-async def run_conformance(app: ASGIApp, *, seeder: Seeder, tokens: TokenFactory,
-                          base_url: str) -> ConformanceReport: ...
-# ConformanceReport.failures: tuple[ScenarioFailure, ...]; .passed: bool
+async def run_conformance(app: ASGIApp, *, seeder: Seeder, tokens: TokenSource,
+                          base_url: str, scenarios: Sequence[Scenario] = SCENARIOS
+                          ) -> ConformanceReport: ...
+# ConformanceReport.failures: tuple[ScenarioFailure, ...]; .passed: bool; FIXTURES, SCENARIOS
 ```
 
 ## Wiring helper on `fracm.server`

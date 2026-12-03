@@ -24,6 +24,10 @@ Backend services, introspection and revocation are enabled too:
   ``Authorization: Bearer <credential>``;
 - clients revoke tokens at ``/revoke``; ``POST /admin/grants/revoke`` revokes in bulk.
 
+``/fhir`` itself is a small in-memory FHIR server (the guard's reference server, demo data for
+patients ``p1`` and ``p2``) protected by the resource-server guard: try
+``GET /fhir/Observation`` with a patient token and only that patient's data comes back.
+
 **Development only**: the demo authenticator, the static admin token and plain HTTP on
 localhost are refused or unsafe in production.
 """
@@ -53,11 +57,14 @@ from fracm.authz import (
 from fracm.config import (
     AuthorizationServerSettings,
     FhirEndpointSettings,
+    GuardEndpoint,
     KeySettings,
     RegistrationSettings,
     UiSettings,
 )
 from fracm.db import create_engine, session_provider
+from fracm.guard import GuardMiddleware
+from fracm.guard.testing import ReferenceFhirServer
 from fracm.keys import DatabaseKeyProvider
 from fracm.registration import RegistrationService, registration_router
 from fracm.server import smart_server
@@ -225,3 +232,17 @@ app.include_router(
     prefix="/admin",
 )
 app.include_router(registration_router(registration))
+
+# The resource-server guard (feature 005) in front of a demo FHIR server under /fhir. Discovery
+# (/fhir/.well-known/smart-configuration) stays public; everything else needs a valid token.
+fhir_server = ReferenceFhirServer(endpoint=GuardEndpoint(base_url=f"{BASE}/fhir"))
+fhir_server.seed(
+    [
+        {"resourceType": "Patient", "id": "p1"},
+        {"resourceType": "Patient", "id": "p2"},
+        {"resourceType": "Observation", "id": "obs-p1", "subject": {"reference": "Patient/p1"}},
+        {"resourceType": "Observation", "id": "obs-p2", "subject": {"reference": "Patient/p2"}},
+    ]
+)
+app.mount("/fhir", fhir_server)
+app.add_middleware(GuardMiddleware, guard=server.guard(), capabilities=fhir_server.capabilities)

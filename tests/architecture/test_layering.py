@@ -52,6 +52,7 @@ def _roots(names: set[str]) -> set[str]:
         "resource_servers",
         "introspection",
         "revocation",
+        "guard",
     ],
 )
 def test_pure_packages_avoid_web_and_db_frameworks(package: str) -> None:
@@ -111,3 +112,9 @@ def test_scopes_only_depends_on_fhir_and_errors() -> None:
         assert all(
             n.startswith(("fracm.scopes", "fracm.fhir", "fracm.errors")) for n in internal
         ), module
+
+
+def test_guard_is_raw_asgi() -> None:
+    """The guard middleware speaks raw ASGI, so it works under any ASGI framework (R2)."""
+    for module in _modules("guard"):
+        assert not (_roots(_imports(module)) & {"starlette", "fastapi"}), module
