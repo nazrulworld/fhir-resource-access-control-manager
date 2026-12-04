@@ -20,6 +20,7 @@ from __future__ import annotations
 import importlib
 import inspect
 import pkgutil
+import types
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING, Final
@@ -396,7 +397,12 @@ def _document_constant(name: str, obj: object, lines: list[str]) -> None:
 
 
 def _is_alias(obj: object) -> bool:
-    return getattr(obj, "__origin__", None) is not None or type(obj).__module__ == "typing"
+    # ``X | Y`` is a ``types.UnionType`` (no ``__origin__``) before Python 3.14.
+    return (
+        isinstance(obj, types.UnionType)
+        or getattr(obj, "__origin__", None) is not None
+        or type(obj).__module__ == "typing"
+    )
 
 
 def _check_api(app: Sphinx, env: BuildEnvironment) -> None:
