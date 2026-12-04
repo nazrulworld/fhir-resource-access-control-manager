@@ -17,7 +17,7 @@ permissions:
   contents: read
 
 env:
-  SITE_URL: https://nazrulworld.github.io/fhir-resource-access-control-manager/
+  SITE_URL: https://nazrul.dk/fhir-resource-access-control-manager/
 
 jobs:
   publish:
