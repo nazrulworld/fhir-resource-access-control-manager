@@ -412,6 +412,7 @@ def validate_client(
         token_endpoint_auth_signing_alg=draft.token_endpoint_auth_signing_alg,
         client_name=draft.client_name,
         pre_authorized=draft.pre_authorized,
+        app_state_trust=draft.app_state_trust,
         metadata=dict(draft.metadata),
         status=ClientStatus(draft.status),
         origin=origin,

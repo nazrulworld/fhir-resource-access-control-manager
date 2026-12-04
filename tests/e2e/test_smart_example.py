@@ -62,6 +62,36 @@ async def check_guarded_fhir(browser: Browser, access: str) -> None:
     assert (await browser.http.get("/fhir/Observation")).status_code == 401
 
 
+async def check_app_state(browser: Browser, access: str) -> None:
+    """The example serves App State (experimental) at /appstate for the app's own origin."""
+    doc = (await browser.http.get("/fhir/.well-known/smart-configuration")).json()
+    assert "smart-app-state" in doc["capabilities"]
+    assert doc["associated_endpoints"] == [
+        {"url": f"{BASE}/appstate", "capabilities": ["smart-app-state"]}
+    ]
+    auth = {"Authorization": f"Bearer {access}"}
+    state = {
+        "resourceType": "Basic",
+        "code": {"coding": [{"system": "https://app.example.org/state", "code": "prefs"}]},
+        "subject": {"reference": f"{BASE}/fhir/Patient/p1"},
+    }
+    created = await browser.http.post("/appstate/Basic", json=state, headers=auth)
+    assert created.status_code == 201, created.text
+    found = await browser.http.get(
+        "/appstate/Basic",
+        params={
+            "code": "https://app.example.org/state|prefs",
+            "subject": f"{BASE}/fhir/Patient/p1",
+        },
+        headers=auth,
+    )
+    assert found.json()["total"] == 1
+    gone = await browser.http.delete(
+        f"/appstate/Basic/{created.json()['id']}", headers={**auth, "If-Match": 'W/"1"'}
+    )
+    assert gone.status_code == 204
+
+
 async def test_example_runs_a_full_flow(
     monkeypatch: pytest.MonkeyPatch, postgres_server: PostgresServer, engine_pool: EnginePool
 ) -> None:
@@ -94,7 +124,7 @@ async def test_example_runs_a_full_flow(
                 "/admin/clients",
                 json={
                     "redirect_uris": [REDIRECT],
-                    "scope": "launch/patient patient/*.rs openid",
+                    "scope": "launch/patient patient/*.rs patient/Basic.cruds openid",
                 },
                 headers=admin,
             )
@@ -106,7 +136,7 @@ async def test_example_runs_a_full_flow(
                 "redirect_uri": REDIRECT,
                 "state": "s",
                 "aud": f"{BASE}/fhir",
-                "scope": "launch/patient patient/*.rs openid",
+                "scope": "launch/patient patient/*.rs patient/Basic.cruds openid",
                 "code_challenge": s256(verifier),
                 "code_challenge_method": "S256",
             }
@@ -128,6 +158,7 @@ async def test_example_runs_a_full_flow(
             assert token.json()["patient"] == "p1"
             access = token.json()["access_token"]
             await check_guarded_fhir(browser, access)
+            await check_app_state(browser, access)
             bearer = {"Authorization": f"Bearer {credential}"}
             active = await browser.http.post("/introspect", data={"token": access}, headers=bearer)
             assert active.json()["active"] is True

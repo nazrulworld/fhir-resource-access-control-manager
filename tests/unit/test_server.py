@@ -150,3 +150,31 @@ def test_guard_validates_in_process_for_the_server_endpoints() -> None:
     bare = SmartServer(server.clients, server.tokens, server.authz, server.keys, server.ui)
     with pytest.raises(ConfigurationError, match="smart_server"):
         bare.guard()
+
+
+def test_app_state_is_wired_only_when_enabled() -> None:
+    """Feature 006 (experimental): App State needs an explicit store."""
+    from fracm.appstate import AppStateService, InMemoryAppStateStore  # noqa: PLC0415
+    from fracm.config import AppStateSettings, ConfigurationError  # noqa: PLC0415
+    from fracm.server import SmartServer  # noqa: PLC0415
+
+    plain = build()
+    assert isinstance(plain, SmartServer)
+    assert plain.app_state is None
+    enabled = AppStateSettings(enabled=True, url="https://ehr.example.org/appstate")
+    with pytest.raises(ConfigurationError, match="app_state_store"):
+        build(app_state=enabled)
+    server = smart_server(
+        settings=registry_settings(app_state=enabled),
+        sessions=InMemorySessionProvider(),
+        keys=KEYS,
+        authenticator=FakeAuthenticator(FakeClock()),
+        directory=FakeDirectory(),
+        app_state_store=InMemoryAppStateStore(),
+    )
+    assert isinstance(server.app_state, AppStateService)
+    assert server.app_state.settings.fhir_base_urls == (
+        "https://ehr.example.org/r4",
+        "https://ehr.example.org/r5",
+    )
+    assert len(server.routers) == len(plain.routers) + 1

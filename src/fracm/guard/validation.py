@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime, timedelta
 from typing import TYPE_CHECKING, Final, Protocol, cast
 
@@ -24,7 +24,7 @@ from fracm.tokens.inspection import InspectedAccessToken
 from fracm.tokens.model import STORED_SCOPES, GrantContext
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping
+    from collections.abc import Collection, Mapping
 
     from fracm.config import GuardSettings
     from fracm.keys import KeyProvider
@@ -89,17 +89,45 @@ class ValidatedToken:
 
 
 class TokenValidator(Protocol):
-    """Checks a bearer token for one FHIR base URL."""
+    """Checks a bearer token for one FHIR base URL, or for one of several."""
 
-    async def validate(self, token: str, *, audience: str) -> ValidatedToken:
+    async def validate(
+        self, token: str, *, audience: str | None = None, audiences: Collection[str] = ()
+    ) -> ValidatedToken:
         """Return the token's grant.
 
+        Pass exactly one of ``audience`` and ``audiences``. With ``audiences`` the token must
+        be issued for one of them (feature 006 research R3); the matched one is returned in
+        :attr:`ValidatedToken.audience`.
+
         Raises:
-            TokenRejected: When the token is not valid for ``audience``.
+            ValueError: When both or neither of ``audience`` and ``audiences`` are given.
+            TokenRejected: When the token is not valid for ``audience`` / any of ``audiences``.
             AuthorizationServerUnavailable: When validation needs the authorization server and
                 it cannot be reached (fail closed, FR-006).
         """
         ...
+
+
+def _wanted_audiences(audience: str | None, audiences: Collection[str]) -> tuple[str, ...]:
+    """Return the accepted audiences of a ``validate`` call.
+
+    Raises:
+        ValueError: When both or neither of ``audience`` and ``audiences`` are given.
+    """
+    if (audience is None) == (not audiences):
+        msg = "pass exactly one of audience and audiences"
+        raise ValueError(msg)
+    return (audience,) if audience is not None else tuple(audiences)
+
+
+def _matched(wanted: tuple[str, ...], issued: tuple[str, ...]) -> str:
+    """Return the first wanted audience the token was issued for."""
+    for candidate in wanted:
+        if candidate in issued:
+            return candidate
+    msg = "the token was issued for another FHIR server"
+    raise TokenRejected(msg)
 
 
 def _parse_scopes(scope: str) -> ScopeSet:
@@ -133,16 +161,17 @@ class InProcessValidator:
         self._inspector = inspector
         self._clock = clock or inspector.clock
 
-    async def validate(self, token: str, *, audience: str) -> ValidatedToken:
-        """Return the grant of an active access token issued for ``audience``."""
+    async def validate(
+        self, token: str, *, audience: str | None = None, audiences: Collection[str] = ()
+    ) -> ValidatedToken:
+        """Return the grant of an active access token issued for an accepted audience."""
+        wanted = _wanted_audiences(audience, audiences)
         found = await self._inspector.inspect(token)
         if not isinstance(found, InspectedAccessToken) or not found.is_active(self._clock.now()):
             msg = "the token is unknown, expired, revoked or not an access token"
             raise TokenRejected(msg)
         record = found.record
-        if record.aud != audience:
-            msg = "the token was issued for another FHIR server"
-            raise TokenRejected(msg)
+        _matched(wanted, (record.aud,))
         scopes = _parse_scopes(record.scopes)
         context = GrantContext.from_json(record.context)
         subject = found.claims.get("sub")
@@ -196,31 +225,38 @@ class IntrospectionValidator:
             transport=transport, timeout=settings.timeout_seconds, follow_redirects=False
         )
         self._clock = clock or SystemClock()
-        self._cache: dict[bytes, tuple[datetime, ValidatedToken]] = {}
+        self._cache: dict[bytes, tuple[datetime, ValidatedToken, tuple[str, ...]]] = {}
 
-    async def validate(self, token: str, *, audience: str) -> ValidatedToken:
-        """Return the grant of an active token issued for ``audience``."""
+    async def validate(
+        self, token: str, *, audience: str | None = None, audiences: Collection[str] = ()
+    ) -> ValidatedToken:
+        """Return the grant of an active token issued for an accepted audience (one call)."""
+        wanted = _wanted_audiences(audience, audiences)
         now = self._clock.now()
         key = hashlib.sha256(token.encode()).digest()
         cached = self._cache.get(key)
-        found = cached[1] if cached is not None and cached[0] > now else None
-        if found is None:
-            found = await self._introspect(token, audience=audience, now=now)
+        if cached is not None and cached[0] > now:
+            _, found, issued = cached
+        else:
+            found, issued = await self._introspect(token, now=now)
             if self._window:
-                self._remember(key, found, now)
-        if audience != found.audience:
-            msg = "the token was issued for another FHIR server"
-            raise TokenRejected(msg)
-        return found
+                self._remember(key, found, issued, now)
+        audience = _matched(wanted, issued)
+        return found if found.audience == audience else replace(found, audience=audience)
 
-    def _remember(self, key: bytes, found: ValidatedToken, now: datetime) -> None:
+    def _remember(
+        self, key: bytes, found: ValidatedToken, issued: tuple[str, ...], now: datetime
+    ) -> None:
         if len(self._cache) >= self.max_cache_entries:
             self._cache = {k: v for k, v in self._cache.items() if v[0] > now}
             if len(self._cache) >= self.max_cache_entries:
                 self._cache.clear()
-        self._cache[key] = (min(now + self._window, found.expires_at), found)
+        self._cache[key] = (min(now + self._window, found.expires_at), found, issued)
 
-    async def _introspect(self, token: str, *, audience: str, now: datetime) -> ValidatedToken:
+    async def _introspect(
+        self, token: str, *, now: datetime
+    ) -> tuple[ValidatedToken, tuple[str, ...]]:
+        """Return the grant (audience: the first issued one) and every issued audience."""
         try:
             response = await self._client.post(
                 self._endpoint,
@@ -237,10 +273,12 @@ class IntrospectionValidator:
         if answer.get("active") is not True:
             msg = "the authorization server reports the token inactive"
             raise TokenRejected(msg)
-        return self._grant(answer, audience=audience, now=now)
+        return self._grant(answer, now=now)
 
     @staticmethod
-    def _grant(answer: Mapping[str, object], *, audience: str, now: datetime) -> ValidatedToken:
+    def _grant(
+        answer: Mapping[str, object], *, now: datetime
+    ) -> tuple[ValidatedToken, tuple[str, ...]]:
         client_id, scope, exp = answer.get("client_id"), answer.get("scope"), answer.get("exp")
         if not isinstance(client_id, str) or not isinstance(scope, str) or not isinstance(exp, int):
             msg = "the introspection answer lacks client_id, scope or exp"
@@ -249,8 +287,8 @@ class IntrospectionValidator:
         if expires_at <= now:
             msg = "the token has expired"
             raise TokenRejected(msg)
-        audiences = _audiences(answer.get("aud"))
-        if audience not in audiences:
+        issued = _audiences(answer.get("aud"))
+        if not issued:
             msg = "the token was issued for another FHIR server"
             raise TokenRejected(msg)
         try:
@@ -262,15 +300,16 @@ class IntrospectionValidator:
             raise AuthorizationServerUnavailable(msg) from None
         scopes = _parse_scopes(scope)
         subject = answer.get("sub")
-        return ValidatedToken(
+        grant = ValidatedToken(
             client_id=client_id,
             scopes=scopes,
             subject=subject if isinstance(subject, str) else client_id,
-            audience=audience,
+            audience=issued[0],
             expires_at=expires_at,
             fhir_user=_fhir_user(scopes, answer.get("fhirUser")),
             launch=launch,
         )
+        return grant, issued
 
 
 class LocalJwtValidator:
@@ -322,8 +361,11 @@ class LocalJwtValidator:
             raise AuthorizationServerUnavailable(msg) from None
         return keys
 
-    async def validate(self, token: str, *, audience: str) -> ValidatedToken:
-        """Return the grant of a valid, unexpired token issued for ``audience``."""
+    async def validate(
+        self, token: str, *, audience: str | None = None, audiences: Collection[str] = ()
+    ) -> ValidatedToken:
+        """Return the grant of a valid, unexpired token issued for an accepted audience."""
+        wanted = _wanted_audiences(audience, audiences)
         try:
             header = dict(jws.extract_compact(token.encode("ascii")).headers())
         except (JoseError, ValueError, UnicodeError):
@@ -342,9 +384,9 @@ class LocalJwtValidator:
         except (JoseError, ValueError, json.JSONDecodeError):
             msg = "the token signature is invalid"
             raise TokenRejected(msg) from None
-        return self._grant(claims, audience=audience)
+        return self._grant(claims, wanted=wanted)
 
-    def _grant(self, claims: Mapping[str, object], *, audience: str) -> ValidatedToken:
+    def _grant(self, claims: Mapping[str, object], *, wanted: tuple[str, ...]) -> ValidatedToken:
         client_id, scope, exp = claims.get("client_id"), claims.get("scope"), claims.get("exp")
         if (
             claims.get("iss") != self._issuer
@@ -358,9 +400,7 @@ class LocalJwtValidator:
         if expires_at + self._leeway <= self._clock.now():
             msg = "the token has expired"
             raise TokenRejected(msg)
-        if audience not in _audiences(claims.get("aud")):
-            msg = "the token was issued for another FHIR server"
-            raise TokenRejected(msg)
+        audience = _matched(wanted, _audiences(claims.get("aud")))
         scopes = _parse_scopes(scope)
         patient, encounter, subject = (claims.get(k) for k in ("patient", "encounter", "sub"))
         launch = LaunchContext(

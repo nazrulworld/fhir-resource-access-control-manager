@@ -28,6 +28,11 @@ Backend services, introspection and revocation are enabled too:
 patients ``p1`` and ``p2``) protected by the resource-server guard: try
 ``GET /fhir/Observation`` with a patient token and only that patient's data comes back.
 
+SMART App State (experimental) is served at ``/appstate`` and advertised as an associated
+endpoint of ``/fhir``. An app whose redirect URIs share one origin may store state under codes
+of that origin, for example ``POST /appstate/Basic`` with ``code`` system
+``https://app.example.org/state`` and subject ``http://localhost:8000/fhir/Patient/p1``.
+
 **Development only**: the demo authenticator, the static admin token and plain HTTP on
 localhost are refused or unsafe in production.
 """
@@ -55,6 +60,7 @@ from fracm.authz import (
     RequestContext,
 )
 from fracm.config import (
+    AppStateSettings,
     AuthorizationServerSettings,
     FhirEndpointSettings,
     GuardEndpoint,
@@ -62,7 +68,7 @@ from fracm.config import (
     RegistrationSettings,
     UiSettings,
 )
-from fracm.db import create_engine, session_provider
+from fracm.db import SqlAppStateStore, create_engine, session_provider
 from fracm.guard import GuardMiddleware
 from fracm.guard.testing import ReferenceFhirServer
 from fracm.keys import DatabaseKeyProvider
@@ -111,6 +117,7 @@ settings = AuthorizationServerSettings(
     endpoints=(FhirEndpointSettings(base_url=f"{BASE}/fhir"),),
     keys=KeySettings(master_keys={"demo": SecretStr(MASTER_KEY)}, active_master_key_id="demo"),
     ui=UiSettings(product_name="fracm demo", allow_insecure_dev_authenticator=True),
+    app_state=AppStateSettings(enabled=True, url=f"{BASE}/appstate"),  # experimental
 )
 
 
@@ -187,6 +194,7 @@ server = smart_server(
     keys=DatabaseKeyProvider(settings=settings.keys, sessions=sessions, tokens=settings.tokens),
     authenticator=authenticator,
     directory=DemoDirectory(),
+    app_state_store=SqlAppStateStore(engine),
 )
 registration = RegistrationService(server.clients)
 

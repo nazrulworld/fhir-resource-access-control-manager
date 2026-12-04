@@ -17,6 +17,7 @@ from sqlalchemy import (
     LargeBinary,
     MetaData,
     PrimaryKeyConstraint,
+    String,
     Table,
     Text,
     Uuid,
@@ -26,6 +27,8 @@ from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 
 __all__ = [
     "access_token",
+    "app_state",
+    "app_state_orphan",
     "auth_session",
     "authorization_code",
     "authorization_transaction",
@@ -80,6 +83,7 @@ client = Table(
     Column("updated_at", _TZ, nullable=False),
     Column("version", Integer, nullable=False),
     Column("pre_authorized", Boolean, nullable=False, server_default=text("false")),
+    Column("app_state_trust", JSONB, nullable=False, server_default=text("'[]'::jsonb")),
     CheckConstraint(
         "client_type IN ('public', 'confidential-symmetric', 'confidential-asymmetric')",
         name="client_type",
@@ -330,4 +334,34 @@ resource_server = Table(
     Column("version", Integer, nullable=False),
     CheckConstraint("cardinality(fhir_base_urls) > 0", name="fhir_base_urls"),
     CheckConstraint("status IN ('active', 'disabled')", name="status"),
+)
+
+
+# --- App State (feature 006, experimental, data-model.md §8) -----------------------------------
+
+app_state = Table(
+    "fracm_app_state",
+    metadata,
+    Column("id", String(64), primary_key=True),
+    Column("code_system", Text, nullable=False),
+    Column("code_value", Text, nullable=False),
+    Column("subject", Text),
+    Column("version", Integer, nullable=False),
+    Column("resource", JSONB, nullable=False),
+    Column("last_updated", _TZ, nullable=False),
+    CheckConstraint("version >= 1", name="version"),
+)
+Index(
+    "ix_fracm_app_state_code_subject",
+    app_state.c.code_system,
+    app_state.c.code_value,
+    app_state.c.subject,
+)
+
+app_state_orphan = Table(
+    "fracm_app_state_orphan",
+    metadata,
+    Column("code_system", Text, primary_key=True),
+    Column("code_value", Text, primary_key=True),
+    Column("orphaned_since", _TZ, nullable=False),
 )

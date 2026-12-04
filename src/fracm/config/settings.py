@@ -47,9 +47,11 @@ if TYPE_CHECKING:
     from collections.abc import Iterable
 
 __all__ = [
+    "APP_STATE_SUBJECT_TYPES",
     "OPEN_PROFILE",
     "SIGNING_ALGORITHMS",
     "STANDARD_DISCOVERY_FIELDS",
+    "AppStateSettings",
     "AssociatedEndpoint",
     "AuthorizationServerSettings",
     "FhirEndpointSettings",
@@ -386,6 +388,68 @@ class UiSettings(BaseModel):
         return value
 
 
+# --- App State (feature 006, experimental, data-model.md §4) -------------------------------------
+
+APP_STATE_SUBJECT_TYPES: Final = frozenset(
+    {"Patient", "Practitioner", "PractitionerRole", "RelatedPerson", "Person"}
+)
+"""Subject types every App State endpoint SHALL support (app-state.html)."""
+
+_APP_STATE_MIN_BODY: Final = 256 * 1024
+
+
+class AppStateSettings(BaseModel):
+    """SMART App State, **experimental** (app-state.html; feature 006 FR-001, FR-016, FR-018).
+
+    Attributes:
+        enabled: Serve App State and advertise ``smart-app-state``.
+        url: Absolute URL of the App State base when it is mounted at its own address
+            (advertised in ``associated_endpoints``). None mounts it under the FHIR base URL.
+        fhir_base_urls: The FHIR base URLs whose tokens App State accepts and whose discovery
+            advertises it. Empty means every configured endpoint.
+        max_body_bytes: Largest accepted create or update body (at least 256 KB).
+        max_records_per_subject: Records an app may hold per subject (at least 1).
+        max_global_records: Global (subject-less) records an app may hold (at least 1).
+        subject_types: Supported subject resource types (must include the five the page names).
+        extension_value_types: Allowed extension value elements (must include ``valueString``).
+        retention_grace: How long records of a code no app is trusted with are kept.
+    """
+
+    model_config = _FROZEN
+
+    enabled: bool = False
+    url: str | None = None
+    fhir_base_urls: tuple[str, ...] = ()
+    max_body_bytes: int = Field(default=_APP_STATE_MIN_BODY, ge=_APP_STATE_MIN_BODY)
+    max_records_per_subject: int = Field(default=100, ge=1)
+    max_global_records: int = Field(default=100, ge=1)
+    subject_types: frozenset[str] = APP_STATE_SUBJECT_TYPES
+    extension_value_types: frozenset[str] = frozenset({"valueString"})
+    retention_grace: timedelta = timedelta(days=30)
+
+    @field_validator("fhir_base_urls", mode="after")
+    @classmethod
+    def _normalize_bases(cls, value: tuple[str, ...]) -> tuple[str, ...]:
+        return tuple(normalize_base_url(v) for v in value)
+
+    @model_validator(mode="after")
+    def _validate(self) -> Self:
+        problems: list[str] = []
+        missing = APP_STATE_SUBJECT_TYPES - self.subject_types
+        if missing:
+            problems.append(f"app_state.subject_types must include {sorted(missing)}")
+        if "valueString" not in self.extension_value_types:
+            problems.append("app_state.extension_value_types must include valueString")
+        bad = sorted(t for t in self.extension_value_types if not t.startswith("value"))
+        if bad:
+            problems.append(f"app_state.extension_value_types: not value elements {bad}")
+        if self.retention_grace < timedelta(0):
+            problems.append("app_state.retention_grace must not be negative")
+        if problems:
+            raise ConfigurationError(tuple(problems))
+        return self
+
+
 class AuthorizationServerSettings(BaseModel):
     """The authorization server shared by one or more FHIR endpoints (FR-001…FR-010, FR-033)."""
 
@@ -418,6 +482,8 @@ class AuthorizationServerSettings(BaseModel):
     keys: KeySettings | None = None
     """Required only by :class:`fracm.keys.DatabaseKeyProvider`."""
     ui: UiSettings = Field(default_factory=UiSettings)
+    app_state: AppStateSettings = Field(default_factory=AppStateSettings)
+    """SMART App State (experimental, feature 006)."""
 
     @property
     def cookie_secure(self) -> bool:
@@ -425,10 +491,51 @@ class AuthorizationServerSettings(BaseModel):
         return self.session.cookie_secure and not self.allow_http_loopback
 
     # ------------------------------------------------------------------ derived values
-    def effective_capabilities(self, endpoint: FhirEndpointSettings) -> frozenset[str]:
-        """Return the endpoint's capabilities, falling back to the deployment default."""
+    def configured_capabilities(self, endpoint: FhirEndpointSettings) -> frozenset[str]:
+        """Return the capabilities configured for ``endpoint`` (without derived ones)."""
         caps = endpoint.capabilities if endpoint.capabilities is not None else self.capabilities
         return frozenset(caps)
+
+    def effective_capabilities(self, endpoint: FhirEndpointSettings) -> frozenset[str]:
+        """Return the endpoint's capabilities, falling back to the deployment default.
+
+        ``smart-app-state`` is added for endpoints App State serves when it is enabled.
+        """
+        caps = self.configured_capabilities(endpoint)
+        if self.serves_app_state(endpoint):
+            caps |= {Capability.SMART_APP_STATE.value}
+        return caps
+
+    @property
+    def app_state_bases(self) -> tuple[str, ...]:
+        """Return the FHIR base URLs App State serves (empty when it is disabled)."""
+        if not self.app_state.enabled:
+            return ()
+        return self.app_state.fhir_base_urls or tuple(e.base_url for e in self.endpoints)
+
+    def serves_app_state(self, endpoint: FhirEndpointSettings) -> bool:
+        """Return whether App State is enabled for ``endpoint`` (experimental)."""
+        return endpoint.base_url in self.app_state_bases
+
+    def associated_endpoints(
+        self, endpoint: FhirEndpointSettings
+    ) -> tuple[AssociatedEndpoint, ...]:
+        """Return the endpoint's associated endpoints, plus App State's own address.
+
+        When App State serves ``endpoint`` at its own ``url`` (feature 006 FR-001), that URL is
+        listed with ``smart-app-state``, merged into a configured entry for the same URL.
+        """
+        entries = list(endpoint.associated_endpoints)
+        url = self.app_state.url
+        if url is None or not self.serves_app_state(endpoint):
+            return tuple(entries)
+        cap = Capability.SMART_APP_STATE.value
+        for i, entry in enumerate(entries):
+            if entry.url == url:
+                merged = tuple(sorted({*entry.capabilities, cap}))
+                entries[i] = AssociatedEndpoint(url=url, capabilities=merged)
+                return tuple(entries)
+        return (*entries, AssociatedEndpoint(url=url, capabilities=(cap,)))
 
     def grant_types_supported(self, endpoint: FhirEndpointSettings) -> tuple[str, ...]:
         """Return the sorted grant types for ``endpoint`` (data-model.md §1)."""
@@ -480,6 +587,7 @@ class AuthorizationServerSettings(BaseModel):
             "revocation_endpoint": self.revocation_endpoint,
             "management_endpoint": self.management_endpoint,
         }
+        urls["app_state.url"] = self.app_state.url
         for endpoint in self.endpoints:
             urls[f"endpoint {endpoint.base_url!r} base_url"] = endpoint.base_url
             urls[f"endpoint {endpoint.base_url!r} user_access_brand_bundle"] = (
@@ -576,6 +684,12 @@ class AuthorizationServerSettings(BaseModel):
         if self.response_types_supported != ("code",):
             problems.append("response_types_supported must be exactly ['code']")
         problems.extend(self._registration_problems())
+        known = {e.base_url for e in self.endpoints}
+        problems.extend(
+            f"app_state.fhir_base_urls: unknown endpoint {url!r}"
+            for url in self.app_state.fhir_base_urls
+            if url not in known
+        )
         return problems
 
     def _registration_problems(self) -> list[str]:
@@ -622,17 +736,45 @@ GuardValidation = Literal["in-process", "introspection", "local-jwt"]
 
 
 class GuardEndpoint(BaseModel):
-    """A FHIR base URL protected by the guard."""
+    """A FHIR base URL protected by the guard.
+
+    Attributes:
+        base_url: The FHIR base URL, normalised.
+        fhir_version: The FHIR release served.
+        excluded_paths: Paths under the base URL that the guard passes through untouched,
+            relative and without a leading slash (for example ``("Basic",)`` when App State is
+            mounted under the FHIR base, feature 006 research R10). The handler behind them
+            must enforce its own access control.
+    """
 
     model_config = _FROZEN
 
     base_url: str
     fhir_version: FhirVersion = FhirVersion.R4
+    excluded_paths: tuple[str, ...] = ()
 
     @field_validator("base_url", mode="after")
     @classmethod
     def _normalize(cls, value: str) -> str:
         return normalize_base_url(value)
+
+    @field_validator("excluded_paths", mode="after")
+    @classmethod
+    def _check_excluded(cls, value: tuple[str, ...]) -> tuple[str, ...]:
+        for path in value:
+            segments = path.split("/")
+            if any(s in {"", ".", ".."} or "%" in s for s in segments):
+                msg = (
+                    f"excluded path {path!r} must be relative, without empty, '.', '..' "
+                    "or encoded segments"
+                )
+                raise ValueError(msg)
+        return value
+
+    def excludes(self, path: str) -> bool:
+        """Return whether ``path`` (a full request path under this base) is excluded."""
+        rest = path[len(self.path) :].removeprefix("/")
+        return any(rest == e or rest.startswith(f"{e}/") for e in self.excluded_paths)
 
     @property
     def path(self) -> str:
