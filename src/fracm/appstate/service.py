@@ -163,12 +163,18 @@ class AppStateService:
 
     # --- public operations ----------------------------------------------------------------
 
-    async def create(self, token: str | None, body: bytes) -> AppStateResult:
-        """Create a record (``POST /Basic``, app-state.html "Create")."""
+    async def create(
+        self, token: str | None, body: bytes, *, bases: Sequence[str] | None = None
+    ) -> AppStateResult:
+        """Create a record (``POST /Basic``, app-state.html "Create").
+
+        ``bases`` (every method): the FHIR base URLs the request was addressed to, when App
+        State is mounted under them; the token must be issued for one of them.
+        """
         interaction = Interaction.CREATE
         seen = _Seen()
         try:
-            caller = seen.caller = await self._caller(token, interaction)
+            caller = seen.caller = await self._caller(token, interaction, bases)
             parsed = self._body(body, caller, record_id=None)
             seen.code, seen.subject = parsed.code, parsed.subject
             context = seen.context = self._decide(caller, interaction, parsed.code, parsed.subject)
@@ -177,11 +183,14 @@ class AppStateService:
                 if parsed.subject is None
                 else self.settings.max_records_per_subject
             )
-            if await self.store.count(parsed.subject, caller.trust, context) >= cap:
-                raise _Refused(_outcome(422, "business-rule", CAP_REACHED), "cap-reached")
             now = self._clock.now()
-            record = self._record(uuid4().hex, 1, parsed.resource, parsed.code, parsed.subject, now)
-            await self.store.create(record)
+            record = self._record(
+                uuid4().hex, 1, parsed.resource, parsed.code, parsed.subject, now, caller
+            )
+            if not await self.store.create_within(
+                record, limit=cap, trust=caller.trust, context=context
+            ):
+                raise _Refused(_outcome(422, "business-rule", CAP_REACHED), "cap-reached")
         except _Refused as refused:
             return await self._refusal(refused, interaction, seen)
         await self._emit(AppStateEventType.CREATED, interaction, caller, record, context)
@@ -192,12 +201,18 @@ class AppStateService:
         }
         return AppStateResult(201, record.resource, headers)
 
-    async def search(self, token: str | None, query: Sequence[tuple[str, str]]) -> AppStateResult:
+    async def search(
+        self,
+        token: str | None,
+        query: Sequence[tuple[str, str]],
+        *,
+        bases: Sequence[str] | None = None,
+    ) -> AppStateResult:
         """Search by code and subject (``GET /Basic?code=&subject=``, app-state.html "Query")."""
         interaction = Interaction.SEARCH_TYPE
         seen = _Seen()
         try:
-            caller = seen.caller = await self._caller(token, interaction)
+            caller = seen.caller = await self._caller(token, interaction, bases)
             try:
                 code, subject = parse_query(
                     query,
@@ -208,7 +223,7 @@ class AppStateService:
                 raise _Refused(_outcome(error.status, error.issue, error.text), "invalid") from None
             seen.code, seen.subject = code, subject
             context = self._decide(caller, interaction, code, subject)
-            records = await self.store.search(code, subject)
+            records = await self.store.search(code, subject, fhir_base=caller.token.audience)
         except _Refused as refused:
             return await self._refusal(refused, interaction, seen)
         await self._emit(
@@ -231,13 +246,19 @@ class AppStateService:
         return AppStateResult(200, bundle, dict(_JSON_HEADERS))
 
     async def update(
-        self, token: str | None, record_id: str, body: bytes, if_match: str | None
+        self,
+        token: str | None,
+        record_id: str,
+        body: bytes,
+        if_match: str | None,
+        *,
+        bases: Sequence[str] | None = None,
     ) -> AppStateResult:
         """Replace a record (``PUT /Basic/[id]`` with ``If-Match``, app-state.html "Update")."""
         interaction = Interaction.UPDATE
         seen = _Seen()
         try:
-            caller = seen.caller = await self._caller(token, interaction)
+            caller = seen.caller = await self._caller(token, interaction, bases)
             parsed = self._body(body, caller, record_id=record_id)
             seen.code, seen.subject = parsed.code, parsed.subject
             context = seen.context = self._decide(caller, interaction, parsed.code, parsed.subject)
@@ -248,6 +269,7 @@ class AppStateService:
                 or stored is None
                 or stored.code != parsed.code
                 or stored.subject != parsed.subject
+                or not _same_endpoint(stored, caller)
                 or stored.version != expected
             ):
                 raise _precondition()
@@ -258,6 +280,7 @@ class AppStateService:
                 parsed.code,
                 parsed.subject,
                 self._clock.now(),
+                caller,
             )
             if not await self.store.update(record, expected_version=expected):
                 raise _precondition()
@@ -267,7 +290,12 @@ class AppStateService:
         return AppStateResult(200, record.resource, {**_JSON_HEADERS, "ETag": record.etag})
 
     async def delete(
-        self, token: str | None, record_id: str, if_match: str | None
+        self,
+        token: str | None,
+        record_id: str,
+        if_match: str | None,
+        *,
+        bases: Sequence[str] | None = None,
     ) -> AppStateResult:
         """Delete a record (``DELETE /Basic/[id]`` with ``If-Match``, app-state.html "Delete").
 
@@ -277,10 +305,10 @@ class AppStateService:
         interaction = Interaction.DELETE
         seen = _Seen()
         try:
-            caller = seen.caller = await self._caller(token, interaction)
+            caller = seen.caller = await self._caller(token, interaction, bases)
             expected = parse_if_match(if_match)
             stored = await self.store.get(record_id) if expected is not None else None
-            if expected is None or stored is None:
+            if expected is None or stored is None or not _same_endpoint(stored, caller):
                 raise _precondition()
             seen.code, seen.subject = stored.code, stored.subject
             access = decide(
@@ -348,7 +376,9 @@ class AppStateService:
                 return found
             cursor = page.next_cursor
 
-    async def _caller(self, token: str | None, interaction: Interaction) -> _Caller:
+    async def _caller(
+        self, token: str | None, interaction: Interaction, bases: Sequence[str] | None
+    ) -> _Caller:
         if not token:
             raise _Refused(
                 _outcome(
@@ -360,10 +390,11 @@ class AppStateService:
                 "no-token",
                 self._event(AppStateEventType.REFUSED, interaction, reason="no-token"),
             )
+        audiences = self._audiences(bases)
         try:
-            validated = await self._validator.validate(
-                token, audiences=self.settings.fhir_base_urls
-            )
+            if not audiences:
+                raise TokenRejected("no accepted audience")
+            validated = await self._validator.validate(token, audiences=audiences)
         except TokenRejected:
             challenge = bearer_challenge(REALM, error="invalid_token")
             raise _Refused(
@@ -384,6 +415,17 @@ class AppStateService:
         else:
             trust = effective_trust(client)
         return _Caller(validated, trust)
+
+    def _audiences(self, bases: Sequence[str] | None) -> tuple[str, ...]:
+        """Return the accepted token audiences.
+
+        These are the addressed FHIR bases when App State is mounted under them, else every
+        served base (App State has its own address).
+        """
+        served = self.settings.fhir_base_urls
+        if bases is None or self.settings.url is not None:
+            return served
+        return tuple(b for b in served if b in set(bases))
 
     def _body(self, body: bytes, caller: _Caller, *, record_id: str | None) -> ParsedBody:
         try:
@@ -462,6 +504,7 @@ class AppStateService:
         code: StateCode,
         subject: str | None,
         now: datetime,
+        caller: _Caller,
     ) -> AppStateRecord:
         stored: dict[str, JsonValue] = dict(resource)
         meta = resource.get("meta")
@@ -470,7 +513,7 @@ class AppStateService:
         stored_meta["lastUpdated"] = now.isoformat().replace("+00:00", "Z")
         stored["id"] = record_id
         stored["meta"] = stored_meta
-        return AppStateRecord(record_id, version, code, subject, stored, now)
+        return AppStateRecord(record_id, version, code, subject, stored, now, caller.token.audience)
 
     def _event(
         self,
@@ -542,6 +585,15 @@ _INTERACTION_NAMES: Final = {
     Interaction.UPDATE: "update",
     Interaction.DELETE: "delete",
 }
+
+
+def _same_endpoint(stored: AppStateRecord, caller: _Caller) -> bool:
+    """Return whether ``stored`` is reachable through the caller's FHIR base.
+
+    Global records belong to the base they were created through; subject records are already
+    bound to it by their absolute subject.
+    """
+    return stored.subject is not None or stored.fhir_base == caller.token.audience
 
 
 def _precondition() -> _Refused:

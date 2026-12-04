@@ -5,7 +5,7 @@ from __future__ import annotations
 from contextlib import asynccontextmanager
 from typing import TYPE_CHECKING, cast
 
-from sqlalchemy import and_, delete, false, insert, or_, select, update
+from sqlalchemy import and_, delete, false, func, insert, or_, select, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncConnection
 
@@ -34,6 +34,7 @@ def _record(m: RowMapping) -> AppStateRecord:
         subject=cast("str | None", m["subject"]),
         resource=cast("Mapping[str, JsonValue]", m["resource"]),
         last_updated=cast("datetime", m["last_updated"]),
+        fhir_base=cast("str | None", m["fhir_base"]),
     )
 
 
@@ -45,12 +46,18 @@ def _values(record: AppStateRecord) -> dict[str, object]:
         "version": record.version,
         "resource": dict(record.resource),
         "last_updated": record.last_updated,
+        "fhir_base": record.fhir_base,
     }
 
 
-def _subject_is(subject: str | None) -> ColumnElement[bool]:
-    column = state_t.c.subject
-    return column.is_(None) if subject is None else column == subject
+def _owner_is(subject: str | None, fhir_base: str | None) -> ColumnElement[bool]:
+    """Match the subject; global records also match on their FHIR base."""
+    if subject is not None:
+        return state_t.c.subject == subject
+    base = state_t.c.fhir_base
+    return and_(
+        state_t.c.subject.is_(None), base.is_(None) if fhir_base is None else base == fhir_base
+    )
 
 
 def _like_escape(value: str) -> str:
@@ -63,8 +70,10 @@ def _trust_filter(trust: StateCodeTrust) -> ColumnElement[bool]:
     if trust.system is not None:
         condition = system == trust.system
     else:
+        # ``matches`` normalises case and default ports, so the pre-filter is a deliberately
+        # wide case-insensitive prefix: a superset that ``matches`` then narrows.
         origin = cast("str", trust.system_origin)
-        condition = or_(system == origin, system.like(f"{_like_escape(origin)}/%", escape="\\"))
+        condition = system.ilike(f"{_like_escape(origin)}%", escape="\\")
     if trust.code is not None:
         condition = and_(condition, state_t.c.code_value == trust.code)
     return condition
@@ -96,14 +105,37 @@ class SqlAppStateStore:
         async with self._connection() as c:
             await c.execute(insert(state_t).values(id=record.id, **_values(record)))
 
-    async def search(self, code: StateCode, subject: str | None) -> list[AppStateRecord]:
+    async def create_within(
+        self,
+        record: AppStateRecord,
+        *,
+        limit: int,
+        trust: Sequence[StateCodeTrust],
+        context: TrustContext,
+    ) -> bool:
+        """Insert ``record`` unless the count reaches ``limit``.
+
+        A transaction-scoped advisory lock on the subject (or, for global records, the FHIR
+        base) serialises concurrent creates, so the limit holds across processes.
+        """
+        key = record.subject if record.subject is not None else f"global {record.fhir_base}"
+        async with self._connection() as c:
+            await c.execute(select(func.pg_advisory_xact_lock(func.hashtext(key))))
+            if await self._count(c, record.subject, trust, context, record.fhir_base) >= limit:
+                return False
+            await c.execute(insert(state_t).values(id=record.id, **_values(record)))
+        return True
+
+    async def search(
+        self, code: StateCode, subject: str | None, *, fhir_base: str | None = None
+    ) -> list[AppStateRecord]:
         """Return the records with exactly ``code`` and ``subject``, sorted by id."""
         query = (
             select(state_t)
             .where(
                 state_t.c.code_system == code.system,
                 state_t.c.code_value == code.code,
-                _subject_is(subject),
+                _owner_is(subject, fhir_base),
             )
             .order_by(state_t.c.id)
         )
@@ -142,16 +174,31 @@ class SqlAppStateStore:
         return result.rowcount == 1
 
     async def count(
-        self, subject: str | None, trust: Sequence[StateCodeTrust], context: TrustContext
+        self,
+        subject: str | None,
+        trust: Sequence[StateCodeTrust],
+        context: TrustContext,
+        *,
+        fhir_base: str | None = None,
     ) -> int:
         """Count records of ``subject`` whose code ``trust`` matches in ``context``."""
+        async with self._connection() as c:
+            return await self._count(c, subject, trust, context, fhir_base)
+
+    @staticmethod
+    async def _count(
+        c: AsyncConnection,
+        subject: str | None,
+        trust: Sequence[StateCodeTrust],
+        context: TrustContext,
+        fhir_base: str | None,
+    ) -> int:
         relevant = [t for t in trust if context in t.contexts]
         condition = or_(false(), *(_trust_filter(t) for t in relevant))
         query = select(state_t.c.code_system, state_t.c.code_value).where(
-            _subject_is(subject), condition
+            _owner_is(subject, fhir_base), condition
         )
-        async with self._connection() as c:
-            rows = (await c.execute(query)).all()
+        rows = (await c.execute(query)).all()
         codes = (StateCode(system, value) for system, value in rows)
         return sum(1 for code in codes if any(t.matches(code, context) for t in relevant))
 

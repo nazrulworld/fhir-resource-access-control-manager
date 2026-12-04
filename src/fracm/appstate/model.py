@@ -11,6 +11,8 @@ from enum import StrEnum
 from typing import TYPE_CHECKING, Final
 from urllib.parse import urlsplit
 
+from fracm.config.capabilities import is_absolute_uri
+
 if TYPE_CHECKING:
     from collections.abc import Mapping
     from datetime import datetime
@@ -46,16 +48,11 @@ def origin_of(uri: str) -> str | None:
     host = (parts.hostname or "").lower()
     if scheme not in _DEFAULT_PORTS or not host or parts.username or parts.password:
         return None
+    if ":" in host:  # IPv6 literal: keep the brackets of RFC 3986 §3.2.2
+        host = f"[{host}]"
     if port is None or port == _DEFAULT_PORTS[scheme]:
         return f"{scheme}://{host}"
     return f"{scheme}://{host}:{port}"
-
-
-def _absolute_uri(value: str) -> bool:
-    parts = urlsplit(value)
-    if not parts.scheme:
-        return False
-    return bool(parts.netloc) or (parts.scheme.lower() == "urn" and bool(parts.path))
 
 
 @dataclass(frozen=True, slots=True)
@@ -72,7 +69,7 @@ class StateCode:
 
     def __post_init__(self) -> None:
         """Validate the parts (data-model.md §1)."""
-        if not self.system or "|" in self.system or not _absolute_uri(self.system):
+        if not self.system or "|" in self.system or not is_absolute_uri(self.system):
             msg = "a state code system must be an absolute URI without '|'"
             raise ValueError(msg)
         if not self.code or "|" in self.code:
@@ -133,7 +130,7 @@ class StateCodeTrust:
         if (self.system is None) == (self.system_origin is None):
             msg = "set exactly one of system and system_origin"
             raise ValueError(msg)
-        if self.system is not None and ("|" in self.system or not _absolute_uri(self.system)):
+        if self.system is not None and ("|" in self.system or not is_absolute_uri(self.system)):
             msg = "system must be an absolute URI without '|'"
             raise ValueError(msg)
         if self.system_origin is not None and origin_of(self.system_origin) != self.system_origin:
@@ -204,6 +201,9 @@ class AppStateRecord:
         subject: The absolute subject reference, or None for global state; never changes.
         resource: The stored ``Basic`` resource, including ``id`` and ``meta``.
         last_updated: When the record was created or last updated (UTC).
+        fhir_base: The FHIR base URL the record was created through. Global records are
+            scoped to it, so endpoints never share global state; None for records stored
+            before it was recorded.
     """
 
     id: str
@@ -212,6 +212,7 @@ class AppStateRecord:
     subject: str | None
     resource: Mapping[str, JsonValue]
     last_updated: datetime
+    fhir_base: str | None = None
 
     def __post_init__(self) -> None:
         """Validate the id and version."""

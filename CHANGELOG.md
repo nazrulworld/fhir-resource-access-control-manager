@@ -7,6 +7,26 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- App State (**experimental**) review fixes:
+  - `origin_of` keeps IPv6 brackets, so clients with IPv6 redirect URIs (for example
+    `http://[::1]:8080/cb`) no longer crash App State requests and `cleanup()`.
+  - The record cap counts every record the app's trust matches: the SQL pre-filter now ignores
+    case and default ports, as `StateCodeTrust.matches` does.
+  - The cap holds under concurrent creates: new `AppStateStore.create_within` counts and inserts
+    atomically (a PostgreSQL advisory lock in `SqlAppStateStore`).
+  - Global (subject-less) records are scoped to the FHIR base they were created through
+    (`AppStateRecord.fhir_base`, migration `0007`); endpoints no longer share them.
+  - When App State is mounted under the FHIR bases, `{base}/Basic` accepts only tokens issued
+    for that base.
+  - `SmartServer.guard()` excludes `Basic` on the endpoints where App State is mounted.
+  - Extension values of every allowed type are checked against their FHIR JSON type.
+- `GuardEndpoint.excludes` never excludes paths with `.`, `..`, empty or encoded-slash segments,
+  so traversal under an excluded prefix is still guarded.
+- An RFC 7592 self-update keeps the administrator-set `fracm_app_state_trust` and
+  `fracm_pre_authorized` instead of resetting them.
+
 ### Changed
 
 - `fracm.scopes.canonicalize` (and so `render_scopes` and token issuance) keeps an explicit
