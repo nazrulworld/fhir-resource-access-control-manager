@@ -143,9 +143,10 @@ class BrandPublisher:
     @property
     def snapshot(self) -> PublishedSnapshot: ...      # raises BrandPublicationError before the first success
     async def refresh(self, *, force: bool = False) -> bool: ...
-        # True when a new snapshot was published; on invalid data keeps the old one, emits
-        # BrandPublicationFailed and returns False (raises BrandPublicationError when there is
-        # no previous snapshot)
+        # True when a new snapshot was published; on invalid data keeps the old one (or none
+        # before the first success), emits BrandPublicationFailed and returns False
+        async def maybe_refresh(self) -> None: ...        # refresh() at most once per
+        # settings.brands.revision_check_interval; single flight; called before serving
     async def refresh_forever(self) -> None: ...      # every settings.brands.refresh_interval
 ```
 
@@ -195,7 +196,7 @@ class BrandEventListener(Protocol):
 ## Errors (all subclass `fracm.errors.FracmError`)
 
 `BrandDataError(issues)`, `BrandValidationError(issues)`, `BrandNotFound(kind, id)`,
-`BrandAlreadyExists(kind, id)`, `BrandVersionConflict(kind, id)`, `BrandStoreConflict`,
+`BrandAlreadyExists(kind, id)`, `BrandVersionConflict(kind, id)`, `BrandIfMatchRequired(kind, id)`, `BrandStoreConflict`,
 `BundleNotEmpty(bundle_id)`, `BrandPublicationError(issues)`.
 
 ## Settings (`fracm.config`)
@@ -229,6 +230,7 @@ def smart_server(..., brand_store: BrandStore | None = None,
     # brands.enabled without brand_store -> ConfigurationError (no silent memory default)
 SmartServer.brands: BrandService | None
 SmartServer.brand_publisher: BrandPublisher | None
-    # startup(): seed_if_empty, then the first refresh (fail closed)
+        # startup(): seed_if_empty, then the first refresh; a failure leaves bundles at 503 and
+    # discovery without brand fields (seed errors are ConfigurationErrors at settings build)
     # lifespan: refresh_forever alongside the key check
 ```

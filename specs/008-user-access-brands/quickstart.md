@@ -52,7 +52,7 @@ Load the fixture `tests/conformance/fixtures/brands/example2_seed.json`. It is t
 
 - Expect the published bundle to equal `Bundle-example2.json` after normalisation (golden test).
 - Point an affiliate's `part_of` to another affiliate that has no portals. Expect
-  `access-depth`.
+  `access-provider-missing`.
 - Set an endpoint to `off`. Expect it to be gone from the bundle and from every portal. A portal
   left without endpoints is dropped, with a warning.
 

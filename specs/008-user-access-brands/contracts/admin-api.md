@@ -11,7 +11,7 @@ the other admin routes. Bodies are JSON, and errors are RFC 9457 `application/pr
 - `PUT` replacing an existing entity, and `DELETE`, need `If-Match`. Without it the answer is
   428 `if-match-required`; with a stale version it is 412 `version-mismatch`.
 - A `PUT` to an id that does not exist creates the entity: `If-Match` must be absent, and the
-  answer is 201. A `PUT` without `If-Match` on an existing id is 412 `version-mismatch`, so
+  answer is 201. A `PUT` without `If-Match` on an existing id is 428 `if-match-required`, so
   nothing is overwritten blindly.
 - `POST` on a collection creates the entity with the `id` from the body (201). An existing id
   is 409 `already-exists`.

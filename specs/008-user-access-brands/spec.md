@@ -212,6 +212,8 @@ discovery advertises it unchanged.
    today, and fracm does not serve a bundle for that endpoint.
 7. **Given** brand data with customer-supplied identifiers (any system and value), **When** the
    bundle is built, **Then** every identifier is published as supplied.
+8. **Given** a served endpoint linked to a bundle, **When** an administrator sets it to `off`,
+   **Then** the change is refused with `link-endpoint-absent` until the link is removed.
 
 ---
 
@@ -225,7 +227,8 @@ discovery advertises it unchanged.
   from the brand's endpoint list: rejected (profile rule uab-1).
 - A brand has no portal and no "access provided by" parent: rejected, because no app could
   connect through it; a brand used only as a parent for affiliation is allowed.
-- A website or contact uses the `home` use: rejected (profile rules org-2, org-3).
+- A website, contact or address with the `home` use cannot be expressed; the published bundle
+  never carries one (profile rules org-2, org-3).
 - A logo is not an `https:` or `data:` URL: rejected. Logos are published as URLs; fracm does
   not host logo files.
 - Any URL in the bundle (website, portal, logo, developer configuration, endpoint address) is
@@ -233,14 +236,19 @@ discovery advertises it unchanged.
   discovery.
 - A value is recorded as unknown or declined: only the data-absent reasons `asked-unknown` and
   `asked-declined` are accepted; any other reason is rejected.
-- The bundle is empty (every brand inactive): it is still served, valid and empty, and endpoints
-  linking to it are reported, because their primary identifier no longer matches.
+- A change that would leave a discovery link without its brand or endpoint (for example making
+  the linked brand inactive, or switching off the linked served endpoint) is refused and names
+  the link; the link must be changed or removed first. A bundle with no links may become empty;
+  it is then served, valid and empty.
 - A request uses a method other than GET, HEAD or the CORS preflight: refused.
 - Settings carry seed brands but the store already holds brand data (for example after admin
   edits): the store is left unchanged and a warning is logged; an administrator who deletes every
   brand gets an empty store, which is seeded again at the next start only if seed data is still
   configured.
 - A request carries credentials: they are ignored; the response is the same public bundle.
+- Stored brand data is invalid when the server starts (for example changed directly in an
+  integrator store): sign-in and tokens keep working; bundles answer "unavailable" and discovery
+  omits the brand fields until the data is fixed.
 - An endpoint advertises an FHIR version other than the one fracm serves at that base URL:
   rejected; the endpoint's version is taken from the endpoint's configuration.
 
@@ -283,7 +291,8 @@ discovery advertises it unchanged.
   provider, insurance, laboratory, imaging, pharmacy, health information network, health data
   aggregator); any other category is rejected.
 - **FR-012**: Address country SHOULD be an ISO 3166-1 alpha-2 code; other values MUST produce a
-  warning. Addresses and contacts with the `home` use MUST be rejected.
+  warning. Addresses and contacts MUST NOT carry the `home` use; the published bundle never contains
+  one.
 - **FR-013**: Each portal MAY have a name, a description, a URL, a logo with its license link,
   and MUST reference one or more endpoints in the same bundle. Every portal endpoint MUST also be
   listed in the brand's endpoints.
@@ -349,7 +358,8 @@ discovery advertises it unchanged.
   integrator-provided store MUST be validated before each publication; an invalid result MUST
   NOT be published, the last valid bundle MUST keep being served, and the failure MUST be
   reported to the integrator.
-- **FR-029**: Changes through the admin API MUST be reflected in the next bundle response.
+- **FR-029**: Changes through the admin API MUST be reflected in the next bundle response served
+  by the same process, and in every other process of the deployment within 1 second.
   Changes made directly in an integrator-provided store MUST be published without a restart,
   within a configurable refresh interval.
 - **FR-030**: Unknown or declined values MUST be expressible only with the data-absent reasons

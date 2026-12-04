@@ -14,7 +14,7 @@ no authentication is required, and any `Authorization` header or cookie is ignor
 | `OPTIONS` (CORS preflight) | `204`; `Access-Control-Allow-Origin: *`, `Access-Control-Allow-Methods: GET, HEAD`, `Access-Control-Allow-Headers: Accept, Accept-Encoding, If-None-Match`, `Access-Control-Max-Age: 86400` |
 | unknown `bundle_id` | `404`, `application/fhir+json` OperationOutcome `not-found` (fixed text) |
 | other methods | `405` |
-| before the first successful publication (not reachable in a started server) | `503` OperationOutcome |
+| no valid publication yet (invalid stored data at startup) | `503` OperationOutcome |
 
 Headers on 200 and 304 responses:
 
@@ -112,6 +112,6 @@ For an endpoint with a discovery link in the current snapshot:
 - `user_access_brand_identifier` is omitted only when the link has no identifier, which rules
   allow only when the bundle has exactly one published brand.
 - An endpoint without a link keeps the static settings fields (external bundles, FR-026) or
-  omits both fields.
+  omits both fields. While there is no valid publication, linked endpoints omit both fields.
 - The document's `ETag` changes when its brand fields change. It is rebuilt once per publisher
   generation, not per request.

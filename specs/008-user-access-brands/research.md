@@ -143,13 +143,22 @@ There are no open NEEDS CLARIFICATION items.
 
   Refresh triggers:
   - The admin service calls `refresh()` after each commit (FR-029).
+  - Before serving a bundle or a discovery document, the publisher calls `maybe_refresh()`. When
+    more than `brands.revision_check_interval` (default 1 s) has passed since the last check, it
+    runs `refresh()`, whose first step is the cheap `revision()` call. Concurrent checks share one
+    call (single flight). Every worker process therefore reflects an admin change within about
+    1 s (FR-029).
   - `SmartServer.lifespan` runs `refresh_forever()` every `brands.refresh_interval`
-    (default 300 s) for integrator stores.
-  - At startup, after seeding, the first `refresh()` must succeed or startup fails. This fails
-    closed, like signing keys: a server must not advertise brand fields it cannot back.
+    (default 300 s) as a fallback, for example for processes that serve no requests.
+  - At startup, after seeding, the first `refresh()` runs. If it fails, the server still starts:
+    bundle URLs answer 503, discovery omits the brand fields, and `BrandPublicationFailed` is
+    emitted and logged at ERROR. Brand data must not take sign-in and tokens down. Seed
+    validation errors still stop startup, because they are configuration errors (FR-028).
 - **Rationale**:
   - Serving pre-rendered bytes makes a request an ETag comparison plus a write (SC-006).
   - The swap makes an invalid change unreachable (SC-007).
+  - Without a valid snapshot, nothing about brands is advertised, so apps never see fields
+    the server cannot back.
 - **Alternatives**: rendering per request. Rejected for cost and because it lets invalid data
   through.
 
@@ -270,7 +279,7 @@ There are no open NEEDS CLARIFICATION items.
 - **Decision**: a new catalogue, `tests/conformance/brands.toml`, with statements
   `SMART-BRANDS-01…22`. It contains every SHALL, SHALL NOT and SHOULD on brands.html that
   applies to a publisher or FHIR server, plus the profile invariants (uab-1, org-1/2/3, bdl-7/8,
-  partOf depth, required Endpoint elements, category binding). It is linked by
+  partOf depth (via `access-provider-missing`), required Endpoint elements, category binding). It is linked by
   `tools/traceability.py` and generates `specs/008-user-access-brands/traceability.md` (SC-003).
   The IG example 2 is vendored as `tests/conformance/fixtures/brands/Bundle-example2.json`
   (HL7 IG content, CC0) and used as a golden comparison after normalising ids and logos.

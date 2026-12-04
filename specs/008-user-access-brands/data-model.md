@@ -79,8 +79,8 @@ Fixed in rendering: `connectionType` `hl7-fhir-rest`, `payloadType` `none`.
 
 - `Identifier(system: str | None, value: str)`.
 - `Address(lines, city, state, postal_code, country)`: all optional; `country` is ISO 3166-1
-  alpha-2. There is no `use` field, so `home` cannot be expressed; integrator stores are
-  checked anyway.
+  alpha-2. There is no `use` field and rendering never emits one, so org-2 and org-3 hold by
+  construction.
 - `Logo(url: str, license_url: str | None)`: `url` is https or `data:image/(svg+xml|png)`.
 - `Absent(reason: DataAbsentReason)`: `DataAbsentReason` is a StrEnum of exactly
   `asked-unknown` and `asked-declined` (FR-030).
@@ -123,16 +123,17 @@ Rules apply to the **published view**: entities whose status is in `brands.publi
 | `category-unknown` | E | category not in value set | required binding |
 | `identifier-duplicate` | E | two brands in one bundle share an (system, value) | FR-016 |
 | `identifier-not-recommended` | W | brand lacks a `urn:ietf:rfc:3986` identifier whose value is an https origin without `www.` and without a path | FR-010 |
-| `address-home-use` | E | an address or contact with use `home` (integrator stores only) | org-2, org-3 |
+
 | `address-country` | W | country not ISO 3166-1 alpha-2 | FR-012 |
 | `address-combination` | W | not one of the IG's listed combinations | brands.html |
 | `absent-reason-invalid` | E | data-absent reason other than `asked-unknown`/`asked-declined`, or on an element other than website, portal name, portal URL | FR-030 |
 | `partof-cycle` | E | `part_of` chain loops | FR-014 |
-| `access-depth` | E | a brand without portals whose `part_of` brand also has no portals while being someone's access provider (depth > 2) | profile partOf |
-| `access-provider-missing` | E | a brand without portals and without a `part_of` that has portals, unless another brand's `part_of` points to it | FR-015 |
+
+| `access-provider-missing` | E | a brand without portals whose `part_of` is missing or names a brand without portals, unless other brands name it as `part_of`; this also enforces the profile's depth-two limit on "access provided by" | FR-014, FR-015, profile partOf |
 | `endpoint-unreferenced` | E | an endpoint not in any brand's derived `endpoint[]` | FR-020 |
 | `endpoint-served-unknown` | E | `served_base_url` not configured | FR-018 |
 | `endpoint-served-as-external` | E | external `address` equals a served base URL | edge case |
+| `endpoint-served-overrides` | E | an endpoint with `served_base_url` also sets `address` or `fhir_versions` | FR-018 |
 | `endpoint-version-invalid` | E | external FHIR version missing or malformed | R4 |
 | `endpoint-config-url-missing` | E | no configuration URL | profile contact 1..* |
 | `link-endpoint-unknown` | E | link names an unconfigured FHIR base | FR-022 |
@@ -169,7 +170,8 @@ Every error carries a JSON pointer into the admin representation, for example
                                         └─ok────> render → swap (generation+1), emit BrandPublished
   ```
 
-  At startup the first publication must succeed, or startup raises `BrandPublicationError`.
+  If the first publication at startup fails, the server starts without a snapshot: bundles
+  answer 503 and discovery omits the brand fields.
 
 ## 5. Settings (`AuthorizationServerSettings.brands: BrandSettings`)
 
@@ -178,7 +180,8 @@ Every error carries a JSON pointer into the admin representation, for example
 | `enabled` | `bool` | `False` | |
 | `base_url` | `str \| None` | None | required when enabled; absolute https; its path is the router prefix |
 | `max_age` | `int \| None` | None (→ `discovery_max_age`) | ≥ 0 |
-| `refresh_interval` | `timedelta` | 300 s | ≥ 10 s |
+| `refresh_interval` | `timedelta` | 300 s | ≥ 10 s; background fallback |
+| `revision_check_interval` | `timedelta` | 1 s | 0–60 s; 0 = check on every request (FR-029) |
 | `published_statuses` | `frozenset[str]` | `{"active"}` | must include `active`; others from the brand and endpoint status sets |
 | `seed` | `BrandSeed \| None` | None | validated with §3 against `endpoints` at build time |
 

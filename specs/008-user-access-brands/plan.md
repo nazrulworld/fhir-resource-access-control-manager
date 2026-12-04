@@ -35,7 +35,7 @@ bundles keep working unchanged. Approach: [research.md](research.md) R1–R14.
 | Target Platform | Linux/macOS ASGI deployments (FastAPI) |
 | Project Type | Library: framework-free domain modules, a FastAPI router, admin routes and a DB repository |
 | Performance Goals | 1,000 brands + 1,000 endpoints: p95 < 1 s for a full GET and < 100 ms for a 304 (SC-006). In practice both are byte copies of a pre-rendered snapshot. Publication of such a store in < 2 s |
-| Constraints | Public and unauthenticated by design. Never publish an invalid snapshot (fail closed at startup). Deterministic bytes. No brand values in logs or events (codes and paths only). Admin writes need `If-Match` |
+| Constraints | Public and unauthenticated by design. Never publish an invalid snapshot (without a valid one, bundles answer 503 and discovery omits brand fields). Deterministic bytes. No brand values in logs or events (codes and paths only). Admin writes need `If-Match` |
 | Scale/Scope | ~9 modules (~2k lines), one migration, settings, discovery, admin and server additions, a docs guide and an example |
 
 No NEEDS CLARIFICATION items remain (spec clarifications Q1–Q3; research R1–R14).
@@ -50,7 +50,7 @@ No NEEDS CLARIFICATION items remain (spec clarifications Q1–Q3; research R1–
 | II. Library, not application | `fracm.brands.{model,codec,rules,render}` import neither FastAPI nor SQLAlchemy (layering test extended). Store and event listeners are Protocols. Routers are composable; a bundle at a custom URL is mounted explicitly. Explicit `BrandSettings`; no global state | ✅ | ✅ |
 | III. Test-first, 100% coverage | A negative test per rule code (data-model §3) and per admin error. PostgreSQL contract tests including concurrent commits. Failure-injection tests for the keep-last-snapshot path. e2e flow. 100% gate | ✅ | ✅ |
 | IV. Strict typing | Frozen dataclasses; `JsonValue` for FHIR output; discriminated `BrandChange` union; no `Any` on public signatures | ✅ | ✅ |
-| V. Secure by default | Public bundle with `Allow-Origin: *` and never `Allow-Credentials`; credentials ignored. Admin routes behind the mandatory authorizer with `If-Match`. Every URL is https (loopback only with `allow_http_loopback`). `data:` logos limited to `image/svg+xml` and `image/png`. Size caps on admin bodies (256 KB) and strings. Fail-closed startup. No values logged | ✅ | ✅ |
+| V. Secure by default | Public bundle with `Allow-Origin: *` and never `Allow-Credentials`; credentials ignored. Admin routes behind the mandatory authorizer with `If-Match`. Every URL is https (loopback only with `allow_http_loopback`). `data:` logos limited to `image/svg+xml` and `image/png`. Size caps on admin bodies (256 KB) and strings. Nothing about brands is advertised without a valid snapshot. No values logged | ✅ | ✅ |
 | VI. Documented Python | Google-style docstrings citing brands.html sections. New `docs/guides/brands.md` with a runnable doctest example (FR-033); discovery guide updated; settings reference generated | ✅ | ✅ |
 | VII. SemVer & public API | Additive only: new subpackage, `brands` settings (disabled by default), optional keyword arguments on `discovery_router`, `build_smart_configuration`, `admin_router` and `smart_server`; migration shipped; CHANGELOG entry | ✅ | ✅ |
 | Tech constraints | `fhir.resources` deliberately not used at run time (Complexity Tracking) | ⚠️ justified | ⚠️ justified |

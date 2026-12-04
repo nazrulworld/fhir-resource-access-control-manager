@@ -56,7 +56,8 @@ MUST fail before the implementation exists.
     `__all__` to be filled as modules land.
   - `src/fracm/brands/errors.py`, with the errors from contracts/python-api.md "Errors":
     `BrandDataError(issues)`, `BrandValidationError(issues)`, `BrandNotFound(kind, id)`,
-    `BrandAlreadyExists(kind, id)`, `BrandVersionConflict(kind, id)`, `BrandStoreConflict`,
+    `BrandAlreadyExists(kind, id)`, `BrandVersionConflict(kind, id)`,
+    `BrandIfMatchRequired(kind, id)`, `BrandStoreConflict`,
     `BundleNotEmpty(bundle_id)` and `BrandPublicationError(issues)`. All subclass
     `fracm.errors.FracmError`. `str()` must never include brand values.
 
@@ -196,7 +197,8 @@ MUST fail before the implementation exists.
   - `base_url: str | None = None`: "required when enabled; absolute https; its path is the
     router prefix"
   - `max_age: int | None = None`: "≥ 0; None → `discovery_max_age`"
-  - `refresh_interval: timedelta = 300 s`: "≥ 10 s"
+    - `refresh_interval: timedelta = 300 s`: "≥ 10 s; background fallback"
+  - `revision_check_interval: timedelta = 1 s`: "0–60 s; 0 = check on every request"
   - `published_statuses: frozenset[str] = {"active"}`: "must include `active`; others from the
     brand and endpoint status sets"
   - `seed: BrandSeed | None = None`: parsed with `codec.seed_from_json`
@@ -275,16 +277,16 @@ contracts/http-behaviour.md §1 and passes the profile checks.
   - `refresh()` publishes generation 1.
   - It returns False when the revision is unchanged.
   - `snapshot` before the first publication raises `BrandPublicationError`.
-  - Invalid data on the first refresh raises `BrandPublicationError`.
+    - Invalid data on the first refresh returns False and leaves no snapshot; `snapshot` still
+    raises `BrandPublicationError`.
   - `BrandPublished` is emitted.
 
 ### Implementation for User Story 1
 
 - [ ] T017 [US1] In `src/fracm/brands/rules.py`, add the brand and endpoint profile rules from
   data-model.md §3: `name-missing`, `website-missing`, `category-unknown`,
-  `identifier-duplicate` (FR-016), `identifier-not-recommended` (W), `address-home-use`,
-  `address-country` (W), `address-combination` (W), `absent-reason-invalid`,
-  `endpoint-served-unknown`, `endpoint-served-as-external`, `endpoint-version-invalid`,
+  `identifier-duplicate` (FR-016), `identifier-not-recommended` (W), `address-country` (W), `address-combination` (W), `absent-reason-invalid`,
+  `endpoint-served-unknown`, `endpoint-served-as-external`, `endpoint-served-overrides`, `endpoint-version-invalid`,
   `endpoint-config-url-missing` and `endpoint-unreferenced` (FR-020). Add one negative test per
   code to `tests/unit/brands/test_rules.py` and mark `SMART-BRANDS-03, 07, 08`.
 - [ ] T018 [US1] Implement `src/fracm/brands/render.py` (research R2, R3; contracts):
@@ -297,9 +299,12 @@ contracts/http-behaviour.md §1 and passes the profile checks.
     `gzip.compress(body, mtime=0)` (deterministic), `weak_etag(body)` and the timestamp.
   - An atomic swap with `generation + 1` and `BrandPublished`.
   - On errors: keep the old snapshot, emit `BrandPublicationFailed` (codes and paths only),
-    log a WARNING and return False. With no previous snapshot, raise `BrandPublicationError`.
+    log a WARNING and return False. With no previous snapshot, log at ERROR and leave the publisher without a snapshot.
 
-  `snapshot.links` stays empty until T026. T016 must pass.
+  Add `maybe_refresh()`: it calls `refresh()` only when more than
+  `brands.revision_check_interval` has passed since the last check, and concurrent callers share
+  one call (single flight under an `anyio.Lock`). `snapshot.links` stays empty until T026. T016
+  must pass.
 - [ ] T020 [US1] In `src/fracm/config/settings.py`, validate `brands.seed` while the settings
   are built: convert the seed to `BrandData` (revision 0, `changed_at` = epoch) and run
   `rules.validate` with `ServedEndpoint`s from `endpoints`. Report every error as a
@@ -307,7 +312,8 @@ contracts/http-behaviour.md §1 and passes the profile checks.
   `tests/unit/config/test_brand_settings.py`.
 - [ ] T021 [US1] Implement `src/fracm/brands/router.py`:
   - `brand_bundle_router(publisher)`: GET and OPTIONS on `{path of base_url}/{bundle_id}.json`,
-    serving `snapshot.bundles[bundle_id]` (the URL path must match that bundle's resolved URL),
+    calling `await publisher.maybe_refresh()` and then serving `snapshot.bundles[bundle_id]` (the
+    URL path must match that bundle's resolved URL),
     the CORS headers, 404 and 503 OperationOutcomes, and the preflight.
   - Add the US1 parts of `BrandService` in `src/fracm/brands/service.py`: the constructor and
     `seed_if_empty(seed)`, which commits the seed in one commit only when `load().bundles` is
@@ -317,8 +323,9 @@ contracts/http-behaviour.md §1 and passes the profile checks.
       no store, raise `ConfigurationError("brands.enabled requires brand_store (for example
       SqlBrandStore)")`.
     - Set `SmartServer.brands` and `brand_publisher`, and append `brand_bundle_router`.
-    - `startup()` runs `seed_if_empty`, then `await publisher.refresh()`. Failures propagate
-      (fail closed).
+        - `startup()` runs `seed_if_empty`, then `await publisher.refresh()`. A failed publication
+      does not stop startup: bundles answer 503 and discovery omits the brand fields. Test both
+      in `tests/e2e/test_brands.py::test_invalid_store_at_startup`.
 
   Export the US1 names from `src/fracm/brands/__init__.py`. T015 must pass.
 - [ ] T022 [US1] Write `tests/e2e/test_brands.py::test_publish_one_brand`: `smart_server` with
@@ -368,15 +375,20 @@ configurations where they would disagree are refused.
   `snapshot.links: {fhir_base_url: (bundle URL, identifier)}` from the published links, and
   keep the warnings in `snapshot.warnings`. Extend `tests/unit/brands/test_publisher.py`.
 - [ ] T027 [US2] Update `src/fracm/discovery/document.py` (adding the `brand_link` keyword) and
-  `src/fracm/discovery/router.py` (adding the `brands` keyword, with a per-endpoint cache keyed
-  by `publisher.snapshot.generation`). In `src/fracm/server.py`, pass the publisher to
+  `src/fracm/discovery/router.py` (adding the `brands` keyword: each request first awaits
+  `publisher.maybe_refresh()`, and the per-endpoint cache is keyed by
+  `publisher.snapshot.generation`). In `src/fracm/server.py`, pass the publisher to
   `discovery_router` when brands are enabled. T024 must pass, and the existing discovery and
   schema tests stay green.
 - [ ] T028 [US2] Extend `tests/e2e/test_brands.py`:
   - `test_discovery_matches_bundle`: the endpoint's discovery identifier matches exactly one
     Organization in the fetched bundle.
   - `test_inconsistent_seed_refused`: `ConfigurationError` lists `link-identifier-unmatched`
-    and `link-identifier-required`.
+        and `link-identifier-required`.
+  - `test_two_providers_two_bundles`: two served endpoints, each linked to its own bundle. Each
+    discovery document points to its own bundle, and each bundle holds only its provider's
+    brands and endpoints. Mark `SMART-BRANDS-13`.
+
 
 **Checkpoint**: US1 and US2 together deliver the IG's SHALL requirements for publishers and
 servers.
@@ -417,7 +429,8 @@ brand (the ETag and timestamp change), restart on PostgreSQL (both unchanged).
   `Accept-Encoding` with q-values and treat `gzip;q=0` as not accepted. T029 and T030 must pass.
 - [ ] T032 [P] [US3] Write `tests/benchmarks/test_brands_perf.py` (`benchmark` marker): a store
   with 1,000 brands and 1,000 endpoints in one bundle. Measure p95 of a full GET (< 1 s), p95 of
-  a 304 (< 100 ms) and one `refresh()` (< 2 s), as in SC-006 and the plan's Performance Goals.
+  a 304 (< 100 ms) and one `refresh()` (< 2 s), as in SC-006 and the plan's Performance Goals. Measure with
+  `revision_check_interval` at its default, so the per-request check is included.
   Print the numbers.
 
 ---
@@ -435,8 +448,9 @@ codes.
 
 - [ ] T033 [P] [US4] In `tests/unit/brands/test_rules.py`, add tests for:
   - `partof-cycle`.
-  - `access-depth`: an affiliate without portals pointing at a brand without portals that is
-    itself someone's access provider.
+    - A three-level chain A → B → C where only C has portals: A fails with
+    `access-provider-missing` (the profile's depth-two limit).
+
   - `access-provider-missing`, including the allowed case of a parent-only brand.
   - Status filtering: an `off` endpoint disappears from portals and `extra_endpoints`, and an
     emptied portal is dropped with the `portal-without-endpoints` warning.
@@ -456,8 +470,8 @@ codes.
 
 ### Implementation for User Story 4
 
-- [ ] T035 [US4] In `src/fracm/brands/rules.py`, add the hierarchy rule group: `partof-cycle`,
-  `access-depth` and `access-provider-missing` (FR-014, FR-015). Complete the status filtering
+- [ ] T035 [US4] In `src/fracm/brands/rules.py`, add the hierarchy rule group: `partof-cycle` and `access-provider-missing` (FR-014,
+  FR-015). Complete the status filtering
   in `published_view` (FR-021). T033 must pass.
 - [ ] T036 [US4] In `src/fracm/brands/render.py`, add `partOf` (relative reference with
   `display`), several portals, `extra_endpoints` ordering, external endpoints with explicit
@@ -479,8 +493,7 @@ bundles.
   `admin_router(..., brands=service)` with the test authorizer. Cover every route in
   contracts/admin-api.md:
   - 201 and 200 with `ETag`.
-  - 428 without `If-Match`, 412 on a stale version, and 412 on a `PUT` without `If-Match` to an
-    existing id.
+  - 428 without `If-Match`, 412 on a stale version, and 428 on a `PUT` without `If-Match` to an existing id.
   - 409 `already-exists`.
   - 422 `invalid-brand-data` with `issues` (paths and codes, errors only).
   - 422 `bundle-not-empty` and `id-mismatch`.
@@ -491,6 +504,9 @@ bundles.
   - The public bundle reflects a write in the very next GET.
   - Deleting an endpoint used by a portal and a link returns 422 (`reference-unknown`,
     `link-endpoint-absent`) and the store is unchanged.
+  - Setting a linked served endpoint to `off` returns 422 `link-endpoint-absent` (spec US5
+    scenario 8); after the link is deleted the same change succeeds.
+  - A bundle with no links whose last brand becomes inactive is still served (200) and valid.
 
   Mark `SMART-BRANDS-06`.
 - [ ] T038 [P] [US5] Write `tests/unit/brands/test_service.py`:
@@ -510,7 +526,11 @@ bundles.
   - `refresh_forever` honours `refresh_interval` (anyio clock, or a patched `anyio.sleep`) and
     survives an exception in one iteration.
 
-  Mark `SMART-BRANDS-06`.
+    Mark `SMART-BRANDS-06`.
+- [ ] T039a [P] [US5] Write `tests/unit/brands/test_publisher.py::test_two_publishers_one_store`
+  (FR-029): two publishers share one store. An admin write through a `BrandService` on publisher A
+  is served by A at once, and by publisher B once `revision_check_interval` has passed (frozen
+  clock), but not before. Concurrent `maybe_refresh()` calls on B make one `revision()` call.
 
 ### Implementation for User Story 5
 
@@ -520,7 +540,8 @@ bundles.
   - write steps: load → apply in memory → `validate` (errors raise `BrandValidationError`) →
     `commit(expected_revision)` with 3 retries → `publisher.refresh(force=True)` →
     `BrandDataChanged`;
-  - a `PUT` without `expected_version` on an existing id raises `BrandVersionConflict`.
+  - a `PUT` without `expected_version` on an existing id raises `BrandIfMatchRequired` (mapped to
+    428).
 
   T038 must pass.
 - [ ] T041 [US5] Add the admin routes:
