@@ -20,7 +20,7 @@ import base64
 import binascii
 from datetime import timedelta
 from typing import TYPE_CHECKING, Final, Literal, Self, cast
-from urllib.parse import urlsplit, urlunsplit
+from urllib.parse import unquote, urlsplit, urlunsplit
 
 from pydantic import (
     BaseModel,
@@ -773,7 +773,12 @@ class GuardEndpoint(BaseModel):
 
     def excludes(self, path: str) -> bool:
         """Return whether ``path`` (a full request path under this base) is excluded."""
+        if path != self.path and not path.startswith(f"{self.path}/"):
+            return False
         rest = path[len(self.path) :].removeprefix("/")
+        segments = [unquote(s) for s in rest.split("/")]
+        if any(s in {".", ".."} or "/" in s for s in segments) or "" in segments[:-1]:
+            return False  # never exclude a path that could resolve elsewhere; guard it
         return any(rest == e or rest.startswith(f"{e}/") for e in self.excluded_paths)
 
     @property

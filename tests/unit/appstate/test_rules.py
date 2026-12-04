@@ -171,6 +171,35 @@ def test_step_7_broader_value_types_when_allowed() -> None:
     assert check(body, value_types=frozenset({"valueString", "valueBoolean"}))
 
 
+@pytest.mark.parametrize(
+    ("key", "value", "ok"),
+    [
+        ("valueBoolean", True, True),
+        ("valueBoolean", {"a": [1, 2, 3]}, False),
+        ("valueBoolean", "true", False),
+        ("valueInteger", -3, True),
+        ("valueInteger", True, False),
+        ("valueInteger", 1.5, False),
+        ("valueUnsignedInt", -1, False),
+        ("valuePositiveInt", 0, False),
+        ("valuePositiveInt", 1, True),
+        ("valueDecimal", 1.5, True),
+        ("valueDecimal", "1.5", False),
+        ("valueCode", "c", True),
+        ("valueCode", ["c"], False),
+        ("valueCoding", {"code": "c"}, True),
+        ("valueCoding", "c", False),
+    ],
+)
+def test_step_7_values_have_their_json_type(key: str, value: object, ok: bool) -> None:
+    body = resource(extension=[{"url": "https://a.example.org/x", key: value}])
+    types = frozenset({"valueString", key})
+    if ok:
+        assert check(body, value_types=types)
+    else:
+        assert refused(body, value_types=types).text == EXTENSION
+
+
 def test_first_failure_wins() -> None:
     assert refused(resource(id="x", code=None, text="t")).text == ELEMENTS
     assert refused(resource(id="x", code=None)).text == CREATE_IDS

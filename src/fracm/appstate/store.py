@@ -25,8 +25,29 @@ class AppStateStore(Protocol):
         """Insert a new record (its id is new)."""
         ...
 
-    async def search(self, code: StateCode, subject: str | None) -> list[AppStateRecord]:
-        """Return the records with exactly ``code`` and ``subject`` (None: global), by id."""
+    async def create_within(
+        self,
+        record: AppStateRecord,
+        *,
+        limit: int,
+        trust: Sequence[StateCodeTrust],
+        context: TrustContext,
+    ) -> bool:
+        """Insert ``record`` unless :meth:`count` for it already reaches ``limit``; atomic.
+
+        The count and the insert must not interleave with another ``create_within`` for the
+        same subject (or, for global records, the same ``fhir_base``), so concurrent creates
+        cannot exceed ``limit``. Return False, inserting nothing, when the limit is reached.
+        """
+        ...
+
+    async def search(
+        self, code: StateCode, subject: str | None, *, fhir_base: str | None = None
+    ) -> list[AppStateRecord]:
+        """Return the records with exactly ``code`` and ``subject`` (None: global), by id.
+
+        Global records match only when their ``fhir_base`` equals ``fhir_base``.
+        """
         ...
 
     async def get(self, record_id: str) -> AppStateRecord | None:
@@ -42,9 +63,16 @@ class AppStateStore(Protocol):
         ...
 
     async def count(
-        self, subject: str | None, trust: Sequence[StateCodeTrust], context: TrustContext
+        self,
+        subject: str | None,
+        trust: Sequence[StateCodeTrust],
+        context: TrustContext,
+        *,
+        fhir_base: str | None = None,
     ) -> int:
         """Count records of ``subject`` (None: global) whose code ``trust`` matches in ``context``.
+
+        Global records count only when their ``fhir_base`` equals ``fhir_base``.
 
         Implementations may pre-filter, but every counted record must satisfy
         :meth:`StateCodeTrust.matches` for some entry (data-model.md §6).

@@ -35,9 +35,25 @@ class DictStore:
     async def create(self, record: AppStateRecord) -> None:
         self.rows[record.id] = record
 
-    async def search(self, code: StateCode, subject: str | None) -> list[AppStateRecord]:
+    async def create_within(
+        self,
+        record: AppStateRecord,
+        *,
+        limit: int,
+        trust: Sequence[StateCodeTrust],
+        context: TrustContext,
+    ) -> bool:
+        # No await between the count and the insert: atomic in a single event loop.
+        if self._count(record.subject, trust, context, record.fhir_base) >= limit:
+            return False
+        self.rows[record.id] = record
+        return True
+
+    async def search(
+        self, code: StateCode, subject: str | None, *, fhir_base: str | None = None
+    ) -> list[AppStateRecord]:
         return sorted(
-            (r for r in self.rows.values() if (r.code, r.subject) == (code, subject)),
+            (r for r in self.rows.values() if r.code == code and _owned(r, subject, fhir_base)),
             key=lambda r: r.id,
         )
 
@@ -59,10 +75,24 @@ class DictStore:
         return True
 
     async def count(
-        self, subject: str | None, trust: Sequence[StateCodeTrust], context: TrustContext
+        self,
+        subject: str | None,
+        trust: Sequence[StateCodeTrust],
+        context: TrustContext,
+        *,
+        fhir_base: str | None = None,
+    ) -> int:
+        return self._count(subject, trust, context, fhir_base)
+
+    def _count(
+        self,
+        subject: str | None,
+        trust: Sequence[StateCodeTrust],
+        context: TrustContext,
+        fhir_base: str | None,
     ) -> int:
         return sum(
-            r.subject == subject and any(t.matches(r.code, context) for t in trust)
+            _owned(r, subject, fhir_base) and any(t.matches(r.code, context) for t in trust)
             for r in self.rows.values()
         )
 
@@ -85,6 +115,12 @@ class DictStore:
         self.marks.pop(code, None)
 
 
+def _owned(record: AppStateRecord, subject: str | None, fhir_base: str | None) -> bool:
+    if record.subject != subject:
+        return False
+    return subject is not None or record.fhir_base == fhir_base
+
+
 @pytest.mark.parametrize(
     "scenario",
     [
@@ -92,6 +128,9 @@ class DictStore:
         contract.test_update_is_compare_and_set,
         contract.test_delete_is_compare_and_set,
         contract.test_count_with_exact_and_origin_trust,
+        contract.test_count_matches_origins_as_trust_does,
+        contract.test_global_records_are_scoped_by_fhir_base,
+        contract.test_create_within_stops_at_the_limit,
         contract.test_codes_delete_code_and_orphans,
     ],
 )

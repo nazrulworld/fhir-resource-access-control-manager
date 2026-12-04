@@ -138,3 +138,15 @@ async def test_mounted_under_each_fhir_base() -> None:
         )
         assert r5.status_code == 201
         assert (await http.post("/appstate/Basic", content=BODY, headers=auth)).status_code == 404
+
+
+async def test_mounted_routes_are_bound_to_their_fhir_base() -> None:
+    world, service, _ = await setup(url=None)
+    for_r5 = {"Authorization": f"Bearer {await world.token(aud=R5)}"}
+    body = BODY.replace(R4.encode(), R5.encode())
+    async with client(service) as http:
+        crossed = await http.post("/r4/Basic", content=body, headers=for_r5)
+        assert crossed.status_code == 401
+        own = await http.post("/r5/Basic", content=body, headers=for_r5)
+        assert own.status_code == 201
+        assert own.headers["location"].startswith(f"{R5}/Basic/")

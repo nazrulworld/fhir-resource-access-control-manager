@@ -178,3 +178,29 @@ def test_app_state_is_wired_only_when_enabled() -> None:
         "https://ehr.example.org/r5",
     )
     assert len(server.routers) == len(plain.routers) + 1
+
+
+def test_guard_excludes_basic_where_app_state_is_mounted_under_the_fhir_base() -> None:
+    """Feature 006 research R10: the guard must not intercept ``{base}/Basic``."""
+    from fracm.appstate import InMemoryAppStateStore  # noqa: PLC0415
+    from fracm.config import AppStateSettings  # noqa: PLC0415
+    from fracm.server import SmartServer  # noqa: PLC0415
+
+    def excluded(app_state: AppStateSettings | None) -> list[tuple[str, ...]]:
+        server = smart_server(
+            settings=registry_settings(app_state=app_state or AppStateSettings()),
+            sessions=InMemorySessionProvider(),
+            keys=KEYS,
+            authenticator=FakeAuthenticator(FakeClock()),
+            directory=FakeDirectory(),
+            app_state_store=InMemoryAppStateStore() if app_state else None,
+        )
+        assert isinstance(server, SmartServer)
+        return [e.excluded_paths for e in server.guard().settings.endpoints]
+
+    r4 = "https://ehr.example.org/r4"
+    mounted = AppStateSettings(enabled=True, url=None, fhir_base_urls=(r4,))
+    assert excluded(mounted) == [("Basic",), ()]
+    own = AppStateSettings(enabled=True, url="https://ehr.example.org/appstate")
+    assert excluded(own) == [(), ()]
+    assert excluded(None) == [(), ()]

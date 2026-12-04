@@ -149,7 +149,8 @@ class SmartServer:
         Wrap the FHIR application with :class:`fracm.guard.GuardMiddleware` using it.
 
         Args:
-            endpoints: The FHIR base URLs to protect; defaults to this server's endpoints.
+            endpoints: The FHIR base URLs to protect; defaults to this server's endpoints, with
+                ``Basic`` excluded where App State is mounted under the FHIR base.
             operation_policy: See :class:`fracm.guard.Guard`.
             user_access_policy: See :class:`fracm.guard.Guard`.
             shared_resource_policy: See :class:`fracm.guard.Guard`.
@@ -161,8 +162,18 @@ class SmartServer:
         if self.settings is None or self.inspector is None or self.settings.issuer is None:
             msg = "SmartServer.guard requires a server built by smart_server"
             raise ConfigurationError((msg,))
+        mounted: frozenset[str] = (
+            frozenset(self.app_state.settings.fhir_base_urls)
+            if self.app_state is not None and self.app_state.settings.url is None
+            else frozenset()
+        )
         chosen = endpoints or tuple(
-            GuardEndpoint(base_url=e.base_url, fhir_version=e.fhir_version)
+            GuardEndpoint(
+                base_url=e.base_url,
+                fhir_version=e.fhir_version,
+                # App State under the FHIR base enforces its own access control (research R10).
+                excluded_paths=("Basic",) if e.base_url in mounted else (),
+            )
             for e in self.settings.endpoints
         )
         guard_settings = GuardSettings(

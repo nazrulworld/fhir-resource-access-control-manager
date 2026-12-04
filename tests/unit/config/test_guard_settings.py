@@ -123,3 +123,24 @@ def test_excluded_paths_match_whole_segments() -> None:
     assert not e.excludes("/r4/BasicX")
     assert not e.excludes("/r4/x")
     assert not GuardEndpoint(base_url=R4).excludes("/r4/Basic")
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "/r4/Basic/../Patient/p2",
+        "/r4/Basic/%2e%2e/Patient/p2",
+        "/r4/Basic/%2E%2E/Patient/p2",
+        "/r4/Basic/./x",
+        "/r4/Basic//x",
+        "/r4/Basic/a%2Fb",
+    ],
+)
+def test_excluded_paths_never_skip_the_guard_for_relative_segments(path: str) -> None:
+    assert not GuardEndpoint(base_url=R4, excluded_paths=("Basic",)).excludes(path)
+
+
+def test_excluded_paths_apply_only_under_the_base() -> None:
+    e = GuardEndpoint(base_url=R4, excluded_paths=("Basic",))
+    assert not e.excludes("/r5/Basic")
+    assert not e.excludes("/r4Basic")
