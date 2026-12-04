@@ -42,6 +42,7 @@ MAX_NAME: Final = 200
 DEFAULT_GRACE: Final = timedelta(hours=24)
 """How long the previous credential keeps working after a rotation, by default."""
 MAX_GRACE: Final = timedelta(days=30)
+"""The longest grace period an administrator may choose for a credential rotation."""
 
 
 class ResourceServerAuthenticator(Protocol):

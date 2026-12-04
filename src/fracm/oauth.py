@@ -12,7 +12,7 @@ __all__ = ["ClientType", "GrantType", "TokenEndpointAuthMethod"]
 
 
 class ClientType(StrEnum):
-    """SMART client types (client-*.html pages of the IG)."""
+    """SMART client types (the ``client-*.html`` pages of the IG)."""
 
     PUBLIC = "public"
     """No client authentication (``client-public``)."""

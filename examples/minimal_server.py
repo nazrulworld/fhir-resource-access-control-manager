@@ -46,6 +46,7 @@ if not ADMIN_TOKEN:
     msg = "set FRACM_DEMO_ADMIN_TOKEN; the demo refuses to run an unprotected admin API"
     raise RuntimeError(msg)
 
+# docs: start settings
 settings = AuthorizationServerSettings(
     token_endpoint=f"{BASE}/token",
     authorization_endpoint=f"{BASE}/authorize",
@@ -68,18 +69,25 @@ settings = AuthorizationServerSettings(
         ),
     ),
 )
+# docs: end settings
 
+# docs: start services
 engine = create_engine(DATABASE_URL)
 clients = ClientService(settings=settings, sessions=session_provider(engine))
 registration = RegistrationService(clients)
+# docs: end services
 
 
+# docs: start admin-authorizer
 async def authorize(request: Request) -> AdminPrincipal:
     """Accept only the demo admin token (constant-time comparison)."""
     presented = request.headers.get("authorization", "").removeprefix("Bearer ")
     if not hmac.compare_digest(presented.encode(), str(ADMIN_TOKEN).encode()):
         raise HTTPException(status_code=401, detail="unauthorized")
     return AdminPrincipal(id="demo-admin")
+
+
+# docs: end admin-authorizer
 
 
 @asynccontextmanager
@@ -89,7 +97,9 @@ async def lifespan(_: FastAPI) -> AsyncGenerator[None]:
     await engine.dispose()
 
 
+# docs: start app
 app = FastAPI(title="fracm minimal server", lifespan=lifespan)
 app.include_router(discovery_router(settings))
 app.include_router(admin_router(clients, registration, authorize=authorize), prefix="/admin")
 app.include_router(registration_router(registration))
+# docs: end app

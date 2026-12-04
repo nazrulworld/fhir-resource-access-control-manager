@@ -1,0 +1,107 @@
+name: Docs
+
+# Publishes the documentation to GitHub Pages (served from the gh-pages branch):
+#   push to main          -> /dev/
+#   tag vMAJOR.MINOR.PATCH -> /MAJOR.MINOR/, and /stable/ follows the newest release line
+# Pull requests are checked by the `docs` job of ci.yml; nothing is published from them.
+
+on:
+  push:
+    branches: [main]
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+  schedule:
+    - cron: "17 5 * * 1" # weekly external link check
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SITE_URL: https://nazrulworld.github.io/fhir-resource-access-control-manager/
+
+jobs:
+  publish:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write # push to gh-pages only
+    concurrency:
+      group: docs-publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+      - run: uv sync --locked --all-groups
+      - name: Work out the version label
+        id: version
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+            release="${GITHUB_REF_NAME#v}"
+            echo "label=${release%.*}" >> "$GITHUB_OUTPUT"
+            echo "release=$release" >> "$GITHUB_OUTPUT"
+          else
+            echo "label=dev" >> "$GITHUB_OUTPUT"
+            echo "release=$(uv run python -c 'import fracm; print(fracm.__version__)')" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build
+        env:
+          DOCS_VERSION_LABEL: ${{ steps.version.outputs.label }}
+          DOCS_VERSIONS_URL: ${{ env.SITE_URL }}versions.json
+          DOCS_BASE_URL: ${{ env.SITE_URL }}${{ steps.version.outputs.label }}/
+        run: make -C docs html
+      - name: Check out gh-pages
+        run: |
+          git fetch origin gh-pages:gh-pages || true
+          if git show-ref --verify --quiet refs/heads/gh-pages; then
+            git worktree add ../site gh-pages
+          else
+            git worktree add --detach ../site
+            git -C ../site switch --orphan gh-pages
+          fi
+      - name: Publish
+        run: >-
+          uv run python tools/docs_publish.py
+          --site ../site --html docs/_build/html
+          --label "${{ steps.version.outputs.label }}"
+          --release "${{ steps.version.outputs.release }}"
+          --ref "$GITHUB_REF_NAME" --sha "$GITHUB_SHA"
+          --base-url "$SITE_URL"
+      - name: Push
+        working-directory: ../site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all
+          if git diff --cached --quiet; then
+            echo "nothing to publish"
+          else
+            git commit -m "docs: publish ${{ steps.version.outputs.label }} from ${GITHUB_SHA::12}"
+            git push origin gh-pages
+          fi
+
+  linkcheck:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+      - run: uv sync --locked --all-groups
+      # External links never block merges; failures are reported here and in the artifact.
+      - run: make -C docs linkcheck
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: linkcheck
+          path: docs/_build/linkcheck/output.txt
+          retention-days: 30

@@ -1,5 +1,12 @@
 <!--
-Sync Impact Report
+Sync Impact Report (1.1.0, 2026-12-04, feature 007-project-documentation)
+- Version change: 1.0.0 → 1.1.0 (MINOR: a mandatory quality gate is added)
+- Modified sections: Development Workflow & Quality Gates (documentation build added to the
+  mergeable gates); Principle VI (public docstrings are enforced by the documentation build)
+- Templates: no changes required
+- Deferred TODOs: none
+
+Previous report:
 - Version change: (template, unversioned) → 1.0.0
 - Principles defined (initial ratification):
   I. Specification Conformance First
@@ -111,6 +118,7 @@ would make the library unusable.
 - Ruff handles linting and formatting and MUST pass with zero warnings.
 - Every public module, class, function, and Protocol has a docstring (Google style) explaining
   its purpose and, where relevant, the spec section it implements.
+  The documentation build fails on a public name without one.
 - Prefer small, explicit functions over clever abstractions. Do not add complexity without a
   documented need (YAGNI).
 
@@ -148,8 +156,9 @@ would make the library unusable.
 - Features follow the Spec Kit flow: specify → clarify → plan → tasks → implement. Plans MUST
   include a Constitution Check.
 - A change is mergeable only when all of the following pass: ruff, mypy --strict, pyright,
-  pytest with the 100% coverage gate, and an Alembic migration check (models and migrations in
-  sync).
+  pytest with the 100% coverage gate, an Alembic migration check (models and migrations in
+  sync), and the documentation build (`make -C docs html doctest`, warnings as errors: every
+  public name documented, every reference resolved, every example run).
 - Each pull request states the spec sections it implements or touches.
 - Security-sensitive changes (client authentication, token issuance, crypto, redirect handling)
   require explicit review against Principle V.
@@ -166,4 +175,4 @@ that updates this file, includes a Sync Impact Report, and bumps the version:
 Every plan and review MUST check compliance. Any deviation MUST be recorded in the plan's
 Complexity Tracking table with a justification.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-02 | **Last Amended**: 2026-12-02
+**Version**: 1.1.0 | **Ratified**: 2026-12-02 | **Last Amended**: 2026-12-04

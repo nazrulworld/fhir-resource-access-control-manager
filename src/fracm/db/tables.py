@@ -54,6 +54,7 @@ metadata = MetaData(
         "pk": "pk_%(table_name)s",
     }
 )
+"""SQLAlchemy metadata of every fracm table; pass it to Alembic or ``create_all`` in tests."""
 
 _TZ = DateTime(timezone=True)
 

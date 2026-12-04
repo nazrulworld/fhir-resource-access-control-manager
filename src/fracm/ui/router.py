@@ -230,14 +230,24 @@ def ui_router(authz: AuthorizationService, ui: UiState, *, prefix: str = "/autho
 
     # --- sign-in ----------------------------------------------------------------------------
 
-    @router.get(f"{prefix}/{_LOGIN}", include_in_schema=False, response_model=None)
+    @router.get(
+        f"{prefix}/{_LOGIN}",
+        include_in_schema=False,
+        summary="Show the sign-in page of an authorization request.",
+        response_model=None,
+    )
     async def login_get(request: Request, tx: str = "") -> Response:
         view = await authz.login_view(tx, request=_context(request))
         if isinstance(view, ErrorPage):
             return pages.error_page(request, view)
         return pages.login(request, view)
 
-    @router.post(f"{prefix}/{_LOGIN}", include_in_schema=False, response_model=None)
+    @router.post(
+        f"{prefix}/{_LOGIN}",
+        include_in_schema=False,
+        summary="Check the sign-in form and continue the authorization request.",
+        response_model=None,
+    )
     async def login_post(request: Request, tx: str = "") -> Response:
         read = await pages.read_form(request)
         if read is None:
@@ -252,14 +262,24 @@ def ui_router(authz: AuthorizationService, ui: UiState, *, prefix: str = "/autho
 
     # --- patient picker ---------------------------------------------------------------------
 
-    @router.get(f"{prefix}/{_PATIENT}", include_in_schema=False, response_model=None)
+    @router.get(
+        f"{prefix}/{_PATIENT}",
+        include_in_schema=False,
+        summary="Show the patient picker, optionally filtered by ``q``.",
+        response_model=None,
+    )
     async def patient_get(request: Request, tx: str = "", q: str | None = None) -> Response:
         view = await authz.patient_view(tx, q or None, request=_context(request))
         if isinstance(view, ErrorPage):
             return pages.error_page(request, view)
         return pages.patient(request, view)
 
-    @router.post(f"{prefix}/{_PATIENT}", include_in_schema=False, response_model=None)
+    @router.post(
+        f"{prefix}/{_PATIENT}",
+        include_in_schema=False,
+        summary="Record the chosen patient and continue the authorization request.",
+        response_model=None,
+    )
     async def patient_post(request: Request, tx: str = "") -> Response:
         read = await pages.read_form(request)
         if read is None:
@@ -276,14 +296,24 @@ def ui_router(authz: AuthorizationService, ui: UiState, *, prefix: str = "/autho
 
     # --- consent ----------------------------------------------------------------------------
 
-    @router.get(f"{prefix}/{_CONSENT}", include_in_schema=False, response_model=None)
+    @router.get(
+        f"{prefix}/{_CONSENT}",
+        include_in_schema=False,
+        summary="Show the consent page listing the requested access.",
+        response_model=None,
+    )
     async def consent_get(request: Request, tx: str = "") -> Response:
         view = await authz.consent_view(tx, request=_context(request))
         if isinstance(view, ErrorPage):
             return pages.error_page(request, view)
         return pages.consent(request, view)
 
-    @router.post(f"{prefix}/{_CONSENT}", include_in_schema=False, response_model=None)
+    @router.post(
+        f"{prefix}/{_CONSENT}",
+        include_in_schema=False,
+        summary="Record the user's consent decision and redirect to the app.",
+        response_model=None,
+    )
     async def consent_post(request: Request, tx: str = "") -> Response:
         read = await pages.read_form(request)
         if read is None:
@@ -302,7 +332,12 @@ def ui_router(authz: AuthorizationService, ui: UiState, *, prefix: str = "/autho
 
     # --- logout -----------------------------------------------------------------------------
 
-    @router.post(f"{prefix}/{_LOGOUT}", include_in_schema=False, response_model=None)
+    @router.post(
+        f"{prefix}/{_LOGOUT}",
+        include_in_schema=False,
+        summary="End the user's sign-in session.",
+        response_model=None,
+    )
     async def logout(request: Request) -> Response:
         updates = await authz.logout(request=_context(request))
         response = pages.html(request, "logged_out.html")
@@ -311,7 +346,12 @@ def ui_router(authz: AuthorizationService, ui: UiState, *, prefix: str = "/autho
 
     # --- static files -----------------------------------------------------------------------
 
-    @router.get(f"{static_url}/{{name}}", include_in_schema=False, response_model=None)
+    @router.get(
+        f"{static_url}/{{name}}",
+        include_in_schema=False,
+        summary="Serve the default UI's stylesheet and images.",
+        response_model=None,
+    )
     async def static(name: str) -> Response:
         loaded = ui.runtime
         content = None if loaded is None else loaded.static.get(name)

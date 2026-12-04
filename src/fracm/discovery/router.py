@@ -22,6 +22,7 @@ if TYPE_CHECKING:
 __all__ = ["WELL_KNOWN_PATH", "discovery_router"]
 
 WELL_KNOWN_PATH: Final = "/.well-known/smart-configuration"
+"""Path of the SMART configuration document, relative to each FHIR base URL."""
 
 _CORS_HEADERS: Final = {
     "Access-Control-Allow-Origin": "*",

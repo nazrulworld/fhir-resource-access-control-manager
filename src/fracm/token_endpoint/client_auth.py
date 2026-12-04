@@ -25,6 +25,7 @@ if TYPE_CHECKING:
 __all__ = ["JWT_BEARER", "AssertionVerifier", "ClientAuthenticator", "PresentedMethod"]
 
 JWT_BEARER: Final = "urn:ietf:params:oauth:client-assertion-type:jwt-bearer"
+"""The ``client_assertion_type`` of ``private_key_jwt`` client authentication (RFC 7523)."""
 
 
 class PresentedMethod(StrEnum):

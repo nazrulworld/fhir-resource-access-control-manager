@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14">
+  <title id="t">SMART standalone launch with fracm</title>
+  <desc id="d">The app reads discovery from the FHIR server, sends the user to the fracm authorization server to sign in, pick a patient and consent, receives a code, exchanges it for an access token at /token, then calls the FHIR server, where the fracm guard checks the token and scopes.</desc>
+  <rect width="760" height="360" rx="12" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2937"/></marker>
+  </defs>
+  <g fill="none" stroke-width="2">
+    <rect x="20" y="130" width="150" height="90" rx="10" stroke="#1f2937" fill="#f3f4f6"/>
+    <rect x="300" y="20" width="200" height="120" rx="10" stroke="#0b5d4b" fill="#e6f4f0"/>
+    <rect x="300" y="220" width="200" height="120" rx="10" stroke="#0b5d4b" fill="#e6f4f0"/>
+    <rect x="590" y="220" width="150" height="120" rx="10" stroke="#1f2937" fill="#f3f4f6"/>
+  </g>
+  <g fill="#111827" text-anchor="middle">
+    <text x="95" y="170" font-weight="700">SMART app</text>
+    <text x="95" y="192">(browser or native)</text>
+    <text x="400" y="50" font-weight="700">Authorization server</text>
+    <text x="400" y="72">fracm.server.smart_server</text>
+    <text x="400" y="96">/authorize · /token · /jwks</text>
+    <text x="400" y="118">sign-in, patient picker, consent</text>
+    <text x="400" y="250" font-weight="700">Guard</text>
+    <text x="400" y="272">fracm.guard.GuardMiddleware</text>
+    <text x="400" y="296">token, scopes, patient context</text>
+    <text x="665" y="270" font-weight="700">Your FHIR</text>
+    <text x="665" y="292">server</text>
+  </g>
+  <g stroke="#1f2937" stroke-width="2" marker-end="url(#a)" fill="none">
+    <path d="M170 150 L298 70"/>
+    <path d="M298 110 L172 172"/>
+    <path d="M170 205 L298 270"/>
+    <path d="M500 280 L588 280"/>
+  </g>
+  <g fill="#111827" font-size="13">
+    <text x="180" y="96">1 /authorize (PKCE, aud)</text>
+    <text x="214" y="160">2 code</text>
+    <text x="150" y="252">3 /token → access token</text>
+    <text x="196" y="296">4 FHIR request + Bearer</text>
+    <text x="506" y="270">5 allowed</text>
+  </g>
+</svg>

@@ -135,7 +135,9 @@ class AssociatedEndpoint(BaseModel):
     model_config = _FROZEN
 
     url: str
+    """Absolute URL of the associated endpoint."""
     capabilities: tuple[str, ...]
+    """SMART capabilities the endpoint offers, for example ``smart-app-state``."""
 
 
 class PolicyProfile(BaseModel):
@@ -194,10 +196,15 @@ class TrustedIssuer(BaseModel):
     model_config = _FROZEN
 
     iss: str
+    """The ``iss`` claim of software statements this issuer signs."""
     jwks: dict[str, JsonValue] | None = None
+    """The issuer's public JWK Set, inline."""
     jwks_uri: str | None = None
+    """URL of the issuer's public JWK Set, fetched with the SSRF-safe fetcher."""
     algorithms: tuple[str, ...] = ("RS384", "ES384")
+    """Signature algorithms accepted for this issuer's statements."""
     profile: str = "default"
+    """Name of the :class:`PolicyProfile` applied to registrations carrying its statements."""
 
 
 class JwksFetchSettings(BaseModel):
@@ -225,14 +232,21 @@ class RegistrationSettings(BaseModel):
     model_config = _FROZEN
 
     enabled: bool = False
+    """Serve RFC 7591/7592 dynamic client registration."""
     initial_access_tokens: bool = True
+    """Require an initial access token, issued through the admin API, to register."""
     open_registration: bool = False
+    """Also accept registrations without an initial access token, limited by ``open_profile``."""
     open_profile: str = "open"
+    """Name of the profile applied to open registrations."""
     trusted_statement_issuers: tuple[TrustedIssuer, ...] = ()
+    """Issuers whose software statements are accepted (RFC 7591 §2.3)."""
     profiles: dict[str, PolicyProfile] = Field(
         default_factory=lambda: {"default": PolicyProfile(), "open": OPEN_PROFILE}
     )
+    """Named policy profiles. Each initial access token and trusted issuer names one."""
     registration_access_token_rotation: bool = False
+    """Issue a new registration access token on every RFC 7592 read or update."""
 
 
 class FhirEndpointSettings(BaseModel):
@@ -295,12 +309,17 @@ class TokenSettings(BaseModel):
     model_config = _FROZEN
 
     access_token_lifetime: int = Field(default=3600, ge=60, le=86400)
+    """Lifetime of access tokens from the authorization code and refresh grants."""
     id_token_lifetime: int = Field(default=300, ge=60, le=3600)
+    """Lifetime of OpenID Connect ID tokens."""
     code_lifetime: int = Field(default=60, ge=10, le=60)
     """Authorization code lifetime. It may be lowered but never exceed 60 s (FR-013)."""
     offline_refresh_lifetime: int = Field(default=90 * _DAY, ge=3600)
+    """Absolute lifetime of an ``offline_access`` refresh token family."""
     offline_refresh_idle: int = Field(default=30 * _DAY, ge=60)
+    """An ``offline_access`` refresh token unused for this long expires."""
     access_token_alg: Literal["RS256"] = "RS256"
+    """Signature algorithm of access and ID tokens."""
     assertion_max_lifetime: int = Field(default=300, ge=10, le=300)
     """Maximum ``exp`` horizon of ``private_key_jwt`` assertions (the IG fixes 5 minutes)."""
     backend_access_token_lifetime: int = Field(default=300, ge=60, le=300)
@@ -314,10 +333,15 @@ class SessionSettings(BaseModel):
     model_config = _FROZEN
 
     idle_timeout: int = Field(default=1800, ge=60)
+    """A sign-in session unused for this long ends; this also bounds ``online_access`` tokens."""
     absolute_timeout: int = Field(default=12 * 3600, ge=300)
+    """A sign-in session ends this long after sign-in, however active."""
     transaction_lifetime: int = Field(default=600, ge=60, le=3600)
+    """Time a user has to finish one authorization request (sign-in, patient choice, consent)."""
     launch_lifetime: int = Field(default=300, ge=10, le=3600)
+    """Lifetime of an EHR ``launch`` value; each value is single-use."""
     consent_lifetime: int = Field(default=90 * _DAY, ge=60)
+    """How long a remembered consent lets later requests skip the consent page."""
     cookie_secure: bool = True
     """Mark cookies ``Secure``. Forced off only when ``allow_http_loopback`` is set."""
 
@@ -328,10 +352,13 @@ class KeySettings(BaseModel):
     model_config = _FROZEN
 
     rotation_interval: int = Field(default=90 * _DAY, ge=3600)
+    """Seconds between signing-key rotations; the next key is published in advance."""
     rsa_bits: int = Field(default=3072, ge=3072)
+    """Size of generated RSA signing keys."""
     master_keys: dict[str, SecretStr]
     """Master key id → base64 of 32 bytes. Old ids still decrypt; the active one encrypts."""
     active_master_key_id: str
+    """Id in ``master_keys`` of the key that encrypts new signing keys."""
 
     @model_validator(mode="after")
     def _check_master_keys(self) -> Self:
@@ -364,15 +391,21 @@ class UiSettings(BaseModel):
     model_config = _FROZEN
 
     default_locale: str = "en"
+    """Locale used when neither ``ui_locales`` nor ``Accept-Language`` matches."""
     locales: tuple[str, ...] = ("en",)
+    """Locales the pages are offered in; each needs a catalogue under ``fracm/ui/locales``."""
     product_name: str = Field(default="fracm", max_length=100)
+    """Name shown in page titles and headers."""
     logo_url: str | None = None
+    """URL of a logo shown in the page header."""
     theme: dict[str, str] = Field(default_factory=dict)
     """CSS custom properties. Every key must start with ``--fracm-``."""
     extra_stylesheet: str | None = None
+    """URL of a stylesheet loaded after the built-in one."""
     template_dirs: tuple[str, ...] = ()
     """Directories searched before the built-in templates (override any page or partial)."""
     allow_insecure_dev_authenticator: bool = False
+    """Allow :class:`fracm.authz.DevUserAuthenticator` (loopback issuer only; development only)."""
 
     @field_validator("theme", mode="after")
     @classmethod
@@ -456,32 +489,53 @@ class AuthorizationServerSettings(BaseModel):
     model_config = _FROZEN
 
     token_endpoint: str
+    """Absolute URL of the token endpoint."""
     issuer: str | None = None
+    """Issuer identifier of tokens; required for OpenID Connect (``sso-openid-connect``)."""
     authorization_endpoint: str | None = None
+    """Absolute URL of the authorization endpoint; required for launch capabilities."""
     jwks_uri: str | None = None
+    """Absolute URL where the token-signing public keys are published."""
     registration_endpoint: str | None = None
+    """Absolute URL of dynamic client registration, advertised in discovery."""
     introspection_endpoint: str | None = None
+    """Absolute URL of RFC 7662 token introspection; set it only when the endpoint is mounted."""
     revocation_endpoint: str | None = None
+    """Absolute URL of RFC 7009 token revocation; set it only when the endpoint is mounted."""
     management_endpoint: str | None = None
+    """URL where users manage their authorizations, advertised in discovery."""
     capabilities: frozenset[str] = frozenset()
+    """SMART capabilities of every FHIR endpoint, unless the endpoint overrides them."""
     backend_services_enabled: bool = False
+    """Accept the ``client_credentials`` grant for backend services."""
     token_endpoint_auth_signing_alg_values_supported: tuple[str, ...] = ("RS384", "ES384")
+    """Algorithms accepted for ``private_key_jwt`` client assertions."""
     extra_grant_types: tuple[str, ...] = ()
+    """Grant types advertised in addition to those derived from the capabilities."""
     extra_auth_methods: tuple[str, ...] = ()
+    """Client authentication methods advertised in addition to the derived ones."""
     response_types_supported: tuple[str, ...] = ("code",)
+    """Accepted ``response_type`` values."""
     discovery_max_age: int = Field(default=3600, ge=0)
+    """``Cache-Control: max-age`` of the discovery document, in seconds."""
     endpoints: tuple[FhirEndpointSettings, ...] = Field(min_length=1)
+    """The FHIR base URLs this server authorizes access to."""
     registration: RegistrationSettings = Field(default_factory=RegistrationSettings)
+    """Dynamic client registration."""
     jwks_fetch: JwksFetchSettings = Field(default_factory=JwksFetchSettings)
+    """Limits for fetching client JWK Sets."""
     allow_http_loopback: bool = False
     """Accept ``http://localhost`` URLs (development only; the IG requires TLS)."""
     allow_non_system_scopes_for_backend: bool = False
     """Let backend-services clients hold ``patient/`` or ``user/`` scopes."""
     tokens: TokenSettings = Field(default_factory=TokenSettings)
+    """Token lifetimes and algorithms."""
     session: SessionSettings = Field(default_factory=SessionSettings)
+    """Sign-in session, transaction, launch and consent lifetimes."""
     keys: KeySettings | None = None
     """Required only by :class:`fracm.keys.DatabaseKeyProvider`."""
     ui: UiSettings = Field(default_factory=UiSettings)
+    """The default sign-in, patient-picker and consent pages."""
     app_state: AppStateSettings = Field(default_factory=AppStateSettings)
     """SMART App State (experimental, feature 006)."""
 
@@ -797,17 +851,25 @@ class GuardSettings(BaseModel):
     model_config = _FROZEN
 
     issuer: str
+    """Issuer of the access tokens the guard accepts."""
     endpoints: tuple[GuardEndpoint, ...] = Field(min_length=1)
+    """The FHIR base URLs the guard protects."""
     validation: GuardValidation
+    """How tokens are validated: ``in-process``, ``introspection`` or ``local-jwt``."""
     introspection_endpoint: str | None = None
+    """Introspection URL; required for ``introspection`` validation."""
     resource_server_credential: SecretStr | None = None
+    """This FHIR server's credential for introspection; required for ``introspection``."""
     jwks_uri: str | None = None
+    """Token-signing keys of the authorization server, for ``local-jwt`` validation."""
     introspection_cache_seconds: int = Field(default=0, ge=0, le=60)
     """Reuse an active introspection answer for at most this long (FR-003; 0 = never)."""
     leeway_seconds: int = Field(default=0, ge=0, le=60)
     """Accept tokens this long after ``exp`` (local JWT validation only)."""
     timeout_seconds: float = Field(default=2.0, gt=0, le=30)
+    """Timeout of calls to the authorization server; on timeout the guard answers 503."""
     max_body_bytes: int = Field(default=10 * _MIB, ge=1024)
+    """Largest request body the guard reads to check writes; larger bodies are refused."""
     allow_query_token: bool = False
     """Accept ``access_token`` in the query string (RFC 6750 §2.3; discouraged)."""
     allow_form_token: bool = False
