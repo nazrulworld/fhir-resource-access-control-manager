@@ -14,6 +14,7 @@ if TYPE_CHECKING:
 
     from pydantic import JsonValue
 
+    from fracm.appstate.model import StateCodeTrust
     from fracm.scopes import ScopeSet
 
 __all__ = [
@@ -127,6 +128,7 @@ class ClientDraft:
     client_id: str | None = None
     status: ClientStatus = ClientStatus.ACTIVE
     pre_authorized: bool = False
+    app_state_trust: tuple[StateCodeTrust, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -179,6 +181,9 @@ class Client:
     secret_expires_at: datetime | None = None
     pre_authorized: bool = False
     """Administrator-set: approve this client's requests without asking for consent."""
+    app_state_trust: tuple[StateCodeTrust, ...] = ()
+    """Administrator-set: the App State codes this client may reach (experimental, feature
+    006 FR-012). Empty means the origin default of :func:`fracm.appstate.effective_trust`."""
 
     @property
     def is_backend_service(self) -> bool:

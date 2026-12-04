@@ -20,7 +20,10 @@ build your own SMART-enabled FHIR **authorization server** and **resource server
 > - `fracm.guard`: the resource-server guard (token, scope, patient-context and granular
 >   enforcement for FHIR servers) and its conformance kit.
 >
-> App State and user-access brands are planned.
+> - `fracm.appstate` (**experimental**): SMART App State, a hosted `Basic` endpoint where apps
+>   keep small pieces of their own state.
+>
+> User-access brands are planned.
 
 ## Install
 
@@ -255,6 +258,53 @@ app.add_middleware(
   `run_conformance(app, seeder=..., tokens=..., base_url=...)`: implement a seeder for your
   store and a token source, and the kit reports every scenario where data of another patient
   or category leaked.
+
+## App State (experimental)
+
+SMART App Launch marks "Persisting App State" as experimental, and so does fracm: the API may
+change in minor releases. Apps store small pieces of state (preferences, encrypted keys,
+configuration) as FHIR `Basic` records, each tagged with a code the app chooses
+(`system|code`) and optionally tied to one subject (a patient or the app's user).
+
+```python
+from fracm.config import AppStateSettings
+from fracm.db import SqlAppStateStore
+
+settings = AuthorizationServerSettings(
+    ...,
+    app_state=AppStateSettings(enabled=True, url="https://ehr.example.org/appstate"),
+)
+server = smart_server(..., app_state_store=SqlAppStateStore(engine))
+# daily, for example from a scheduler:
+await server.app_state.cleanup()
+```
+
+- **Endpoint**: `POST /Basic`, `GET /Basic?code=&subject=` (or `subject:missing=true` for
+  global state), `PUT /Basic/{id}` and `DELETE /Basic/{id}` with `If-Match`. Reads by id and
+  history are not offered (405), so ids cannot be probed. By default it lives at its own address
+  and is advertised as an `associated_endpoints` entry with `smart-app-state`; apps use the token
+  they hold for the FHIR server.
+- **Who may reach what**: three checks must agree. The subject must be the patient in context,
+  the token's `fhirUser`, or absent (global). The app must be **trusted** with the code: set
+  `fracm_app_state_trust` on the client through the admin API, or rely on the default, which is
+  every code whose `system` has the app's single verified origin (its redirect URIs, or its
+  `jwks_uri` for backend services), for patient and user state only, never global. And the
+  token's `Basic` scopes must allow the interaction (`patient/Basic.cruds`, or narrowed such as
+  `patient/Basic.s?code=https://app.example.org/state|keys`). Refusals never reveal whether
+  state exists: a fixed 403, or 412 for ids the app may not reach.
+- **Limits**: 256 KB per body, 100 records per app and subject, text extensions only, the five
+  subject types of the specification; all configurable in `AppStateSettings`.
+- **Retention**: when no registered app is trusted with a code any more, its records are kept
+  for 30 days (`retention_grace`) and then removed by `cleanup()`. The period starts at the
+  first cleanup run that sees the code orphaned, so run it at least daily.
+- **Your own store**: implement `fracm.appstate.AppStateStore` (exact matching and atomic
+  compare-and-set on the version) to keep records in your FHIR database; fracm still enforces
+  every rule.
+- **Under the FHIR base**: set `url=None` to serve `{fhir-base}/Basic` instead. If that base is
+  guarded, add `excluded_paths=("Basic",)` to its `GuardEndpoint` so the guard passes those
+  requests to App State, and mount the App State router before your FHIR application.
+- **CORS**: browser apps calling App State from another origin need your CORS middleware on the
+  App State path.
 
 ## Development
 

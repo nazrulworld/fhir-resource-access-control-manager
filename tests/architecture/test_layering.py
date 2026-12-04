@@ -53,6 +53,7 @@ def _roots(names: set[str]) -> set[str]:
         "introspection",
         "revocation",
         "guard",
+        "appstate",
     ],
 )
 def test_pure_packages_avoid_web_and_db_frameworks(package: str) -> None:
@@ -118,3 +119,25 @@ def test_guard_is_raw_asgi() -> None:
     """The guard middleware speaks raw ASGI, so it works under any ASGI framework (R2)."""
     for module in _modules("guard"):
         assert not (_roots(_imports(module)) & {"starlette", "fastapi"}), module
+
+
+def test_appstate_uses_fastapi_only_in_router() -> None:
+    """App State domain modules stay framework-free (feature 006, plan Constitution Check II)."""
+    modules = _modules("appstate")
+    assert modules
+    for module in modules:
+        if module.name == "router.py":
+            continue
+        assert not (_roots(_imports(module)) & FRAMEWORKS), module
+
+
+def test_appstate_public_names_are_marked_experimental() -> None:
+    """SMART marks App State experimental; every public name says so (FR-019)."""
+    import inspect  # noqa: PLC0415
+
+    from fracm import appstate  # noqa: PLC0415
+
+    assert "experimental" in (appstate.__doc__ or "").lower()
+    for name in appstate.__all__:
+        doc = inspect.getdoc(getattr(appstate, name)) or ""
+        assert "experimental" in doc.lower(), name

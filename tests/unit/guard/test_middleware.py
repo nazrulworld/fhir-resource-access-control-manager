@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
@@ -277,3 +277,31 @@ async def test_one_event_per_decision() -> None:
     ]
     assert patient not in repr(recorder.events)
     assert backend not in repr(recorder.events)
+
+
+async def test_excluded_paths_pass_through_untouched() -> None:
+    """App State mounted under a guarded FHIR base (feature 006 research R10)."""
+    from fracm.config import GuardEndpoint  # noqa: PLC0415
+    from tests.support.clients import R4  # noqa: PLC0415
+    from tests.support.guard import guard_settings  # noqa: PLC0415
+
+    settings = guard_settings(endpoints=(GuardEndpoint(base_url=R4, excluded_paths=("Basic",)),))
+    app = guarded_app(await token_factory(), settings=settings)
+    seen: list[tuple[str, bytes]] = []
+
+    async def downstream(scope: Scope, receive: Receive, send: Send) -> None:
+        message = await receive()
+        seen.append((str(scope["path"]), cast("bytes", message.get("body", b""))))
+        await send({"type": "http.response.start", "status": 204, "headers": []})
+        await send({"type": "http.response.body", "body": b""})
+
+    app.middleware.app = downstream
+    caps = EnforcementCapabilities()
+    for path in ("/r4/Basic", "/r4/Basic/1"):
+        assert await app.guard.decide(HttpRequest("GET", path, "", {}), capabilities=caps) is None
+    status, _ = await _serve(app, "no-token", "/r4/Basic?code=x")
+    assert status == 204
+    assert seen == [("/r4/Basic", b"")]
+    for path in ("/r4/BasicX", "/r4/Observation", "/r4/Patient/p1/Basic"):
+        guarded = await app.guard.decide(HttpRequest("GET", path, "", {}), capabilities=caps)
+        assert guarded is not None

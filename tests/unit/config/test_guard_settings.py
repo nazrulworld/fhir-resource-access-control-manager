@@ -107,3 +107,19 @@ def test_endpoint_for_path_prefers_the_longest_base() -> None:
     root = settings(endpoints=(GuardEndpoint(base_url="https://ehr.example.org"),))
     assert root.endpoint_for_path("/Observation") is root.endpoints[0]
     assert root.endpoints[0].path == ""
+
+
+@pytest.mark.parametrize("path", ["", "/Basic", "Basic/", "a//b", "../Basic", "./Basic", "B%61sic"])
+def test_excluded_paths_must_be_plain_relative_paths(path: str) -> None:
+    with pytest.raises(ValidationError):
+        GuardEndpoint(base_url=R4, excluded_paths=(path,))
+
+
+def test_excluded_paths_match_whole_segments() -> None:
+    e = GuardEndpoint(base_url=R4, excluded_paths=("Basic", "x/y"))
+    assert e.excludes("/r4/Basic")
+    assert e.excludes("/r4/Basic/1/_history/2")
+    assert e.excludes("/r4/x/y/z")
+    assert not e.excludes("/r4/BasicX")
+    assert not e.excludes("/r4/x")
+    assert not GuardEndpoint(base_url=R4).excludes("/r4/Basic")
