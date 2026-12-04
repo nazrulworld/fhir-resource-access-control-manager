@@ -31,6 +31,8 @@ P, U, G = TrustContext.PATIENT, TrustContext.USER, TrustContext.GLOBAL
         ("https://user@a.example.org", None),
         ("https://a.example.org:99999", None),
         ("/relative", None),
+        ("http://[::1]:8080/cb", "http://[::1]:8080"),
+        ("https://[2001:DB8::1]:443/x", "https://[2001:db8::1]"),
     ],
 )
 def test_origin_of(uri: str, origin: str | None) -> None:
@@ -136,3 +138,10 @@ def test_record() -> None:
         AppStateRecord("x" * 65, 1, StateCode(A, "k"), None, {}, NOW)
     with pytest.raises(ValueError, match="starts at 1"):
         AppStateRecord("a", 0, StateCode(A, "k"), None, {}, NOW)
+
+
+def test_ipv6_origins_are_valid_trust_origins() -> None:
+    origin = origin_of("http://[::1]:8080/cb")
+    assert origin is not None
+    trust = StateCodeTrust(None, origin, None, frozenset({P}))
+    assert trust.matches(StateCode("http://[::1]:8080/state", "k"), P)

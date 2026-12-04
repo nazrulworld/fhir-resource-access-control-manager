@@ -107,6 +107,48 @@ def _code(resource: dict[str, JsonValue]) -> StateCode:
         raise _invalid(CODE) from None
 
 
+_STRING_VALUES: Final = frozenset(
+    {
+        "valueBase64Binary",
+        "valueCanonical",
+        "valueCode",
+        "valueDate",
+        "valueDateTime",
+        "valueId",
+        "valueInstant",
+        "valueMarkdown",
+        "valueOid",
+        "valueString",
+        "valueTime",
+        "valueUri",
+        "valueUrl",
+        "valueUuid",
+    }
+)
+_INTEGER_MINIMUM: Final = {"valueInteger": None, "valueUnsignedInt": 0, "valuePositiveInt": 1}
+
+
+def _value_ok(key: str, value: object) -> bool:
+    """Return whether ``value`` has the JSON type of the FHIR element ``key``.
+
+    Primitive types are checked exactly; any other (complex) type must be a JSON object.
+    """
+    if key in _STRING_VALUES:
+        return isinstance(value, str)
+    if key == "valueBoolean":
+        return isinstance(value, bool)
+    if key in _INTEGER_MINIMUM:
+        minimum = _INTEGER_MINIMUM[key]
+        return (
+            isinstance(value, int)
+            and not isinstance(value, bool)
+            and (minimum is None or value >= minimum)
+        )
+    if key == "valueDecimal":
+        return isinstance(value, int | float) and not isinstance(value, bool)
+    return isinstance(value, dict)
+
+
 def _check_extensions(resource: dict[str, JsonValue], value_types: Collection[str]) -> None:
     extensions = resource.get("extension")
     if extensions is None:
@@ -120,7 +162,7 @@ def _check_extensions(resource: dict[str, JsonValue], value_types: Collection[st
         [value_key] = set(raw) - {"url"}
         if not isinstance(url, str) or "://" not in url or value_key not in value_types:
             raise _invalid(EXTENSION)
-        if value_key == "valueString" and not isinstance(raw[value_key], str):
+        if not _value_ok(value_key, raw[value_key]):
             raise _invalid(EXTENSION)
 
 

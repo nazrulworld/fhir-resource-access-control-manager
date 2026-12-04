@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import json
+from collections import Counter
 from typing import TYPE_CHECKING, cast
 
+import anyio
 import pytest
 
 from fracm.appstate import AppStateEvent, AppStateEventType, AppStateService
@@ -21,7 +23,7 @@ from tests.support.app_state import (
     app_state_settings,
     app_state_world,
 )
-from tests.support.clients import R4
+from tests.support.clients import R4, R5
 
 if TYPE_CHECKING:
     from pydantic import JsonValue
@@ -297,3 +299,61 @@ async def test_the_memory_store_refuses_duplicate_ids() -> None:
     await store.create(record)
     with pytest.raises(ValueError, match="already exists"):
         await store.create(record)
+
+
+async def test_concurrent_creates_cannot_exceed_the_cap() -> None:
+    world = await app_state_world()
+    service = world.service(settings=app_state_settings(max_records_per_subject=3))
+    token = await world.token()
+    statuses: list[int] = []
+
+    async def attempt() -> None:
+        statuses.append((await service.create(token, basic(A_KEYS, PATIENT_A))).status)
+
+    async with anyio.create_task_group() as group:
+        for _ in range(20):
+            group.start_soon(attempt)
+    assert Counter(statuses) == {201: 3, 422: 17}
+
+
+async def test_mounted_routes_accept_only_tokens_for_their_base() -> None:
+    world = await app_state_world()
+    service = world.service(settings=app_state_settings(url=None))
+    for_r5 = await world.token(aud=R5)
+    refused = await service.create(for_r5, basic(A_KEYS, f"{R5}/Patient/a"), bases=(R4,))
+    assert refused.status == 401
+    created = await service.create(for_r5, basic(A_KEYS, f"{R5}/Patient/a"), bases=(R5,))
+    assert created.status == 201
+    query = [("code", A_KEYS), ("subject", f"{R5}/Patient/a")]
+    assert (await service.search(for_r5, query, bases=(R4,))).status == 401
+    unserved = await service.search(for_r5, query, bases=("https://elsewhere.example.org/fhir",))
+    assert unserved.status == 401
+    # With its own address, App State accepts a token for any served base.
+    own = world.service()
+    assert (await own.search(for_r5, query, bases=(R4,))).status == 200
+
+
+async def test_global_state_is_scoped_to_its_fhir_base() -> None:
+    world = await app_state_world()
+    service = world.service()
+    on_r4 = await world.token(client_id="admin-app", patient=None, fhir_user=None, aud=R4)
+    on_r5 = await world.token(client_id="admin-app", patient=None, fhir_user=None, aud=R5)
+    created = await service.create(on_r4, basic(A_CONFIG))
+    assert created.status == 201
+    assert created.body is not None
+    record_id = str(created.body["id"])
+    query = [("code", A_CONFIG), ("subject:missing", "true")]
+    found = await service.search(on_r5, query)
+    assert found.body is not None
+    assert found.body["total"] == 0
+    update = basic(A_CONFIG, id=record_id)
+    assert (await service.update(on_r5, record_id, update, 'W/"1"')).status == 412
+    assert (await service.delete(on_r5, record_id, 'W/"1"')).status == 412
+    # The cap is per base too.
+    capped = world.service(settings=app_state_settings(max_global_records=1))
+    assert (await capped.create(on_r5, basic(A_CONFIG))).status == 201
+    assert (await capped.create(on_r5, basic(A_CONFIG))).status == 422
+    found = await service.search(on_r4, query)
+    assert found.body is not None
+    assert found.body["total"] == 1
+    assert (await service.delete(on_r4, record_id, 'W/"1"')).status == 204

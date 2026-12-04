@@ -349,6 +349,7 @@ app_state = Table(
     Column("version", Integer, nullable=False),
     Column("resource", JSONB, nullable=False),
     Column("last_updated", _TZ, nullable=False),
+    Column("fhir_base", Text),
     CheckConstraint("version >= 1", name="version"),
 )
 Index(

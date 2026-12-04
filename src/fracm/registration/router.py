@@ -11,6 +11,7 @@ from fastapi.responses import JSONResponse
 
 from fracm.registration.errors import RegistrationError, RegistrationErrorCode
 from fracm.web import no_store_headers, oauth_error_response
+from fracm.web.bearer import bearer_token
 
 if TYPE_CHECKING:
     from pydantic import JsonValue
@@ -22,17 +23,6 @@ __all__ = ["RegistrationGuard", "registration_router"]
 RegistrationGuard: TypeAlias = Callable[[Request], Awaitable[None]]
 """Runs before a registration is processed, for example to rate-limit. Raise
 ``HTTPException`` (for example 429 with ``Retry-After``) to reject."""
-
-
-def _bearer(request: Request) -> str | None:
-    """Extract a bearer token (RFC 6750 §2.1)."""
-    header = request.headers.get("authorization")
-    if header is None:
-        return None
-    scheme, _, value = header.partition(" ")
-    if scheme.lower() != "bearer" or not value.strip():
-        return None
-    return value.strip()
 
 
 def _error(exc: RegistrationError) -> Response:
@@ -101,7 +91,7 @@ def registration_router(
         try:
             result = await service.register(
                 await _metadata(request),
-                bearer=_bearer(request),
+                bearer=bearer_token(request),
                 client_uri=client_uri_for(request),
             )
         except RegistrationError as exc:
@@ -113,7 +103,7 @@ def registration_router(
         """Read the client's registration (RFC 7592 §2.1)."""
         try:
             body = await service.read(
-                client_id, bearer=_bearer(request), client_uri=client_uri_for(request)
+                client_id, bearer=bearer_token(request), client_uri=client_uri_for(request)
             )
         except RegistrationError as exc:
             return _error(exc)
@@ -126,7 +116,7 @@ def registration_router(
             result = await service.update(
                 client_id,
                 await _metadata(request),
-                bearer=_bearer(request),
+                bearer=bearer_token(request),
                 client_uri=client_uri_for(request),
             )
         except RegistrationError as exc:
@@ -137,7 +127,7 @@ def registration_router(
     async def delete_registration(client_id: str, request: Request) -> Response:
         """Delete the client (RFC 7592 §2.3)."""
         try:
-            await service.delete(client_id, bearer=_bearer(request))
+            await service.delete(client_id, bearer=bearer_token(request))
         except RegistrationError as exc:
             return _error(exc)
         return Response(status_code=204, headers=no_store_headers())
