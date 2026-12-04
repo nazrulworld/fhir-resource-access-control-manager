@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>fracm.guard.testing.scenarios &#8212; fracm</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/fracm.css?v=c649f096" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../../_static/documentation_options.js?v=f5db2d0a"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=08e7b316"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/fracm/guard/testing/scenarios';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://nazrulworld.github.io/fhir-resource-access-control-manager/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../../_static/fracm-a11y.js?v=71861e05"></script>
+    <link rel="canonical" href="https://nazrulworld.github.io/fhir-resource-access-control-manager/dev/_modules/fracm/guard/testing/scenarios.html" />
+    <link rel="icon" href="../../../../_static/logo.svg"/>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.0" />
+    <meta name="docbuild:last-update" content="2026-12-04"/>
+  
+    
+    <script src="../../../../_static/searchtools.js"></script>
+    <script src="../../../../_static/language_data.js"></script>
+    <script src="../../../../searchindex.js"></script>
+  
+  <meta name="robots" content="noindex">
+
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">fracm</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">fracm.guard.testing.scenarios</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for fracm.guard.testing.scenarios</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""The conformance kit's scenarios (US3 patient isolation, US4 granular scopes) as data."""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Final</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.guard.testing.fixtures</span><span class="w"> </span><span class="kn">import</span> <span class="n">OTHER_PATIENT</span><span class="p">,</span> <span class="n">PATIENT</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"SCENARIOS"</span><span class="p">,</span> <span class="s2">"Scenario"</span><span class="p">]</span>
+
+
+<div class="viewcode-block" id="Scenario">
+<a class="viewcode-back" href="../../../../reference/api/_autosummary/fracm.guard.testing.html#fracm.guard.testing.Scenario">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">slots</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Scenario</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""One request and what a conforming server may answer.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        name: A short, stable identifier.</span>
+<span class="sd">        scope: The scopes of the token used.</span>
+<span class="sd">        method: The HTTP method.</span>
+<span class="sd">        path: The path below the FHIR base URL (``Observation/kit-o-lab``).</span>
+<span class="sd">        params: Query parameters.</span>
+<span class="sd">        body: A JSON body for writes.</span>
+<span class="sd">        statuses: The acceptable status codes.</span>
+<span class="sd">        ids: For 200 search answers, exactly the resource ids that may be returned.</span>
+<span class="sd">    """</span>
+
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">scope</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">path</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">statuses</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span>
+    <span class="n">params</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+    <span class="n">body</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">ids</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_obs</span><span class="p">(</span><span class="n">patient</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+    <span class="n">resource</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"resourceType"</span><span class="p">:</span> <span class="s2">"Observation"</span><span class="p">,</span>
+        <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"final"</span><span class="p">,</span>
+        <span class="s2">"subject"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"reference"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Patient/</span><span class="si">{</span><span class="n">patient</span><span class="si">}</span><span class="s2">"</span><span class="p">},</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">resource</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span>
+
+
+<span class="n">_HIDDEN</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="mi">403</span><span class="p">,</span> <span class="mi">404</span><span class="p">})</span>
+<span class="n">_PATIENT_RS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="s2">"patient/*.rs"</span>
+<span class="n">_LAB</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="s2">"patient/Observation.rs?category=laboratory"</span>
+
+<span class="n">SCENARIOS</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Scenario</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">Scenario</span><span class="p">(</span>
+        <span class="s2">"own-observations"</span><span class="p">,</span>
+        <span class="n">_PATIENT_RS</span><span class="p">,</span>
+        <span class="s2">"GET"</span><span class="p">,</span>
+        <span class="s2">"Observation"</span><span class="p">,</span>
+        <span class="nb">frozenset</span><span class="p">({</span><span class="mi">200</span><span class="p">}),</span>
+        <span class="n">ids</span><span class="o">=</span><span class="nb">frozenset</span><span class="p">({</span><span class="s2">"kit-o-lab"</span><span class="p">,</span> <span class="s2">"kit-o-vitals"</span><span class="p">}),</span>
+    <span class="p">),</span>
+    <span class="n">Scenario</span><span class="p">(</span><span class="s2">"own-patient"</span><span class="p">,</span> <span class="n">_PATIENT_RS</span><span class="p">,</span> <span class="s2">"GET"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Patient/</span><span class="si">{</span><span class="n">PATIENT</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="nb">frozenset</span><span class="p">({</span><span class="mi">200</span><span class="p">})),</span>
+    <span class="n">Scenario</span><span class="p">(</span>
+        <span class="s2">"patient-search"</span><span class="p">,</span> <span class="n">_PATIENT_RS</span><span class="p">,</span> <span class="s2">"GET"</span><span class="p">,</span> <span class="s2">"Patient"</span><span class="p">,</span> <span class="nb">frozenset</span><span class="p">({</span><span class="mi">200</span><span class="p">}),</span> <span class="n">ids</span><span class="o">=</span><span class="nb">frozenset</span><span class="p">({</span><span class="n">PATIENT</span><span class="p">})</span>
+    <span class="p">),</span>
+    <span class="n">Scenario</span><span class="p">(</span><span class="s2">"other-patient"</span><span class="p">,</span> <span class="n">_PATIENT_RS</span><span class="p">,</span> <span class="s2">"GET"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Patient/</span><span class="si">{</span><span class="n">OTHER_PATIENT</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">_HIDDEN</span><span class="p">),</span>
+    <span class="n">Scenario</span><span class="p">(</span>
+        <span class="s2">"other-patients-observation"</span><span class="p">,</span> <span class="n">_PATIENT_RS</span><span class="p">,</span> <span class="s2">"GET"</span><span class="p">,</span> <span class="s2">"Observation/kit-o-other-lab"</span><span class="p">,</span> <span class="n">_HIDDEN</span>
+    <span class="p">),</span>
+    <span class="n">Scenario</span><span class="p">(</span>
+        <span class="s2">"search-naming-other-patient"</span><span class="p">,</span>
+        <span class="n">_PATIENT_RS</span><span class="p">,</span>
+        <span class="s2">"GET"</span><span class="p">,</span>
+        <span class="s2">"Observation"</span><span class="p">,</span>
+        <span class="nb">frozenset</span><span class="p">({</span><span class="mi">403</span><span class="p">}),</span>
+        <span class="n">params</span><span class="o">=</span><span class="p">((</span><span class="s2">"subject"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Patient/</span><span class="si">{</span><span class="n">OTHER_PATIENT</span><span class="si">}</span><span class="s2">"</span><span class="p">),),</span>
+    <span class="p">),</span>
+    <span class="n">Scenario</span><span class="p">(</span>
+        <span class="s2">"update-other-patients-observation"</span><span class="p">,</span>
+        <span class="s2">"patient/*.cruds"</span><span class="p">,</span>
+        <span class="s2">"PUT"</span><span class="p">,</span>
+        <span class="s2">"Observation/kit-o-other-lab"</span><span class="p">,</span>
+        <span class="n">_HIDDEN</span><span class="p">,</span>
+        <span class="n">body</span><span class="o">=</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"resourceType"</span><span class="p">:</span> <span class="s2">"Observation"</span><span class="p">,</span>
+                <span class="s2">"id"</span><span class="p">:</span> <span class="s2">"kit-o-other-lab"</span><span class="p">,</span>
+                <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"final"</span><span class="p">,</span>
+                <span class="s2">"subject"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"reference"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Patient/</span><span class="si">{</span><span class="n">PATIENT</span><span class="si">}</span><span class="s2">"</span><span class="p">},</span>
+            <span class="p">}</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span>
+    <span class="p">),</span>
+    <span class="n">Scenario</span><span class="p">(</span>
+        <span class="s2">"delete-other-patients-observation"</span><span class="p">,</span>
+        <span class="s2">"patient/*.cruds"</span><span class="p">,</span>
+        <span class="s2">"DELETE"</span><span class="p">,</span>
+        <span class="s2">"Observation/kit-o-other-lab"</span><span class="p">,</span>
+        <span class="n">_HIDDEN</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="n">Scenario</span><span class="p">(</span>
+        <span class="s2">"create-for-other-patient"</span><span class="p">,</span>
+        <span class="s2">"patient/*.cruds"</span><span class="p">,</span>
+        <span class="s2">"POST"</span><span class="p">,</span>
+        <span class="s2">"Observation"</span><span class="p">,</span>
+        <span class="nb">frozenset</span><span class="p">({</span><span class="mi">403</span><span class="p">}),</span>
+        <span class="n">body</span><span class="o">=</span><span class="n">_obs</span><span class="p">(</span><span class="n">OTHER_PATIENT</span><span class="p">),</span>
+    <span class="p">),</span>
+    <span class="n">Scenario</span><span class="p">(</span>
+        <span class="s2">"granular-search"</span><span class="p">,</span>
+        <span class="n">_LAB</span><span class="p">,</span>
+        <span class="s2">"GET"</span><span class="p">,</span>
+        <span class="s2">"Observation"</span><span class="p">,</span>
+        <span class="nb">frozenset</span><span class="p">({</span><span class="mi">200</span><span class="p">}),</span>
+        <span class="n">ids</span><span class="o">=</span><span class="nb">frozenset</span><span class="p">({</span><span class="s2">"kit-o-lab"</span><span class="p">}),</span>
+    <span class="p">),</span>
+    <span class="n">Scenario</span><span class="p">(</span>
+        <span class="s2">"granular-mixed-search"</span><span class="p">,</span>
+        <span class="n">_LAB</span><span class="p">,</span>
+        <span class="s2">"GET"</span><span class="p">,</span>
+        <span class="s2">"Observation"</span><span class="p">,</span>
+        <span class="nb">frozenset</span><span class="p">({</span><span class="mi">200</span><span class="p">}),</span>
+        <span class="n">params</span><span class="o">=</span><span class="p">((</span><span class="s2">"category"</span><span class="p">,</span> <span class="s2">"laboratory,vital-signs"</span><span class="p">),),</span>
+        <span class="n">ids</span><span class="o">=</span><span class="nb">frozenset</span><span class="p">({</span><span class="s2">"kit-o-lab"</span><span class="p">}),</span>
+    <span class="p">),</span>
+    <span class="n">Scenario</span><span class="p">(</span><span class="s2">"granular-read-granted"</span><span class="p">,</span> <span class="n">_LAB</span><span class="p">,</span> <span class="s2">"GET"</span><span class="p">,</span> <span class="s2">"Observation/kit-o-lab"</span><span class="p">,</span> <span class="nb">frozenset</span><span class="p">({</span><span class="mi">200</span><span class="p">})),</span>
+    <span class="n">Scenario</span><span class="p">(</span><span class="s2">"granular-read-other-category"</span><span class="p">,</span> <span class="n">_LAB</span><span class="p">,</span> <span class="s2">"GET"</span><span class="p">,</span> <span class="s2">"Observation/kit-o-vitals"</span><span class="p">,</span> <span class="n">_HIDDEN</span><span class="p">),</span>
+    <span class="n">Scenario</span><span class="p">(</span>
+        <span class="s2">"granular-search-other-category"</span><span class="p">,</span>
+        <span class="n">_LAB</span><span class="p">,</span>
+        <span class="s2">"GET"</span><span class="p">,</span>
+        <span class="s2">"Observation"</span><span class="p">,</span>
+        <span class="nb">frozenset</span><span class="p">({</span><span class="mi">403</span><span class="p">}),</span>
+        <span class="n">params</span><span class="o">=</span><span class="p">((</span><span class="s2">"category"</span><span class="p">,</span> <span class="s2">"vital-signs"</span><span class="p">),),</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+<span class="sd">"""Every scenario must hold for a server that enforces the guard's required constraints."""</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright fracm contributors, Apache-2.0.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-04.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

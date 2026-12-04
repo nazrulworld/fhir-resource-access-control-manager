@@ -1,0 +1,193 @@
+﻿fracm.guard
+===========
+
+.. meta::
+   :description: Reference for fracm.guard: every name it exports, with signatures, types and docstrings.
+
+.. automodule:: fracm.guard
+   :no-members:
+
+.. currentmodule:: fracm.guard
+
+
+.. autosummary::
+   :nosignatures:
+
+   SCOPE_KEY
+   AccessContext
+   Allow
+   AllowAll
+   AuthorizationServerUnavailable
+   EnforcementCapabilities
+   FhirRequest
+   Guard
+   GuardDecision
+   GuardEvent
+   GuardEventListener
+   GuardEventType
+   GuardMiddleware
+   GuardNotRun
+   HttpRequest
+   InProcessValidator
+   IntrospectionValidator
+   LocalJwtValidator
+   MalformedRequest
+   OperationPolicy
+   PatientMembership
+   PolicyDecision
+   Refuse
+   RefuseAll
+   RequestParser
+   RequiredConstraint
+   SearchConstraint
+   SharedResourcePolicy
+   TokenRejected
+   TokenValidator
+   UserAccessPolicy
+   ValidatedToken
+   access_context
+   parse_fhir_request
+
+
+
+Classes
+-------
+
+
+.. autoclass:: AccessContext
+   :members:
+   :show-inheritance:
+
+.. autoclass:: Allow
+   :members:
+   :show-inheritance:
+
+.. autoclass:: AllowAll
+   :members:
+   :show-inheritance:
+
+.. autoclass:: EnforcementCapabilities
+   :members:
+   :show-inheritance:
+
+.. autoclass:: FhirRequest
+   :members:
+   :show-inheritance:
+
+.. autoclass:: Guard
+   :members:
+   :show-inheritance:
+
+.. autoclass:: GuardEvent
+   :members:
+   :show-inheritance:
+
+.. autoclass:: GuardEventListener
+   :members:
+   :show-inheritance:
+
+.. autoclass:: GuardEventType
+   :members:
+   :show-inheritance:
+
+.. autoclass:: GuardMiddleware
+   :members:
+   :show-inheritance:
+
+.. autoclass:: HttpRequest
+   :members:
+   :show-inheritance:
+
+.. autoclass:: InProcessValidator
+   :members:
+   :show-inheritance:
+
+.. autoclass:: IntrospectionValidator
+   :members:
+   :show-inheritance:
+
+.. autoclass:: LocalJwtValidator
+   :members:
+   :show-inheritance:
+
+.. autoclass:: OperationPolicy
+   :members:
+   :show-inheritance:
+
+.. autoclass:: PatientMembership
+   :members:
+   :show-inheritance:
+
+.. autoclass:: PolicyDecision
+   :members:
+   :show-inheritance:
+
+.. autoclass:: Refuse
+   :members:
+   :show-inheritance:
+
+.. autoclass:: RefuseAll
+   :members:
+   :show-inheritance:
+
+.. autoclass:: RequestParser
+   :members:
+   :show-inheritance:
+
+.. autoclass:: SearchConstraint
+   :members:
+   :show-inheritance:
+
+.. autoclass:: SharedResourcePolicy
+   :members:
+   :show-inheritance:
+
+.. autoclass:: TokenValidator
+   :members:
+   :show-inheritance:
+
+.. autoclass:: UserAccessPolicy
+   :members:
+   :show-inheritance:
+
+.. autoclass:: ValidatedToken
+   :members:
+   :show-inheritance:
+
+Exceptions
+----------
+
+
+.. autoexception:: AuthorizationServerUnavailable
+   :members:
+   :show-inheritance:
+
+.. autoexception:: GuardNotRun
+   :members:
+   :show-inheritance:
+
+.. autoexception:: MalformedRequest
+   :members:
+   :show-inheritance:
+
+.. autoexception:: TokenRejected
+   :members:
+   :show-inheritance:
+
+Functions
+---------
+
+
+.. autofunction:: access_context
+
+.. autofunction:: parse_fhir_request
+
+Constants and type aliases
+--------------------------
+
+
+.. autodata:: SCOPE_KEY
+
+.. autodata:: GuardDecision
+
+.. autodata:: RequiredConstraint

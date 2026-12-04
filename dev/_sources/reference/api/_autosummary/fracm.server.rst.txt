@@ -1,0 +1,33 @@
+﻿fracm.server
+============
+
+.. meta::
+   :description: Reference for fracm.server: every name it exports, with signatures, types and docstrings.
+
+.. automodule:: fracm.server
+   :no-members:
+
+.. currentmodule:: fracm.server
+
+
+.. autosummary::
+   :nosignatures:
+
+   SmartServer
+   smart_server
+
+
+
+Classes
+-------
+
+
+.. autoclass:: SmartServer
+   :members:
+   :show-inheritance:
+
+Functions
+---------
+
+
+.. autofunction:: smart_server

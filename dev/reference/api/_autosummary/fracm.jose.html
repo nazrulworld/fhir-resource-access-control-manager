@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Reference for fracm.jose: every name it exports, with signatures, types and docstrings." name="description" />
+
+    <title>fracm.jose &#8212; fracm</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/fracm.css?v=c649f096" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../_static/documentation_options.js?v=f5db2d0a"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=08e7b316"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/api/_autosummary/fracm.jose';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://nazrulworld.github.io/fhir-resource-access-control-manager/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/fracm-a11y.js?v=71861e05"></script>
+    <link rel="canonical" href="https://nazrulworld.github.io/fhir-resource-access-control-manager/dev/reference/api/_autosummary/fracm.jose.html" />
+    <link rel="icon" href="../../../_static/logo.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="fracm.introspection" href="fracm.introspection.html" />
+    <link rel="prev" title="fracm.keys" href="fracm.keys.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.0" />
+    <meta name="docbuild:last-update" content="2026-12-04"/>
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  <meta name="robots" content="noindex">
+
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">fracm</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">Python API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="fracm.scopes.html">fracm.scopes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.config.html">fracm.config</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.server.html">fracm.server</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.discovery.html">fracm.discovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.clients.html">fracm.clients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.storage.html">fracm.storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.admin.html">fracm.admin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.registration.html">fracm.registration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.authz.html">fracm.authz</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.tokens.html">fracm.tokens</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.token_endpoint.html">fracm.token_endpoint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.keys.html">fracm.keys</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">fracm.jose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.introspection.html">fracm.introspection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.revocation.html">fracm.revocation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.resource_servers.html">fracm.resource_servers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.guard.html">fracm.guard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.guard.testing.html">fracm.guard.testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.appstate.html">fracm.appstate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.db.html">fracm.db</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.fhir.html">fracm.fhir</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.ui.html">fracm.ui</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.web.html">fracm.web</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.errors.html">fracm.errors</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../protocols.html">Extension points</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../settings.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../endpoints.html">HTTP endpoints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../errors.html">Errors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command-line tools</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Python API</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">fracm.jose</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-fracm.jose">
+<span id="fracm-jose"></span><h1>fracm.jose<a class="headerlink" href="#module-fracm.jose" title="Link to this heading">#</a></h1>
+<p>JOSE helpers: client JWK Set validation, safe fetching, statements and key resolution.</p>
+<p><code class="xref py py-class docutils literal notranslate"><span class="pre">ClientKeyResolver</span></code> depends on the client registry, so it is
+imported from <code class="xref py py-mod docutils literal notranslate"><span class="pre">fracm.jose.resolver</span></code> rather than from this package.</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.jose.REGISTERED_CLAIMS" title="fracm.jose.REGISTERED_CLAIMS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">REGISTERED_CLAIMS</span></code></a></p></td>
+<td><p>JWT claims that describe the statement itself, not the client's metadata.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.jose.CachedKeySet" title="fracm.jose.CachedKeySet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CachedKeySet</span></code></a></p></td>
+<td><p>A cached JWK Set and when it stops being reusable.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.jose.InMemoryKeySetCache" title="fracm.jose.InMemoryKeySetCache"><code class="xref py py-obj docutils literal notranslate"><span class="pre">InMemoryKeySetCache</span></code></a></p></td>
+<td><p>A per-process <a class="reference internal" href="#fracm.jose.KeySetCache" title="fracm.jose.KeySetCache"><code class="xref py py-class docutils literal notranslate"><span class="pre">KeySetCache</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.jose.JwksFetcher" title="fracm.jose.JwksFetcher"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JwksFetcher</span></code></a></p></td>
+<td><p>Fetches client JWK Sets safely and caches them.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.jose.JwksValidationError" title="fracm.jose.JwksValidationError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JwksValidationError</span></code></a></p></td>
+<td><p>A JWK Set or JWK Set URL was rejected.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.jose.KeySetCache" title="fracm.jose.KeySetCache"><code class="xref py py-obj docutils literal notranslate"><span class="pre">KeySetCache</span></code></a></p></td>
+<td><p>Storage for fetched JWK Sets.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.jose.KeySetProvider" title="fracm.jose.KeySetProvider"><code class="xref py py-obj docutils literal notranslate"><span class="pre">KeySetProvider</span></code></a></p></td>
+<td><p>Fetches a JWK Set by URL (implemented by <a class="reference internal" href="#fracm.jose.JwksFetcher" title="fracm.jose.JwksFetcher"><code class="xref py py-class docutils literal notranslate"><span class="pre">fracm.jose.JwksFetcher</span></code></a>).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.jose.KeysUnavailable" title="fracm.jose.KeysUnavailable"><code class="xref py py-obj docutils literal notranslate"><span class="pre">KeysUnavailable</span></code></a></p></td>
+<td><p>A JWK Set could not be fetched or was invalid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.jose.SafeNetworkBackend" title="fracm.jose.SafeNetworkBackend"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SafeNetworkBackend</span></code></a></p></td>
+<td><p>A network backend that only connects to validated public addresses.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.jose.SafeTransport" title="fracm.jose.SafeTransport"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SafeTransport</span></code></a></p></td>
+<td><p>An httpx transport using <a class="reference internal" href="#fracm.jose.SafeNetworkBackend" title="fracm.jose.SafeNetworkBackend"><code class="xref py py-class docutils literal notranslate"><span class="pre">SafeNetworkBackend</span></code></a> (no proxies, no environment).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.jose.SoftwareStatementError" title="fracm.jose.SoftwareStatementError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SoftwareStatementError</span></code></a></p></td>
+<td><p>A software statement was rejected.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.jose.UnsafeDestinationError" title="fracm.jose.UnsafeDestinationError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">UnsafeDestinationError</span></code></a></p></td>
+<td><p>The destination resolves to a non-public address, or resolution failed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.jose.check_jwks_uri" title="fracm.jose.check_jwks_uri"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_jwks_uri</span></code></a></p></td>
+<td><p>Statically check a client's JWK Set URL.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.jose.key_fits_algorithm" title="fracm.jose.key_fits_algorithm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">key_fits_algorithm</span></code></a></p></td>
+<td><p>Return whether <code class="docutils literal notranslate"><span class="pre">key</span></code> can verify signatures made with <code class="docutils literal notranslate"><span class="pre">alg</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.jose.lifetime_from_headers" title="fracm.jose.lifetime_from_headers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">lifetime_from_headers</span></code></a></p></td>
+<td><p>Return how many seconds a response may be reused, clamped to <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">maximum]</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.jose.validate_public_jwks" title="fracm.jose.validate_public_jwks"><code class="xref py py-obj docutils literal notranslate"><span class="pre">validate_public_jwks</span></code></a></p></td>
+<td><p>Validate a client's public JWK Set and return it as a joserfc <code class="xref py py-class docutils literal notranslate"><span class="pre">KeySet</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.jose.verify_software_statement" title="fracm.jose.verify_software_statement"><code class="xref py py-obj docutils literal notranslate"><span class="pre">verify_software_statement</span></code></a></p></td>
+<td><p>Verify a software statement and return its claims.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.jose.CachedKeySet">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.jose.</span></span><span class="sig-name descname"><span class="pre">CachedKeySet</span></span><a class="reference internal" href="../../../_modules/fracm/jose/fetcher.html#CachedKeySet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.jose.CachedKeySet" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>A cached JWK Set and when it stops being reusable.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.jose.CachedKeySet.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">keyset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fetched_at</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expires_at</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.jose.CachedKeySet.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>keyset</strong> (<em>KeySet</em>)</p></li>
+<li><p><strong>fetched_at</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a>)</p></li>
+<li><p><strong>expires_at</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.jose.InMemoryKeySetCache">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.jose.</span></span><span class="sig-name descname"><span class="pre">InMemoryKeySetCache</span></span><a class="reference internal" href="../../../_modules/fracm/jose/fetcher.html#InMemoryKeySetCache"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.jose.InMemoryKeySetCache" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>A per-process <a class="reference internal" href="#fracm.jose.KeySetCache" title="fracm.jose.KeySetCache"><code class="xref py py-class docutils literal notranslate"><span class="pre">KeySetCache</span></code></a>.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.jose.InMemoryKeySetCache.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/jose/fetcher.html#InMemoryKeySetCache.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.jose.InMemoryKeySetCache.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.jose.InMemoryKeySetCache.get">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/jose/fetcher.html#InMemoryKeySetCache.get"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.jose.InMemoryKeySetCache.get" title="Link to this definition">#</a></dt>
+<dd><p>Return the cached entry for <code class="docutils literal notranslate"><span class="pre">url</span></code>, if any.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>url</strong> (<em>str</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fracm.jose.CachedKeySet" title="fracm.jose.fetcher.CachedKeySet"><em>CachedKeySet</em></a> | <em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.jose.InMemoryKeySetCache.set">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">entry</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/jose/fetcher.html#InMemoryKeySetCache.set"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.jose.InMemoryKeySetCache.set" title="Link to this definition">#</a></dt>
+<dd><p>Store the entry for <code class="docutils literal notranslate"><span class="pre">url</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>url</strong> (<em>str</em>)</p></li>
+<li><p><strong>entry</strong> (<a class="reference internal" href="#fracm.jose.CachedKeySet" title="fracm.jose.fetcher.CachedKeySet"><em>CachedKeySet</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.jose.JwksFetcher">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.jose.</span></span><span class="sig-name descname"><span class="pre">JwksFetcher</span></span><a class="reference internal" href="../../../_modules/fracm/jose/fetcher.html#JwksFetcher"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.jose.JwksFetcher" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Fetches client JWK Sets safely and caches them.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>settings</strong> – Limits and cache lifetimes.</p></li>
+<li><p><strong>cache</strong> – Where fetched key sets are kept. Defaults to an in-process cache.</p></li>
+<li><p><strong>transport</strong> – An httpx transport. Defaults to <a class="reference internal" href="#fracm.jose.SafeTransport" title="fracm.jose.SafeTransport"><code class="xref py py-class docutils literal notranslate"><span class="pre">SafeTransport</span></code></a>, which refuses
+non-public destinations unless <code class="docutils literal notranslate"><span class="pre">settings.allow_private_networks</span></code>.</p></li>
+<li><p><strong>clock</strong> – The time source.</p></li>
+<li><p><strong>allowed_algs</strong> – Algorithms used to validate fetched keys (default: every algorithm
+fracm supports).</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.jose.JwksFetcher.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">settings</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">cache</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transport</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clock</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allowed_algs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">SIGNING_ALGORITHMS</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/jose/fetcher.html#JwksFetcher.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.jose.JwksFetcher.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>settings</strong> (<a class="reference internal" href="fracm.config.html#fracm.config.JwksFetchSettings" title="fracm.config.JwksFetchSettings"><em>JwksFetchSettings</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>cache</strong> (<a class="reference internal" href="#fracm.jose.KeySetCache" title="fracm.jose.KeySetCache"><em>KeySetCache</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>transport</strong> (<em>httpx.AsyncBaseTransport</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>clock</strong> (<a class="reference internal" href="fracm.storage.html#fracm.storage.Clock" title="fracm.storage.Clock"><em>Clock</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>allowed_algs</strong> (<em>Collection</em><em>[</em><em>str</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.jose.JwksFetcher.aclose">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">aclose</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/jose/fetcher.html#JwksFetcher.aclose"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.jose.JwksFetcher.aclose" title="Link to this definition">#</a></dt>
+<dd><p>Close the HTTP client.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.jose.JwksFetcher.get">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">refresh_for_kid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/jose/fetcher.html#JwksFetcher.get"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.jose.JwksFetcher.get" title="Link to this definition">#</a></dt>
+<dd><p>Return the JWK Set at <code class="docutils literal notranslate"><span class="pre">url</span></code>, from the cache while it is fresh.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>url</strong> (<em>str</em>) – The client’s registered JWK Set URL.</p></li>
+<li><p><strong>refresh_for_kid</strong> (<em>str</em><em> | </em><em>None</em>) – A <code class="docutils literal notranslate"><span class="pre">kid</span></code> the caller is looking for. If the cached set lacks it,
+the set is refetched, at most once per <code class="docutils literal notranslate"><span class="pre">min_refetch_interval</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fracm.jose.KeysUnavailable" title="fracm.jose.KeysUnavailable"><strong>KeysUnavailable</strong></a> – If the set cannot be fetched or is invalid. Expired entries are
+    never served.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>KeySet</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.jose.KeySetCache">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.jose.</span></span><span class="sig-name descname"><span class="pre">KeySetCache</span></span><a class="reference internal" href="../../../_modules/fracm/jose/fetcher.html#KeySetCache"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.jose.KeySetCache" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Protocol" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code></a></p>
+<p>Storage for fetched JWK Sets. Plug in a shared cache for multi-worker deployments.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.jose.KeySetCache.get">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/jose/fetcher.html#KeySetCache.get"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.jose.KeySetCache.get" title="Link to this definition">#</a></dt>
+<dd><p>Return the cached entry for <code class="docutils literal notranslate"><span class="pre">url</span></code>, if any.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>url</strong> (<em>str</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fracm.jose.CachedKeySet" title="fracm.jose.fetcher.CachedKeySet"><em>CachedKeySet</em></a> | <em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.jose.KeySetCache.set">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">entry</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/jose/fetcher.html#KeySetCache.set"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.jose.KeySetCache.set" title="Link to this definition">#</a></dt>
+<dd><p>Store the entry for <code class="docutils literal notranslate"><span class="pre">url</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>url</strong> (<em>str</em>)</p></li>
+<li><p><strong>entry</strong> (<a class="reference internal" href="#fracm.jose.CachedKeySet" title="fracm.jose.fetcher.CachedKeySet"><em>CachedKeySet</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.jose.KeySetCache.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.jose.KeySetCache.__init__" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.jose.KeySetProvider">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.jose.</span></span><span class="sig-name descname"><span class="pre">KeySetProvider</span></span><a class="reference internal" href="../../../_modules/fracm/jose/statements.html#KeySetProvider"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.jose.KeySetProvider" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Protocol" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code></a></p>
+<p>Fetches a JWK Set by URL (implemented by <a class="reference internal" href="#fracm.jose.JwksFetcher" title="fracm.jose.JwksFetcher"><code class="xref py py-class docutils literal notranslate"><span class="pre">fracm.jose.JwksFetcher</span></code></a>).</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.jose.KeySetProvider.get">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">refresh_for_kid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/jose/statements.html#KeySetProvider.get"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.jose.KeySetProvider.get" title="Link to this definition">#</a></dt>
+<dd><p>Return the key set at <code class="docutils literal notranslate"><span class="pre">url</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>url</strong> (<em>str</em>)</p></li>
+<li><p><strong>refresh_for_kid</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>KeySet</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.jose.KeySetProvider.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.jose.KeySetProvider.__init__" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.jose.SafeNetworkBackend">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.jose.</span></span><span class="sig-name descname"><span class="pre">SafeNetworkBackend</span></span><a class="reference internal" href="../../../_modules/fracm/jose/network.html#SafeNetworkBackend"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.jose.SafeNetworkBackend" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">AsyncNetworkBackend</span></code></p>
+<p>A network backend that only connects to validated public addresses.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.jose.SafeNetworkBackend.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_private_networks</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resolve</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inner</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/jose/network.html#SafeNetworkBackend.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.jose.SafeNetworkBackend.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>allow_private_networks</strong> (<em>bool</em>)</p></li>
+<li><p><strong>resolve</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><em>Callable</em></a><em>[</em><em>[</em><em>str</em><em>, </em><em>int</em><em>]</em><em>, </em><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Awaitable" title="(in Python v3.15)"><em>Awaitable</em></a><em>[</em><em>list</em><em>[</em><em>str</em><em>]</em><em>]</em><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>inner</strong> (<em>AsyncNetworkBackend</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.jose.SafeNetworkBackend.connect_tcp">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">connect_tcp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">host</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local_address</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">socket_options</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/jose/network.html#SafeNetworkBackend.connect_tcp"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.jose.SafeNetworkBackend.connect_tcp" title="Link to this definition">#</a></dt>
+<dd><p>Connect to <code class="docutils literal notranslate"><span class="pre">host</span></code> only if every resolved address is public.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>host</strong> (<em>str</em>)</p></li>
+<li><p><strong>port</strong> (<em>int</em>)</p></li>
+<li><p><strong>timeout</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>local_address</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>socket_options</strong> (<em>Iterable</em><em>[</em><em>SOCKET_OPTION</em><em>] </em><em>| </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>httpcore.AsyncNetworkStream</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.jose.SafeNetworkBackend.connect_unix_socket">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">connect_unix_socket</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">socket_options</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/jose/network.html#SafeNetworkBackend.connect_unix_socket"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.jose.SafeNetworkBackend.connect_unix_socket" title="Link to this definition">#</a></dt>
+<dd><p>Refuse Unix sockets.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<em>str</em>)</p></li>
+<li><p><strong>timeout</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>socket_options</strong> (<em>Iterable</em><em>[</em><em>SOCKET_OPTION</em><em>] </em><em>| </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>httpcore.AsyncNetworkStream</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.jose.SafeNetworkBackend.sleep">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">sleep</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seconds</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/jose/network.html#SafeNetworkBackend.sleep"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.jose.SafeNetworkBackend.sleep" title="Link to this definition">#</a></dt>
+<dd><p>Delegate to the inner backend.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>seconds</strong> (<em>float</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.jose.SafeTransport">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.jose.</span></span><span class="sig-name descname"><span class="pre">SafeTransport</span></span><a class="reference internal" href="../../../_modules/fracm/jose/network.html#SafeTransport"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.jose.SafeTransport" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">AsyncBaseTransport</span></code></p>
+<p>An httpx transport using <a class="reference internal" href="#fracm.jose.SafeNetworkBackend" title="fracm.jose.SafeNetworkBackend"><code class="xref py py-class docutils literal notranslate"><span class="pre">SafeNetworkBackend</span></code></a> (no proxies, no environment).</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.jose.SafeTransport.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">backend</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">ssl_context</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/jose/network.html#SafeTransport.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.jose.SafeTransport.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>backend</strong> (<a class="reference internal" href="#fracm.jose.SafeNetworkBackend" title="fracm.jose.network.SafeNetworkBackend"><em>SafeNetworkBackend</em></a>)</p></li>
+<li><p><strong>ssl_context</strong> (<a class="reference external" href="https://docs.python.org/3/library/ssl.html#ssl.SSLContext" title="(in Python v3.15)"><em>SSLContext</em></a><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.jose.SafeTransport.handle_async_request">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">handle_async_request</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/jose/network.html#SafeTransport.handle_async_request"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.jose.SafeTransport.handle_async_request" title="Link to this definition">#</a></dt>
+<dd><p>Send <code class="docutils literal notranslate"><span class="pre">request</span></code> through the safe connection pool.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>request</strong> (<em>Request</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Response</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.jose.SafeTransport.aclose">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">aclose</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/jose/network.html#SafeTransport.aclose"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.jose.SafeTransport.aclose" title="Link to this definition">#</a></dt>
+<dd><p>Close pooled connections.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="exceptions">
+<h2>Exceptions<a class="headerlink" href="#exceptions" title="Link to this heading">#</a></h2>
+<dl class="py exception">
+<dt class="sig sig-object py" id="fracm.jose.JwksValidationError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.jose.</span></span><span class="sig-name descname"><span class="pre">JwksValidationError</span></span><a class="reference internal" href="../../../_modules/fracm/jose/jwks.html#JwksValidationError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.jose.JwksValidationError" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="fracm.errors.html#fracm.errors.FracmError" title="fracm.errors.FracmError"><code class="xref py py-class docutils literal notranslate"><span class="pre">FracmError</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></p>
+<p>A JWK Set or JWK Set URL was rejected.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.jose.JwksValidationError.code">
+<span class="sig-name descname"><span class="pre">code</span></span><a class="headerlink" href="#fracm.jose.JwksValidationError.code" title="Link to this definition">#</a></dt>
+<dd><p>A value from <a class="reference internal" href="fracm.clients.html#fracm.clients.ClientValidationCode" title="fracm.clients.ClientValidationCode"><code class="xref py py-class docutils literal notranslate"><span class="pre">fracm.clients.ClientValidationCode</span></code></a>, for example
+<code class="docutils literal notranslate"><span class="pre">private-key-material</span></code>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.jose.JwksValidationError.message">
+<span class="sig-name descname"><span class="pre">message</span></span><a class="headerlink" href="#fracm.jose.JwksValidationError.message" title="Link to this definition">#</a></dt>
+<dd><p>A human-readable explanation. It never contains key material.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.jose.JwksValidationError.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/jose/jwks.html#JwksValidationError.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.jose.JwksValidationError.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>code</strong> (<em>str</em>)</p></li>
+<li><p><strong>message</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="fracm.jose.KeysUnavailable">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.jose.</span></span><span class="sig-name descname"><span class="pre">KeysUnavailable</span></span><a class="reference internal" href="../../../_modules/fracm/jose/fetcher.html#KeysUnavailable"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.jose.KeysUnavailable" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="fracm.errors.html#fracm.errors.FracmError" title="fracm.errors.FracmError"><code class="xref py py-class docutils literal notranslate"><span class="pre">FracmError</span></code></a></p>
+<p>A JWK Set could not be fetched or was invalid.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="fracm.jose.SoftwareStatementError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.jose.</span></span><span class="sig-name descname"><span class="pre">SoftwareStatementError</span></span><a class="reference internal" href="../../../_modules/fracm/jose/statements.html#SoftwareStatementError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.jose.SoftwareStatementError" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="fracm.errors.html#fracm.errors.FracmError" title="fracm.errors.FracmError"><code class="xref py py-class docutils literal notranslate"><span class="pre">FracmError</span></code></a></p>
+<p>A software statement was rejected.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.jose.SoftwareStatementError.code">
+<span class="sig-name descname"><span class="pre">code</span></span><a class="headerlink" href="#fracm.jose.SoftwareStatementError.code" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">invalid_software_statement</span></code> or <code class="docutils literal notranslate"><span class="pre">unapproved_software_statement</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.jose.SoftwareStatementError.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/jose/statements.html#SoftwareStatementError.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.jose.SoftwareStatementError.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>code</strong> (<em>str</em>)</p></li>
+<li><p><strong>message</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="fracm.jose.UnsafeDestinationError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.jose.</span></span><span class="sig-name descname"><span class="pre">UnsafeDestinationError</span></span><a class="reference internal" href="../../../_modules/fracm/jose/network.html#UnsafeDestinationError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.jose.UnsafeDestinationError" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="fracm.errors.html#fracm.errors.FracmError" title="fracm.errors.FracmError"><code class="xref py py-class docutils literal notranslate"><span class="pre">FracmError</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">TransportError</span></code></p>
+<p>The destination resolves to a non-public address, or resolution failed.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.jose.UnsafeDestinationError.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/jose/network.html#UnsafeDestinationError.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.jose.UnsafeDestinationError.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>message</strong> (<em>str</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="fracm.jose.check_jwks_uri">
+<span class="sig-prename descclassname"><span class="pre">fracm.jose.</span></span><span class="sig-name descname"><span class="pre">check_jwks_uri</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_private_networks</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/jose/jwks.html#check_jwks_uri"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.jose.check_jwks_uri" title="Link to this definition">#</a></dt>
+<dd><p>Statically check a client’s JWK Set URL.</p>
+<p>The URL must be <code class="docutils literal notranslate"><span class="pre">https</span></code>, unless <code class="docutils literal notranslate"><span class="pre">allow_private_networks</span></code> is set and it is a loopback
+<code class="docutils literal notranslate"><span class="pre">http</span></code> URL. A host that is an IP literal must be a public address, unless
+<code class="docutils literal notranslate"><span class="pre">allow_private_networks</span></code> is set. Hostnames are checked again at fetch time
+(<code class="xref py py-mod docutils literal notranslate"><span class="pre">fracm.jose.network</span></code>), where DNS is resolved.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#fracm.jose.JwksValidationError" title="fracm.jose.JwksValidationError"><strong>JwksValidationError</strong></a> – With code <code class="docutils literal notranslate"><span class="pre">unsafe-jwks-uri</span></code>.</p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>url</strong> (<em>str</em>)</p></li>
+<li><p><strong>allow_private_networks</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fracm.jose.key_fits_algorithm">
+<span class="sig-prename descclassname"><span class="pre">fracm.jose.</span></span><span class="sig-name descname"><span class="pre">key_fits_algorithm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alg</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/jose/jwks.html#key_fits_algorithm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.jose.key_fits_algorithm" title="Link to this definition">#</a></dt>
+<dd><p>Return whether <code class="docutils literal notranslate"><span class="pre">key</span></code> can verify signatures made with <code class="docutils literal notranslate"><span class="pre">alg</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>key</strong> (<em>RSAKey</em><em> | </em><em>ECKey</em>)</p></li>
+<li><p><strong>alg</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>bool</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fracm.jose.lifetime_from_headers">
+<span class="sig-prename descclassname"><span class="pre">fracm.jose.</span></span><span class="sig-name descname"><span class="pre">lifetime_from_headers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">headers</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">now</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maximum</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/jose/cache_control.html#lifetime_from_headers"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.jose.lifetime_from_headers" title="Link to this definition">#</a></dt>
+<dd><p>Return how many seconds a response may be reused, clamped to <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">maximum]</span></code>.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Cache-Control:</span> <span class="pre">no-store</span></code> or <code class="docutils literal notranslate"><span class="pre">no-cache</span></code> means 0 (do not reuse).</p></li>
+<li><p>Otherwise <code class="docutils literal notranslate"><span class="pre">max-age</span></code> is used, then <code class="docutils literal notranslate"><span class="pre">Expires</span></code>. Without either, <code class="docutils literal notranslate"><span class="pre">default</span></code> applies.</p></li>
+<li><p>Malformed values fall back to <code class="docutils literal notranslate"><span class="pre">default</span></code>.</p></li>
+</ul>
+<p>Header names and directives are matched case-insensitively.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>headers</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a><em>[</em><em>str</em><em>, </em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>now</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a>)</p></li>
+<li><p><strong>default</strong> (<em>int</em>)</p></li>
+<li><p><strong>maximum</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>int</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fracm.jose.validate_public_jwks">
+<span class="sig-prename descclassname"><span class="pre">fracm.jose.</span></span><span class="sig-name descname"><span class="pre">validate_public_jwks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">jwks</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">allowed_algs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/jose/jwks.html#validate_public_jwks"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.jose.validate_public_jwks" title="Link to this definition">#</a></dt>
+<dd><p>Validate a client’s public JWK Set and return it as a joserfc <code class="xref py py-class docutils literal notranslate"><span class="pre">KeySet</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>jwks</strong> (<em>object</em>) – The decoded JSON JWK Set (<code class="docutils literal notranslate"><span class="pre">{&quot;keys&quot;:</span> <span class="pre">[...]}</span></code>).</p></li>
+<li><p><strong>allowed_algs</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Collection" title="(in Python v3.15)"><em>Collection</em></a><em>[</em><em>str</em><em>]</em>) – The signing algorithms the server accepts. At least one key must be
+usable with one of them.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The parsed public keys.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#fracm.jose.JwksValidationError" title="fracm.jose.JwksValidationError"><strong>JwksValidationError</strong></a> – With codes <code class="docutils literal notranslate"><span class="pre">invalid-jwks</span></code>, <code class="docutils literal notranslate"><span class="pre">private-key-material</span></code>,
+    <code class="docutils literal notranslate"><span class="pre">unsupported-key-type</span></code>, <code class="docutils literal notranslate"><span class="pre">weak-key</span></code>, <code class="docutils literal notranslate"><span class="pre">missing-kid</span></code>, <code class="docutils literal notranslate"><span class="pre">duplicate-kid</span></code> or
+    <code class="docutils literal notranslate"><span class="pre">no-usable-key</span></code>.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>KeySet</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fracm.jose.verify_software_statement">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.jose.</span></span><span class="sig-name descname"><span class="pre">verify_software_statement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">token</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">issuers</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">keys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">now</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skew</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">60</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/jose/statements.html#verify_software_statement"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.jose.verify_software_statement" title="Link to this definition">#</a></dt>
+<dd><p>Verify a software statement and return its claims.</p>
+<p>The issuer is looked up by the statement’s <code class="docutils literal notranslate"><span class="pre">iss</span></code>. The signature must verify with one of
+the issuer’s keys and one of its configured algorithms (<code class="docutils literal notranslate"><span class="pre">none</span></code> is never accepted).
+<code class="docutils literal notranslate"><span class="pre">exp</span></code>, <code class="docutils literal notranslate"><span class="pre">nbf</span></code> and <code class="docutils literal notranslate"><span class="pre">iat</span></code> are checked with <code class="docutils literal notranslate"><span class="pre">skew</span></code> seconds of tolerance.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>token</strong> (<em>str</em>) – The compact JWS.</p></li>
+<li><p><strong>issuers</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><a class="reference internal" href="fracm.config.html#fracm.config.TrustedIssuer" title="fracm.config.TrustedIssuer"><em>TrustedIssuer</em></a><em>]</em>) – The trusted issuers from the registration settings.</p></li>
+<li><p><strong>keys</strong> (<a class="reference internal" href="#fracm.jose.KeySetProvider" title="fracm.jose.KeySetProvider"><em>KeySetProvider</em></a><em> | </em><em>None</em>) – Fetches the key set of issuers configured with <code class="docutils literal notranslate"><span class="pre">jwks_uri</span></code>.</p></li>
+<li><p><strong>now</strong> (<em>int</em>) – The current time in seconds since the epoch.</p></li>
+<li><p><strong>skew</strong> (<em>int</em>) – Clock skew tolerance in seconds.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fracm.jose.SoftwareStatementError" title="fracm.jose.SoftwareStatementError"><strong>SoftwareStatementError</strong></a> – <code class="docutils literal notranslate"><span class="pre">unapproved_software_statement</span></code> for an unknown issuer,
+    <code class="docutils literal notranslate"><span class="pre">invalid_software_statement</span></code> for anything else.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>dict</em>[<em>str</em>, <em>JsonValue</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="constants-and-type-aliases">
+<h2>Constants and type aliases<a class="headerlink" href="#constants-and-type-aliases" title="Link to this heading">#</a></h2>
+<dl class="py data">
+<dt class="sig sig-object py" id="fracm.jose.REGISTERED_CLAIMS">
+<span class="sig-prename descclassname"><span class="pre">fracm.jose.</span></span><span class="sig-name descname"><span class="pre">REGISTERED_CLAIMS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">frozenset({'aud',</span> <span class="pre">'exp',</span> <span class="pre">'iat',</span> <span class="pre">'iss',</span> <span class="pre">'jti',</span> <span class="pre">'nbf',</span> <span class="pre">'sub'})</span></span><a class="headerlink" href="#fracm.jose.REGISTERED_CLAIMS" title="Link to this definition">#</a></dt>
+<dd><p>JWT claims that describe the statement itself, not the client’s metadata.</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="fracm.keys.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">fracm.keys</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="fracm.introspection.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">fracm.introspection</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classes">Classes</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.CachedKeySet"><code class="docutils literal notranslate"><span class="pre">CachedKeySet</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.CachedKeySet.__init__"><code class="docutils literal notranslate"><span class="pre">CachedKeySet.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.InMemoryKeySetCache"><code class="docutils literal notranslate"><span class="pre">InMemoryKeySetCache</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.InMemoryKeySetCache.__init__"><code class="docutils literal notranslate"><span class="pre">InMemoryKeySetCache.__init__()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.InMemoryKeySetCache.get"><code class="docutils literal notranslate"><span class="pre">InMemoryKeySetCache.get()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.InMemoryKeySetCache.set"><code class="docutils literal notranslate"><span class="pre">InMemoryKeySetCache.set()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.JwksFetcher"><code class="docutils literal notranslate"><span class="pre">JwksFetcher</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.JwksFetcher.__init__"><code class="docutils literal notranslate"><span class="pre">JwksFetcher.__init__()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.JwksFetcher.aclose"><code class="docutils literal notranslate"><span class="pre">JwksFetcher.aclose()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.JwksFetcher.get"><code class="docutils literal notranslate"><span class="pre">JwksFetcher.get()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.KeySetCache"><code class="docutils literal notranslate"><span class="pre">KeySetCache</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.KeySetCache.get"><code class="docutils literal notranslate"><span class="pre">KeySetCache.get()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.KeySetCache.set"><code class="docutils literal notranslate"><span class="pre">KeySetCache.set()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.KeySetCache.__init__"><code class="docutils literal notranslate"><span class="pre">KeySetCache.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.KeySetProvider"><code class="docutils literal notranslate"><span class="pre">KeySetProvider</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.KeySetProvider.get"><code class="docutils literal notranslate"><span class="pre">KeySetProvider.get()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.KeySetProvider.__init__"><code class="docutils literal notranslate"><span class="pre">KeySetProvider.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.SafeNetworkBackend"><code class="docutils literal notranslate"><span class="pre">SafeNetworkBackend</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.SafeNetworkBackend.__init__"><code class="docutils literal notranslate"><span class="pre">SafeNetworkBackend.__init__()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.SafeNetworkBackend.connect_tcp"><code class="docutils literal notranslate"><span class="pre">SafeNetworkBackend.connect_tcp()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.SafeNetworkBackend.connect_unix_socket"><code class="docutils literal notranslate"><span class="pre">SafeNetworkBackend.connect_unix_socket()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.SafeNetworkBackend.sleep"><code class="docutils literal notranslate"><span class="pre">SafeNetworkBackend.sleep()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.SafeTransport"><code class="docutils literal notranslate"><span class="pre">SafeTransport</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.SafeTransport.__init__"><code class="docutils literal notranslate"><span class="pre">SafeTransport.__init__()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.SafeTransport.handle_async_request"><code class="docutils literal notranslate"><span class="pre">SafeTransport.handle_async_request()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.SafeTransport.aclose"><code class="docutils literal notranslate"><span class="pre">SafeTransport.aclose()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exceptions">Exceptions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.JwksValidationError"><code class="docutils literal notranslate"><span class="pre">JwksValidationError</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.JwksValidationError.code"><code class="docutils literal notranslate"><span class="pre">JwksValidationError.code</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.JwksValidationError.message"><code class="docutils literal notranslate"><span class="pre">JwksValidationError.message</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.JwksValidationError.__init__"><code class="docutils literal notranslate"><span class="pre">JwksValidationError.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.KeysUnavailable"><code class="docutils literal notranslate"><span class="pre">KeysUnavailable</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.SoftwareStatementError"><code class="docutils literal notranslate"><span class="pre">SoftwareStatementError</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.SoftwareStatementError.code"><code class="docutils literal notranslate"><span class="pre">SoftwareStatementError.code</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.SoftwareStatementError.__init__"><code class="docutils literal notranslate"><span class="pre">SoftwareStatementError.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.UnsafeDestinationError"><code class="docutils literal notranslate"><span class="pre">UnsafeDestinationError</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.UnsafeDestinationError.__init__"><code class="docutils literal notranslate"><span class="pre">UnsafeDestinationError.__init__()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.check_jwks_uri"><code class="docutils literal notranslate"><span class="pre">check_jwks_uri()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.key_fits_algorithm"><code class="docutils literal notranslate"><span class="pre">key_fits_algorithm()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.lifetime_from_headers"><code class="docutils literal notranslate"><span class="pre">lifetime_from_headers()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.validate_public_jwks"><code class="docutils literal notranslate"><span class="pre">validate_public_jwks()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.verify_software_statement"><code class="docutils literal notranslate"><span class="pre">verify_software_statement()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#constants-and-type-aliases">Constants and type aliases</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.jose.REGISTERED_CLAIMS"><code class="docutils literal notranslate"><span class="pre">REGISTERED_CLAIMS</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager/edit/main/docs/reference/api/_autosummary/fracm.jose.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright fracm contributors, Apache-2.0.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-04.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

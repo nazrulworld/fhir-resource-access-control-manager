@@ -1,0 +1,202 @@
+﻿fracm.clients
+=============
+
+.. meta::
+   :description: Reference for fracm.clients: every name it exports, with signatures, types and docstrings.
+
+.. automodule:: fracm.clients
+   :no-members:
+
+.. currentmodule:: fracm.clients
+
+
+.. autosummary::
+   :nosignatures:
+
+   REDIRECT_CODES
+   SERVER_MANAGED_FIELDS
+   Argon2idHasher
+   Client
+   ClientDraft
+   ClientEvent
+   ClientEventType
+   ClientNotFound
+   ClientService
+   ClientStatus
+   ClientType
+   ClientUnavailable
+   ClientValidationCode
+   ClientValidationError
+   ClientValidationIssue
+   GrantType
+   InvalidCursorError
+   IssuedSecret
+   ListenerErrorHandler
+   Page
+   RegistrationOrigin
+   Secret
+   SecretHasher
+   SecretState
+   SessionProvider
+   TokenEndpointAuthMethod
+   apply_merge_patch
+   client_to_metadata
+   draft_from_metadata
+   generate_client_id
+   generate_secret
+   redirect_uri_problem
+   token_digest
+   validate_client
+
+
+
+Classes
+-------
+
+
+.. autoclass:: Argon2idHasher
+   :members:
+   :show-inheritance:
+
+.. autoclass:: Client
+   :members:
+   :show-inheritance:
+
+.. autoclass:: ClientDraft
+   :members:
+   :show-inheritance:
+
+.. autoclass:: ClientEvent
+   :members:
+   :show-inheritance:
+
+.. autoclass:: ClientEventType
+   :members:
+   :show-inheritance:
+
+.. autoclass:: ClientService
+   :members:
+   :show-inheritance:
+
+.. autoclass:: ClientStatus
+   :members:
+   :show-inheritance:
+
+.. autoclass:: ClientType
+   :members:
+   :show-inheritance:
+
+.. autoclass:: ClientValidationCode
+   :members:
+   :show-inheritance:
+
+.. autoclass:: ClientValidationIssue
+   :members:
+   :show-inheritance:
+
+.. autoclass:: GrantType
+   :members:
+   :show-inheritance:
+
+.. autoclass:: IssuedSecret
+   :members:
+   :show-inheritance:
+
+.. autoclass:: ListenerErrorHandler
+   :members:
+   :show-inheritance:
+
+.. autoclass:: Page
+   :members:
+   :show-inheritance:
+
+.. autoclass:: RegistrationOrigin
+   :members:
+   :show-inheritance:
+
+.. autoclass:: Secret
+   :members:
+   :show-inheritance:
+
+.. autoclass:: SecretHasher
+   :members:
+   :show-inheritance:
+
+.. autoclass:: SecretState
+   :members:
+   :show-inheritance:
+
+.. autoclass:: TokenEndpointAuthMethod
+   :members:
+   :show-inheritance:
+
+Exceptions
+----------
+
+
+.. autoexception:: ClientNotFound
+   :members:
+   :show-inheritance:
+
+.. autoexception:: ClientUnavailable
+   :members:
+   :show-inheritance:
+
+.. autoexception:: ClientValidationError
+   :members:
+   :show-inheritance:
+
+.. autoexception:: InvalidCursorError
+   :members:
+   :show-inheritance:
+
+Functions
+---------
+
+
+.. autofunction:: apply_merge_patch
+
+.. autofunction:: client_to_metadata
+
+.. autofunction:: draft_from_metadata
+
+.. autofunction:: generate_client_id
+
+.. autofunction:: generate_secret
+
+.. autofunction:: redirect_uri_problem
+
+.. autofunction:: token_digest
+
+.. autofunction:: validate_client
+
+Constants and type aliases
+--------------------------
+
+
+.. autodata:: REDIRECT_CODES
+   :no-value:
+
+.. autodata:: SERVER_MANAGED_FIELDS
+   :no-value:
+
+.. autodata:: SessionProvider
+
+
+Re-exported names
+-----------------
+
+These names are importable from ``fracm.clients`` and documented where they are defined.
+
+* ``ClientConflictError``: :py:obj:`fracm.storage.ClientConflictError`
+* ``ClientEventListener``: :py:obj:`fracm.storage.ClientEventListener`
+* ``ClientRepository``: :py:obj:`fracm.storage.ClientRepository`
+* ``Clock``: :py:obj:`fracm.storage.Clock`
+* ``DuplicateClientError``: :py:obj:`fracm.storage.DuplicateClientError`
+* ``InMemorySessionProvider``: :py:obj:`fracm.storage.InMemorySessionProvider`
+* ``InMemoryStore``: :py:obj:`fracm.storage.InMemoryStore`
+* ``InitialAccessToken``: :py:obj:`fracm.storage.InitialAccessToken`
+* ``InitialAccessTokenRepository``: :py:obj:`fracm.storage.InitialAccessTokenRepository`
+* ``RegistrationTokenRepository``: :py:obj:`fracm.storage.RegistrationTokenRepository`
+* ``SystemClock``: :py:obj:`fracm.storage.SystemClock`
+* ``UnitOfWork``: :py:obj:`fracm.storage.UnitOfWork`

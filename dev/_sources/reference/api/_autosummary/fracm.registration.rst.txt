@@ -1,0 +1,78 @@
+﻿fracm.registration
+==================
+
+.. meta::
+   :description: Reference for fracm.registration: every name it exports, with signatures, types and docstrings.
+
+.. automodule:: fracm.registration
+   :no-members:
+
+.. currentmodule:: fracm.registration
+
+
+.. autosummary::
+   :nosignatures:
+
+   IssuedInitialAccessToken
+   RegistrationError
+   RegistrationErrorCode
+   RegistrationGuard
+   RegistrationResult
+   RegistrationService
+   UnknownProfileError
+   apply_profile
+   from_validation_error
+   registration_router
+   strictest
+
+
+
+Classes
+-------
+
+
+.. autoclass:: IssuedInitialAccessToken
+   :members:
+   :show-inheritance:
+
+.. autoclass:: RegistrationErrorCode
+   :members:
+   :show-inheritance:
+
+.. autoclass:: RegistrationResult
+   :members:
+   :show-inheritance:
+
+.. autoclass:: RegistrationService
+   :members:
+   :show-inheritance:
+
+Exceptions
+----------
+
+
+.. autoexception:: RegistrationError
+   :members:
+   :show-inheritance:
+
+.. autoexception:: UnknownProfileError
+   :members:
+   :show-inheritance:
+
+Functions
+---------
+
+
+.. autofunction:: apply_profile
+
+.. autofunction:: from_validation_error
+
+.. autofunction:: registration_router
+
+.. autofunction:: strictest
+
+Constants and type aliases
+--------------------------
+
+
+.. autodata:: RegistrationGuard

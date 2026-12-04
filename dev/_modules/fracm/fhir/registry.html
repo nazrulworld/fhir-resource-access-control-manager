@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>fracm.fhir.registry &#8212; fracm</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/fracm.css?v=c649f096" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../_static/documentation_options.js?v=f5db2d0a"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=08e7b316"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/fracm/fhir/registry';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://nazrulworld.github.io/fhir-resource-access-control-manager/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/fracm-a11y.js?v=71861e05"></script>
+    <link rel="canonical" href="https://nazrulworld.github.io/fhir-resource-access-control-manager/dev/_modules/fracm/fhir/registry.html" />
+    <link rel="icon" href="../../../_static/logo.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.0" />
+    <meta name="docbuild:last-update" content="2026-12-04"/>
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  <meta name="robots" content="noindex">
+
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">fracm</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">fracm.fhir.registry</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for fracm.fhir.registry</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""FHIR resource-type registry.</span>
+
+<span class="sd">GENERATED by ``tools/gen_resource_types.py`` — do not edit by hand.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Final</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.fhir.versions</span><span class="w"> </span><span class="kn">import</span> <span class="n">FhirVersion</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"is_resource_type"</span><span class="p">,</span> <span class="s2">"resource_types"</span><span class="p">]</span>
+
+<span class="n">_R4B</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"Account"</span><span class="p">,</span>
+        <span class="s2">"ActivityDefinition"</span><span class="p">,</span>
+        <span class="s2">"AdministrableProductDefinition"</span><span class="p">,</span>
+        <span class="s2">"AdverseEvent"</span><span class="p">,</span>
+        <span class="s2">"AllergyIntolerance"</span><span class="p">,</span>
+        <span class="s2">"Appointment"</span><span class="p">,</span>
+        <span class="s2">"AppointmentResponse"</span><span class="p">,</span>
+        <span class="s2">"AuditEvent"</span><span class="p">,</span>
+        <span class="s2">"Basic"</span><span class="p">,</span>
+        <span class="s2">"Binary"</span><span class="p">,</span>
+        <span class="s2">"BiologicallyDerivedProduct"</span><span class="p">,</span>
+        <span class="s2">"BodyStructure"</span><span class="p">,</span>
+        <span class="s2">"Bundle"</span><span class="p">,</span>
+        <span class="s2">"CapabilityStatement"</span><span class="p">,</span>
+        <span class="s2">"CarePlan"</span><span class="p">,</span>
+        <span class="s2">"CareTeam"</span><span class="p">,</span>
+        <span class="s2">"CatalogEntry"</span><span class="p">,</span>
+        <span class="s2">"ChargeItem"</span><span class="p">,</span>
+        <span class="s2">"ChargeItemDefinition"</span><span class="p">,</span>
+        <span class="s2">"Citation"</span><span class="p">,</span>
+        <span class="s2">"Claim"</span><span class="p">,</span>
+        <span class="s2">"ClaimResponse"</span><span class="p">,</span>
+        <span class="s2">"ClinicalImpression"</span><span class="p">,</span>
+        <span class="s2">"ClinicalUseDefinition"</span><span class="p">,</span>
+        <span class="s2">"CodeSystem"</span><span class="p">,</span>
+        <span class="s2">"Communication"</span><span class="p">,</span>
+        <span class="s2">"CommunicationRequest"</span><span class="p">,</span>
+        <span class="s2">"CompartmentDefinition"</span><span class="p">,</span>
+        <span class="s2">"Composition"</span><span class="p">,</span>
+        <span class="s2">"ConceptMap"</span><span class="p">,</span>
+        <span class="s2">"Condition"</span><span class="p">,</span>
+        <span class="s2">"Consent"</span><span class="p">,</span>
+        <span class="s2">"Contract"</span><span class="p">,</span>
+        <span class="s2">"Coverage"</span><span class="p">,</span>
+        <span class="s2">"CoverageEligibilityRequest"</span><span class="p">,</span>
+        <span class="s2">"CoverageEligibilityResponse"</span><span class="p">,</span>
+        <span class="s2">"DetectedIssue"</span><span class="p">,</span>
+        <span class="s2">"Device"</span><span class="p">,</span>
+        <span class="s2">"DeviceDefinition"</span><span class="p">,</span>
+        <span class="s2">"DeviceMetric"</span><span class="p">,</span>
+        <span class="s2">"DeviceRequest"</span><span class="p">,</span>
+        <span class="s2">"DeviceUseStatement"</span><span class="p">,</span>
+        <span class="s2">"DiagnosticReport"</span><span class="p">,</span>
+        <span class="s2">"DocumentManifest"</span><span class="p">,</span>
+        <span class="s2">"DocumentReference"</span><span class="p">,</span>
+        <span class="s2">"Encounter"</span><span class="p">,</span>
+        <span class="s2">"Endpoint"</span><span class="p">,</span>
+        <span class="s2">"EnrollmentRequest"</span><span class="p">,</span>
+        <span class="s2">"EnrollmentResponse"</span><span class="p">,</span>
+        <span class="s2">"EpisodeOfCare"</span><span class="p">,</span>
+        <span class="s2">"EventDefinition"</span><span class="p">,</span>
+        <span class="s2">"Evidence"</span><span class="p">,</span>
+        <span class="s2">"EvidenceReport"</span><span class="p">,</span>
+        <span class="s2">"EvidenceVariable"</span><span class="p">,</span>
+        <span class="s2">"ExampleScenario"</span><span class="p">,</span>
+        <span class="s2">"ExplanationOfBenefit"</span><span class="p">,</span>
+        <span class="s2">"FamilyMemberHistory"</span><span class="p">,</span>
+        <span class="s2">"Flag"</span><span class="p">,</span>
+        <span class="s2">"Goal"</span><span class="p">,</span>
+        <span class="s2">"GraphDefinition"</span><span class="p">,</span>
+        <span class="s2">"Group"</span><span class="p">,</span>
+        <span class="s2">"GuidanceResponse"</span><span class="p">,</span>
+        <span class="s2">"HealthcareService"</span><span class="p">,</span>
+        <span class="s2">"ImagingStudy"</span><span class="p">,</span>
+        <span class="s2">"Immunization"</span><span class="p">,</span>
+        <span class="s2">"ImmunizationEvaluation"</span><span class="p">,</span>
+        <span class="s2">"ImmunizationRecommendation"</span><span class="p">,</span>
+        <span class="s2">"ImplementationGuide"</span><span class="p">,</span>
+        <span class="s2">"Ingredient"</span><span class="p">,</span>
+        <span class="s2">"InsurancePlan"</span><span class="p">,</span>
+        <span class="s2">"Invoice"</span><span class="p">,</span>
+        <span class="s2">"Library"</span><span class="p">,</span>
+        <span class="s2">"Linkage"</span><span class="p">,</span>
+        <span class="s2">"List"</span><span class="p">,</span>
+        <span class="s2">"Location"</span><span class="p">,</span>
+        <span class="s2">"ManufacturedItemDefinition"</span><span class="p">,</span>
+        <span class="s2">"Measure"</span><span class="p">,</span>
+        <span class="s2">"MeasureReport"</span><span class="p">,</span>
+        <span class="s2">"Media"</span><span class="p">,</span>
+        <span class="s2">"Medication"</span><span class="p">,</span>
+        <span class="s2">"MedicationAdministration"</span><span class="p">,</span>
+        <span class="s2">"MedicationDispense"</span><span class="p">,</span>
+        <span class="s2">"MedicationKnowledge"</span><span class="p">,</span>
+        <span class="s2">"MedicationRequest"</span><span class="p">,</span>
+        <span class="s2">"MedicationStatement"</span><span class="p">,</span>
+        <span class="s2">"MedicinalProductDefinition"</span><span class="p">,</span>
+        <span class="s2">"MessageDefinition"</span><span class="p">,</span>
+        <span class="s2">"MessageHeader"</span><span class="p">,</span>
+        <span class="s2">"MolecularSequence"</span><span class="p">,</span>
+        <span class="s2">"NamingSystem"</span><span class="p">,</span>
+        <span class="s2">"NutritionOrder"</span><span class="p">,</span>
+        <span class="s2">"NutritionProduct"</span><span class="p">,</span>
+        <span class="s2">"Observation"</span><span class="p">,</span>
+        <span class="s2">"ObservationDefinition"</span><span class="p">,</span>
+        <span class="s2">"OperationDefinition"</span><span class="p">,</span>
+        <span class="s2">"OperationOutcome"</span><span class="p">,</span>
+        <span class="s2">"Organization"</span><span class="p">,</span>
+        <span class="s2">"OrganizationAffiliation"</span><span class="p">,</span>
+        <span class="s2">"PackagedProductDefinition"</span><span class="p">,</span>
+        <span class="s2">"Parameters"</span><span class="p">,</span>
+        <span class="s2">"Patient"</span><span class="p">,</span>
+        <span class="s2">"PaymentNotice"</span><span class="p">,</span>
+        <span class="s2">"PaymentReconciliation"</span><span class="p">,</span>
+        <span class="s2">"Person"</span><span class="p">,</span>
+        <span class="s2">"PlanDefinition"</span><span class="p">,</span>
+        <span class="s2">"Practitioner"</span><span class="p">,</span>
+        <span class="s2">"PractitionerRole"</span><span class="p">,</span>
+        <span class="s2">"Procedure"</span><span class="p">,</span>
+        <span class="s2">"Provenance"</span><span class="p">,</span>
+        <span class="s2">"Questionnaire"</span><span class="p">,</span>
+        <span class="s2">"QuestionnaireResponse"</span><span class="p">,</span>
+        <span class="s2">"RegulatedAuthorization"</span><span class="p">,</span>
+        <span class="s2">"RelatedPerson"</span><span class="p">,</span>
+        <span class="s2">"RequestGroup"</span><span class="p">,</span>
+        <span class="s2">"ResearchDefinition"</span><span class="p">,</span>
+        <span class="s2">"ResearchElementDefinition"</span><span class="p">,</span>
+        <span class="s2">"ResearchStudy"</span><span class="p">,</span>
+        <span class="s2">"ResearchSubject"</span><span class="p">,</span>
+        <span class="s2">"RiskAssessment"</span><span class="p">,</span>
+        <span class="s2">"Schedule"</span><span class="p">,</span>
+        <span class="s2">"SearchParameter"</span><span class="p">,</span>
+        <span class="s2">"ServiceRequest"</span><span class="p">,</span>
+        <span class="s2">"Slot"</span><span class="p">,</span>
+        <span class="s2">"Specimen"</span><span class="p">,</span>
+        <span class="s2">"SpecimenDefinition"</span><span class="p">,</span>
+        <span class="s2">"StructureDefinition"</span><span class="p">,</span>
+        <span class="s2">"StructureMap"</span><span class="p">,</span>
+        <span class="s2">"Subscription"</span><span class="p">,</span>
+        <span class="s2">"SubscriptionStatus"</span><span class="p">,</span>
+        <span class="s2">"SubscriptionTopic"</span><span class="p">,</span>
+        <span class="s2">"Substance"</span><span class="p">,</span>
+        <span class="s2">"SubstanceDefinition"</span><span class="p">,</span>
+        <span class="s2">"SupplyDelivery"</span><span class="p">,</span>
+        <span class="s2">"SupplyRequest"</span><span class="p">,</span>
+        <span class="s2">"Task"</span><span class="p">,</span>
+        <span class="s2">"TerminologyCapabilities"</span><span class="p">,</span>
+        <span class="s2">"TestReport"</span><span class="p">,</span>
+        <span class="s2">"TestScript"</span><span class="p">,</span>
+        <span class="s2">"ValueSet"</span><span class="p">,</span>
+        <span class="s2">"VerificationResult"</span><span class="p">,</span>
+        <span class="s2">"VisionPrescription"</span><span class="p">,</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+
+<span class="n">_R4_0_1_ONLY</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"EffectEvidenceSynthesis"</span><span class="p">,</span>
+        <span class="s2">"MedicinalProduct"</span><span class="p">,</span>
+        <span class="s2">"MedicinalProductAuthorization"</span><span class="p">,</span>
+        <span class="s2">"MedicinalProductContraindication"</span><span class="p">,</span>
+        <span class="s2">"MedicinalProductIndication"</span><span class="p">,</span>
+        <span class="s2">"MedicinalProductIngredient"</span><span class="p">,</span>
+        <span class="s2">"MedicinalProductInteraction"</span><span class="p">,</span>
+        <span class="s2">"MedicinalProductManufactured"</span><span class="p">,</span>
+        <span class="s2">"MedicinalProductPackaged"</span><span class="p">,</span>
+        <span class="s2">"MedicinalProductPharmaceutical"</span><span class="p">,</span>
+        <span class="s2">"MedicinalProductUndesirableEffect"</span><span class="p">,</span>
+        <span class="s2">"RiskEvidenceSynthesis"</span><span class="p">,</span>
+        <span class="s2">"SubstanceNucleicAcid"</span><span class="p">,</span>
+        <span class="s2">"SubstancePolymer"</span><span class="p">,</span>
+        <span class="s2">"SubstanceProtein"</span><span class="p">,</span>
+        <span class="s2">"SubstanceReferenceInformation"</span><span class="p">,</span>
+        <span class="s2">"SubstanceSourceMaterial"</span><span class="p">,</span>
+        <span class="s2">"SubstanceSpecification"</span><span class="p">,</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+
+<span class="n">_R4</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="n">_R4B</span> <span class="o">|</span> <span class="n">_R4_0_1_ONLY</span>
+
+<span class="n">_R5</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"Account"</span><span class="p">,</span>
+        <span class="s2">"ActivityDefinition"</span><span class="p">,</span>
+        <span class="s2">"ActorDefinition"</span><span class="p">,</span>
+        <span class="s2">"AdministrableProductDefinition"</span><span class="p">,</span>
+        <span class="s2">"AdverseEvent"</span><span class="p">,</span>
+        <span class="s2">"AllergyIntolerance"</span><span class="p">,</span>
+        <span class="s2">"Appointment"</span><span class="p">,</span>
+        <span class="s2">"AppointmentResponse"</span><span class="p">,</span>
+        <span class="s2">"ArtifactAssessment"</span><span class="p">,</span>
+        <span class="s2">"AuditEvent"</span><span class="p">,</span>
+        <span class="s2">"Basic"</span><span class="p">,</span>
+        <span class="s2">"Binary"</span><span class="p">,</span>
+        <span class="s2">"BiologicallyDerivedProduct"</span><span class="p">,</span>
+        <span class="s2">"BiologicallyDerivedProductDispense"</span><span class="p">,</span>
+        <span class="s2">"BodyStructure"</span><span class="p">,</span>
+        <span class="s2">"Bundle"</span><span class="p">,</span>
+        <span class="s2">"CapabilityStatement"</span><span class="p">,</span>
+        <span class="s2">"CarePlan"</span><span class="p">,</span>
+        <span class="s2">"CareTeam"</span><span class="p">,</span>
+        <span class="s2">"ChargeItem"</span><span class="p">,</span>
+        <span class="s2">"ChargeItemDefinition"</span><span class="p">,</span>
+        <span class="s2">"Citation"</span><span class="p">,</span>
+        <span class="s2">"Claim"</span><span class="p">,</span>
+        <span class="s2">"ClaimResponse"</span><span class="p">,</span>
+        <span class="s2">"ClinicalImpression"</span><span class="p">,</span>
+        <span class="s2">"ClinicalUseDefinition"</span><span class="p">,</span>
+        <span class="s2">"CodeSystem"</span><span class="p">,</span>
+        <span class="s2">"Communication"</span><span class="p">,</span>
+        <span class="s2">"CommunicationRequest"</span><span class="p">,</span>
+        <span class="s2">"CompartmentDefinition"</span><span class="p">,</span>
+        <span class="s2">"Composition"</span><span class="p">,</span>
+        <span class="s2">"ConceptMap"</span><span class="p">,</span>
+        <span class="s2">"Condition"</span><span class="p">,</span>
+        <span class="s2">"ConditionDefinition"</span><span class="p">,</span>
+        <span class="s2">"Consent"</span><span class="p">,</span>
+        <span class="s2">"Contract"</span><span class="p">,</span>
+        <span class="s2">"Coverage"</span><span class="p">,</span>
+        <span class="s2">"CoverageEligibilityRequest"</span><span class="p">,</span>
+        <span class="s2">"CoverageEligibilityResponse"</span><span class="p">,</span>
+        <span class="s2">"DetectedIssue"</span><span class="p">,</span>
+        <span class="s2">"Device"</span><span class="p">,</span>
+        <span class="s2">"DeviceAssociation"</span><span class="p">,</span>
+        <span class="s2">"DeviceDefinition"</span><span class="p">,</span>
+        <span class="s2">"DeviceDispense"</span><span class="p">,</span>
+        <span class="s2">"DeviceMetric"</span><span class="p">,</span>
+        <span class="s2">"DeviceRequest"</span><span class="p">,</span>
+        <span class="s2">"DeviceUsage"</span><span class="p">,</span>
+        <span class="s2">"DiagnosticReport"</span><span class="p">,</span>
+        <span class="s2">"DocumentReference"</span><span class="p">,</span>
+        <span class="s2">"Encounter"</span><span class="p">,</span>
+        <span class="s2">"EncounterHistory"</span><span class="p">,</span>
+        <span class="s2">"Endpoint"</span><span class="p">,</span>
+        <span class="s2">"EnrollmentRequest"</span><span class="p">,</span>
+        <span class="s2">"EnrollmentResponse"</span><span class="p">,</span>
+        <span class="s2">"EpisodeOfCare"</span><span class="p">,</span>
+        <span class="s2">"EventDefinition"</span><span class="p">,</span>
+        <span class="s2">"Evidence"</span><span class="p">,</span>
+        <span class="s2">"EvidenceReport"</span><span class="p">,</span>
+        <span class="s2">"EvidenceVariable"</span><span class="p">,</span>
+        <span class="s2">"ExampleScenario"</span><span class="p">,</span>
+        <span class="s2">"ExplanationOfBenefit"</span><span class="p">,</span>
+        <span class="s2">"FamilyMemberHistory"</span><span class="p">,</span>
+        <span class="s2">"Flag"</span><span class="p">,</span>
+        <span class="s2">"FormularyItem"</span><span class="p">,</span>
+        <span class="s2">"GenomicStudy"</span><span class="p">,</span>
+        <span class="s2">"Goal"</span><span class="p">,</span>
+        <span class="s2">"GraphDefinition"</span><span class="p">,</span>
+        <span class="s2">"Group"</span><span class="p">,</span>
+        <span class="s2">"GuidanceResponse"</span><span class="p">,</span>
+        <span class="s2">"HealthcareService"</span><span class="p">,</span>
+        <span class="s2">"ImagingSelection"</span><span class="p">,</span>
+        <span class="s2">"ImagingStudy"</span><span class="p">,</span>
+        <span class="s2">"Immunization"</span><span class="p">,</span>
+        <span class="s2">"ImmunizationEvaluation"</span><span class="p">,</span>
+        <span class="s2">"ImmunizationRecommendation"</span><span class="p">,</span>
+        <span class="s2">"ImplementationGuide"</span><span class="p">,</span>
+        <span class="s2">"Ingredient"</span><span class="p">,</span>
+        <span class="s2">"InsurancePlan"</span><span class="p">,</span>
+        <span class="s2">"InventoryItem"</span><span class="p">,</span>
+        <span class="s2">"InventoryReport"</span><span class="p">,</span>
+        <span class="s2">"Invoice"</span><span class="p">,</span>
+        <span class="s2">"Library"</span><span class="p">,</span>
+        <span class="s2">"Linkage"</span><span class="p">,</span>
+        <span class="s2">"List"</span><span class="p">,</span>
+        <span class="s2">"Location"</span><span class="p">,</span>
+        <span class="s2">"ManufacturedItemDefinition"</span><span class="p">,</span>
+        <span class="s2">"Measure"</span><span class="p">,</span>
+        <span class="s2">"MeasureReport"</span><span class="p">,</span>
+        <span class="s2">"Medication"</span><span class="p">,</span>
+        <span class="s2">"MedicationAdministration"</span><span class="p">,</span>
+        <span class="s2">"MedicationDispense"</span><span class="p">,</span>
+        <span class="s2">"MedicationKnowledge"</span><span class="p">,</span>
+        <span class="s2">"MedicationRequest"</span><span class="p">,</span>
+        <span class="s2">"MedicationStatement"</span><span class="p">,</span>
+        <span class="s2">"MedicinalProductDefinition"</span><span class="p">,</span>
+        <span class="s2">"MessageDefinition"</span><span class="p">,</span>
+        <span class="s2">"MessageHeader"</span><span class="p">,</span>
+        <span class="s2">"MolecularSequence"</span><span class="p">,</span>
+        <span class="s2">"NamingSystem"</span><span class="p">,</span>
+        <span class="s2">"NutritionIntake"</span><span class="p">,</span>
+        <span class="s2">"NutritionOrder"</span><span class="p">,</span>
+        <span class="s2">"NutritionProduct"</span><span class="p">,</span>
+        <span class="s2">"Observation"</span><span class="p">,</span>
+        <span class="s2">"ObservationDefinition"</span><span class="p">,</span>
+        <span class="s2">"OperationDefinition"</span><span class="p">,</span>
+        <span class="s2">"OperationOutcome"</span><span class="p">,</span>
+        <span class="s2">"Organization"</span><span class="p">,</span>
+        <span class="s2">"OrganizationAffiliation"</span><span class="p">,</span>
+        <span class="s2">"PackagedProductDefinition"</span><span class="p">,</span>
+        <span class="s2">"Parameters"</span><span class="p">,</span>
+        <span class="s2">"Patient"</span><span class="p">,</span>
+        <span class="s2">"PaymentNotice"</span><span class="p">,</span>
+        <span class="s2">"PaymentReconciliation"</span><span class="p">,</span>
+        <span class="s2">"Permission"</span><span class="p">,</span>
+        <span class="s2">"Person"</span><span class="p">,</span>
+        <span class="s2">"PlanDefinition"</span><span class="p">,</span>
+        <span class="s2">"Practitioner"</span><span class="p">,</span>
+        <span class="s2">"PractitionerRole"</span><span class="p">,</span>
+        <span class="s2">"Procedure"</span><span class="p">,</span>
+        <span class="s2">"Provenance"</span><span class="p">,</span>
+        <span class="s2">"Questionnaire"</span><span class="p">,</span>
+        <span class="s2">"QuestionnaireResponse"</span><span class="p">,</span>
+        <span class="s2">"RegulatedAuthorization"</span><span class="p">,</span>
+        <span class="s2">"RelatedPerson"</span><span class="p">,</span>
+        <span class="s2">"RequestOrchestration"</span><span class="p">,</span>
+        <span class="s2">"Requirements"</span><span class="p">,</span>
+        <span class="s2">"ResearchStudy"</span><span class="p">,</span>
+        <span class="s2">"ResearchSubject"</span><span class="p">,</span>
+        <span class="s2">"RiskAssessment"</span><span class="p">,</span>
+        <span class="s2">"Schedule"</span><span class="p">,</span>
+        <span class="s2">"SearchParameter"</span><span class="p">,</span>
+        <span class="s2">"ServiceRequest"</span><span class="p">,</span>
+        <span class="s2">"Slot"</span><span class="p">,</span>
+        <span class="s2">"Specimen"</span><span class="p">,</span>
+        <span class="s2">"SpecimenDefinition"</span><span class="p">,</span>
+        <span class="s2">"StructureDefinition"</span><span class="p">,</span>
+        <span class="s2">"StructureMap"</span><span class="p">,</span>
+        <span class="s2">"Subscription"</span><span class="p">,</span>
+        <span class="s2">"SubscriptionStatus"</span><span class="p">,</span>
+        <span class="s2">"SubscriptionTopic"</span><span class="p">,</span>
+        <span class="s2">"Substance"</span><span class="p">,</span>
+        <span class="s2">"SubstanceDefinition"</span><span class="p">,</span>
+        <span class="s2">"SubstanceNucleicAcid"</span><span class="p">,</span>
+        <span class="s2">"SubstancePolymer"</span><span class="p">,</span>
+        <span class="s2">"SubstanceProtein"</span><span class="p">,</span>
+        <span class="s2">"SubstanceReferenceInformation"</span><span class="p">,</span>
+        <span class="s2">"SubstanceSourceMaterial"</span><span class="p">,</span>
+        <span class="s2">"SupplyDelivery"</span><span class="p">,</span>
+        <span class="s2">"SupplyRequest"</span><span class="p">,</span>
+        <span class="s2">"Task"</span><span class="p">,</span>
+        <span class="s2">"TerminologyCapabilities"</span><span class="p">,</span>
+        <span class="s2">"TestPlan"</span><span class="p">,</span>
+        <span class="s2">"TestReport"</span><span class="p">,</span>
+        <span class="s2">"TestScript"</span><span class="p">,</span>
+        <span class="s2">"Transport"</span><span class="p">,</span>
+        <span class="s2">"ValueSet"</span><span class="p">,</span>
+        <span class="s2">"VerificationResult"</span><span class="p">,</span>
+        <span class="s2">"VisionPrescription"</span><span class="p">,</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+
+<span class="n">_BY_VERSION</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="n">FhirVersion</span><span class="p">,</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="n">FhirVersion</span><span class="o">.</span><span class="n">R4</span><span class="p">:</span> <span class="n">_R4</span><span class="p">,</span>
+    <span class="n">FhirVersion</span><span class="o">.</span><span class="n">R5</span><span class="p">:</span> <span class="n">_R5</span><span class="p">,</span>
+<span class="p">}</span>
+
+
+<div class="viewcode-block" id="resource_types">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.fhir.html#fracm.fhir.resource_types">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">resource_types</span><span class="p">(</span><span class="n">version</span><span class="p">:</span> <span class="n">FhirVersion</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Return the concrete resource type names for ``version``."""</span>
+    <span class="k">return</span> <span class="n">_BY_VERSION</span><span class="p">[</span><span class="n">version</span><span class="p">]</span></div>
+
+
+
+<div class="viewcode-block" id="is_resource_type">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.fhir.html#fracm.fhir.is_resource_type">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">is_resource_type</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">version</span><span class="p">:</span> <span class="n">FhirVersion</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return whether ``name`` is a resource type in ``version`` (case-sensitive)."""</span>
+    <span class="k">return</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">_BY_VERSION</span><span class="p">[</span><span class="n">version</span><span class="p">]</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright fracm contributors, Apache-2.0.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-04.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

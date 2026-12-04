@@ -1,0 +1,39 @@
+﻿fracm.fhir
+==========
+
+.. meta::
+   :description: Reference for fracm.fhir: every name it exports, with signatures, types and docstrings.
+
+.. automodule:: fracm.fhir
+   :no-members:
+
+.. currentmodule:: fracm.fhir
+
+
+.. autosummary::
+   :nosignatures:
+
+   FhirVersion
+   is_resource_type
+   patient_compartment
+   resource_types
+
+
+
+Classes
+-------
+
+
+.. autoclass:: FhirVersion
+   :members:
+   :show-inheritance:
+
+Functions
+---------
+
+
+.. autofunction:: is_resource_type
+
+.. autofunction:: patient_compartment
+
+.. autofunction:: resource_types

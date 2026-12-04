@@ -1,0 +1,81 @@
+﻿fracm.admin
+===========
+
+.. meta::
+   :description: Reference for fracm.admin: every name it exports, with signatures, types and docstrings.
+
+.. automodule:: fracm.admin
+   :no-members:
+
+.. currentmodule:: fracm.admin
+
+
+.. autosummary::
+   :nosignatures:
+
+   AdminAuthorizer
+   AdminPrincipal
+   ClientCreated
+   ClientPage
+   ClientView
+   InitialAccessTokenCreate
+   InitialAccessTokenIssued
+   InitialAccessTokenView
+   RotateSecretRequest
+   RotateSecretResponse
+   admin_router
+
+
+
+Classes
+-------
+
+
+.. autoclass:: AdminPrincipal
+   :members:
+   :show-inheritance:
+
+.. autoclass:: ClientCreated
+   :members:
+   :show-inheritance:
+
+.. autoclass:: ClientPage
+   :members:
+   :show-inheritance:
+
+.. autoclass:: ClientView
+   :members:
+   :show-inheritance:
+
+.. autoclass:: InitialAccessTokenCreate
+   :members:
+   :show-inheritance:
+
+.. autoclass:: InitialAccessTokenIssued
+   :members:
+   :show-inheritance:
+
+.. autoclass:: InitialAccessTokenView
+   :members:
+   :show-inheritance:
+
+.. autoclass:: RotateSecretRequest
+   :members:
+   :show-inheritance:
+
+.. autoclass:: RotateSecretResponse
+   :members:
+   :show-inheritance:
+
+Functions
+---------
+
+
+.. autofunction:: admin_router
+
+Constants and type aliases
+--------------------------
+
+
+.. autodata:: AdminAuthorizer
+   :no-value:

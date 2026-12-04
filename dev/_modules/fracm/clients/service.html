@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>fracm.clients.service &#8212; fracm</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/fracm.css?v=c649f096" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../_static/documentation_options.js?v=f5db2d0a"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=08e7b316"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/fracm/clients/service';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://nazrulworld.github.io/fhir-resource-access-control-manager/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/fracm-a11y.js?v=71861e05"></script>
+    <link rel="canonical" href="https://nazrulworld.github.io/fhir-resource-access-control-manager/dev/_modules/fracm/clients/service.html" />
+    <link rel="icon" href="../../../_static/logo.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.0" />
+    <meta name="docbuild:last-update" content="2026-12-04"/>
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  <meta name="robots" content="noindex">
+
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">fracm</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">fracm.clients.service</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for fracm.clients.service</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""The client registry service (FR-011…FR-020).</span>
+
+<span class="sd">:class:`ClientService` is framework-free. The admin router, the registration service and the</span>
+<span class="sd">token endpoint all use it. Every public method runs in one unit of work. Lifecycle events are</span>
+<span class="sd">dispatched only after the unit of work commits.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">base64</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">binascii</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">fields</span><span class="p">,</span> <span class="n">replace</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timedelta</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Protocol</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">anyio.to_thread</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.clients.errors</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ClientNotFound</span><span class="p">,</span>
+    <span class="n">ClientUnavailable</span><span class="p">,</span>
+    <span class="n">InvalidCursorError</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.clients.metadata</span><span class="w"> </span><span class="kn">import</span> <span class="n">client_to_metadata</span><span class="p">,</span> <span class="n">draft_from_metadata</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.clients.model</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Client</span><span class="p">,</span>
+    <span class="n">ClientDraft</span><span class="p">,</span>
+    <span class="n">ClientEvent</span><span class="p">,</span>
+    <span class="n">ClientEventType</span><span class="p">,</span>
+    <span class="n">ClientStatus</span><span class="p">,</span>
+    <span class="n">ClientType</span><span class="p">,</span>
+    <span class="n">IssuedSecret</span><span class="p">,</span>
+    <span class="n">Page</span><span class="p">,</span>
+    <span class="n">RegistrationOrigin</span><span class="p">,</span>
+    <span class="n">Secret</span><span class="p">,</span>
+    <span class="n">SecretState</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.clients.ports</span><span class="w"> </span><span class="kn">import</span> <span class="n">SystemClock</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.clients.secrets</span><span class="w"> </span><span class="kn">import</span> <span class="n">Argon2idHasher</span><span class="p">,</span> <span class="n">SecretHasher</span><span class="p">,</span> <span class="n">generate_secret</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.clients.validation</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ClientValidationCode</span><span class="p">,</span>
+    <span class="n">ClientValidationError</span><span class="p">,</span>
+    <span class="n">ClientValidationIssue</span><span class="p">,</span>
+    <span class="n">validate_client</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">JsonValue</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.clients.ports</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClientEventListener</span><span class="p">,</span> <span class="n">Clock</span><span class="p">,</span> <span class="n">SessionProvider</span><span class="p">,</span> <span class="n">UnitOfWork</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthorizationServerSettings</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"ClientService"</span><span class="p">,</span> <span class="s2">"ListenerErrorHandler"</span><span class="p">,</span> <span class="s2">"apply_merge_patch"</span><span class="p">]</span>
+
+<span class="n">_log</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"fracm.clients"</span><span class="p">)</span>
+<span class="n">MAX_PAGE_SIZE</span> <span class="o">=</span> <span class="mi">200</span>
+
+
+<div class="viewcode-block" id="ListenerErrorHandler">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.clients.html#fracm.clients.ListenerErrorHandler">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ListenerErrorHandler</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Called when a lifecycle listener raises."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">listener</span><span class="p">:</span> <span class="n">ClientEventListener</span><span class="p">,</span> <span class="n">event</span><span class="p">:</span> <span class="n">ClientEvent</span><span class="p">,</span> <span class="n">error</span><span class="p">:</span> <span class="ne">Exception</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Handle the failure. It must not raise."""</span>
+        <span class="o">...</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_log_listener_error</span><span class="p">(</span>
+    <span class="n">listener</span><span class="p">:</span> <span class="n">ClientEventListener</span><span class="p">,</span> <span class="n">event</span><span class="p">:</span> <span class="n">ClientEvent</span><span class="p">,</span> <span class="n">error</span><span class="p">:</span> <span class="ne">Exception</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">_log</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+        <span class="s2">"client event listener </span><span class="si">%s</span><span class="s2"> failed for </span><span class="si">%s</span><span class="s2"> event on </span><span class="si">%s</span><span class="s2">: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="p">(</span><span class="n">listener</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span>
+        <span class="n">event</span><span class="o">.</span><span class="n">type</span><span class="p">,</span>
+        <span class="n">event</span><span class="o">.</span><span class="n">client_id</span><span class="p">,</span>
+        <span class="nb">type</span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+<div class="viewcode-block" id="apply_merge_patch">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.clients.html#fracm.clients.apply_merge_patch">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">apply_merge_patch</span><span class="p">(</span><span class="n">target</span><span class="p">:</span> <span class="n">JsonValue</span><span class="p">,</span> <span class="n">patch</span><span class="p">:</span> <span class="n">JsonValue</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">JsonValue</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Apply a JSON Merge Patch (RFC 7396) to ``target`` and return the result."""</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">patch</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">patch</span>
+    <span class="n">result</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">target</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="k">else</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">patch</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">result</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">apply_merge_patch</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">),</span> <span class="n">value</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">result</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_encode_cursor</span><span class="p">(</span><span class="n">client</span><span class="p">:</span> <span class="n">Client</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="n">raw</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">([</span><span class="n">client</span><span class="o">.</span><span class="n">created_at</span><span class="o">.</span><span class="n">isoformat</span><span class="p">(),</span> <span class="n">client</span><span class="o">.</span><span class="n">client_id</span><span class="p">])</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">base64</span><span class="o">.</span><span class="n">urlsafe_b64encode</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"="</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_decode_cursor</span><span class="p">(</span><span class="n">cursor</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">datetime</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">raw</span> <span class="o">=</span> <span class="n">base64</span><span class="o">.</span><span class="n">urlsafe_b64decode</span><span class="p">(</span><span class="n">cursor</span> <span class="o">+</span> <span class="s2">"="</span> <span class="o">*</span> <span class="p">(</span><span class="o">-</span><span class="nb">len</span><span class="p">(</span><span class="n">cursor</span><span class="p">)</span> <span class="o">%</span> <span class="mi">4</span><span class="p">))</span>
+        <span class="n">created</span><span class="p">,</span> <span class="n">client_id</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">datetime</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">created</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">client_id</span><span class="p">)</span>
+    <span class="k">except</span> <span class="p">(</span><span class="n">binascii</span><span class="o">.</span><span class="n">Error</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"invalid pagination cursor"</span>
+        <span class="k">raise</span> <span class="n">InvalidCursorError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_changed_fields</span><span class="p">(</span><span class="n">before</span><span class="p">:</span> <span class="n">Client</span><span class="p">,</span> <span class="n">after</span><span class="p">:</span> <span class="n">Client</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="n">ignored</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"updated_at"</span><span class="p">,</span> <span class="s2">"version"</span><span class="p">}</span>
+    <span class="k">return</span> <span class="nb">frozenset</span><span class="p">(</span>
+        <span class="n">f</span><span class="o">.</span><span class="n">name</span>
+        <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">(</span><span class="n">Client</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ignored</span> <span class="ow">and</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">before</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">name</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">after</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="p">)</span>
+
+
+<div class="viewcode-block" id="ClientService">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.clients.html#fracm.clients.ClientService">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ClientService</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Create, read, update and delete clients, and verify their secrets.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        settings: The validated server settings.</span>
+<span class="sd">        sessions: Opens units of work (:func:`fracm.db.session_provider` or</span>
+<span class="sd">            :class:`~fracm.clients.InMemorySessionProvider`).</span>
+<span class="sd">        events: Listeners notified after each committed change.</span>
+<span class="sd">        hasher: The secret hasher. Defaults to :class:`Argon2idHasher`.</span>
+<span class="sd">        clock: The time source. Defaults to the system clock.</span>
+<span class="sd">        on_listener_error: Called when a listener raises. The default logs a warning.</span>
+<span class="sd">    """</span>
+
+<div class="viewcode-block" id="ClientService.__init__">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.clients.html#fracm.clients.ClientService.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">settings</span><span class="p">:</span> <span class="n">AuthorizationServerSettings</span><span class="p">,</span>
+        <span class="n">sessions</span><span class="p">:</span> <span class="n">SessionProvider</span><span class="p">,</span>
+        <span class="n">events</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">ClientEventListener</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
+        <span class="n">hasher</span><span class="p">:</span> <span class="n">SecretHasher</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">clock</span><span class="p">:</span> <span class="n">Clock</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">on_listener_error</span><span class="p">:</span> <span class="n">ListenerErrorHandler</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">settings</span> <span class="o">=</span> <span class="n">settings</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sessions</span> <span class="o">=</span> <span class="n">sessions</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">events</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">events</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">hasher</span><span class="p">:</span> <span class="n">SecretHasher</span> <span class="o">=</span> <span class="n">hasher</span> <span class="ow">or</span> <span class="n">Argon2idHasher</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">clock</span><span class="p">:</span> <span class="n">Clock</span> <span class="o">=</span> <span class="n">clock</span> <span class="ow">or</span> <span class="n">SystemClock</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">on_listener_error</span><span class="p">:</span> <span class="n">ListenerErrorHandler</span> <span class="o">=</span> <span class="n">on_listener_error</span> <span class="ow">or</span> <span class="n">_log_listener_error</span></div>
+
+
+    <span class="c1"># ------------------------------------------------------------------ helpers</span>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_hash</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">secret</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="k">await</span> <span class="n">anyio</span><span class="o">.</span><span class="n">to_thread</span><span class="o">.</span><span class="n">run_sync</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">hasher</span><span class="o">.</span><span class="n">hash</span><span class="p">,</span> <span class="n">secret</span><span class="p">)</span>
+
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_verify</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">secret</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">verifier</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="k">return</span> <span class="k">await</span> <span class="n">anyio</span><span class="o">.</span><span class="n">to_thread</span><span class="o">.</span><span class="n">run_sync</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">hasher</span><span class="o">.</span><span class="n">verify</span><span class="p">,</span> <span class="n">secret</span><span class="p">,</span> <span class="n">verifier</span><span class="p">)</span>
+
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_emit</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">event_type</span><span class="p">:</span> <span class="n">ClientEventType</span><span class="p">,</span>
+        <span class="n">client</span><span class="p">:</span> <span class="n">Client</span><span class="p">,</span>
+        <span class="n">actor</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">changed</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(),</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">event</span> <span class="o">=</span> <span class="n">ClientEvent</span><span class="p">(</span>
+            <span class="nb">type</span><span class="o">=</span><span class="n">event_type</span><span class="p">,</span>
+            <span class="n">client_id</span><span class="o">=</span><span class="n">client</span><span class="o">.</span><span class="n">client_id</span><span class="p">,</span>
+            <span class="n">actor</span><span class="o">=</span><span class="n">actor</span><span class="p">,</span>
+            <span class="n">changed_fields</span><span class="o">=</span><span class="n">changed</span><span class="p">,</span>
+            <span class="n">occurred_at</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">clock</span><span class="o">.</span><span class="n">now</span><span class="p">(),</span>
+            <span class="n">origin</span><span class="o">=</span><span class="n">client</span><span class="o">.</span><span class="n">origin</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="n">listener</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">events</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="k">await</span> <span class="n">listener</span><span class="o">.</span><span class="n">on_event</span><span class="p">(</span><span class="n">event</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">on_listener_error</span><span class="p">(</span><span class="n">listener</span><span class="p">,</span> <span class="n">event</span><span class="p">,</span> <span class="n">exc</span><span class="p">)</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_require</span><span class="p">(</span><span class="n">uow</span><span class="p">:</span> <span class="n">UnitOfWork</span><span class="p">,</span> <span class="n">client_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Client</span><span class="p">:</span>
+        <span class="n">client</span> <span class="o">=</span> <span class="k">await</span> <span class="n">uow</span><span class="o">.</span><span class="n">clients</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">client_id</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">client</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ClientNotFound</span><span class="p">(</span><span class="n">client_id</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">client</span>
+
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_new_secret</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">now</span><span class="p">:</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">lifetime</span><span class="p">:</span> <span class="n">timedelta</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">IssuedSecret</span><span class="p">,</span> <span class="n">SecretState</span><span class="p">]:</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="n">generate_secret</span><span class="p">()</span>
+        <span class="n">expires</span> <span class="o">=</span> <span class="n">now</span> <span class="o">+</span> <span class="n">lifetime</span> <span class="k">if</span> <span class="n">lifetime</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">state</span> <span class="o">=</span> <span class="n">SecretState</span><span class="p">(</span><span class="n">verifier</span><span class="o">=</span><span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_hash</span><span class="p">(</span><span class="n">value</span><span class="p">),</span> <span class="n">expires_at</span><span class="o">=</span><span class="n">expires</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">IssuedSecret</span><span class="p">(</span><span class="n">Secret</span><span class="p">(</span><span class="n">value</span><span class="p">),</span> <span class="n">expires</span><span class="p">),</span> <span class="n">state</span>
+
+    <span class="c1"># ------------------------------------------------------------------ commands</span>
+<div class="viewcode-block" id="ClientService.create">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.clients.html#fracm.clients.ClientService.create">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">create</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">draft</span><span class="p">:</span> <span class="n">ClientDraft</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">actor</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">origin</span><span class="p">:</span> <span class="n">RegistrationOrigin</span> <span class="o">=</span> <span class="n">RegistrationOrigin</span><span class="o">.</span><span class="n">ADMINISTRATIVE</span><span class="p">,</span>
+        <span class="n">secret_lifetime</span><span class="p">:</span> <span class="n">timedelta</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">uow</span><span class="p">:</span> <span class="n">UnitOfWork</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Client</span><span class="p">,</span> <span class="n">IssuedSecret</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Validate and register a new client.</span>
+
+<span class="sd">        A symmetric client receives a secret, which is returned here once and stored only as</span>
+<span class="sd">        an Argon2id verifier.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            draft: The requested registration.</span>
+<span class="sd">            actor: Who performed the change, for lifecycle events.</span>
+<span class="sd">            origin: Administrative or dynamic registration.</span>
+<span class="sd">            secret_lifetime: The secret's lifetime. None means it never expires.</span>
+<span class="sd">            uow: Join an existing unit of work instead of opening one. Events are then the</span>
+<span class="sd">                caller's responsibility; use :meth:`emit_created` after committing.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ClientValidationError: If the draft is invalid.</span>
+<span class="sd">            DuplicateClientError: If ``draft.client_id`` is taken.</span>
+<span class="sd">        """</span>
+        <span class="n">now</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">clock</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
+        <span class="n">issued</span><span class="p">:</span> <span class="n">IssuedSecret</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">state</span><span class="p">:</span> <span class="n">SecretState</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">draft</span><span class="o">.</span><span class="n">client_type</span> <span class="ow">is</span> <span class="n">ClientType</span><span class="o">.</span><span class="n">CONFIDENTIAL_SYMMETRIC</span><span class="p">:</span>
+            <span class="n">issued</span><span class="p">,</span> <span class="n">state</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_new_secret</span><span class="p">(</span><span class="n">now</span><span class="p">,</span> <span class="n">secret_lifetime</span><span class="p">)</span>
+        <span class="n">client</span> <span class="o">=</span> <span class="n">validate_client</span><span class="p">(</span>
+            <span class="n">draft</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">settings</span><span class="p">,</span>
+            <span class="n">now</span><span class="o">=</span><span class="n">now</span><span class="p">,</span>
+            <span class="n">origin</span><span class="o">=</span><span class="n">origin</span><span class="p">,</span>
+            <span class="n">secret_expires_at</span><span class="o">=</span><span class="n">issued</span><span class="o">.</span><span class="n">expires_at</span> <span class="k">if</span> <span class="n">issued</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">uow</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">await</span> <span class="n">uow</span><span class="o">.</span><span class="n">clients</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">state</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">client</span><span class="p">,</span> <span class="n">issued</span>
+        <span class="k">async</span> <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">sessions</span><span class="p">()</span> <span class="k">as</span> <span class="n">own</span><span class="p">:</span>
+            <span class="k">await</span> <span class="n">own</span><span class="o">.</span><span class="n">clients</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">state</span><span class="p">)</span>
+        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_emit</span><span class="p">(</span><span class="n">ClientEventType</span><span class="o">.</span><span class="n">CREATED</span><span class="p">,</span> <span class="n">client</span><span class="p">,</span> <span class="n">actor</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">client</span><span class="p">,</span> <span class="n">issued</span></div>
+
+
+<div class="viewcode-block" id="ClientService.emit_created">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.clients.html#fracm.clients.ClientService.emit_created">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">emit_created</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">client</span><span class="p">:</span> <span class="n">Client</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">actor</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Emit the ``created`` event for a client created inside a caller's unit of work."""</span>
+        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_emit</span><span class="p">(</span><span class="n">ClientEventType</span><span class="o">.</span><span class="n">CREATED</span><span class="p">,</span> <span class="n">client</span><span class="p">,</span> <span class="n">actor</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ClientService.emit_deleted">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.clients.html#fracm.clients.ClientService.emit_deleted">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">emit_deleted</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">client</span><span class="p">:</span> <span class="n">Client</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">actor</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Emit the ``deleted`` event for a client deleted inside a caller's unit of work."""</span>
+        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_emit</span><span class="p">(</span><span class="n">ClientEventType</span><span class="o">.</span><span class="n">DELETED</span><span class="p">,</span> <span class="n">client</span><span class="p">,</span> <span class="n">actor</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ClientService.get">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.clients.html#fracm.clients.ClientService.get">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">client_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Client</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return a client in any state. Raises :class:`ClientNotFound`."""</span>
+        <span class="k">async</span> <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">sessions</span><span class="p">()</span> <span class="k">as</span> <span class="n">uow</span><span class="p">:</span>
+            <span class="k">return</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_require</span><span class="p">(</span><span class="n">uow</span><span class="p">,</span> <span class="n">client_id</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ClientService.list">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.clients.html#fracm.clients.ClientService.list">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">status</span><span class="p">:</span> <span class="n">ClientStatus</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">client_type</span><span class="p">:</span> <span class="n">ClientType</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">limit</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span>
+        <span class="n">cursor</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Page</span><span class="p">[</span><span class="n">Client</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return one page of clients ordered by creation time.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            InvalidCursorError: If ``cursor`` is malformed.</span>
+<span class="sd">        """</span>
+        <span class="n">after</span> <span class="o">=</span> <span class="n">_decode_cursor</span><span class="p">(</span><span class="n">cursor</span><span class="p">)</span> <span class="k">if</span> <span class="n">cursor</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">size</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">limit</span><span class="p">,</span> <span class="n">MAX_PAGE_SIZE</span><span class="p">))</span>
+        <span class="k">async</span> <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">sessions</span><span class="p">()</span> <span class="k">as</span> <span class="n">uow</span><span class="p">:</span>
+            <span class="n">rows</span> <span class="o">=</span> <span class="k">await</span> <span class="n">uow</span><span class="o">.</span><span class="n">clients</span><span class="o">.</span><span class="n">list_page</span><span class="p">(</span>
+                <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="p">,</span> <span class="n">client_type</span><span class="o">=</span><span class="n">client_type</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="n">size</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">after</span><span class="o">=</span><span class="n">after</span>
+            <span class="p">)</span>
+        <span class="n">items</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">rows</span><span class="p">[:</span><span class="n">size</span><span class="p">])</span>
+        <span class="n">next_cursor</span> <span class="o">=</span> <span class="n">_encode_cursor</span><span class="p">(</span><span class="n">items</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">size</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="n">Page</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="n">next_cursor</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ClientService.replace">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.clients.html#fracm.clients.ClientService.replace">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">replace</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">client_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">draft</span><span class="p">:</span> <span class="n">ClientDraft</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">expected_version</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">actor</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">uow</span><span class="p">:</span> <span class="n">UnitOfWork</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Client</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Replace a client's registration (full update).</span>
+
+<span class="sd">        The client type cannot change. Create a new client instead.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ClientNotFound: If the client does not exist.</span>
+<span class="sd">            ClientValidationError: If the draft is invalid or changes the client type.</span>
+<span class="sd">            ClientConflictError: If the client is no longer at ``expected_version``.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">uow</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">(</span><span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_replace_in</span><span class="p">(</span><span class="n">uow</span><span class="p">,</span> <span class="n">client_id</span><span class="p">,</span> <span class="n">draft</span><span class="p">,</span> <span class="n">expected_version</span><span class="p">))[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">async</span> <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">sessions</span><span class="p">()</span> <span class="k">as</span> <span class="n">own</span><span class="p">:</span>
+            <span class="n">before</span><span class="p">,</span> <span class="n">after</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_replace_in</span><span class="p">(</span><span class="n">own</span><span class="p">,</span> <span class="n">client_id</span><span class="p">,</span> <span class="n">draft</span><span class="p">,</span> <span class="n">expected_version</span><span class="p">)</span>
+        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_emit</span><span class="p">(</span><span class="n">ClientEventType</span><span class="o">.</span><span class="n">UPDATED</span><span class="p">,</span> <span class="n">after</span><span class="p">,</span> <span class="n">actor</span><span class="p">,</span> <span class="n">_changed_fields</span><span class="p">(</span><span class="n">before</span><span class="p">,</span> <span class="n">after</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">after</span></div>
+
+
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_replace_in</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">uow</span><span class="p">:</span> <span class="n">UnitOfWork</span><span class="p">,</span> <span class="n">client_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">draft</span><span class="p">:</span> <span class="n">ClientDraft</span><span class="p">,</span> <span class="n">expected_version</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Client</span><span class="p">,</span> <span class="n">Client</span><span class="p">]:</span>
+        <span class="n">before</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_require</span><span class="p">(</span><span class="n">uow</span><span class="p">,</span> <span class="n">client_id</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">draft</span><span class="o">.</span><span class="n">client_type</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">before</span><span class="o">.</span><span class="n">client_type</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ClientValidationError</span><span class="p">(</span>
+                <span class="p">(</span>
+                    <span class="n">ClientValidationIssue</span><span class="p">(</span>
+                        <span class="s2">"client_type"</span><span class="p">,</span>
+                        <span class="n">ClientValidationCode</span><span class="o">.</span><span class="n">CLIENT_TYPE_IMMUTABLE</span><span class="p">,</span>
+                        <span class="s2">"the client type cannot change; register a new client"</span><span class="p">,</span>
+                    <span class="p">),</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+        <span class="n">after</span> <span class="o">=</span> <span class="n">validate_client</span><span class="p">(</span>
+            <span class="n">replace</span><span class="p">(</span><span class="n">draft</span><span class="p">,</span> <span class="n">client_id</span><span class="o">=</span><span class="n">client_id</span><span class="p">),</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">settings</span><span class="p">,</span>
+            <span class="n">now</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">clock</span><span class="o">.</span><span class="n">now</span><span class="p">(),</span>
+            <span class="n">origin</span><span class="o">=</span><span class="n">before</span><span class="o">.</span><span class="n">origin</span><span class="p">,</span>
+            <span class="n">created_at</span><span class="o">=</span><span class="n">before</span><span class="o">.</span><span class="n">created_at</span><span class="p">,</span>
+            <span class="n">version</span><span class="o">=</span><span class="n">expected_version</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span>
+            <span class="n">secret_expires_at</span><span class="o">=</span><span class="n">before</span><span class="o">.</span><span class="n">secret_expires_at</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">await</span> <span class="n">uow</span><span class="o">.</span><span class="n">clients</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">after</span><span class="p">,</span> <span class="n">expected_version</span><span class="o">=</span><span class="n">expected_version</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">before</span><span class="p">,</span> <span class="n">after</span>
+
+<div class="viewcode-block" id="ClientService.patch">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.clients.html#fracm.clients.ClientService.patch">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">patch</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">client_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">changes</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">],</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">expected_version</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">actor</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Client</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Apply a JSON Merge Patch (RFC 7396) to the client's metadata, then re-validate.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ClientNotFound, ClientValidationError, ClientConflictError: As for :meth:`replace`.</span>
+<span class="sd">        """</span>
+        <span class="n">current</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">client_id</span><span class="p">)</span>
+        <span class="n">document</span> <span class="o">=</span> <span class="n">client_to_metadata</span><span class="p">(</span><span class="n">current</span><span class="p">,</span> <span class="n">admin</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">document</span><span class="p">[</span><span class="s2">"client_type"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">current</span><span class="o">.</span><span class="n">client_type</span><span class="p">)</span>
+        <span class="n">document</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">current</span><span class="o">.</span><span class="n">status</span><span class="p">)</span>
+        <span class="n">document</span><span class="p">[</span><span class="s2">"fracm_pre_authorized"</span><span class="p">]</span> <span class="o">=</span> <span class="n">current</span><span class="o">.</span><span class="n">pre_authorized</span>
+        <span class="n">document</span><span class="p">[</span><span class="s2">"fracm_app_state_trust"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">t</span><span class="o">.</span><span class="n">to_json</span><span class="p">()</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">current</span><span class="o">.</span><span class="n">app_state_trust</span><span class="p">]</span>
+        <span class="n">merged</span> <span class="o">=</span> <span class="n">apply_merge_patch</span><span class="p">(</span><span class="n">document</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">changes</span><span class="p">))</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">merged</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>  <span class="c1"># pragma: no cover - a dict patch yields a dict</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">"patch must be a JSON object"</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="n">merged</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"response_types"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">draft</span> <span class="o">=</span> <span class="n">draft_from_metadata</span><span class="p">(</span><span class="n">merged</span><span class="p">,</span> <span class="n">admin</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">return</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">client_id</span><span class="p">,</span> <span class="n">draft</span><span class="p">,</span> <span class="n">expected_version</span><span class="o">=</span><span class="n">expected_version</span><span class="p">,</span> <span class="n">actor</span><span class="o">=</span><span class="n">actor</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ClientService.set_status">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.clients.html#fracm.clients.ClientService.set_status">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">set_status</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">client_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">status</span><span class="p">:</span> <span class="n">ClientStatus</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">actor</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Client</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Enable or disable a client. Raises :class:`ClientNotFound`."""</span>
+        <span class="k">async</span> <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">sessions</span><span class="p">()</span> <span class="k">as</span> <span class="n">uow</span><span class="p">:</span>
+            <span class="n">before</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_require</span><span class="p">(</span><span class="n">uow</span><span class="p">,</span> <span class="n">client_id</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">before</span><span class="o">.</span><span class="n">status</span> <span class="ow">is</span> <span class="n">status</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">before</span>
+            <span class="n">after</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span>
+                <span class="n">before</span><span class="p">,</span> <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="p">,</span> <span class="n">updated_at</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">clock</span><span class="o">.</span><span class="n">now</span><span class="p">(),</span> <span class="n">version</span><span class="o">=</span><span class="n">before</span><span class="o">.</span><span class="n">version</span> <span class="o">+</span> <span class="mi">1</span>
+            <span class="p">)</span>
+            <span class="k">await</span> <span class="n">uow</span><span class="o">.</span><span class="n">clients</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">after</span><span class="p">,</span> <span class="n">expected_version</span><span class="o">=</span><span class="n">before</span><span class="o">.</span><span class="n">version</span><span class="p">)</span>
+        <span class="n">kind</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">ClientEventType</span><span class="o">.</span><span class="n">ENABLED</span> <span class="k">if</span> <span class="n">status</span> <span class="ow">is</span> <span class="n">ClientStatus</span><span class="o">.</span><span class="n">ACTIVE</span> <span class="k">else</span> <span class="n">ClientEventType</span><span class="o">.</span><span class="n">DISABLED</span>
+        <span class="p">)</span>
+        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_emit</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">after</span><span class="p">,</span> <span class="n">actor</span><span class="p">,</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">"status"</span><span class="p">}))</span>
+        <span class="k">return</span> <span class="n">after</span></div>
+
+
+<div class="viewcode-block" id="ClientService.rotate_secret">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.clients.html#fracm.clients.ClientService.rotate_secret">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">rotate_secret</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">client_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">grace_period</span><span class="p">:</span> <span class="n">timedelta</span> <span class="o">=</span> <span class="n">timedelta</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span>
+        <span class="n">lifetime</span><span class="p">:</span> <span class="n">timedelta</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">actor</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">IssuedSecret</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Issue a new secret for a symmetric client.</span>
+
+<span class="sd">        During ``grace_period`` the previous secret also verifies. With no grace period, it</span>
+<span class="sd">        stops verifying at once.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ClientNotFound: If the client does not exist.</span>
+<span class="sd">            ClientValidationError: If the client is not symmetric (code</span>
+<span class="sd">                ``auth-method-mismatch``).</span>
+<span class="sd">        """</span>
+        <span class="n">now</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">clock</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
+        <span class="k">async</span> <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">sessions</span><span class="p">()</span> <span class="k">as</span> <span class="n">uow</span><span class="p">:</span>
+            <span class="n">client</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_require</span><span class="p">(</span><span class="n">uow</span><span class="p">,</span> <span class="n">client_id</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">client</span><span class="o">.</span><span class="n">client_type</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">ClientType</span><span class="o">.</span><span class="n">CONFIDENTIAL_SYMMETRIC</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">ClientValidationError</span><span class="p">(</span>
+                    <span class="p">(</span>
+                        <span class="n">ClientValidationIssue</span><span class="p">(</span>
+                            <span class="s2">"client_type"</span><span class="p">,</span>
+                            <span class="n">ClientValidationCode</span><span class="o">.</span><span class="n">AUTH_METHOD_MISMATCH</span><span class="p">,</span>
+                            <span class="s2">"only symmetric clients have secrets"</span><span class="p">,</span>
+                        <span class="p">),</span>
+                    <span class="p">)</span>
+                <span class="p">)</span>
+            <span class="n">current</span> <span class="o">=</span> <span class="k">await</span> <span class="n">uow</span><span class="o">.</span><span class="n">clients</span><span class="o">.</span><span class="n">get_secret_state</span><span class="p">(</span><span class="n">client_id</span><span class="p">)</span>
+            <span class="n">issued</span><span class="p">,</span> <span class="n">state</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_new_secret</span><span class="p">(</span><span class="n">now</span><span class="p">,</span> <span class="n">lifetime</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">current</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">grace_period</span> <span class="o">&gt;</span> <span class="n">timedelta</span><span class="p">(</span><span class="mi">0</span><span class="p">):</span>
+                <span class="n">state</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span>
+                    <span class="n">state</span><span class="p">,</span>
+                    <span class="n">previous_verifier</span><span class="o">=</span><span class="n">current</span><span class="o">.</span><span class="n">verifier</span><span class="p">,</span>
+                    <span class="n">previous_valid_until</span><span class="o">=</span><span class="n">now</span> <span class="o">+</span> <span class="n">grace_period</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="k">await</span> <span class="n">uow</span><span class="o">.</span><span class="n">clients</span><span class="o">.</span><span class="n">set_secret_state</span><span class="p">(</span><span class="n">client_id</span><span class="p">,</span> <span class="n">state</span><span class="p">)</span>
+            <span class="n">updated</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span>
+                <span class="n">client</span><span class="p">,</span>
+                <span class="n">secret_expires_at</span><span class="o">=</span><span class="n">issued</span><span class="o">.</span><span class="n">expires_at</span><span class="p">,</span>
+                <span class="n">updated_at</span><span class="o">=</span><span class="n">now</span><span class="p">,</span>
+                <span class="n">version</span><span class="o">=</span><span class="n">client</span><span class="o">.</span><span class="n">version</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">await</span> <span class="n">uow</span><span class="o">.</span><span class="n">clients</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">updated</span><span class="p">,</span> <span class="n">expected_version</span><span class="o">=</span><span class="n">client</span><span class="o">.</span><span class="n">version</span><span class="p">)</span>
+        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_emit</span><span class="p">(</span><span class="n">ClientEventType</span><span class="o">.</span><span class="n">SECRET_ROTATED</span><span class="p">,</span> <span class="n">updated</span><span class="p">,</span> <span class="n">actor</span><span class="p">,</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">"secret"</span><span class="p">}))</span>
+        <span class="k">return</span> <span class="n">issued</span></div>
+
+
+<div class="viewcode-block" id="ClientService.delete">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.clients.html#fracm.clients.ClientService.delete">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">delete</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">client_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">actor</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Delete a client and its registration access token. Raises :class:`ClientNotFound`."""</span>
+        <span class="k">async</span> <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">sessions</span><span class="p">()</span> <span class="k">as</span> <span class="n">uow</span><span class="p">:</span>
+            <span class="n">client</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_require</span><span class="p">(</span><span class="n">uow</span><span class="p">,</span> <span class="n">client_id</span><span class="p">)</span>
+            <span class="k">await</span> <span class="n">uow</span><span class="o">.</span><span class="n">clients</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="n">client_id</span><span class="p">)</span>
+        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_emit</span><span class="p">(</span><span class="n">ClientEventType</span><span class="o">.</span><span class="n">DELETED</span><span class="p">,</span> <span class="n">client</span><span class="p">,</span> <span class="n">actor</span><span class="p">)</span></div>
+
+
+    <span class="c1"># ------------------------------------------------------------------ queries for other features</span>
+<div class="viewcode-block" id="ClientService.get_active">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.clients.html#fracm.clients.ClientService.get_active">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_active</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">client_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Client</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return an active client (FR-018).</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ClientUnavailable: If the client is unknown, disabled or deleted. The cases are</span>
+<span class="sd">                deliberately indistinguishable.</span>
+<span class="sd">        """</span>
+        <span class="k">async</span> <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">sessions</span><span class="p">()</span> <span class="k">as</span> <span class="n">uow</span><span class="p">:</span>
+            <span class="n">client</span> <span class="o">=</span> <span class="k">await</span> <span class="n">uow</span><span class="o">.</span><span class="n">clients</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">client_id</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">client</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">client</span><span class="o">.</span><span class="n">status</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">ClientStatus</span><span class="o">.</span><span class="n">ACTIVE</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ClientUnavailable</span>
+        <span class="k">return</span> <span class="n">client</span></div>
+
+
+<div class="viewcode-block" id="ClientService.verify_secret">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.clients.html#fracm.clients.ClientService.verify_secret">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">verify_secret</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">client_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">presented</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Verify a symmetric client's secret in constant time (FR-014).</span>
+
+<span class="sd">        The current secret is tried first (unless it has expired), then the previous one while</span>
+<span class="sd">        its grace period lasts. On success, a verifier made with outdated parameters is</span>
+<span class="sd">        rehashed. Unknown, disabled and non-symmetric clients simply fail.</span>
+<span class="sd">        """</span>
+        <span class="n">now</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">clock</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
+        <span class="k">async</span> <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">sessions</span><span class="p">()</span> <span class="k">as</span> <span class="n">uow</span><span class="p">:</span>
+            <span class="n">client</span> <span class="o">=</span> <span class="k">await</span> <span class="n">uow</span><span class="o">.</span><span class="n">clients</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">client_id</span><span class="p">)</span>
+            <span class="n">state</span> <span class="o">=</span> <span class="k">await</span> <span class="n">uow</span><span class="o">.</span><span class="n">clients</span><span class="o">.</span><span class="n">get_secret_state</span><span class="p">(</span><span class="n">client_id</span><span class="p">)</span> <span class="k">if</span> <span class="n">client</span> <span class="k">else</span> <span class="kc">None</span>
+            <span class="k">if</span> <span class="n">client</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">client</span><span class="o">.</span><span class="n">status</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">ClientStatus</span><span class="o">.</span><span class="n">ACTIVE</span> <span class="ow">or</span> <span class="n">state</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="c1"># Spend comparable time so the outcome does not leak whether the client exists.</span>
+                <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_verify</span><span class="p">(</span><span class="n">presented</span><span class="p">,</span> <span class="n">_DUMMY_VERIFIER</span><span class="p">)</span>
+                <span class="k">return</span> <span class="kc">False</span>
+            <span class="n">current_ok</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">expires_at</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">state</span><span class="o">.</span><span class="n">expires_at</span> <span class="o">&gt;</span> <span class="n">now</span>
+            <span class="k">if</span> <span class="n">current_ok</span> <span class="ow">and</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_verify</span><span class="p">(</span><span class="n">presented</span><span class="p">,</span> <span class="n">state</span><span class="o">.</span><span class="n">verifier</span><span class="p">):</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">hasher</span><span class="o">.</span><span class="n">needs_rehash</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">verifier</span><span class="p">):</span>
+                    <span class="n">rehashed</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">verifier</span><span class="o">=</span><span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_hash</span><span class="p">(</span><span class="n">presented</span><span class="p">))</span>
+                    <span class="k">await</span> <span class="n">uow</span><span class="o">.</span><span class="n">clients</span><span class="o">.</span><span class="n">set_secret_state</span><span class="p">(</span><span class="n">client_id</span><span class="p">,</span> <span class="n">rehashed</span><span class="p">)</span>
+                <span class="k">return</span> <span class="kc">True</span>
+            <span class="n">previous</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">previous_verifier</span>
+            <span class="n">until</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">previous_valid_until</span>
+            <span class="k">if</span> <span class="n">previous</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">until</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">until</span> <span class="o">&gt;</span> <span class="n">now</span><span class="p">:</span>
+                <span class="k">return</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_verify</span><span class="p">(</span><span class="n">presented</span><span class="p">,</span> <span class="n">previous</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">False</span></div>
+</div>
+
+
+
+<span class="n">_DUMMY_VERIFIER</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"$argon2id$v=19$m=19456,t=2,p=1$AAAAAAAAAAAAAAAAAAAAAA"</span>
+    <span class="s2">"$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"</span>
+<span class="p">)</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright fracm contributors, Apache-2.0.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-04.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

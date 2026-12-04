@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Reference for fracm.token_endpoint: every name it exports, with signatures, types and docstrings." name="description" />
+
+    <title>fracm.token_endpoint &#8212; fracm</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/fracm.css?v=c649f096" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../_static/documentation_options.js?v=f5db2d0a"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=08e7b316"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/api/_autosummary/fracm.token_endpoint';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://nazrulworld.github.io/fhir-resource-access-control-manager/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/fracm-a11y.js?v=71861e05"></script>
+    <link rel="canonical" href="https://nazrulworld.github.io/fhir-resource-access-control-manager/dev/reference/api/_autosummary/fracm.token_endpoint.html" />
+    <link rel="icon" href="../../../_static/logo.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="fracm.keys" href="fracm.keys.html" />
+    <link rel="prev" title="fracm.tokens" href="fracm.tokens.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.0" />
+    <meta name="docbuild:last-update" content="2026-12-04"/>
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  <meta name="robots" content="noindex">
+
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">fracm</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">Python API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="fracm.scopes.html">fracm.scopes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.config.html">fracm.config</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.server.html">fracm.server</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.discovery.html">fracm.discovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.clients.html">fracm.clients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.storage.html">fracm.storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.admin.html">fracm.admin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.registration.html">fracm.registration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.authz.html">fracm.authz</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.tokens.html">fracm.tokens</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">fracm.token_endpoint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.keys.html">fracm.keys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.jose.html">fracm.jose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.introspection.html">fracm.introspection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.revocation.html">fracm.revocation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.resource_servers.html">fracm.resource_servers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.guard.html">fracm.guard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.guard.testing.html">fracm.guard.testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.appstate.html">fracm.appstate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.db.html">fracm.db</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.fhir.html">fracm.fhir</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.ui.html">fracm.ui</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.web.html">fracm.web</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.errors.html">fracm.errors</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../protocols.html">Extension points</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../settings.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../endpoints.html">HTTP endpoints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../errors.html">Errors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command-line tools</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Python API</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">fracm.token_endpoint</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-fracm.token_endpoint">
+<span id="fracm-token-endpoint"></span><h1>fracm.token_endpoint<a class="headerlink" href="#module-fracm.token_endpoint" title="Link to this heading">#</a></h1>
+<p>The token endpoint: client authentication, grant handlers and the <code class="docutils literal notranslate"><span class="pre">/token</span></code> router.</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.token_endpoint.JWT_BEARER" title="fracm.token_endpoint.JWT_BEARER"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JWT_BEARER</span></code></a></p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">client_assertion_type</span></code> of <code class="docutils literal notranslate"><span class="pre">private_key_jwt</span></code> client authentication (RFC 7523).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.token_endpoint.AssertionVerifier" title="fracm.token_endpoint.AssertionVerifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AssertionVerifier</span></code></a></p></td>
+<td><p>Verifies <code class="docutils literal notranslate"><span class="pre">private_key_jwt</span></code> assertions and returns the authenticated client.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.token_endpoint.ClientAuthenticator" title="fracm.token_endpoint.ClientAuthenticator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ClientAuthenticator</span></code></a></p></td>
+<td><p>Authenticates the client of a token request.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.token_endpoint.ClientCredentialsGrant" title="fracm.token_endpoint.ClientCredentialsGrant"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ClientCredentialsGrant</span></code></a></p></td>
+<td><p>Issues backend-service access tokens (<code class="docutils literal notranslate"><span class="pre">grant_type=client_credentials</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.token_endpoint.GrantHandler" title="fracm.token_endpoint.GrantHandler"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GrantHandler</span></code></a></p></td>
+<td><p>Dispatches token requests by <code class="docutils literal notranslate"><span class="pre">grant_type</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.token_endpoint.PresentedMethod" title="fracm.token_endpoint.PresentedMethod"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PresentedMethod</span></code></a></p></td>
+<td><p>How the client tried to authenticate.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.token_endpoint.PrivateKeyJwtVerifier" title="fracm.token_endpoint.PrivateKeyJwtVerifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PrivateKeyJwtVerifier</span></code></a></p></td>
+<td><p>Verifies client assertions; an <a class="reference internal" href="#fracm.token_endpoint.AssertionVerifier" title="fracm.token_endpoint.AssertionVerifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">AssertionVerifier</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.token_endpoint.backend_scopes" title="fracm.token_endpoint.backend_scopes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">backend_scopes</span></code></a></p></td>
+<td><p>Remove what a backend service may never hold (FR-004; backend-services.html#scopes).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.token_endpoint.AssertionVerifier">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.token_endpoint.</span></span><span class="sig-name descname"><span class="pre">AssertionVerifier</span></span><a class="reference internal" href="../../../_modules/fracm/token_endpoint/client_auth.html#AssertionVerifier"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.token_endpoint.AssertionVerifier" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Protocol" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code></a></p>
+<p>Verifies <code class="docutils literal notranslate"><span class="pre">private_key_jwt</span></code> assertions and returns the authenticated client.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.token_endpoint.AssertionVerifier.verify">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">verify</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">assertion</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">assertion_type</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/token_endpoint/client_auth.html#AssertionVerifier.verify"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.token_endpoint.AssertionVerifier.verify" title="Link to this definition">#</a></dt>
+<dd><p>Raise <a class="reference internal" href="fracm.authz.html#fracm.authz.InvalidClient" title="fracm.authz.InvalidClient"><code class="xref py py-class docutils literal notranslate"><span class="pre">InvalidClient</span></code></a> unless the assertion is valid.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>assertion</strong> (<em>str</em>)</p></li>
+<li><p><strong>assertion_type</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="fracm.clients.html#fracm.clients.Client" title="fracm.clients.Client"><em>Client</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.token_endpoint.AssertionVerifier.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.token_endpoint.AssertionVerifier.__init__" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.token_endpoint.ClientAuthenticator">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.token_endpoint.</span></span><span class="sig-name descname"><span class="pre">ClientAuthenticator</span></span><a class="reference internal" href="../../../_modules/fracm/token_endpoint/client_auth.html#ClientAuthenticator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.token_endpoint.ClientAuthenticator" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Authenticates the client of a token request.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>clients</strong> – The client registry.</p></li>
+<li><p><strong>assertions</strong> – The <code class="docutils literal notranslate"><span class="pre">private_key_jwt</span></code> verifier. Without one, assertions are rejected.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.token_endpoint.ClientAuthenticator.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">clients</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">assertions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/token_endpoint/client_auth.html#ClientAuthenticator.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.token_endpoint.ClientAuthenticator.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>clients</strong> (<a class="reference internal" href="fracm.clients.html#fracm.clients.ClientService" title="fracm.clients.ClientService"><em>ClientService</em></a>)</p></li>
+<li><p><strong>assertions</strong> (<a class="reference internal" href="#fracm.token_endpoint.AssertionVerifier" title="fracm.token_endpoint.AssertionVerifier"><em>AssertionVerifier</em></a><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.token_endpoint.ClientAuthenticator.authenticate">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">authenticate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">form</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">authorization</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/token_endpoint/client_auth.html#ClientAuthenticator.authenticate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.token_endpoint.ClientAuthenticator.authenticate" title="Link to this definition">#</a></dt>
+<dd><p>Return the authenticated, active client.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference internal" href="fracm.authz.html#fracm.authz.TokenEndpointError" title="fracm.authz.TokenEndpointError"><strong>TokenEndpointError</strong></a> – <code class="docutils literal notranslate"><span class="pre">invalid_request</span></code> when several methods are combined.</p></li>
+<li><p><a class="reference internal" href="fracm.authz.html#fracm.authz.InvalidClient" title="fracm.authz.InvalidClient"><strong>InvalidClient</strong></a> – When authentication fails.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>form</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a><em>[</em><em>str</em><em>, </em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>authorization</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="fracm.clients.html#fracm.clients.Client" title="fracm.clients.Client"><em>Client</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.token_endpoint.ClientCredentialsGrant">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.token_endpoint.</span></span><span class="sig-name descname"><span class="pre">ClientCredentialsGrant</span></span><a class="reference internal" href="../../../_modules/fracm/token_endpoint/client_credentials.html#ClientCredentialsGrant"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.token_endpoint.ClientCredentialsGrant" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Issues backend-service access tokens (<code class="docutils literal notranslate"><span class="pre">grant_type=client_credentials</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>settings</strong> – The server settings.</p></li>
+<li><p><strong>tokens</strong> – Mints and records the access token.</p></li>
+<li><p><strong>negotiation_policy</strong> – Lenient (default) narrows the request; strict rejects any request
+that cannot be granted exactly as asked (<code class="docutils literal notranslate"><span class="pre">invalid_scope</span></code>).</p></li>
+<li><p><strong>events</strong> – Receive a <code class="docutils literal notranslate"><span class="pre">TOKEN_ISSUED</span></code> event per token.</p></li>
+<li><p><strong>clock</strong> – The time source for events.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.token_endpoint.ClientCredentialsGrant.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">settings</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tokens</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">negotiation_policy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">NegotiationPolicy.LENIENT</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">events</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clock</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/token_endpoint/client_credentials.html#ClientCredentialsGrant.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.token_endpoint.ClientCredentialsGrant.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>settings</strong> (<a class="reference internal" href="fracm.config.html#fracm.config.AuthorizationServerSettings" title="fracm.config.AuthorizationServerSettings"><em>AuthorizationServerSettings</em></a>)</p></li>
+<li><p><strong>tokens</strong> (<a class="reference internal" href="fracm.tokens.html#fracm.tokens.TokenService" title="fracm.tokens.TokenService"><em>TokenService</em></a>)</p></li>
+<li><p><strong>negotiation_policy</strong> (<a class="reference internal" href="fracm.scopes.html#fracm.scopes.NegotiationPolicy" title="fracm.scopes.NegotiationPolicy"><em>NegotiationPolicy</em></a>)</p></li>
+<li><p><strong>events</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><a class="reference internal" href="fracm.authz.html#fracm.authz.AuthorizationEventListener" title="fracm.authz.AuthorizationEventListener"><em>AuthorizationEventListener</em></a><em>]</em>)</p></li>
+<li><p><strong>clock</strong> (<a class="reference internal" href="fracm.storage.html#fracm.storage.Clock" title="fracm.storage.Clock"><em>Clock</em></a><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.token_endpoint.ClientCredentialsGrant.handle">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">handle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">form</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">client</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/token_endpoint/client_credentials.html#ClientCredentialsGrant.handle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.token_endpoint.ClientCredentialsGrant.handle" title="Link to this definition">#</a></dt>
+<dd><p>Run the grant for an authenticated client (research R3 order).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="fracm.authz.html#fracm.authz.TokenEndpointError" title="fracm.authz.TokenEndpointError"><strong>TokenEndpointError</strong></a> – <code class="docutils literal notranslate"><span class="pre">unsupported_grant_type</span></code>, <code class="docutils literal notranslate"><span class="pre">unauthorized_client</span></code>,
+    <code class="docutils literal notranslate"><span class="pre">invalid_request</span></code>, <code class="docutils literal notranslate"><span class="pre">invalid_target</span></code> or <code class="docutils literal notranslate"><span class="pre">invalid_scope</span></code>.</p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>form</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a><em>[</em><em>str</em><em>, </em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>client</strong> (<a class="reference internal" href="fracm.clients.html#fracm.clients.Client" title="fracm.clients.Client"><em>Client</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="fracm.tokens.html#fracm.tokens.IssuedTokens" title="fracm.tokens.IssuedTokens"><em>IssuedTokens</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.token_endpoint.GrantHandler">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.token_endpoint.</span></span><span class="sig-name descname"><span class="pre">GrantHandler</span></span><a class="reference internal" href="../../../_modules/fracm/token_endpoint/grants.html#GrantHandler"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.token_endpoint.GrantHandler" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Dispatches token requests by <code class="docutils literal notranslate"><span class="pre">grant_type</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>authz</strong> – Redeems authorization codes.</p></li>
+<li><p><strong>tokens</strong> – Issues and refreshes tokens.</p></li>
+<li><p><strong>client_credentials</strong> – The backend-services grant. Without it, <code class="docutils literal notranslate"><span class="pre">client_credentials</span></code>
+requests get <code class="docutils literal notranslate"><span class="pre">unsupported_grant_type</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.token_endpoint.GrantHandler.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">authz</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tokens</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">client_credentials</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/token_endpoint/grants.html#GrantHandler.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.token_endpoint.GrantHandler.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>authz</strong> (<a class="reference internal" href="fracm.authz.html#fracm.authz.AuthorizationService" title="fracm.authz.AuthorizationService"><em>AuthorizationService</em></a>)</p></li>
+<li><p><strong>tokens</strong> (<a class="reference internal" href="fracm.tokens.html#fracm.tokens.TokenService" title="fracm.tokens.TokenService"><em>TokenService</em></a>)</p></li>
+<li><p><strong>client_credentials</strong> (<a class="reference internal" href="#fracm.token_endpoint.ClientCredentialsGrant" title="fracm.token_endpoint.ClientCredentialsGrant"><em>ClientCredentialsGrant</em></a><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.token_endpoint.GrantHandler.handle">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">handle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">form</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">client</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/token_endpoint/grants.html#GrantHandler.handle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.token_endpoint.GrantHandler.handle" title="Link to this definition">#</a></dt>
+<dd><p>Run the grant and return the issued tokens.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>form</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a><em>[</em><em>str</em><em>, </em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>client</strong> (<a class="reference internal" href="fracm.clients.html#fracm.clients.Client" title="fracm.clients.Client"><em>Client</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="fracm.tokens.html#fracm.tokens.IssuedTokens" title="fracm.tokens.IssuedTokens"><em>IssuedTokens</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.token_endpoint.PresentedMethod">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.token_endpoint.</span></span><span class="sig-name descname"><span class="pre">PresentedMethod</span></span><a class="reference internal" href="../../../_modules/fracm/token_endpoint/client_auth.html#PresentedMethod"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.token_endpoint.PresentedMethod" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/enum.html#enum.StrEnum" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></a></p>
+<p>How the client tried to authenticate.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.token_endpoint.PresentedMethod.__new__">
+<span class="sig-name descname"><span class="pre">__new__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.token_endpoint.PresentedMethod.__new__" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.token_endpoint.PrivateKeyJwtVerifier">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.token_endpoint.</span></span><span class="sig-name descname"><span class="pre">PrivateKeyJwtVerifier</span></span><a class="reference internal" href="../../../_modules/fracm/token_endpoint/assertions.html#PrivateKeyJwtVerifier"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.token_endpoint.PrivateKeyJwtVerifier" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Verifies client assertions; an <a class="reference internal" href="#fracm.token_endpoint.AssertionVerifier" title="fracm.token_endpoint.AssertionVerifier"><code class="xref py py-class docutils literal notranslate"><span class="pre">AssertionVerifier</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>settings</strong> – The server settings (token endpoint URL, allowed algorithms, lifetimes).</p></li>
+<li><p><strong>clients</strong> – The client registry.</p></li>
+<li><p><strong>resolver</strong> – Selects the client’s verification key (inline JWKS or <code class="docutils literal notranslate"><span class="pre">jwks_uri</span></code>).</p></li>
+<li><p><strong>sessions</strong> – The storage holding the <code class="docutils literal notranslate"><span class="pre">jti</span></code> replay table.</p></li>
+<li><p><strong>clock</strong> – The time source.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.token_endpoint.PrivateKeyJwtVerifier.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">settings</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clients</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resolver</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sessions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clock</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/token_endpoint/assertions.html#PrivateKeyJwtVerifier.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.token_endpoint.PrivateKeyJwtVerifier.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>settings</strong> (<a class="reference internal" href="fracm.config.html#fracm.config.AuthorizationServerSettings" title="fracm.config.AuthorizationServerSettings"><em>AuthorizationServerSettings</em></a>)</p></li>
+<li><p><strong>clients</strong> (<a class="reference internal" href="fracm.clients.html#fracm.clients.ClientService" title="fracm.clients.ClientService"><em>ClientService</em></a>)</p></li>
+<li><p><strong>resolver</strong> (<em>ClientKeyResolver</em>)</p></li>
+<li><p><strong>sessions</strong> (<a class="reference internal" href="fracm.clients.html#fracm.clients.SessionProvider" title="fracm.clients.SessionProvider"><em>SessionProvider</em></a>)</p></li>
+<li><p><strong>clock</strong> (<a class="reference internal" href="fracm.storage.html#fracm.storage.Clock" title="fracm.storage.Clock"><em>Clock</em></a><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.token_endpoint.PrivateKeyJwtVerifier.verify">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">verify</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">assertion</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">assertion_type</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/token_endpoint/assertions.html#PrivateKeyJwtVerifier.verify"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.token_endpoint.PrivateKeyJwtVerifier.verify" title="Link to this definition">#</a></dt>
+<dd><p>Authenticate the client that signed <code class="docutils literal notranslate"><span class="pre">assertion</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="fracm.authz.html#fracm.authz.InvalidClient" title="fracm.authz.InvalidClient"><strong>InvalidClient</strong></a> – For any failure.</p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>assertion</strong> (<em>str</em>)</p></li>
+<li><p><strong>assertion_type</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="fracm.clients.html#fracm.clients.Client" title="fracm.clients.Client"><em>Client</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="fracm.token_endpoint.backend_scopes">
+<span class="sig-prename descclassname"><span class="pre">fracm.token_endpoint.</span></span><span class="sig-name descname"><span class="pre">backend_scopes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scopes</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_non_system</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/token_endpoint/client_credentials.html#backend_scopes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.token_endpoint.backend_scopes" title="Link to this definition">#</a></dt>
+<dd><p>Remove what a backend service may never hold (FR-004; backend-services.html#scopes).</p>
+<p>Launch, identity and refresh scopes need a user or a browser and are always removed.
+<code class="docutils literal notranslate"><span class="pre">patient/</span></code> and <code class="docutils literal notranslate"><span class="pre">user/</span></code> resource scopes are removed unless the deployment opted in with
+<code class="docutils literal notranslate"><span class="pre">allow_non_system_scopes_for_backend</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The remaining scopes and whether anything was removed.</p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>scopes</strong> (<a class="reference internal" href="fracm.scopes.html#fracm.scopes.ScopeSet" title="fracm.scopes.scope_set.ScopeSet"><em>ScopeSet</em></a>)</p></li>
+<li><p><strong>allow_non_system</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>tuple</em>[<a class="reference internal" href="fracm.scopes.html#fracm.scopes.ScopeSet" title="fracm.scopes.scope_set.ScopeSet"><em>ScopeSet</em></a>, <em>bool</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="constants-and-type-aliases">
+<h2>Constants and type aliases<a class="headerlink" href="#constants-and-type-aliases" title="Link to this heading">#</a></h2>
+<dl class="py data">
+<dt class="sig sig-object py" id="fracm.token_endpoint.JWT_BEARER">
+<span class="sig-prename descclassname"><span class="pre">fracm.token_endpoint.</span></span><span class="sig-name descname"><span class="pre">JWT_BEARER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'urn:ietf:params:oauth:client-assertion-type:jwt-bearer'</span></span><a class="headerlink" href="#fracm.token_endpoint.JWT_BEARER" title="Link to this definition">#</a></dt>
+<dd><p>The <code class="docutils literal notranslate"><span class="pre">client_assertion_type</span></code> of <code class="docutils literal notranslate"><span class="pre">private_key_jwt</span></code> client authentication (RFC 7523).</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="fracm.tokens.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">fracm.tokens</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="fracm.keys.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">fracm.keys</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classes">Classes</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.token_endpoint.AssertionVerifier"><code class="docutils literal notranslate"><span class="pre">AssertionVerifier</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.token_endpoint.AssertionVerifier.verify"><code class="docutils literal notranslate"><span class="pre">AssertionVerifier.verify()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.token_endpoint.AssertionVerifier.__init__"><code class="docutils literal notranslate"><span class="pre">AssertionVerifier.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.token_endpoint.ClientAuthenticator"><code class="docutils literal notranslate"><span class="pre">ClientAuthenticator</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.token_endpoint.ClientAuthenticator.__init__"><code class="docutils literal notranslate"><span class="pre">ClientAuthenticator.__init__()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.token_endpoint.ClientAuthenticator.authenticate"><code class="docutils literal notranslate"><span class="pre">ClientAuthenticator.authenticate()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.token_endpoint.ClientCredentialsGrant"><code class="docutils literal notranslate"><span class="pre">ClientCredentialsGrant</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.token_endpoint.ClientCredentialsGrant.__init__"><code class="docutils literal notranslate"><span class="pre">ClientCredentialsGrant.__init__()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.token_endpoint.ClientCredentialsGrant.handle"><code class="docutils literal notranslate"><span class="pre">ClientCredentialsGrant.handle()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.token_endpoint.GrantHandler"><code class="docutils literal notranslate"><span class="pre">GrantHandler</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.token_endpoint.GrantHandler.__init__"><code class="docutils literal notranslate"><span class="pre">GrantHandler.__init__()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.token_endpoint.GrantHandler.handle"><code class="docutils literal notranslate"><span class="pre">GrantHandler.handle()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.token_endpoint.PresentedMethod"><code class="docutils literal notranslate"><span class="pre">PresentedMethod</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.token_endpoint.PresentedMethod.__new__"><code class="docutils literal notranslate"><span class="pre">PresentedMethod.__new__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.token_endpoint.PrivateKeyJwtVerifier"><code class="docutils literal notranslate"><span class="pre">PrivateKeyJwtVerifier</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.token_endpoint.PrivateKeyJwtVerifier.__init__"><code class="docutils literal notranslate"><span class="pre">PrivateKeyJwtVerifier.__init__()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.token_endpoint.PrivateKeyJwtVerifier.verify"><code class="docutils literal notranslate"><span class="pre">PrivateKeyJwtVerifier.verify()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.token_endpoint.backend_scopes"><code class="docutils literal notranslate"><span class="pre">backend_scopes()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#constants-and-type-aliases">Constants and type aliases</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.token_endpoint.JWT_BEARER"><code class="docutils literal notranslate"><span class="pre">JWT_BEARER</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager/edit/main/docs/reference/api/_autosummary/fracm.token_endpoint.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright fracm contributors, Apache-2.0.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-04.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

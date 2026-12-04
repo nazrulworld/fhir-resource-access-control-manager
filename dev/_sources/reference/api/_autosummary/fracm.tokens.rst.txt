@@ -1,0 +1,93 @@
+﻿fracm.tokens
+============
+
+.. meta::
+   :description: Reference for fracm.tokens: every name it exports, with signatures, types and docstrings.
+
+.. automodule:: fracm.tokens
+   :no-members:
+
+.. currentmodule:: fracm.tokens
+
+
+.. autosummary::
+   :nosignatures:
+
+   GrantContext
+   InspectedAccessToken
+   InspectedRefreshToken
+   InspectedToken
+   IssuedTokens
+   MintedToken
+   RedeemedCode
+   RefreshError
+   TokenInspector
+   TokenService
+   TokenTypeHint
+   at_hash
+   mint_access_token
+   mint_id_token
+
+
+
+Classes
+-------
+
+
+.. autoclass:: GrantContext
+   :members:
+   :show-inheritance:
+
+.. autoclass:: InspectedAccessToken
+   :members:
+   :show-inheritance:
+
+.. autoclass:: InspectedRefreshToken
+   :members:
+   :show-inheritance:
+
+.. autoclass:: IssuedTokens
+   :members:
+   :show-inheritance:
+
+.. autoclass:: MintedToken
+   :members:
+   :show-inheritance:
+
+.. autoclass:: RedeemedCode
+   :members:
+   :show-inheritance:
+
+.. autoclass:: TokenInspector
+   :members:
+   :show-inheritance:
+
+.. autoclass:: TokenService
+   :members:
+   :show-inheritance:
+
+Exceptions
+----------
+
+
+.. autoexception:: RefreshError
+   :members:
+   :show-inheritance:
+
+Functions
+---------
+
+
+.. autofunction:: at_hash
+
+.. autofunction:: mint_access_token
+
+.. autofunction:: mint_id_token
+
+Constants and type aliases
+--------------------------
+
+
+.. autodata:: InspectedToken
+
+.. autodata:: TokenTypeHint

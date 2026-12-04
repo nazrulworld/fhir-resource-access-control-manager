@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Every user-visible change to fracm, release by release, in Keep a Changelog format." name="description" />
+
+    <title>Changelog &#8212; fracm</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/fracm.css?v=c649f096" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=f5db2d0a"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=08e7b316"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'project/changelog';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://nazrulworld.github.io/fhir-resource-access-control-manager/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../_static/fracm-a11y.js?v=71861e05"></script>
+    <link rel="canonical" href="https://nazrulworld.github.io/fhir-resource-access-control-manager/dev/project/changelog.html" />
+    <link rel="icon" href="../_static/logo.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Contributing" href="contributing.html" />
+    <link rel="prev" title="Project" href="index.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.0" />
+    <meta name="docbuild:last-update" content="2026-12-04"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  <meta name="robots" content="noindex">
+
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">fracm</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migration.html">Upgrading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="authors.html">Authors</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Project</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Changelog</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="changelog">
+<h1>Changelog<a class="headerlink" href="#changelog" title="Link to this heading">#</a></h1>
+<p>All notable changes to this project are documented in this file.</p>
+<p>The format is based on <a class="reference external" href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>, and this project
+adheres to <a class="reference external" href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
+<section id="unreleased">
+<h2>[Unreleased]<a class="headerlink" href="#unreleased" title="Link to this heading">#</a></h2>
+<section id="fixed">
+<h3>Fixed<a class="headerlink" href="#fixed" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>App State (<strong>experimental</strong>) review fixes:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">origin_of</span></code> keeps IPv6 brackets, so clients with IPv6 redirect URIs (for example
+<code class="docutils literal notranslate"><span class="pre">http://[::1]:8080/cb</span></code>) no longer crash App State requests and <code class="docutils literal notranslate"><span class="pre">cleanup()</span></code>.</p></li>
+<li><p>The record cap counts every record the app’s trust matches: the SQL pre-filter now ignores
+case and default ports, as <code class="docutils literal notranslate"><span class="pre">StateCodeTrust.matches</span></code> does.</p></li>
+<li><p>The cap holds under concurrent creates: new <code class="docutils literal notranslate"><span class="pre">AppStateStore.create_within</span></code> counts and inserts
+atomically (a PostgreSQL advisory lock in <code class="docutils literal notranslate"><span class="pre">SqlAppStateStore</span></code>).</p></li>
+<li><p>Global (subject-less) records are scoped to the FHIR base they were created through
+(<code class="docutils literal notranslate"><span class="pre">AppStateRecord.fhir_base</span></code>, migration <code class="docutils literal notranslate"><span class="pre">0007</span></code>); endpoints no longer share them.</p></li>
+<li><p>When App State is mounted under the FHIR bases, <code class="docutils literal notranslate"><span class="pre">{base}/Basic</span></code> accepts only tokens issued
+for that base.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SmartServer.guard()</span></code> excludes <code class="docutils literal notranslate"><span class="pre">Basic</span></code> on the endpoints where App State is mounted.</p></li>
+<li><p>Extension values of every allowed type are checked against their FHIR JSON type.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GuardEndpoint.excludes</span></code> never excludes paths with <code class="docutils literal notranslate"><span class="pre">.</span></code>, <code class="docutils literal notranslate"><span class="pre">..</span></code>, empty or encoded-slash segments,
+so traversal under an excluded prefix is still guarded.</p></li>
+<li><p>An RFC 7592 self-update keeps the administrator-set <code class="docutils literal notranslate"><span class="pre">fracm_app_state_trust</span></code> and
+<code class="docutils literal notranslate"><span class="pre">fracm_pre_authorized</span></code> instead of resetting them.</p></li>
+</ul>
+</section>
+<section id="changed">
+<h3>Changed<a class="headerlink" href="#changed" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.scopes.canonicalize</span></code> (and so <code class="docutils literal notranslate"><span class="pre">render_scopes</span></code> and token issuance) keeps an explicit
+<code class="docutils literal notranslate"><span class="pre">patient/</span></code> scope for a type outside the Patient compartment beside a <code class="docutils literal notranslate"><span class="pre">patient/</span></code> wildcard:
+<code class="docutils literal notranslate"><span class="pre">patient/*.rs</span> <span class="pre">patient/Medication.rs</span></code> is no longer reduced to <code class="docutils literal notranslate"><span class="pre">patient/*.rs</span></code>, so the
+resource-server guard can read the shared type. <code class="docutils literal notranslate"><span class="pre">keeps_shared_scope</span></code> exposes the rule.</p></li>
+<li><p>The README is now a short overview linking to the documentation.</p></li>
+<li><p>Every settings field and constant in the public API has a docstring; the documentation build
+fails on public names without one.</p></li>
+</ul>
+</section>
+<section id="added">
+<h3>Added<a class="headerlink" href="#added" title="Link to this heading">#</a></h3>
+<ul>
+<li><p>Documentation site on GitHub Pages: getting started, a guide per capability, a generated
+API, settings and HTTP endpoint reference, conformance and security pages with the
+traceability matrices, and the changelog. Each release line gets its own version
+(<code class="docutils literal notranslate"><span class="pre">/MAJOR.MINOR/</span></code>, with <code class="docutils literal notranslate"><span class="pre">/stable/</span></code> and <code class="docutils literal notranslate"><span class="pre">/dev/</span></code>), published by <code class="docutils literal notranslate"><span class="pre">.github/workflows/docs.yml</span></code>.
+Every Python example on it is executed in CI.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">examples/quickstart_launch.py</span></code> and <code class="docutils literal notranslate"><span class="pre">examples/backend_services.py</span></code>, the runnable examples of
+the quickstart and the backend-services guide.</p></li>
+<li><p>Package metadata links to the documentation (<code class="docutils literal notranslate"><span class="pre">Documentation</span></code>, <code class="docutils literal notranslate"><span class="pre">Changelog</span></code>, <code class="docutils literal notranslate"><span class="pre">Source</span></code>,
+<code class="docutils literal notranslate"><span class="pre">Issues</span></code>), and <code class="docutils literal notranslate"><span class="pre">SECURITY.md</span></code> describes private vulnerability reporting.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.appstate</span></code> (feature 006, <strong>experimental</strong>): SMART App State. <code class="docutils literal notranslate"><span class="pre">AppStateService</span></code> and
+<code class="docutils literal notranslate"><span class="pre">app_state_router</span></code> serve create, search, <code class="docutils literal notranslate"><span class="pre">If-Match</span></code> update and delete of <code class="docutils literal notranslate"><span class="pre">Basic</span></code> state records;
+trust from the client registry (<code class="docutils literal notranslate"><span class="pre">fracm_app_state_trust</span></code>, admin-only) with an origin default,
+plus <code class="docutils literal notranslate"><span class="pre">Basic</span></code> scopes; record cap, retention <code class="docutils literal notranslate"><span class="pre">cleanup()</span></code>, events. Stores: <code class="docutils literal notranslate"><span class="pre">InMemoryAppStateStore</span></code>,
+<code class="docutils literal notranslate"><span class="pre">fracm.db.SqlAppStateStore</span></code>, or any <code class="docutils literal notranslate"><span class="pre">AppStateStore</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.config.AppStateSettings</span></code>; discovery advertises <code class="docutils literal notranslate"><span class="pre">smart-app-state</span></code> and the App State
+<code class="docutils literal notranslate"><span class="pre">associated_endpoints</span></code> entry when enabled.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.db</span></code>: migration <code class="docutils literal notranslate"><span class="pre">0006</span></code> (<code class="docutils literal notranslate"><span class="pre">fracm_app_state</span></code>, <code class="docutils literal notranslate"><span class="pre">fracm_app_state_orphan</span></code>,
+<code class="docutils literal notranslate"><span class="pre">fracm_client.app_state_trust</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GuardEndpoint.excluded_paths</span></code>: paths under a guarded FHIR base passed through untouched.</p></li>
+<li><p>Guard token validators accept <code class="docutils literal notranslate"><span class="pre">audiences=</span></code> (one of several FHIR base URLs) besides <code class="docutils literal notranslate"><span class="pre">audience=</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.scopes</span></code>: SMART App Launch v2.2.0 scope handling.</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">parse_scopes</span></code> / <code class="docutils literal notranslate"><span class="pre">parse_scope</span></code> cover:</p>
+<ul class="simple">
+<li><p>v2 <code class="docutils literal notranslate"><span class="pre">cruds</span></code> scopes and v1 <code class="docutils literal notranslate"><span class="pre">.read</span></code> / <code class="docutils literal notranslate"><span class="pre">.write</span></code> / <code class="docutils literal notranslate"><span class="pre">.*</span></code> scopes;</p></li>
+<li><p>granular <code class="docutils literal notranslate"><span class="pre">?param=value</span></code> scopes;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">launch</span></code>, <code class="docutils literal notranslate"><span class="pre">launch/&lt;type&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">launch/&lt;type&gt;?role=</span></code> scopes;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">openid</span></code>, <code class="docutils literal notranslate"><span class="pre">fhirUser</span></code> and <code class="docutils literal notranslate"><span class="pre">profile</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">offline_access</span></code> and <code class="docutils literal notranslate"><span class="pre">online_access</span></code>;</p></li>
+<li><p>extension scopes (<code class="docutils literal notranslate"><span class="pre">__name</span></code> or URI);</p></li>
+<li><p>the SMART and OIDC URI forms.</p></li>
+</ul>
+<p>Every rejected token carries a stable <code class="docutils literal notranslate"><span class="pre">ReasonCode</span></code>.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">check_access</span></code> returns DENY, ALLOW, ALLOW_WITH_CONSTRAINTS (with alternative constraint
+sets) or NOT_DETERMINABLE for any FHIR interaction.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">negotiate</span></code> computes the granted scopes from the requested, client-allowed, server-supported
+and consented scopes. It supports lenient and strict policies, wildcard narrowing, launch,
+ID-token and refresh requirements, and v1 rendering for v1 requests.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">check_refresh_scope</span></code> enforces the subset rule at refresh time.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">canonicalize</span></code> / <code class="docutils literal notranslate"><span class="pre">render_scopes</span></code> produce deterministic, minimal output, optionally in URI form.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.fhir</span></code>: <code class="docutils literal notranslate"><span class="pre">FhirVersion</span></code> (R4, R5) and a resource-type registry generated from
+<code class="docutils literal notranslate"><span class="pre">fhir.resources</span></code>. R4 accepts the R4B names plus the 4.0.1-only names.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.config</span></code>: validated, frozen server settings. They support multiple FHIR base URLs sharing
+one authorization server, all 20 SMART capabilities, derived grant types and auth methods,
+and registration policy profiles. An inconsistent configuration raises one
+<code class="docutils literal notranslate"><span class="pre">ConfigurationError</span></code> that lists every problem.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.discovery</span></code>: <code class="docutils literal notranslate"><span class="pre">build_smart_configuration</span></code> and <code class="docutils literal notranslate"><span class="pre">discovery_router</span></code>, which serves
+<code class="docutils literal notranslate"><span class="pre">{base}/.well-known/smart-configuration</span></code> with <code class="docutils literal notranslate"><span class="pre">ETag</span></code>/304, <code class="docutils literal notranslate"><span class="pre">Cache-Control</span></code> and CORS.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.clients</span></code>: the client registry.</p>
+<ul class="simple">
+<li><p>Strict validation with stable <code class="docutils literal notranslate"><span class="pre">ClientValidationCode</span></code>s.</p></li>
+<li><p>Argon2id client secrets with rotation grace periods and rehash-on-verify.</p></li>
+<li><p>Optimistic concurrency, lifecycle events, and an in-memory backend.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.admin</span></code>: the administrative API (problem+json, <code class="docutils literal notranslate"><span class="pre">If-Match</span></code>, initial access tokens). It
+requires an authorizer.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.registration</span></code>: RFC 7591 dynamic registration and RFC 7592 client configuration.</p>
+<ul class="simple">
+<li><p>Access by initial access token (the default), opt-in open registration, or trusted
+software statements.</p></li>
+<li><p>Policy profiles narrow scopes, grant types and audiences.</p></li>
+<li><p>An optional <code class="docutils literal notranslate"><span class="pre">before_register</span></code> guard, for example for rate limiting.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.jose</span></code>:</p>
+<ul class="simple">
+<li><p>public JWK Set validation;</p></li>
+<li><p>an SSRF-safe JWKS fetcher (connects only to the validated IP, no redirects, size and
+time limits, <code class="docutils literal notranslate"><span class="pre">Cache-Control</span></code>-aware, single-flight, throttled refetch);</p></li>
+<li><p>software statement verification;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.jose.resolver.ClientKeyResolver</span></code>, which implements the IG <code class="docutils literal notranslate"><span class="pre">jku</span></code> algorithm.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.db</span></code>: PostgreSQL repositories (SQLAlchemy Core and asyncpg), and Alembic migrations
+<code class="docutils literal notranslate"><span class="pre">0001</span></code> and <code class="docutils literal notranslate"><span class="pre">0002</span></code> with a dedicated <code class="docutils literal notranslate"><span class="pre">fracm_alembic_version</span></code> table. Run them with
+<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">fracm.db</span> <span class="pre">upgrade|downgrade|check</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.web</span></code> (shared problem+json and OAuth error responses), <code class="docutils literal notranslate"><span class="pre">fracm.oauth</span></code> (shared OAuth
+enums) and <code class="docutils literal notranslate"><span class="pre">fracm.errors.FracmError</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.server.smart_server</span></code>: one-call wiring of discovery, <code class="docutils literal notranslate"><span class="pre">/jwks</span></code>, <code class="docutils literal notranslate"><span class="pre">/authorize</span></code> with the
+default UI, <code class="docutils literal notranslate"><span class="pre">/token</span></code> and optionally <code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/launches</span></code>, with a lifespan that loads the UI and
+checks signing keys periodically.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.authz</span></code>: the authorization code flow.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">AuthorizationService</span></code>: request validation (research R10), sessions, browser-bound
+transactions, EHR launch consumption, scope negotiation, patient and encounter selection,
+consent with memory, single-use 60-second codes and replay revocation.</p></li>
+<li><p>Hooks: <code class="docutils literal notranslate"><span class="pre">UserAuthenticator</span></code>, <code class="docutils literal notranslate"><span class="pre">UserDirectory</span></code>, <code class="docutils literal notranslate"><span class="pre">ConsentPolicy</span></code>, <code class="docutils literal notranslate"><span class="pre">ScopePolicy</span></code>,
+<code class="docutils literal notranslate"><span class="pre">LaunchAuthorizer</span></code>, plus <code class="docutils literal notranslate"><span class="pre">DevUserAuthenticator</span></code> for development.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LaunchService</span></code> and <code class="docutils literal notranslate"><span class="pre">IssuedLaunch</span></code> for EHR launches; <code class="docutils literal notranslate"><span class="pre">ConsentService</span></code> and
+<code class="docutils literal notranslate"><span class="pre">DefaultConsentPolicy</span></code>; audit <code class="docutils literal notranslate"><span class="pre">AuthorizationEvent</span></code>s that never carry secrets.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.context</span></code>: <code class="docutils literal notranslate"><span class="pre">LaunchContext</span></code> and <code class="docutils literal notranslate"><span class="pre">FhirContextItem</span></code> (re-exported from <code class="docutils literal notranslate"><span class="pre">fracm.authz</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.tokens</span></code>: RS256 JWT access tokens (RFC 9068), ID tokens with <code class="docutils literal notranslate"><span class="pre">at_hash</span></code> and <code class="docutils literal notranslate"><span class="pre">fhirUser</span></code>,
+refresh-token families with rotation, reuse detection, offline/online lifetimes, and
+<code class="docutils literal notranslate"><span class="pre">TokenService</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.token_endpoint</span></code>: <code class="docutils literal notranslate"><span class="pre">ClientAuthenticator</span></code> (<code class="docutils literal notranslate"><span class="pre">none</span></code>, <code class="docutils literal notranslate"><span class="pre">client_secret_basic</span></code>,
+<code class="docutils literal notranslate"><span class="pre">client_secret_post</span></code>, <code class="docutils literal notranslate"><span class="pre">private_key_jwt</span></code>), <code class="docutils literal notranslate"><span class="pre">PrivateKeyJwtVerifier</span></code> with <code class="docutils literal notranslate"><span class="pre">jti</span></code> replay
+protection, <code class="docutils literal notranslate"><span class="pre">GrantHandler</span></code> (<code class="docutils literal notranslate"><span class="pre">authorization_code</span></code>, <code class="docutils literal notranslate"><span class="pre">refresh_token</span></code>) and <code class="docutils literal notranslate"><span class="pre">token_router</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.keys</span></code>: <code class="docutils literal notranslate"><span class="pre">KeyProvider</span></code>, <code class="docutils literal notranslate"><span class="pre">DatabaseKeyProvider</span></code> (RSA-3072, AES-256-GCM at rest, rotation
+with pre-publishing, fail-closed startup, <code class="docutils literal notranslate"><span class="pre">rewrap</span></code>), <code class="docutils literal notranslate"><span class="pre">StaticKeyProvider</span></code> and <code class="docutils literal notranslate"><span class="pre">jwks_router</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.ui</span></code>: the default UI (sign-in, patient picker, consent, errors) with Jinja2 templates
+loaded at startup, gettext catalogues (<code class="docutils literal notranslate"><span class="pre">en</span></code> and the <code class="docutils literal notranslate"><span class="pre">x_test</span></code> pseudo-locale), theming, template
+overrides, CSRF protection, strict security headers, <code class="docutils literal notranslate"><span class="pre">describe_scopes</span></code> and <code class="docutils literal notranslate"><span class="pre">ui_router</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.storage</span></code>: the storage Protocols, records and in-memory backend, shared by every
+package (<code class="docutils literal notranslate"><span class="pre">fracm.clients.ports</span></code> and <code class="docutils literal notranslate"><span class="pre">fracm.clients.memory</span></code> re-export the previous names).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.db</span></code>: migrations <code class="docutils literal notranslate"><span class="pre">0003</span></code> (<code class="docutils literal notranslate"><span class="pre">fracm_client.pre_authorized</span></code>) and <code class="docutils literal notranslate"><span class="pre">0004</span></code> (signing keys,
+sessions, transactions, launches, codes, access tokens, refresh families and tokens,
+assertion <code class="docutils literal notranslate"><span class="pre">jti</span></code>s, consents); <code class="docutils literal notranslate"><span class="pre">fracm.db.repositories</span></code> is now a package.</p></li>
+<li><p>Clients: the administrator-only <code class="docutils literal notranslate"><span class="pre">fracm_pre_authorized</span></code> field, which skips consent. Dynamic
+registration rejects it.</p></li>
+<li><p>Discovery: <code class="docutils literal notranslate"><span class="pre">authorize-post</span></code> and <code class="docutils literal notranslate"><span class="pre">authorization_response_iss_parameter_supported</span></code> when the
+authorization endpoint is served.</p></li>
+<li><p>Build: a hatch build hook compiles the translation catalogues into the wheel.</p></li>
+<li><p>Backend services (<code class="docutils literal notranslate"><span class="pre">backend-services.html</span></code>): the <code class="docutils literal notranslate"><span class="pre">client_credentials</span></code> grant at <code class="docutils literal notranslate"><span class="pre">/token</span></code>
+(<code class="docutils literal notranslate"><span class="pre">fracm.token_endpoint.ClientCredentialsGrant</span></code>), <code class="docutils literal notranslate"><span class="pre">private_key_jwt</span></code> only, RFC 8707
+<code class="docutils literal notranslate"><span class="pre">resource</span></code>/<code class="docutils literal notranslate"><span class="pre">aud</span></code> selection with <code class="docutils literal notranslate"><span class="pre">invalid_target</span></code>, <code class="docutils literal notranslate"><span class="pre">system/</span></code>-only scopes, and
+<code class="docutils literal notranslate"><span class="pre">TokenSettings.backend_access_token_lifetime</span></code> (default and maximum 300 s). Wired by
+<code class="docutils literal notranslate"><span class="pre">smart_server</span></code> when <code class="docutils literal notranslate"><span class="pre">backend_services_enabled</span></code> is set.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.tokens.TokenInspector</span></code>: recognises this server’s access and refresh tokens and decides
+whether they are active (signature with a published key, issuer, expiry, revocation, client
+status). <code class="docutils literal notranslate"><span class="pre">TokenService</span></code> gains <code class="docutils literal notranslate"><span class="pre">issue_for_client</span></code>, <code class="docutils literal notranslate"><span class="pre">revoke_access_token</span></code> and <code class="docutils literal notranslate"><span class="pre">revoke_grant</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.introspection</span></code>: RFC 7662 introspection (<code class="docutils literal notranslate"><span class="pre">IntrospectionService</span></code>,
+<code class="docutils literal notranslate"><span class="pre">introspection_router</span></code>) with SMART launch context, <code class="docutils literal notranslate"><span class="pre">fhirUser</span></code>, audience binding, and one
+byte-identical <code class="docutils literal notranslate"><span class="pre">{&quot;active&quot;:false}</span></code> for every inactive token.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.resource_servers</span></code>: the registry of resource servers allowed to introspect, bound to
+their FHIR base URLs, with opaque <code class="docutils literal notranslate"><span class="pre">frs_</span></code> credentials stored as SHA-256 digests and rotation
+with a grace period.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.revocation</span></code>: RFC 7009 revocation (<code class="docutils literal notranslate"><span class="pre">RevocationService</span></code>, <code class="docutils literal notranslate"><span class="pre">revocation_router</span></code>); revoking a
+refresh token ends its whole grant. <code class="docutils literal notranslate"><span class="pre">GrantAdministration</span></code> lists a user’s grants and revokes
+one grant, a user’s grants or a client’s grants, removing remembered consent.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.admin.admin_router</span></code>: optional <code class="docutils literal notranslate"><span class="pre">resource_servers=</span></code> (<code class="docutils literal notranslate"><span class="pre">/resource-servers</span></code> routes) and
+<code class="docutils literal notranslate"><span class="pre">grants=</span></code> (<code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/grants</span></code>, <code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/grants/revoke</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">smart_server</span></code>: mounts the introspection and revocation endpoints when their URLs are
+configured; new <code class="docutils literal notranslate"><span class="pre">resource_servers</span></code> and <code class="docutils literal notranslate"><span class="pre">negotiation_policy</span></code> arguments; <code class="docutils literal notranslate"><span class="pre">SmartServer</span></code> gains
+<code class="docutils literal notranslate"><span class="pre">inspector</span></code>, <code class="docutils literal notranslate"><span class="pre">resource_servers</span></code>, <code class="docutils literal notranslate"><span class="pre">revocation</span></code> and <code class="docutils literal notranslate"><span class="pre">grants</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.authz.AuthorizationEventType</span></code>: <code class="docutils literal notranslate"><span class="pre">TOKEN_INTROSPECTED</span></code>, <code class="docutils literal notranslate"><span class="pre">TOKEN_REVOKED</span></code>,
+<code class="docutils literal notranslate"><span class="pre">GRANTS_REVOKED</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.web.forms</span></code>: the shared form parsing and error responses of the back-channel endpoints.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.db</span></code>: migration <code class="docutils literal notranslate"><span class="pre">0005</span></code> (<code class="docutils literal notranslate"><span class="pre">fracm_resource_server</span></code> and bulk-revocation indexes).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.guard</span></code> (feature 005): the resource-server guard. <code class="docutils literal notranslate"><span class="pre">GuardMiddleware</span></code> (raw ASGI) and
+<code class="docutils literal notranslate"><span class="pre">Guard</span></code> validate bearer tokens (<code class="docutils literal notranslate"><span class="pre">InProcessValidator</span></code>, <code class="docutils literal notranslate"><span class="pre">IntrospectionValidator</span></code>,
+<code class="docutils literal notranslate"><span class="pre">LocalJwtValidator</span></code>), decide FHIR interactions from scopes, narrow <code class="docutils literal notranslate"><span class="pre">patient/</span></code> and granular
+searches, check write bodies, and hand required constraints (<code class="docutils literal notranslate"><span class="pre">PatientMembership</span></code>,
+<code class="docutils literal notranslate"><span class="pre">SearchConstraint</span></code>) to the FHIR server, which must acknowledge them. Policies for operations,
+batches, <code class="docutils literal notranslate"><span class="pre">user/</span></code> access and shared types fail closed. <code class="docutils literal notranslate"><span class="pre">GuardEvent</span></code>s for every decision.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.guard.testing</span></code>: the conformance kit (<code class="docutils literal notranslate"><span class="pre">ReferenceFhirServer</span></code>, <code class="docutils literal notranslate"><span class="pre">run_conformance</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.config</span></code>: <code class="docutils literal notranslate"><span class="pre">GuardSettings</span></code>, <code class="docutils literal notranslate"><span class="pre">GuardEndpoint</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.fhir.patient_compartment</span></code>: the FHIR Patient compartment (4.0.1, 5.0.0), generated by
+<code class="docutils literal notranslate"><span class="pre">tools/gen_compartments.py</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SmartServer.guard()</span></code>: a guard validating against the server’s own token records.</p></li>
+</ul>
+</section>
+<section id="id1">
+<span id="changed-1"></span><h3>Changed<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.scopes.ScopeError</span></code> now also derives from <code class="docutils literal notranslate"><span class="pre">fracm.errors.FracmError</span></code>. It is still a
+<code class="docutils literal notranslate"><span class="pre">ValueError</span></code>.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Project</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="contributing.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Contributing</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#unreleased">[Unreleased]</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fixed">Fixed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#changed">Changed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#added">Added</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Changed</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager/edit/main/docs/project/changelog.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright fracm contributors, Apache-2.0.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-04.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

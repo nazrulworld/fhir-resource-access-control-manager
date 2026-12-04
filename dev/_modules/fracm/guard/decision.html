@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>fracm.guard.decision &#8212; fracm</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/fracm.css?v=c649f096" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../_static/documentation_options.js?v=f5db2d0a"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=08e7b316"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/fracm/guard/decision';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://nazrulworld.github.io/fhir-resource-access-control-manager/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/fracm-a11y.js?v=71861e05"></script>
+    <link rel="canonical" href="https://nazrulworld.github.io/fhir-resource-access-control-manager/dev/_modules/fracm/guard/decision.html" />
+    <link rel="icon" href="../../../_static/logo.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.0" />
+    <meta name="docbuild:last-update" content="2026-12-04"/>
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  <meta name="robots" content="noindex">
+
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">fracm</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">fracm.guard.decision</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for fracm.guard.decision</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""The guard's decision for one HTTP request (contracts/http-behaviour.md; research R3-R10)."""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">replace</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Final</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">urllib.parse</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_qsl</span><span class="p">,</span> <span class="n">urlencode</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.fhir</span><span class="w"> </span><span class="kn">import</span> <span class="n">patient_compartment</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.guard.context</span><span class="w"> </span><span class="kn">import</span> <span class="n">AccessContext</span><span class="p">,</span> <span class="n">PatientMembership</span><span class="p">,</span> <span class="n">SearchConstraint</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.guard.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">IssueCode</span><span class="p">,</span> <span class="n">ReasonCode</span><span class="p">,</span> <span class="n">bearer_challenge</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.guard.events</span><span class="w"> </span><span class="kn">import</span> <span class="n">GuardEvent</span><span class="p">,</span> <span class="n">GuardEventType</span><span class="p">,</span> <span class="n">dispatch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.guard.narrowing</span><span class="w"> </span><span class="kn">import</span> <span class="n">CannotProve</span><span class="p">,</span> <span class="n">OutsideGrant</span><span class="p">,</span> <span class="n">narrow_granular</span><span class="p">,</span> <span class="n">narrow_patient_search</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.guard.policies</span><span class="w"> </span><span class="kn">import</span> <span class="n">AllowAll</span><span class="p">,</span> <span class="n">RefuseAll</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.guard.request</span><span class="w"> </span><span class="kn">import</span> <span class="n">MalformedRequest</span><span class="p">,</span> <span class="n">parse_fhir_request</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.guard.validation</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthorizationServerUnavailable</span><span class="p">,</span> <span class="n">TokenRejected</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.guard.writes</span><span class="w"> </span><span class="kn">import</span> <span class="n">InvalidWrite</span><span class="p">,</span> <span class="n">WriteRefused</span><span class="p">,</span> <span class="n">check_write</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.scopes</span><span class="w"> </span><span class="kn">import</span> <span class="n">AccessOutcome</span><span class="p">,</span> <span class="n">Interaction</span><span class="p">,</span> <span class="n">Permission</span><span class="p">,</span> <span class="n">ScopeContext</span><span class="p">,</span> <span class="n">check_access</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.storage.ports</span><span class="w"> </span><span class="kn">import</span> <span class="n">SystemClock</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">GuardEndpoint</span><span class="p">,</span> <span class="n">GuardSettings</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.guard.context</span><span class="w"> </span><span class="kn">import</span> <span class="n">EnforcementCapabilities</span><span class="p">,</span> <span class="n">RequiredConstraint</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.guard.events</span><span class="w"> </span><span class="kn">import</span> <span class="n">GuardEventListener</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.guard.policies</span><span class="w"> </span><span class="kn">import</span> <span class="n">OperationPolicy</span><span class="p">,</span> <span class="n">SharedResourcePolicy</span><span class="p">,</span> <span class="n">UserAccessPolicy</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.guard.request</span><span class="w"> </span><span class="kn">import</span> <span class="n">FhirRequest</span><span class="p">,</span> <span class="n">RequestParser</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.guard.validation</span><span class="w"> </span><span class="kn">import</span> <span class="n">TokenValidator</span><span class="p">,</span> <span class="n">ValidatedToken</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.scopes</span><span class="w"> </span><span class="kn">import</span> <span class="n">AccessDecision</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.storage.ports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Clock</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Allow"</span><span class="p">,</span> <span class="s2">"Guard"</span><span class="p">,</span> <span class="s2">"GuardDecision"</span><span class="p">,</span> <span class="s2">"HttpRequest"</span><span class="p">,</span> <span class="s2">"Refuse"</span><span class="p">]</span>
+
+<span class="n">_POLICY_INTERACTIONS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="n">Interaction</span><span class="o">.</span><span class="n">OPERATION</span><span class="p">,</span>
+        <span class="n">Interaction</span><span class="o">.</span><span class="n">BATCH</span><span class="p">,</span>
+        <span class="n">Interaction</span><span class="o">.</span><span class="n">TRANSACTION</span><span class="p">,</span>
+        <span class="n">Interaction</span><span class="o">.</span><span class="n">SEARCH_SYSTEM</span><span class="p">,</span>
+        <span class="n">Interaction</span><span class="o">.</span><span class="n">HISTORY_SYSTEM</span><span class="p">,</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+<span class="sd">"""Interactions decided by the operation policy (FR-009)."""</span>
+
+<span class="n">_CONTEXT_ORDER</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="p">(</span><span class="n">ScopeContext</span><span class="o">.</span><span class="n">SYSTEM</span><span class="p">,</span> <span class="n">ScopeContext</span><span class="o">.</span><span class="n">PATIENT</span><span class="p">,</span> <span class="n">ScopeContext</span><span class="o">.</span><span class="n">USER</span><span class="p">)</span>
+<span class="sd">"""System grants are the client's own; patient grants need no policy; user grants need one."""</span>
+
+<span class="n">_PERMISSION_LETTER</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="n">Interaction</span><span class="o">.</span><span class="n">READ</span><span class="p">:</span> <span class="s2">"r"</span><span class="p">,</span>
+    <span class="n">Interaction</span><span class="o">.</span><span class="n">VREAD</span><span class="p">:</span> <span class="s2">"r"</span><span class="p">,</span>
+    <span class="n">Interaction</span><span class="o">.</span><span class="n">HISTORY_INSTANCE</span><span class="p">:</span> <span class="s2">"r"</span><span class="p">,</span>
+    <span class="n">Interaction</span><span class="o">.</span><span class="n">SEARCH_TYPE</span><span class="p">:</span> <span class="s2">"s"</span><span class="p">,</span>
+    <span class="n">Interaction</span><span class="o">.</span><span class="n">HISTORY_TYPE</span><span class="p">:</span> <span class="s2">"s"</span><span class="p">,</span>
+    <span class="n">Interaction</span><span class="o">.</span><span class="n">CREATE</span><span class="p">:</span> <span class="s2">"c"</span><span class="p">,</span>
+    <span class="n">Interaction</span><span class="o">.</span><span class="n">UPDATE</span><span class="p">:</span> <span class="s2">"u"</span><span class="p">,</span>
+    <span class="n">Interaction</span><span class="o">.</span><span class="n">PATCH</span><span class="p">:</span> <span class="s2">"u"</span><span class="p">,</span>
+    <span class="n">Interaction</span><span class="o">.</span><span class="n">DELETE</span><span class="p">:</span> <span class="s2">"d"</span><span class="p">,</span>
+<span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_covering_context</span><span class="p">(</span>
+    <span class="n">token</span><span class="p">:</span> <span class="n">ValidatedToken</span><span class="p">,</span> <span class="n">interaction</span><span class="p">:</span> <span class="n">Interaction</span><span class="p">,</span> <span class="n">resource_type</span><span class="p">:</span> <span class="nb">str</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">ScopeContext</span><span class="p">,</span> <span class="n">AccessDecision</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return the first context whose granted scopes permit the request (FR-007)."""</span>
+    <span class="k">for</span> <span class="n">context</span> <span class="ow">in</span> <span class="n">_CONTEXT_ORDER</span><span class="p">:</span>
+        <span class="n">decision</span> <span class="o">=</span> <span class="n">check_access</span><span class="p">(</span>
+            <span class="n">token</span><span class="o">.</span><span class="n">scopes</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="n">context</span><span class="p">,</span> <span class="n">interaction</span><span class="o">=</span><span class="n">interaction</span><span class="p">,</span> <span class="n">resource_type</span><span class="o">=</span><span class="n">resource_type</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">decision</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">context</span><span class="p">,</span> <span class="n">decision</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_insufficient</span><span class="p">(</span><span class="n">endpoint</span><span class="p">:</span> <span class="n">GuardEndpoint</span><span class="p">,</span> <span class="n">token</span><span class="p">:</span> <span class="n">ValidatedToken</span><span class="p">,</span> <span class="n">fhir</span><span class="p">:</span> <span class="n">FhirRequest</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Refuse</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""403 ``insufficient_scope`` naming one v2 scope that would permit the request (FR-008)."""</span>
+    <span class="n">context</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span>
+        <span class="p">(</span>
+            <span class="n">c</span>
+            <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">(</span><span class="n">ScopeContext</span><span class="o">.</span><span class="n">PATIENT</span><span class="p">,</span> <span class="n">ScopeContext</span><span class="o">.</span><span class="n">USER</span><span class="p">,</span> <span class="n">ScopeContext</span><span class="o">.</span><span class="n">SYSTEM</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">token</span><span class="o">.</span><span class="n">scopes</span><span class="o">.</span><span class="n">resource_scopes</span><span class="p">(</span><span class="n">c</span><span class="p">))</span>
+        <span class="p">),</span>
+        <span class="n">ScopeContext</span><span class="o">.</span><span class="n">PATIENT</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">assert</span> <span class="n">fhir</span><span class="o">.</span><span class="n">interaction</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>  <span class="c1"># noqa: S101</span>
+    <span class="n">needed</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">context</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">fhir</span><span class="o">.</span><span class="n">resource_type</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">_PERMISSION_LETTER</span><span class="p">[</span><span class="n">fhir</span><span class="o">.</span><span class="n">interaction</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+    <span class="n">challenge</span> <span class="o">=</span> <span class="n">bearer_challenge</span><span class="p">(</span><span class="n">endpoint</span><span class="o">.</span><span class="n">base_url</span><span class="p">,</span> <span class="n">error</span><span class="o">=</span><span class="s2">"insufficient_scope"</span><span class="p">,</span> <span class="n">scope</span><span class="o">=</span><span class="n">needed</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Refuse</span><span class="p">(</span><span class="mi">403</span><span class="p">,</span> <span class="n">IssueCode</span><span class="o">.</span><span class="n">FORBIDDEN</span><span class="p">,</span> <span class="n">ReasonCode</span><span class="o">.</span><span class="n">INSUFFICIENT_SCOPE</span><span class="p">,</span> <span class="n">challenge</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_user</span><span class="p">(</span><span class="n">token</span><span class="p">:</span> <span class="n">ValidatedToken</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The user behind a token: ``fhirUser``, else the subject; None for backend services."""</span>
+    <span class="k">if</span> <span class="n">token</span><span class="o">.</span><span class="n">subject</span> <span class="o">==</span> <span class="n">token</span><span class="o">.</span><span class="n">client_id</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">token</span><span class="o">.</span><span class="n">fhir_user</span> <span class="ow">or</span> <span class="n">token</span><span class="o">.</span><span class="n">subject</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_policy_refusal</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Refuse</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">Refuse</span><span class="p">(</span><span class="mi">403</span><span class="p">,</span> <span class="n">IssueCode</span><span class="o">.</span><span class="n">FORBIDDEN</span><span class="p">,</span> <span class="n">ReasonCode</span><span class="o">.</span><span class="n">POLICY</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_other_patient</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Refuse</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">Refuse</span><span class="p">(</span><span class="mi">403</span><span class="p">,</span> <span class="n">IssueCode</span><span class="o">.</span><span class="n">FORBIDDEN</span><span class="p">,</span> <span class="n">ReasonCode</span><span class="o">.</span><span class="n">OTHER_PATIENT</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_Refused</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">refusal</span><span class="p">:</span> <span class="n">Refuse</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">refusal</span> <span class="o">=</span> <span class="n">refusal</span>
+
+
+<span class="n">_READS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span>
+    <span class="p">{</span><span class="n">Interaction</span><span class="o">.</span><span class="n">READ</span><span class="p">,</span> <span class="n">Interaction</span><span class="o">.</span><span class="n">VREAD</span><span class="p">,</span> <span class="n">Interaction</span><span class="o">.</span><span class="n">HISTORY_INSTANCE</span><span class="p">,</span> <span class="n">Interaction</span><span class="o">.</span><span class="n">SEARCH_TYPE</span><span class="p">}</span>
+<span class="p">)</span>
+<span class="n">_WRITES</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="n">Interaction</span><span class="o">.</span><span class="n">CREATE</span><span class="p">,</span> <span class="n">Interaction</span><span class="o">.</span><span class="n">UPDATE</span><span class="p">,</span> <span class="n">Interaction</span><span class="o">.</span><span class="n">PATCH</span><span class="p">})</span>
+<span class="n">_INCLUDES</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">"_include"</span><span class="p">,</span> <span class="s2">"_revinclude"</span><span class="p">})</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_granular</span><span class="p">(</span>
+    <span class="n">fhir</span><span class="p">:</span> <span class="n">FhirRequest</span><span class="p">,</span>
+    <span class="n">token</span><span class="p">:</span> <span class="n">ValidatedToken</span><span class="p">,</span>
+    <span class="n">decision</span><span class="p">:</span> <span class="n">AccessDecision</span><span class="p">,</span>
+    <span class="n">endpoint</span><span class="p">:</span> <span class="n">GuardEndpoint</span><span class="p">,</span>
+    <span class="n">params</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">required</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RequiredConstraint</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Enforce a granular grant (FR-015, FR-016; research R7).</span>
+
+<span class="sd">    Searches are narrowed when one FHIR search can express the grant; everything else (and</span>
+<span class="sd">    inexpressible grants) becomes a required :class:`SearchConstraint`.</span>
+<span class="sd">    """</span>
+    <span class="n">constraint</span> <span class="o">=</span> <span class="n">SearchConstraint</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">fhir</span><span class="o">.</span><span class="n">resource_type</span><span class="p">),</span> <span class="n">decision</span><span class="o">.</span><span class="n">alternatives</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">fhir</span><span class="o">.</span><span class="n">interaction</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">Interaction</span><span class="o">.</span><span class="n">SEARCH_TYPE</span><span class="p">:</span>
+        <span class="n">required</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">constraint</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">params</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">narrow_granular</span><span class="p">(</span><span class="n">fhir</span><span class="o">.</span><span class="n">params</span> <span class="k">if</span> <span class="n">params</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">params</span><span class="p">,</span> <span class="n">decision</span><span class="o">.</span><span class="n">alternatives</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">OutsideGrant</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">_Refused</span><span class="p">(</span><span class="n">_insufficient</span><span class="p">(</span><span class="n">endpoint</span><span class="p">,</span> <span class="n">token</span><span class="p">,</span> <span class="n">fhir</span><span class="p">))</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+    <span class="k">except</span> <span class="n">CannotProve</span><span class="p">:</span>
+        <span class="n">required</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">constraint</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">params</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_write_needs_membership</span><span class="p">(</span><span class="n">fhir</span><span class="p">:</span> <span class="n">FhirRequest</span><span class="p">,</span> <span class="n">http</span><span class="p">:</span> <span class="n">HttpRequest</span><span class="p">,</span> <span class="n">patient</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Check a write body (FR-013a); True when the result must be checked by the server."""</span>
+    <span class="n">content_type</span> <span class="o">=</span> <span class="n">http</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"content-type"</span><span class="p">,</span> <span class="s2">"application/fhir+json"</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">check_write</span><span class="p">(</span><span class="n">fhir</span><span class="p">,</span> <span class="n">http</span><span class="o">.</span><span class="n">body</span> <span class="ow">or</span> <span class="sa">b</span><span class="s2">""</span><span class="p">,</span> <span class="n">content_type</span><span class="p">,</span> <span class="n">patient</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">WriteRefused</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">_Refused</span><span class="p">(</span><span class="n">_other_patient</span><span class="p">())</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+    <span class="k">except</span> <span class="n">InvalidWrite</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">_Refused</span><span class="p">(</span><span class="n">Refuse</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="n">IssueCode</span><span class="o">.</span><span class="n">INVALID</span><span class="p">,</span> <span class="n">ReasonCode</span><span class="o">.</span><span class="n">MALFORMED</span><span class="p">))</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_has_wildcard_read</span><span class="p">(</span><span class="n">token</span><span class="p">:</span> <span class="n">ValidatedToken</span><span class="p">,</span> <span class="n">context</span><span class="p">:</span> <span class="n">ScopeContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="k">return</span> <span class="nb">any</span><span class="p">(</span>
+        <span class="n">s</span><span class="o">.</span><span class="n">is_wildcard</span> <span class="ow">and</span> <span class="n">Permission</span><span class="o">.</span><span class="n">R</span> <span class="ow">in</span> <span class="n">s</span><span class="o">.</span><span class="n">permissions</span>
+        <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">token</span><span class="o">.</span><span class="n">scopes</span><span class="o">.</span><span class="n">resource_scopes</span><span class="p">(</span><span class="n">context</span><span class="p">)</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_includes</span><span class="p">(</span>
+    <span class="n">fhir</span><span class="p">:</span> <span class="n">FhirRequest</span><span class="p">,</span> <span class="n">token</span><span class="p">:</span> <span class="n">ValidatedToken</span><span class="p">,</span> <span class="n">context</span><span class="p">:</span> <span class="n">ScopeContext</span><span class="p">,</span> <span class="n">endpoint</span><span class="p">:</span> <span class="n">GuardEndpoint</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">RequiredConstraint</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Check ``_include`` / ``_revinclude`` targets as reads of their type (Edge Cases)."""</span>
+    <span class="n">required</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RequiredConstraint</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">patient</span> <span class="o">=</span> <span class="n">token</span><span class="o">.</span><span class="n">launch</span><span class="o">.</span><span class="n">patient</span> <span class="k">if</span> <span class="n">context</span> <span class="ow">is</span> <span class="n">ScopeContext</span><span class="o">.</span><span class="n">PATIENT</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">fhir</span><span class="o">.</span><span class="n">params</span><span class="p">:</span>
+        <span class="n">base</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">modifier</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">":"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">base</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_INCLUDES</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">parts</span> <span class="o">=</span> <span class="n">value</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">":"</span><span class="p">)</span>
+        <span class="n">target</span> <span class="o">=</span> <span class="p">(</span><span class="n">parts</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span> <span class="k">if</span> <span class="n">base</span> <span class="o">==</span> <span class="s2">"_include"</span> <span class="k">else</span> <span class="n">parts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">modifier</span> <span class="ow">or</span> <span class="n">value</span> <span class="o">==</span> <span class="s2">"*"</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">target</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">context</span> <span class="ow">is</span> <span class="n">ScopeContext</span><span class="o">.</span><span class="n">PATIENT</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">_Refused</span><span class="p">(</span><span class="n">_other_patient</span><span class="p">())</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">_has_wildcard_read</span><span class="p">(</span><span class="n">token</span><span class="p">,</span> <span class="n">context</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="n">_Refused</span><span class="p">(</span>
+                    <span class="n">_insufficient</span><span class="p">(</span>
+                        <span class="n">endpoint</span><span class="p">,</span>
+                        <span class="n">token</span><span class="p">,</span>
+                        <span class="n">replace</span><span class="p">(</span><span class="n">fhir</span><span class="p">,</span> <span class="n">resource_type</span><span class="o">=</span><span class="s2">"Resource"</span><span class="p">,</span> <span class="n">interaction</span><span class="o">=</span><span class="n">Interaction</span><span class="o">.</span><span class="n">READ</span><span class="p">),</span>
+                    <span class="p">)</span>
+                <span class="p">)</span>
+            <span class="k">continue</span>
+        <span class="n">read</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span><span class="n">fhir</span><span class="p">,</span> <span class="n">resource_type</span><span class="o">=</span><span class="n">target</span><span class="p">,</span> <span class="n">interaction</span><span class="o">=</span><span class="n">Interaction</span><span class="o">.</span><span class="n">READ</span><span class="p">)</span>
+        <span class="n">decision</span> <span class="o">=</span> <span class="n">check_access</span><span class="p">(</span>
+            <span class="n">token</span><span class="o">.</span><span class="n">scopes</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="n">context</span><span class="p">,</span> <span class="n">interaction</span><span class="o">=</span><span class="n">Interaction</span><span class="o">.</span><span class="n">READ</span><span class="p">,</span> <span class="n">resource_type</span><span class="o">=</span><span class="n">target</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">decision</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">_Refused</span><span class="p">(</span><span class="n">_insufficient</span><span class="p">(</span><span class="n">endpoint</span><span class="p">,</span> <span class="n">token</span><span class="p">,</span> <span class="n">read</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">decision</span><span class="o">.</span><span class="n">outcome</span> <span class="ow">is</span> <span class="n">AccessOutcome</span><span class="o">.</span><span class="n">ALLOW_WITH_CONSTRAINTS</span><span class="p">:</span>
+            <span class="n">required</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">SearchConstraint</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">decision</span><span class="o">.</span><span class="n">alternatives</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">patient</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">target</span> <span class="o">==</span> <span class="s2">"Patient"</span> <span class="ow">or</span> <span class="n">target</span> <span class="ow">in</span> <span class="n">patient_compartment</span><span class="p">(</span><span class="n">fhir</span><span class="o">.</span><span class="n">fhir_version</span><span class="p">):</span>
+            <span class="n">required</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PatientMembership</span><span class="p">(</span><span class="n">patient</span><span class="p">,</span> <span class="n">target</span><span class="p">))</span>
+        <span class="k">elif</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="ow">not</span> <span class="n">s</span><span class="o">.</span><span class="n">is_wildcard</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">decision</span><span class="o">.</span><span class="n">matched</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">_Refused</span><span class="p">(</span><span class="n">_insufficient</span><span class="p">(</span><span class="n">endpoint</span><span class="p">,</span> <span class="n">token</span><span class="p">,</span> <span class="n">read</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">required</span>
+
+
+<span class="n">_FORM</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="s2">"application/x-www-form-urlencoded"</span>
+<span class="n">_TOKEN_PARAM</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="s2">"access_token"</span>
+<span class="n">_RETRY_AFTER</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="mi">5</span>
+
+
+<div class="viewcode-block" id="HttpRequest">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.guard.html#fracm.guard.HttpRequest">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">slots</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">HttpRequest</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The parts of an HTTP request the guard looks at.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        method: The HTTP method.</span>
+<span class="sd">        path: The percent-encoded path.</span>
+<span class="sd">        query: The raw query string.</span>
+<span class="sd">        headers: Request headers with lower-case names.</span>
+<span class="sd">        body: The buffered body of POST, PUT and PATCH requests; None otherwise.</span>
+<span class="sd">    """</span>
+
+    <span class="n">method</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">path</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">query</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">headers</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span>
+    <span class="n">body</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="Allow">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.guard.html#fracm.guard.Allow">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">slots</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Allow</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Forward the request.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        context: The access context; None for public requests.</span>
+<span class="sd">        query: A rewritten query string, or None to keep the original.</span>
+<span class="sd">        body: A rewritten body, or None to keep the original.</span>
+<span class="sd">    """</span>
+
+    <span class="n">context</span><span class="p">:</span> <span class="n">AccessContext</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">query</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">body</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="Refuse">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.guard.html#fracm.guard.Refuse">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">slots</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Refuse</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Answer the request with an error (contracts/http-behaviour.md)."""</span>
+
+    <span class="n">status</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">issue</span><span class="p">:</span> <span class="n">IssueCode</span>
+    <span class="n">reason</span><span class="p">:</span> <span class="n">ReasonCode</span>
+    <span class="n">challenge</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">retry_after</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+
+
+<span class="n">GuardDecision</span> <span class="o">=</span> <span class="n">Allow</span> <span class="o">|</span> <span class="n">Refuse</span>
+<span class="sd">"""What the guard decided for a request to a guarded FHIR base URL."""</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">slots</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_Presented</span><span class="p">:</span>
+    <span class="n">token</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">query</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">body</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">form</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_BadPresentation</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+    <span class="k">pass</span>
+
+
+<div class="viewcode-block" id="Guard">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.guard.html#fracm.guard.Guard">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Guard</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Decides FHIR requests for the configured FHIR base URLs (framework-free).</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        settings: The guard settings.</span>
+<span class="sd">        validator: How bearer tokens are validated.</span>
+<span class="sd">        operation_policy: Operations, batches, transactions, system-level interactions</span>
+<span class="sd">            (default: refuse).</span>
+<span class="sd">        user_access_policy: Requests allowed only by ``user/`` scopes (default: refuse).</span>
+<span class="sd">        shared_resource_policy: Explicitly granted shared types under ``patient/`` scopes</span>
+<span class="sd">            (default: allow).</span>
+<span class="sd">        request_parser: Maps HTTP requests to FHIR interactions (FR-020).</span>
+<span class="sd">        events: Receive a :class:`~fracm.guard.GuardEvent` per decision.</span>
+<span class="sd">        clock: The time source for events.</span>
+<span class="sd">    """</span>
+
+<div class="viewcode-block" id="Guard.__init__">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.guard.html#fracm.guard.Guard.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">settings</span><span class="p">:</span> <span class="n">GuardSettings</span><span class="p">,</span>
+        <span class="n">validator</span><span class="p">:</span> <span class="n">TokenValidator</span><span class="p">,</span>
+        <span class="n">operation_policy</span><span class="p">:</span> <span class="n">OperationPolicy</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">user_access_policy</span><span class="p">:</span> <span class="n">UserAccessPolicy</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">shared_resource_policy</span><span class="p">:</span> <span class="n">SharedResourcePolicy</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">request_parser</span><span class="p">:</span> <span class="n">RequestParser</span> <span class="o">=</span> <span class="n">parse_fhir_request</span><span class="p">,</span>
+        <span class="n">events</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">GuardEventListener</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
+        <span class="n">clock</span><span class="p">:</span> <span class="n">Clock</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">settings</span> <span class="o">=</span> <span class="n">settings</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_validator</span> <span class="o">=</span> <span class="n">validator</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_operation_policy</span> <span class="o">=</span> <span class="n">operation_policy</span> <span class="ow">or</span> <span class="n">RefuseAll</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_user_access_policy</span> <span class="o">=</span> <span class="n">user_access_policy</span> <span class="ow">or</span> <span class="n">RefuseAll</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_shared_resource_policy</span> <span class="o">=</span> <span class="n">shared_resource_policy</span> <span class="ow">or</span> <span class="n">AllowAll</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_parse</span> <span class="o">=</span> <span class="n">request_parser</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_events</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">events</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_clock</span> <span class="o">=</span> <span class="n">clock</span> <span class="ow">or</span> <span class="n">SystemClock</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="Guard.endpoint_for">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.guard.html#fracm.guard.Guard.endpoint_for">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">endpoint_for</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GuardEndpoint</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the guarded endpoint ``path`` belongs to, or None (not guarded).</span>
+
+<span class="sd">        Paths listed in the endpoint's ``excluded_paths`` are not guarded.</span>
+<span class="sd">        """</span>
+        <span class="n">endpoint</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">endpoint_for_path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">endpoint</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">excludes</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="n">endpoint</span></div>
+
+
+<div class="viewcode-block" id="Guard.decide">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.guard.html#fracm.guard.Guard.decide">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">decide</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">:</span> <span class="n">HttpRequest</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">capabilities</span><span class="p">:</span> <span class="n">EnforcementCapabilities</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GuardDecision</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Decide ``request``; None when its path is not under a guarded FHIR base URL."""</span>
+        <span class="n">endpoint</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">endpoint_for</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">path</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">endpoint</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="n">realm</span> <span class="o">=</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">base_url</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">presented</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_presented</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+        <span class="k">except</span> <span class="n">_BadPresentation</span><span class="p">:</span>
+            <span class="k">return</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_refuse</span><span class="p">(</span>
+                <span class="n">Refuse</span><span class="p">(</span>
+                    <span class="mi">400</span><span class="p">,</span>
+                    <span class="n">IssueCode</span><span class="o">.</span><span class="n">INVALID</span><span class="p">,</span>
+                    <span class="n">ReasonCode</span><span class="o">.</span><span class="n">MALFORMED</span><span class="p">,</span>
+                    <span class="n">bearer_challenge</span><span class="p">(</span><span class="n">realm</span><span class="p">,</span> <span class="n">error</span><span class="o">=</span><span class="s2">"invalid_request"</span><span class="p">),</span>
+                <span class="p">),</span>
+                <span class="n">endpoint</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="n">query</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">query</span> <span class="k">if</span> <span class="n">presented</span><span class="o">.</span><span class="n">query</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">presented</span><span class="o">.</span><span class="n">query</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">fhir</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parse</span><span class="p">(</span>
+                <span class="n">request</span><span class="o">.</span><span class="n">method</span><span class="p">,</span>
+                <span class="n">request</span><span class="o">.</span><span class="n">path</span><span class="p">,</span>
+                <span class="n">query</span><span class="p">,</span>
+                <span class="n">endpoint</span><span class="o">=</span><span class="n">endpoint</span><span class="p">,</span>
+                <span class="n">form</span><span class="o">=</span><span class="n">presented</span><span class="o">.</span><span class="n">form</span><span class="p">,</span>
+                <span class="n">body</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">body</span><span class="p">,</span>
+                <span class="n">headers</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">headers</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">except</span> <span class="n">MalformedRequest</span><span class="p">:</span>
+            <span class="k">return</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_refuse</span><span class="p">(</span>
+                <span class="n">Refuse</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="n">IssueCode</span><span class="o">.</span><span class="n">INVALID</span><span class="p">,</span> <span class="n">ReasonCode</span><span class="o">.</span><span class="n">MALFORMED</span><span class="p">),</span> <span class="n">endpoint</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="n">fhir</span><span class="o">.</span><span class="n">public</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">Allow</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">presented</span><span class="o">.</span><span class="n">query</span><span class="p">,</span> <span class="n">presented</span><span class="o">.</span><span class="n">body</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">presented</span><span class="o">.</span><span class="n">token</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_refuse</span><span class="p">(</span>
+                <span class="n">Refuse</span><span class="p">(</span><span class="mi">401</span><span class="p">,</span> <span class="n">IssueCode</span><span class="o">.</span><span class="n">LOGIN</span><span class="p">,</span> <span class="n">ReasonCode</span><span class="o">.</span><span class="n">NO_TOKEN</span><span class="p">,</span> <span class="n">bearer_challenge</span><span class="p">(</span><span class="n">realm</span><span class="p">)),</span>
+                <span class="n">endpoint</span><span class="p">,</span>
+                <span class="n">fhir</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">token</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_validator</span><span class="o">.</span><span class="n">validate</span><span class="p">(</span><span class="n">presented</span><span class="o">.</span><span class="n">token</span><span class="p">,</span> <span class="n">audience</span><span class="o">=</span><span class="n">endpoint</span><span class="o">.</span><span class="n">base_url</span><span class="p">)</span>
+        <span class="k">except</span> <span class="n">TokenRejected</span><span class="p">:</span>
+            <span class="n">challenge</span> <span class="o">=</span> <span class="n">bearer_challenge</span><span class="p">(</span><span class="n">realm</span><span class="p">,</span> <span class="n">error</span><span class="o">=</span><span class="s2">"invalid_token"</span><span class="p">)</span>
+            <span class="n">refusal</span> <span class="o">=</span> <span class="n">Refuse</span><span class="p">(</span><span class="mi">401</span><span class="p">,</span> <span class="n">IssueCode</span><span class="o">.</span><span class="n">SECURITY</span><span class="p">,</span> <span class="n">ReasonCode</span><span class="o">.</span><span class="n">INVALID_TOKEN</span><span class="p">,</span> <span class="n">challenge</span><span class="p">)</span>
+            <span class="k">return</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_refuse</span><span class="p">(</span><span class="n">refusal</span><span class="p">,</span> <span class="n">endpoint</span><span class="p">,</span> <span class="n">fhir</span><span class="p">)</span>
+        <span class="k">except</span> <span class="n">AuthorizationServerUnavailable</span><span class="p">:</span>
+            <span class="n">refusal</span> <span class="o">=</span> <span class="n">Refuse</span><span class="p">(</span>
+                <span class="mi">503</span><span class="p">,</span> <span class="n">IssueCode</span><span class="o">.</span><span class="n">TRANSIENT</span><span class="p">,</span> <span class="n">ReasonCode</span><span class="o">.</span><span class="n">UNAVAILABLE</span><span class="p">,</span> <span class="n">retry_after</span><span class="o">=</span><span class="n">_RETRY_AFTER</span>
+            <span class="p">)</span>
+            <span class="k">return</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_refuse</span><span class="p">(</span><span class="n">refusal</span><span class="p">,</span> <span class="n">endpoint</span><span class="p">,</span> <span class="n">fhir</span><span class="p">)</span>
+        <span class="k">return</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_authorize</span><span class="p">(</span><span class="n">fhir</span><span class="p">,</span> <span class="n">token</span><span class="p">,</span> <span class="n">presented</span><span class="p">,</span> <span class="n">endpoint</span><span class="p">,</span> <span class="n">capabilities</span><span class="p">,</span> <span class="n">request</span><span class="p">)</span></div>
+
+
+    <span class="c1"># --- token presentation (RFC 6750 §2) ---------------------------------------------------</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_presented</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">:</span> <span class="n">HttpRequest</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">_Presented</span><span class="p">:</span>
+        <span class="n">header</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"authorization"</span><span class="p">)</span>
+        <span class="n">scheme</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">value</span> <span class="o">=</span> <span class="p">(</span><span class="n">header</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">" "</span><span class="p">)</span>
+        <span class="n">from_header</span> <span class="o">=</span> <span class="n">value</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">if</span> <span class="n">scheme</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"bearer"</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">pairs</span> <span class="o">=</span> <span class="n">parse_qsl</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">query</span><span class="p">,</span> <span class="n">keep_blank_values</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">in_query</span> <span class="o">=</span> <span class="p">[</span><span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">pairs</span> <span class="k">if</span> <span class="n">k</span> <span class="o">==</span> <span class="n">_TOKEN_PARAM</span><span class="p">]</span>
+        <span class="n">form</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">in_form</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">content_type</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"content-type"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">";"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"POST"</span> <span class="ow">and</span> <span class="n">content_type</span> <span class="o">==</span> <span class="n">_FORM</span> <span class="ow">and</span> <span class="n">request</span><span class="o">.</span><span class="n">body</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">form_pairs</span> <span class="o">=</span> <span class="n">parse_qsl</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">),</span> <span class="n">keep_blank_values</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">UnicodeDecodeError</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">_BadPresentation</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+            <span class="n">in_form</span> <span class="o">=</span> <span class="p">[</span><span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">form_pairs</span> <span class="k">if</span> <span class="n">k</span> <span class="o">==</span> <span class="n">_TOKEN_PARAM</span><span class="p">]</span>
+            <span class="n">form</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">form_pairs</span> <span class="k">if</span> <span class="n">k</span> <span class="o">!=</span> <span class="n">_TOKEN_PARAM</span><span class="p">}</span>
+        <span class="n">sources</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="p">([</span><span class="n">from_header</span><span class="p">]</span> <span class="k">if</span> <span class="n">from_header</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">[])</span> <span class="o">+</span> <span class="n">in_query</span> <span class="o">+</span> <span class="n">in_form</span>
+        <span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">sources</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">_BadPresentation</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">in_query</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">allow_query_token</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span>
+            <span class="n">in_form</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">allow_form_token</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="n">_BadPresentation</span>
+        <span class="n">query</span> <span class="o">=</span> <span class="n">urlencode</span><span class="p">([(</span><span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">pairs</span> <span class="k">if</span> <span class="n">k</span> <span class="o">!=</span> <span class="n">_TOKEN_PARAM</span><span class="p">])</span> <span class="k">if</span> <span class="n">in_query</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">body</span> <span class="o">=</span> <span class="n">urlencode</span><span class="p">(</span><span class="nb">list</span><span class="p">((</span><span class="n">form</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">items</span><span class="p">()))</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span> <span class="k">if</span> <span class="n">in_form</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="n">_Presented</span><span class="p">(</span><span class="n">sources</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">sources</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span> <span class="n">query</span><span class="p">,</span> <span class="n">body</span><span class="p">,</span> <span class="n">form</span><span class="p">)</span>
+
+    <span class="c1"># --- authorization ----------------------------------------------------------------------</span>
+
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_authorize</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">fhir</span><span class="p">:</span> <span class="n">FhirRequest</span><span class="p">,</span>
+        <span class="n">token</span><span class="p">:</span> <span class="n">ValidatedToken</span><span class="p">,</span>
+        <span class="n">presented</span><span class="p">:</span> <span class="n">_Presented</span><span class="p">,</span>
+        <span class="n">endpoint</span><span class="p">:</span> <span class="n">GuardEndpoint</span><span class="p">,</span>
+        <span class="n">capabilities</span><span class="p">:</span> <span class="n">EnforcementCapabilities</span><span class="p">,</span>
+        <span class="n">http</span><span class="p">:</span> <span class="n">HttpRequest</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GuardDecision</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Decide from scopes and policies, patient context and granular scopes (US2-US4)."""</span>
+        <span class="n">required</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RequiredConstraint</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">params</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">fhir</span><span class="o">.</span><span class="n">interaction</span> <span class="ow">in</span> <span class="n">_POLICY_INTERACTIONS</span><span class="p">:</span>
+                <span class="n">policy</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_operation_policy</span><span class="o">.</span><span class="n">decide</span><span class="p">(</span><span class="n">fhir</span><span class="p">,</span> <span class="n">token</span><span class="p">)</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">policy</span><span class="o">.</span><span class="n">allowed</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="n">_Refused</span><span class="p">(</span><span class="n">_policy_refusal</span><span class="p">())</span>
+                <span class="n">required</span> <span class="o">+=</span> <span class="n">policy</span><span class="o">.</span><span class="n">required</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">assert</span> <span class="n">fhir</span><span class="o">.</span><span class="n">interaction</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>  <span class="c1"># noqa: S101 - public requests return earlier</span>
+                <span class="k">assert</span> <span class="n">fhir</span><span class="o">.</span><span class="n">resource_type</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>  <span class="c1"># noqa: S101 - only system-level lacks a type</span>
+                <span class="n">chosen</span> <span class="o">=</span> <span class="n">_covering_context</span><span class="p">(</span><span class="n">token</span><span class="p">,</span> <span class="n">fhir</span><span class="o">.</span><span class="n">interaction</span><span class="p">,</span> <span class="n">fhir</span><span class="o">.</span><span class="n">resource_type</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">chosen</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="n">_Refused</span><span class="p">(</span><span class="n">_insufficient</span><span class="p">(</span><span class="n">endpoint</span><span class="p">,</span> <span class="n">token</span><span class="p">,</span> <span class="n">fhir</span><span class="p">))</span>
+                <span class="n">context</span><span class="p">,</span> <span class="n">decision</span> <span class="o">=</span> <span class="n">chosen</span>
+                <span class="k">if</span> <span class="n">context</span> <span class="ow">is</span> <span class="n">ScopeContext</span><span class="o">.</span><span class="n">USER</span><span class="p">:</span>
+                    <span class="n">policy</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_user_access_policy</span><span class="o">.</span><span class="n">decide</span><span class="p">(</span><span class="n">fhir</span><span class="p">,</span> <span class="n">token</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="ow">not</span> <span class="n">policy</span><span class="o">.</span><span class="n">allowed</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="n">_Refused</span><span class="p">(</span><span class="n">_policy_refusal</span><span class="p">())</span>
+                    <span class="n">required</span> <span class="o">+=</span> <span class="n">policy</span><span class="o">.</span><span class="n">required</span>
+                <span class="k">if</span> <span class="n">context</span> <span class="ow">is</span> <span class="n">ScopeContext</span><span class="o">.</span><span class="n">PATIENT</span><span class="p">:</span>
+                    <span class="n">params</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_patient</span><span class="p">(</span><span class="n">fhir</span><span class="p">,</span> <span class="n">token</span><span class="p">,</span> <span class="n">decision</span><span class="p">,</span> <span class="n">endpoint</span><span class="p">,</span> <span class="n">http</span><span class="p">,</span> <span class="n">required</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">decision</span><span class="o">.</span><span class="n">outcome</span> <span class="ow">is</span> <span class="n">AccessOutcome</span><span class="o">.</span><span class="n">ALLOW_WITH_CONSTRAINTS</span><span class="p">:</span>
+                    <span class="n">params</span> <span class="o">=</span> <span class="n">_granular</span><span class="p">(</span><span class="n">fhir</span><span class="p">,</span> <span class="n">token</span><span class="p">,</span> <span class="n">decision</span><span class="p">,</span> <span class="n">endpoint</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">required</span><span class="p">)</span>
+                <span class="n">required</span> <span class="o">+=</span> <span class="n">_includes</span><span class="p">(</span><span class="n">fhir</span><span class="p">,</span> <span class="n">token</span><span class="p">,</span> <span class="n">context</span><span class="p">,</span> <span class="n">endpoint</span><span class="p">)</span>
+        <span class="k">except</span> <span class="n">_Refused</span> <span class="k">as</span> <span class="n">refused</span><span class="p">:</span>
+            <span class="k">return</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_refuse</span><span class="p">(</span><span class="n">refused</span><span class="o">.</span><span class="n">refusal</span><span class="p">,</span> <span class="n">endpoint</span><span class="p">,</span> <span class="n">fhir</span><span class="p">,</span> <span class="n">token</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="ow">not</span> <span class="n">capabilities</span><span class="o">.</span><span class="n">supports</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">required</span><span class="p">):</span>
+            <span class="n">refusal</span> <span class="o">=</span> <span class="n">Refuse</span><span class="p">(</span><span class="mi">403</span><span class="p">,</span> <span class="n">IssueCode</span><span class="o">.</span><span class="n">FORBIDDEN</span><span class="p">,</span> <span class="n">ReasonCode</span><span class="o">.</span><span class="n">UNSUPPORTED_CONSTRAINT</span><span class="p">)</span>
+            <span class="k">return</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_refuse</span><span class="p">(</span><span class="n">refusal</span><span class="p">,</span> <span class="n">endpoint</span><span class="p">,</span> <span class="n">fhir</span><span class="p">,</span> <span class="n">token</span><span class="p">)</span>
+        <span class="n">forwarded</span> <span class="o">=</span> <span class="n">fhir</span> <span class="k">if</span> <span class="n">params</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">replace</span><span class="p">(</span><span class="n">fhir</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">params</span><span class="p">)</span>
+        <span class="n">access</span> <span class="o">=</span> <span class="n">AccessContext</span><span class="p">(</span>
+            <span class="n">client_id</span><span class="o">=</span><span class="n">token</span><span class="o">.</span><span class="n">client_id</span><span class="p">,</span>
+            <span class="n">subject</span><span class="o">=</span><span class="n">token</span><span class="o">.</span><span class="n">subject</span><span class="p">,</span>
+            <span class="n">fhir_user</span><span class="o">=</span><span class="n">token</span><span class="o">.</span><span class="n">fhir_user</span><span class="p">,</span>
+            <span class="n">patient</span><span class="o">=</span><span class="n">token</span><span class="o">.</span><span class="n">launch</span><span class="o">.</span><span class="n">patient</span><span class="p">,</span>
+            <span class="n">encounter</span><span class="o">=</span><span class="n">token</span><span class="o">.</span><span class="n">launch</span><span class="o">.</span><span class="n">encounter</span><span class="p">,</span>
+            <span class="n">fhir_context</span><span class="o">=</span><span class="n">token</span><span class="o">.</span><span class="n">launch</span><span class="o">.</span><span class="n">fhir_context</span><span class="p">,</span>
+            <span class="n">scopes</span><span class="o">=</span><span class="n">token</span><span class="o">.</span><span class="n">scopes</span><span class="p">,</span>
+            <span class="n">expires_at</span><span class="o">=</span><span class="n">token</span><span class="o">.</span><span class="n">expires_at</span><span class="p">,</span>
+            <span class="n">request</span><span class="o">=</span><span class="n">forwarded</span><span class="p">,</span>
+            <span class="n">required</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">required</span><span class="p">)),</span>
+        <span class="p">)</span>
+        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_emit</span><span class="p">(</span><span class="n">GuardEventType</span><span class="o">.</span><span class="n">ALLOWED</span><span class="p">,</span> <span class="n">endpoint</span><span class="p">,</span> <span class="n">forwarded</span><span class="p">,</span> <span class="n">token</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">params</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">Allow</span><span class="p">(</span><span class="n">access</span><span class="p">,</span> <span class="n">presented</span><span class="o">.</span><span class="n">query</span><span class="p">,</span> <span class="n">presented</span><span class="o">.</span><span class="n">body</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">presented</span><span class="o">.</span><span class="n">form</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>  <span class="c1"># POST _search: every parameter goes in the form body</span>
+            <span class="k">return</span> <span class="n">Allow</span><span class="p">(</span><span class="n">access</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="n">urlencode</span><span class="p">(</span><span class="n">params</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span>
+        <span class="k">return</span> <span class="n">Allow</span><span class="p">(</span><span class="n">access</span><span class="p">,</span> <span class="n">urlencode</span><span class="p">(</span><span class="n">params</span><span class="p">),</span> <span class="n">presented</span><span class="o">.</span><span class="n">body</span><span class="p">)</span>
+
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_patient</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">fhir</span><span class="p">:</span> <span class="n">FhirRequest</span><span class="p">,</span>
+        <span class="n">token</span><span class="p">:</span> <span class="n">ValidatedToken</span><span class="p">,</span>
+        <span class="n">decision</span><span class="p">:</span> <span class="n">AccessDecision</span><span class="p">,</span>
+        <span class="n">endpoint</span><span class="p">:</span> <span class="n">GuardEndpoint</span><span class="p">,</span>
+        <span class="n">http</span><span class="p">:</span> <span class="n">HttpRequest</span><span class="p">,</span>
+        <span class="n">required</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RequiredConstraint</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Apply the patient-context rules (FR-011 to FR-014); return narrowed parameters."""</span>
+        <span class="n">patient</span> <span class="o">=</span> <span class="n">token</span><span class="o">.</span><span class="n">launch</span><span class="o">.</span><span class="n">patient</span>
+        <span class="k">if</span> <span class="n">patient</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">_Refused</span><span class="p">(</span><span class="n">Refuse</span><span class="p">(</span><span class="mi">403</span><span class="p">,</span> <span class="n">IssueCode</span><span class="o">.</span><span class="n">FORBIDDEN</span><span class="p">,</span> <span class="n">ReasonCode</span><span class="o">.</span><span class="n">NO_PATIENT_CONTEXT</span><span class="p">))</span>
+        <span class="n">rtype</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">fhir</span><span class="o">.</span><span class="n">resource_type</span><span class="p">)</span>
+        <span class="n">interaction</span> <span class="o">=</span> <span class="n">fhir</span><span class="o">.</span><span class="n">interaction</span>
+        <span class="k">if</span> <span class="n">rtype</span> <span class="o">!=</span> <span class="s2">"Patient"</span> <span class="ow">and</span> <span class="n">rtype</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">patient_compartment</span><span class="p">(</span><span class="n">fhir</span><span class="o">.</span><span class="n">fhir_version</span><span class="p">):</span>
+            <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_shared</span><span class="p">(</span><span class="n">fhir</span><span class="p">,</span> <span class="n">token</span><span class="p">,</span> <span class="n">decision</span><span class="p">,</span> <span class="n">endpoint</span><span class="p">,</span> <span class="n">required</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">fhir</span><span class="o">.</span><span class="n">conditional</span> <span class="ow">or</span> <span class="n">interaction</span> <span class="ow">is</span> <span class="n">Interaction</span><span class="o">.</span><span class="n">HISTORY_TYPE</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">_Refused</span><span class="p">(</span><span class="n">_other_patient</span><span class="p">())</span>
+        <span class="n">params</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">interaction</span> <span class="ow">is</span> <span class="n">Interaction</span><span class="o">.</span><span class="n">SEARCH_TYPE</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">params</span> <span class="o">=</span> <span class="n">narrow_patient_search</span><span class="p">(</span><span class="n">fhir</span><span class="p">,</span> <span class="n">patient</span><span class="p">)</span>
+            <span class="k">except</span> <span class="n">CannotProve</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">_Refused</span><span class="p">(</span><span class="n">_other_patient</span><span class="p">())</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+        <span class="k">elif</span> <span class="n">fhir</span><span class="o">.</span><span class="n">resource_id</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">rtype</span> <span class="o">==</span> <span class="s2">"Patient"</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">fhir</span><span class="o">.</span><span class="n">resource_id</span> <span class="o">!=</span> <span class="n">patient</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="n">_Refused</span><span class="p">(</span><span class="n">_other_patient</span><span class="p">())</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">required</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PatientMembership</span><span class="p">(</span><span class="n">patient</span><span class="p">,</span> <span class="n">rtype</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">interaction</span> <span class="ow">in</span> <span class="n">_WRITES</span> <span class="ow">and</span> <span class="n">_write_needs_membership</span><span class="p">(</span><span class="n">fhir</span><span class="p">,</span> <span class="n">http</span><span class="p">,</span> <span class="n">patient</span><span class="p">):</span>
+            <span class="n">required</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">PatientMembership</span><span class="p">(</span><span class="n">patient</span><span class="p">,</span> <span class="n">rtype</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">params</span>
+
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_shared</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">fhir</span><span class="p">:</span> <span class="n">FhirRequest</span><span class="p">,</span>
+        <span class="n">token</span><span class="p">:</span> <span class="n">ValidatedToken</span><span class="p">,</span>
+        <span class="n">decision</span><span class="p">:</span> <span class="n">AccessDecision</span><span class="p">,</span>
+        <span class="n">endpoint</span><span class="p">:</span> <span class="n">GuardEndpoint</span><span class="p">,</span>
+        <span class="n">required</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RequiredConstraint</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Shared types under ``patient/`` scopes: explicit scopes and reads only (FR-014)."""</span>
+        <span class="k">if</span> <span class="n">fhir</span><span class="o">.</span><span class="n">interaction</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_READS</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">_Refused</span><span class="p">(</span><span class="n">_other_patient</span><span class="p">())</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="ow">not</span> <span class="n">s</span><span class="o">.</span><span class="n">is_wildcard</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">decision</span><span class="o">.</span><span class="n">matched</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">_Refused</span><span class="p">(</span><span class="n">_insufficient</span><span class="p">(</span><span class="n">endpoint</span><span class="p">,</span> <span class="n">token</span><span class="p">,</span> <span class="n">fhir</span><span class="p">))</span>
+        <span class="n">policy</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_shared_resource_policy</span><span class="o">.</span><span class="n">decide</span><span class="p">(</span><span class="n">fhir</span><span class="p">,</span> <span class="n">token</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">policy</span><span class="o">.</span><span class="n">allowed</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">_Refused</span><span class="p">(</span><span class="n">_policy_refusal</span><span class="p">())</span>
+        <span class="n">required</span> <span class="o">+=</span> <span class="n">policy</span><span class="o">.</span><span class="n">required</span>
+
+<div class="viewcode-block" id="Guard.constraint_not_applied">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.guard.html#fracm.guard.Guard.constraint_not_applied">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">constraint_not_applied</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">context</span><span class="p">:</span> <span class="n">AccessContext</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Report a handler that did not acknowledge a required constraint (research R9)."""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_events</span><span class="p">:</span>
+            <span class="n">fhir</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">request</span>
+            <span class="k">await</span> <span class="n">dispatch</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_events</span><span class="p">,</span>
+                <span class="n">GuardEvent</span><span class="p">(</span>
+                    <span class="n">GuardEventType</span><span class="o">.</span><span class="n">CONSTRAINT_NOT_APPLIED</span><span class="p">,</span>
+                    <span class="n">fhir</span><span class="o">.</span><span class="n">base_url</span><span class="p">,</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_clock</span><span class="o">.</span><span class="n">now</span><span class="p">(),</span>
+                    <span class="n">client_id</span><span class="o">=</span><span class="n">context</span><span class="o">.</span><span class="n">client_id</span><span class="p">,</span>
+                    <span class="n">user</span><span class="o">=</span><span class="n">context</span><span class="o">.</span><span class="n">fhir_user</span> <span class="ow">or</span> <span class="n">context</span><span class="o">.</span><span class="n">subject</span><span class="p">,</span>
+                    <span class="n">interaction</span><span class="o">=</span><span class="kc">None</span> <span class="k">if</span> <span class="n">fhir</span><span class="o">.</span><span class="n">interaction</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">fhir</span><span class="o">.</span><span class="n">interaction</span><span class="o">.</span><span class="n">value</span><span class="p">,</span>
+                    <span class="n">resource_type</span><span class="o">=</span><span class="n">fhir</span><span class="o">.</span><span class="n">resource_type</span><span class="p">,</span>
+                    <span class="n">reason</span><span class="o">=</span><span class="n">ReasonCode</span><span class="o">.</span><span class="n">CONSTRAINT_NOT_APPLIED</span><span class="p">,</span>
+                <span class="p">),</span>
+            <span class="p">)</span></div>
+
+
+    <span class="c1"># --- events -----------------------------------------------------------------------------</span>
+
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_refuse</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">refusal</span><span class="p">:</span> <span class="n">Refuse</span><span class="p">,</span>
+        <span class="n">endpoint</span><span class="p">:</span> <span class="n">GuardEndpoint</span><span class="p">,</span>
+        <span class="n">fhir</span><span class="p">:</span> <span class="n">FhirRequest</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">token</span><span class="p">:</span> <span class="n">ValidatedToken</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Refuse</span><span class="p">:</span>
+        <span class="n">kind</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="n">ReasonCode</span><span class="o">.</span><span class="n">INVALID_TOKEN</span><span class="p">:</span> <span class="n">GuardEventType</span><span class="o">.</span><span class="n">TOKEN_REJECTED</span><span class="p">,</span>
+            <span class="n">ReasonCode</span><span class="o">.</span><span class="n">UNAVAILABLE</span><span class="p">:</span> <span class="n">GuardEventType</span><span class="o">.</span><span class="n">UNAVAILABLE</span><span class="p">,</span>
+        <span class="p">}</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">refusal</span><span class="o">.</span><span class="n">reason</span><span class="p">,</span> <span class="n">GuardEventType</span><span class="o">.</span><span class="n">REFUSED</span><span class="p">)</span>
+        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_emit</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">endpoint</span><span class="p">,</span> <span class="n">fhir</span><span class="p">,</span> <span class="n">token</span><span class="p">,</span> <span class="n">refusal</span><span class="o">.</span><span class="n">reason</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">refusal</span>
+
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_emit</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">kind</span><span class="p">:</span> <span class="n">GuardEventType</span><span class="p">,</span>
+        <span class="n">endpoint</span><span class="p">:</span> <span class="n">GuardEndpoint</span><span class="p">,</span>
+        <span class="n">fhir</span><span class="p">:</span> <span class="n">FhirRequest</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">token</span><span class="p">:</span> <span class="n">ValidatedToken</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">reason</span><span class="p">:</span> <span class="n">ReasonCode</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Dispatch one event; nothing is built when no listener is registered (R12)."""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_events</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="k">await</span> <span class="n">dispatch</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_events</span><span class="p">,</span>
+            <span class="n">GuardEvent</span><span class="p">(</span>
+                <span class="n">kind</span><span class="p">,</span>
+                <span class="n">endpoint</span><span class="o">.</span><span class="n">base_url</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_clock</span><span class="o">.</span><span class="n">now</span><span class="p">(),</span>
+                <span class="n">client_id</span><span class="o">=</span><span class="kc">None</span> <span class="k">if</span> <span class="n">token</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">token</span><span class="o">.</span><span class="n">client_id</span><span class="p">,</span>
+                <span class="n">user</span><span class="o">=</span><span class="kc">None</span> <span class="k">if</span> <span class="n">token</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_user</span><span class="p">(</span><span class="n">token</span><span class="p">),</span>
+                <span class="n">interaction</span><span class="o">=</span><span class="kc">None</span>
+                <span class="k">if</span> <span class="n">fhir</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">fhir</span><span class="o">.</span><span class="n">interaction</span> <span class="ow">is</span> <span class="kc">None</span>
+                <span class="k">else</span> <span class="n">fhir</span><span class="o">.</span><span class="n">interaction</span><span class="o">.</span><span class="n">value</span><span class="p">,</span>
+                <span class="n">resource_type</span><span class="o">=</span><span class="kc">None</span> <span class="k">if</span> <span class="n">fhir</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">fhir</span><span class="o">.</span><span class="n">resource_type</span><span class="p">,</span>
+                <span class="n">reason</span><span class="o">=</span><span class="n">reason</span><span class="p">,</span>
+            <span class="p">),</span>
+        <span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright fracm contributors, Apache-2.0.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-04.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

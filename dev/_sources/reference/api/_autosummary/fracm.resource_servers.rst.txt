@@ -1,0 +1,98 @@
+﻿fracm.resource\_servers
+=======================
+
+.. meta::
+   :description: Reference for fracm.resource_servers: every name it exports, with signatures, types and docstrings.
+
+.. automodule:: fracm.resource_servers
+   :no-members:
+
+.. currentmodule:: fracm.resource_servers
+
+
+.. autosummary::
+   :nosignatures:
+
+   CREDENTIAL_PREFIX
+   DEFAULT_GRACE
+   MAX_GRACE
+   IssuedCredential
+   ResourceServer
+   ResourceServerAuthenticationError
+   ResourceServerAuthenticator
+   ResourceServerConflict
+   ResourceServerDraft
+   ResourceServerNotFound
+   ResourceServerService
+   ResourceServerStatus
+   ResourceServerValidationCode
+   ResourceServerValidationError
+   parse_authorization
+
+
+
+Classes
+-------
+
+
+.. autoclass:: IssuedCredential
+   :members:
+   :show-inheritance:
+
+.. autoclass:: ResourceServer
+   :members:
+   :show-inheritance:
+
+.. autoclass:: ResourceServerAuthenticator
+   :members:
+   :show-inheritance:
+
+.. autoclass:: ResourceServerDraft
+   :members:
+   :show-inheritance:
+
+.. autoclass:: ResourceServerService
+   :members:
+   :show-inheritance:
+
+.. autoclass:: ResourceServerStatus
+   :members:
+   :show-inheritance:
+
+Exceptions
+----------
+
+
+.. autoexception:: ResourceServerAuthenticationError
+   :members:
+   :show-inheritance:
+
+.. autoexception:: ResourceServerConflict
+   :members:
+   :show-inheritance:
+
+.. autoexception:: ResourceServerNotFound
+   :members:
+   :show-inheritance:
+
+.. autoexception:: ResourceServerValidationError
+   :members:
+   :show-inheritance:
+
+Functions
+---------
+
+
+.. autofunction:: parse_authorization
+
+Constants and type aliases
+--------------------------
+
+
+.. autodata:: CREDENTIAL_PREFIX
+
+.. autodata:: DEFAULT_GRACE
+
+.. autodata:: MAX_GRACE
+
+.. autodata:: ResourceServerValidationCode

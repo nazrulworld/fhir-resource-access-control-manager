@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Traceability of Backend services, introspection and revocation: each specification statement and the tests that prove it." name="description" />
+
+    <title>Traceability Matrix: 004-backend-services-introspection &#8212; fracm</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/fracm.css?v=c649f096" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../_static/documentation_options.js?v=f5db2d0a"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=08e7b316"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'conformance/traceability/004-backend-services-introspection';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://nazrulworld.github.io/fhir-resource-access-control-manager/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../_static/fracm-a11y.js?v=71861e05"></script>
+    <link rel="canonical" href="https://nazrulworld.github.io/fhir-resource-access-control-manager/dev/conformance/traceability/004-backend-services-introspection.html" />
+    <link rel="icon" href="../../_static/logo.svg"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Traceability Matrix: 005-resource-server-guard" href="005-resource-server-guard.html" />
+    <link rel="prev" title="Traceability Matrix: 003-authorization-code-flow" href="003-authorization-code-flow.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.0" />
+    <meta name="docbuild:last-update" content="2026-12-04"/>
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  <meta name="robots" content="noindex">
+
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">fracm</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../specifications.html">Supported specifications</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../experimental.html">Experimental features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../deviations.html">Deviations and stricter readings</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Traceability</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="001-smart-scope-parser.html">Traceability Matrix: 001-smart-scope-parser</a></li>
+<li class="toctree-l2"><a class="reference internal" href="002-discovery-client-registry.html">Traceability Matrix: 002-discovery-client-registry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="003-authorization-code-flow.html">Traceability Matrix: 003-authorization-code-flow</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Traceability Matrix: 004-backend-services-introspection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="005-resource-server-guard.html">Traceability Matrix: 005-resource-server-guard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="006-app-state.html">Traceability Matrix: 006-app-state</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../security.html">Security</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Conformance and security</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Traceability</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Traceability Matrix: 004-backend-services-introspection</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="traceability-matrix-004-backend-services-introspection">
+<h1>Traceability Matrix: 004-backend-services-introspection<a class="headerlink" href="#traceability-matrix-004-backend-services-introspection" title="Link to this heading">#</a></h1>
+<p>Generated by <code class="docutils literal notranslate"><span class="pre">tools/traceability.py</span></code>. Do not edit by hand.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Statement</p></th>
+<th class="head"><p>Level</p></th>
+<th class="head"><p>Section</p></th>
+<th class="head"><p>Text</p></th>
+<th class="head"><p>Tests</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>SMART-BACKEND-01</p></td>
+<td><p>SHALL</p></td>
+<td><p>backend-services.html#obtain-access-token</p></td>
+<td><p>Backend services obtain access tokens with <code class="docutils literal notranslate"><span class="pre">grant_type=client_credentials</span></code> at the token endpoint.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/e2e/test_authlib_interop.py::test_backend_service_client_credentials</span></code><br><code class="docutils literal notranslate"><span class="pre">tests/e2e/test_backend_services.py::test_inline_jwks_rs384_and_es384</span></code><br><code class="docutils literal notranslate"><span class="pre">tests/unit/token_endpoint/test_client_credentials.py::test_issues_a_token_for_the_only_allowed_endpoint</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>SMART-BACKEND-02</p></td>
+<td><p>SHALL</p></td>
+<td><p>backend-services.html#obtain-access-token</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">client_assertion_type</span></code> is <code class="docutils literal notranslate"><span class="pre">urn:ietf:params:oauth:client-assertion-type:jwt-bearer</span></code> and <code class="docutils literal notranslate"><span class="pre">client_assertion</span></code> is a signed JWT.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/e2e/test_backend_services.py::test_inline_jwks_rs384_and_es384</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>SMART-BACKEND-03</p></td>
+<td><p>SHALL</p></td>
+<td><p>client-confidential-asymmetric.html#signature-verification</p></td>
+<td><p>Servers SHALL support RS384 and ES384 for client assertions.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/e2e/test_authlib_interop.py::test_backend_service_client_credentials</span></code><br><code class="docutils literal notranslate"><span class="pre">tests/e2e/test_backend_services.py::test_inline_jwks_rs384_and_es384</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>SMART-BACKEND-04</p></td>
+<td><p>SHALL</p></td>
+<td><p>client-confidential-asymmetric.html#authenticating-to-the-token-endpoint</p></td>
+<td><p>A <code class="docutils literal notranslate"><span class="pre">jti</span></code> value SHALL NOT be accepted twice before the assertion expires (replay protection).</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/e2e/test_backend_services.py::test_every_assertion_rejection_is_invalid_client_and_issues_nothing</span></code><br><code class="docutils literal notranslate"><span class="pre">tests/e2e/test_multi_instance.py::test_an_assertion_succeeds_once_across_instances</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>SMART-BACKEND-05</p></td>
+<td><p>SHALL</p></td>
+<td><p>client-confidential-asymmetric.html#authenticating-to-the-token-endpoint</p></td>
+<td><p>The assertion <code class="docutils literal notranslate"><span class="pre">exp</span></code> SHALL be no more than five minutes in the future.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/e2e/test_backend_services.py::test_every_assertion_rejection_is_invalid_client_and_issues_nothing</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>SMART-BACKEND-06</p></td>
+<td><p>SHALL</p></td>
+<td><p>client-confidential-asymmetric.html#authenticating-to-the-token-endpoint</p></td>
+<td><p>The assertion <code class="docutils literal notranslate"><span class="pre">aud</span></code> SHALL be the token endpoint URL.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/e2e/test_backend_services.py::test_every_assertion_rejection_is_invalid_client_and_issues_nothing</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>SMART-BACKEND-07</p></td>
+<td><p>SHALL</p></td>
+<td><p>client-confidential-asymmetric.html#signature-verification</p></td>
+<td><p>Invalid assertions (signature, issuer, key, expiry, replay) are rejected with <code class="docutils literal notranslate"><span class="pre">invalid_client</span></code>.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/e2e/test_backend_services.py::test_every_assertion_rejection_is_invalid_client_and_issues_nothing</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>SMART-BACKEND-08</p></td>
+<td><p>SHOULD</p></td>
+<td><p>backend-services.html#response</p></td>
+<td><p>Backend-service access tokens SHOULD have a lifetime of no more than five minutes.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/e2e/test_backend_services.py::test_inline_jwks_rs384_and_es384</span></code><br><code class="docutils literal notranslate"><span class="pre">tests/unit/tokens/test_issue_for_client.py::test_issue_for_client_claims_record_and_response</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>SMART-BACKEND-09</p></td>
+<td><p>SHALL</p></td>
+<td><p>backend-services.html#response</p></td>
+<td><p>No refresh token is issued with the client credentials grant.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/e2e/test_backend_services.py::test_inline_jwks_rs384_and_es384</span></code><br><code class="docutils literal notranslate"><span class="pre">tests/unit/tokens/test_issue_for_client.py::test_issue_for_client_claims_record_and_response</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>SMART-BACKEND-10</p></td>
+<td><p>SHALL</p></td>
+<td><p>backend-services.html#obtain-access-token</p></td>
+<td><p>The client SHALL request scopes; requests without <code class="docutils literal notranslate"><span class="pre">scope</span></code> fail with <code class="docutils literal notranslate"><span class="pre">invalid_scope</span></code>.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/token_endpoint/test_client_credentials.py::test_scope_is_required</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>SMART-BACKEND-11</p></td>
+<td><p>SHALL</p></td>
+<td><p>backend-services.html#scopes</p></td>
+<td><p>Backend services are granted <code class="docutils literal notranslate"><span class="pre">system/</span></code> scopes only; launch, identity and refresh scopes are never granted.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/token_endpoint/test_client_credentials.py::test_launch_identity_refresh_and_user_scopes_are_never_granted</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>SMART-BACKEND-12</p></td>
+<td><p>SHALL</p></td>
+<td><p>backend-services.html#registering-a-smart-backend-service</p></td>
+<td><p>Backend services register a public key and authenticate with asymmetric client authentication only.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/conformance/test_backend_services_conformance.py::test_registration_rejects_backend_services_without_a_public_key</span></code><br><code class="docutils literal notranslate"><span class="pre">tests/e2e/test_backend_services.py::test_backend_client_cannot_use_a_secret</span></code><br><code class="docutils literal notranslate"><span class="pre">tests/unit/token_endpoint/test_client_credentials.py::test_client_that_is_not_private_key_jwt_is_unauthorized</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>SMART-BACKEND-13</p></td>
+<td><p>SHALL</p></td>
+<td><p>client-confidential-asymmetric.html#signature-verification</p></td>
+<td><p>When the key set URL is used and the <code class="docutils literal notranslate"><span class="pre">kid</span></code> is unknown, the server refetches the key set (key rotation).</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/e2e/test_backend_services.py::test_jwks_uri_and_key_rotation_without_fetch_storm</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>SMART-INTROSPECT-01</p></td>
+<td><p>SHALL</p></td>
+<td><p>token-introspection.html#required-fields-in-the-introspection-response</p></td>
+<td><p>Active responses include <code class="docutils literal notranslate"><span class="pre">active</span></code>, <code class="docutils literal notranslate"><span class="pre">scope</span></code>, <code class="docutils literal notranslate"><span class="pre">client_id</span></code> and <code class="docutils literal notranslate"><span class="pre">exp</span></code>.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/e2e/test_introspection.py::test_standalone_token_introspects_as_issued</span></code><br><code class="docutils literal notranslate"><span class="pre">tests/unit/introspection/test_service.py::test_user_facing_access_token</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>SMART-INTROSPECT-02</p></td>
+<td><p>SHALL</p></td>
+<td><p>token-introspection.html#conditional-fields-in-the-introspection-response</p></td>
+<td><p>Launch context parameters issued with the token (<code class="docutils literal notranslate"><span class="pre">patient</span></code>, <code class="docutils literal notranslate"><span class="pre">encounter</span></code>, <code class="docutils literal notranslate"><span class="pre">fhirContext</span></code>, …) are included.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/e2e/test_introspection.py::test_standalone_token_introspects_as_issued</span></code><br><code class="docutils literal notranslate"><span class="pre">tests/unit/introspection/test_service.py::test_user_facing_access_token</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>SMART-INTROSPECT-03</p></td>
+<td><p>SHALL</p></td>
+<td><p>token-introspection.html#conditional-fields-in-the-introspection-response</p></td>
+<td><p>When <code class="docutils literal notranslate"><span class="pre">fhirUser</span></code> was granted, the response includes <code class="docutils literal notranslate"><span class="pre">fhirUser</span></code>; with <code class="docutils literal notranslate"><span class="pre">openid</span></code>, <code class="docutils literal notranslate"><span class="pre">iss</span></code> and <code class="docutils literal notranslate"><span class="pre">sub</span></code> are included.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/e2e/test_introspection.py::test_standalone_token_introspects_as_issued</span></code><br><code class="docutils literal notranslate"><span class="pre">tests/unit/introspection/test_service.py::test_user_facing_access_token</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>SMART-INTROSPECT-04</p></td>
+<td><p>SHALL</p></td>
+<td><p>token-introspection.html#inactive-tokens</p></td>
+<td><p>Inactive tokens are reported as <code class="docutils literal notranslate"><span class="pre">{&quot;active&quot;:</span> <span class="pre">false}</span></code>.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/introspection/test_service.py::test_every_inactive_reason_gives_identical_bytes</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>RFC7662-01</p></td>
+<td><p>MUST</p></td>
+<td><p>RFC 7662 §2.1</p></td>
+<td><p>The endpoint accepts POST with a form-encoded <code class="docutils literal notranslate"><span class="pre">token</span></code> and an optional <code class="docutils literal notranslate"><span class="pre">token_type_hint</span></code>.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/e2e/test_introspection.py::test_standalone_token_introspects_as_issued</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>RFC7662-02</p></td>
+<td><p>MUST</p></td>
+<td><p>RFC 7662 §2.1</p></td>
+<td><p>The endpoint MUST require some form of authorization to prevent token scanning.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/e2e/test_introspection.py::test_only_resource_servers_may_introspect</span></code><br><code class="docutils literal notranslate"><span class="pre">tests/unit/resource_servers/test_service.py::test_malformed_and_mismatched_authorization_is_rejected</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>RFC7662-03</p></td>
+<td><p>MUST</p></td>
+<td><p>RFC 7662 §2.2</p></td>
+<td><p>The response includes the REQUIRED <code class="docutils literal notranslate"><span class="pre">active</span></code> member.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/introspection/test_service.py::test_user_facing_access_token</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>RFC7662-04</p></td>
+<td><p>SHOULD</p></td>
+<td><p>RFC 7662 §2.2</p></td>
+<td><p>For inactive tokens the server SHOULD NOT include any additional information.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/e2e/test_introspection.py::test_inactive_responses_are_byte_identical</span></code><br><code class="docutils literal notranslate"><span class="pre">tests/unit/introspection/test_service.py::test_every_inactive_reason_gives_identical_bytes</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>RFC7662-05</p></td>
+<td><p>MUST</p></td>
+<td><p>RFC 7662 §2.3</p></td>
+<td><p>Unauthorized callers receive 401 and the token is not examined.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/e2e/test_introspection.py::test_only_resource_servers_may_introspect</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>RFC7662-06</p></td>
+<td><p>SHOULD</p></td>
+<td><p>RFC 7662 §4</p></td>
+<td><p>Introspection responses are not cached (<code class="docutils literal notranslate"><span class="pre">Cache-Control:</span> <span class="pre">no-store</span></code>).</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/e2e/test_introspection.py::test_standalone_token_introspects_as_issued</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>RFC7662-07</p></td>
+<td><p>MUST</p></td>
+<td><p>RFC 7662 §2.2</p></td>
+<td><p>An expired, revoked or otherwise invalid token is reported inactive.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/e2e/test_introspection.py::test_inactive_responses_are_byte_identical</span></code><br><code class="docutils literal notranslate"><span class="pre">tests/unit/introspection/test_service.py::test_every_inactive_reason_gives_identical_bytes</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>RFC7009-01</p></td>
+<td><p>MUST</p></td>
+<td><p>RFC 7009 §2.1</p></td>
+<td><p>The client authenticates to the revocation endpoint as at the token endpoint.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/e2e/test_revocation.py::test_refresh_revocation_ends_the_grant</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>RFC7009-02</p></td>
+<td><p>MUST</p></td>
+<td><p>RFC 7009 §2.1</p></td>
+<td><p>The server verifies that the token was issued to the requesting client; other clients’ tokens are not revoked.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/e2e/test_revocation.py::test_responses_never_reveal_whether_a_token_exists</span></code><br><code class="docutils literal notranslate"><span class="pre">tests/unit/revocation/test_service.py::test_foreign_unknown_and_repeated_revocations_change_nothing</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>RFC7009-03</p></td>
+<td><p>SHOULD</p></td>
+<td><p>RFC 7009 §2.1</p></td>
+<td><p>Revoking a refresh token SHOULD also invalidate all access tokens based on the same grant.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/e2e/test_revocation.py::test_refresh_revocation_ends_the_grant</span></code><br><code class="docutils literal notranslate"><span class="pre">tests/unit/revocation/test_service.py::test_refresh_token_revokes_the_whole_grant</span></code><br><code class="docutils literal notranslate"><span class="pre">tests/unit/tokens/test_service_revoke.py::test_revoke_grant_ends_family_and_its_access_tokens</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>RFC7009-04</p></td>
+<td><p>MUST</p></td>
+<td><p>RFC 7009 §2.1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">token_type_hint</span></code> is only a hint; the server extends its search to all supported token types.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/unit/revocation/test_service.py::test_wrong_hint_still_finds_the_token</span></code><br><code class="docutils literal notranslate"><span class="pre">tests/unit/tokens/test_inspection.py::test_hint_is_only_a_hint</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>RFC7009-05</p></td>
+<td><p>MUST</p></td>
+<td><p>RFC 7009 §2.2</p></td>
+<td><p>The server responds 200 also when the client submitted an invalid token.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/e2e/test_revocation.py::test_responses_never_reveal_whether_a_token_exists</span></code><br><code class="docutils literal notranslate"><span class="pre">tests/unit/revocation/test_service.py::test_foreign_unknown_and_repeated_revocations_change_nothing</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>RFC7009-06</p></td>
+<td><p>MUST</p></td>
+<td><p>RFC 7009 §2.1</p></td>
+<td><p>Revoking an access token invalidates that token immediately.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/e2e/test_multi_instance.py::test_revocation_on_one_instance_is_seen_by_the_other</span></code><br><code class="docutils literal notranslate"><span class="pre">tests/e2e/test_revocation.py::test_access_revocation_leaves_the_refresh_token_working</span></code><br><code class="docutils literal notranslate"><span class="pre">tests/unit/revocation/test_service.py::test_access_token_revokes_only_itself</span></code><br><code class="docutils literal notranslate"><span class="pre">tests/unit/tokens/test_service_revoke.py::test_revoke_access_token_revokes_only_that_token</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>RFC8707-01</p></td>
+<td><p>MUST</p></td>
+<td><p>RFC 8707 §2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">resource</span></code> is an absolute URI naming the target service; the token’s audience is that resource.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/e2e/test_backend_services.py::test_resource_parameter_over_http</span></code><br><code class="docutils literal notranslate"><span class="pre">tests/unit/token_endpoint/test_client_credentials.py::test_resource_and_aud_select_the_endpoint</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>RFC8707-02</p></td>
+<td><p>MUST</p></td>
+<td><p>RFC 8707 §2</p></td>
+<td><p>A resource the client may not access is rejected with <code class="docutils literal notranslate"><span class="pre">invalid_target</span></code>.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tests/e2e/test_backend_services.py::test_resource_parameter_over_http</span></code><br><code class="docutils literal notranslate"><span class="pre">tests/unit/token_endpoint/test_client_credentials.py::test_endpoint_without_asymmetric_clients_is_not_a_target</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Coverage: 32/32 statements linked to tests.</p>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="003-authorization-code-flow.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Traceability Matrix: 003-authorization-code-flow</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="005-resource-server-guard.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Traceability Matrix: 005-resource-server-guard</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager/edit/main/docs/conformance/traceability/004-backend-services-introspection.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright fracm contributors, Apache-2.0.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-04.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

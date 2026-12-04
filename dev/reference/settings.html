@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Every fracm settings object and field, with its type, bounds, default and meaning." name="description" />
+
+    <title>Settings &#8212; fracm</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/fracm.css?v=c649f096" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=f5db2d0a"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=08e7b316"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/settings';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://nazrulworld.github.io/fhir-resource-access-control-manager/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../_static/fracm-a11y.js?v=71861e05"></script>
+    <link rel="canonical" href="https://nazrulworld.github.io/fhir-resource-access-control-manager/dev/reference/settings.html" />
+    <link rel="icon" href="../_static/logo.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="HTTP endpoints" href="endpoints.html" />
+    <link rel="prev" title="Extension points" href="protocols.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.0" />
+    <meta name="docbuild:last-update" content="2026-12-04"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  <meta name="robots" content="noindex">
+
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">fracm</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="api/index.html">Python API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.scopes.html">fracm.scopes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.config.html">fracm.config</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.server.html">fracm.server</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.discovery.html">fracm.discovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.clients.html">fracm.clients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.storage.html">fracm.storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.admin.html">fracm.admin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.registration.html">fracm.registration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.authz.html">fracm.authz</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.tokens.html">fracm.tokens</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.token_endpoint.html">fracm.token_endpoint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.keys.html">fracm.keys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.jose.html">fracm.jose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.introspection.html">fracm.introspection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.revocation.html">fracm.revocation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.resource_servers.html">fracm.resource_servers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.guard.html">fracm.guard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.guard.testing.html">fracm.guard.testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.appstate.html">fracm.appstate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.db.html">fracm.db</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.fhir.html">fracm.fhir</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.ui.html">fracm.ui</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.web.html">fracm.web</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.errors.html">fracm.errors</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="protocols.html">Extension points</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="endpoints.html">HTTP endpoints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="errors.html">Errors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">Command-line tools</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Settings</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="settings">
+<h1>Settings<a class="headerlink" href="#settings" title="Link to this heading">#</a></h1>
+<p>Settings are frozen Pydantic models from <a class="reference internal" href="api/_autosummary/fracm.config.html#module-fracm.config" title="fracm.config"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fracm.config</span></code></a>. They are validated when built;
+an invalid combination raises <a class="reference internal" href="api/_autosummary/fracm.config.html#fracm.config.ConfigurationError" title="fracm.config.ConfigurationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">ConfigurationError</span></code></a> listing every problem
+at once. Durations are seconds unless the type says <code class="docutils literal notranslate"><span class="pre">timedelta</span></code>. See the
+<a class="reference internal" href="../guides/configuration.html"><span class="doc">configuration guide</span></a> for how the objects fit together.</p>
+<section id="authorization-server">
+<h2>Authorization server<a class="headerlink" href="#authorization-server" title="Link to this heading">#</a></h2>
+<section id="authorizationserversettings">
+<h3>AuthorizationServerSettings<a class="headerlink" href="#authorizationserversettings" title="Link to this heading">#</a></h3>
+<div class="fracm-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="fracm-settings table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">token_endpoint</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">str</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">required</span></code></p></td>
+<td><p>Absolute URL of the token endpoint.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">issuer</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Issuer identifier of tokens; required for OpenID Connect (``sso-openid-connect``).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">authorization_endpoint</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Absolute URL of the authorization endpoint; required for launch capabilities.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">jwks_uri</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Absolute URL where the token-signing public keys are published.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">registration_endpoint</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Absolute URL of dynamic client registration, advertised in discovery.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">introspection_endpoint</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Absolute URL of RFC 7662 token introspection; set it only when the endpoint is mounted.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">revocation_endpoint</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Absolute URL of RFC 7009 token revocation; set it only when the endpoint is mounted.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">management_endpoint</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>URL where users manage their authorizations, advertised in discovery.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">capabilities</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">frozenset[str]</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">frozenset()</span></code></p></td>
+<td><p>SMART capabilities of every FHIR endpoint, unless the endpoint overrides them.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">backend_services_enabled</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">bool</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>Accept the ``client_credentials`` grant for backend services.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">token_endpoint_auth_signing_alg_values_supported</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">tuple[str,</span> <span class="pre">...]</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">('RS384',</span> <span class="pre">'ES384')</span></code></p></td>
+<td><p>Algorithms accepted for ``private_key_jwt`` client assertions.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">extra_grant_types</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">tuple[str,</span> <span class="pre">...]</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">()</span></code></p></td>
+<td><p>Grant types advertised in addition to those derived from the capabilities.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">extra_auth_methods</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">tuple[str,</span> <span class="pre">...]</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">()</span></code></p></td>
+<td><p>Client authentication methods advertised in addition to the derived ones.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">response_types_supported</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">tuple[str,</span> <span class="pre">...]</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">('code',)</span></code></p></td>
+<td><p>Accepted ``response_type`` values.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">discovery_max_age</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">(≥</span> <span class="pre">0)</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3600</span></code></p></td>
+<td><p>``Cache-Control: max-age`` of the discovery document, in seconds.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">endpoints</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">tuple[FhirEndpointSettings,</span> <span class="pre">...]</span></code> → <a class="reference internal" href="api/_autosummary/fracm.config.html#fracm.config.FhirEndpointSettings" title="fracm.config.settings.FhirEndpointSettings"><code class="docutils literal notranslate"><span class="pre">FhirEndpointSettings</span></code></a></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">required</span></code></p></td>
+<td><p>The FHIR base URLs this server authorizes access to.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">registration</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">RegistrationSettings</span></code> → <a class="reference internal" href="api/_autosummary/fracm.config.html#fracm.config.RegistrationSettings" title="fracm.config.settings.RegistrationSettings"><code class="docutils literal notranslate"><span class="pre">RegistrationSettings</span></code></a></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RegistrationSettings(…)</span></code></p></td>
+<td><p>Dynamic client registration.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">jwks_fetch</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">JwksFetchSettings</span></code> → <a class="reference internal" href="api/_autosummary/fracm.config.html#fracm.config.JwksFetchSettings" title="fracm.config.settings.JwksFetchSettings"><code class="docutils literal notranslate"><span class="pre">JwksFetchSettings</span></code></a></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JwksFetchSettings(…)</span></code></p></td>
+<td><p>Limits for fetching client JWK Sets.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">allow_http_loopback</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">bool</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>Accept ``http://localhost`` URLs (development only; the IG requires TLS).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">allow_non_system_scopes_for_backend</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">bool</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>Let backend-services clients hold ``patient/`` or ``user/`` scopes.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tokens</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">TokenSettings</span></code> → <a class="reference internal" href="api/_autosummary/fracm.config.html#fracm.config.TokenSettings" title="fracm.config.settings.TokenSettings"><code class="docutils literal notranslate"><span class="pre">TokenSettings</span></code></a></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TokenSettings(…)</span></code></p></td>
+<td><p>Token lifetimes and algorithms.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">session</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">SessionSettings</span></code> → <a class="reference internal" href="api/_autosummary/fracm.config.html#fracm.config.SessionSettings" title="fracm.config.settings.SessionSettings"><code class="docutils literal notranslate"><span class="pre">SessionSettings</span></code></a></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SessionSettings(…)</span></code></p></td>
+<td><p>Sign-in session, transaction, launch and consent lifetimes.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">keys</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">KeySettings</span> <span class="pre">|</span> <span class="pre">None</span></code> → <a class="reference internal" href="api/_autosummary/fracm.config.html#fracm.config.KeySettings" title="fracm.config.settings.KeySettings"><code class="docutils literal notranslate"><span class="pre">KeySettings</span></code></a></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Required only by :class:`fracm.keys.DatabaseKeyProvider`.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ui</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">UiSettings</span></code> → <a class="reference internal" href="api/_autosummary/fracm.config.html#fracm.config.UiSettings" title="fracm.config.settings.UiSettings"><code class="docutils literal notranslate"><span class="pre">UiSettings</span></code></a></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">UiSettings(…)</span></code></p></td>
+<td><p>The default sign-in, patient-picker and consent pages.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">app_state</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">AppStateSettings</span></code> → <a class="reference internal" href="api/_autosummary/fracm.config.html#fracm.config.AppStateSettings" title="fracm.config.settings.AppStateSettings"><code class="docutils literal notranslate"><span class="pre">AppStateSettings</span></code></a></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AppStateSettings(…)</span></code></p></td>
+<td><p>SMART App State (experimental, feature 006).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="fhirendpointsettings">
+<h3>FhirEndpointSettings<a class="headerlink" href="#fhirendpointsettings" title="Link to this heading">#</a></h3>
+<div class="fracm-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="fracm-settings table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">base_url</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">str</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">required</span></code></p></td>
+<td><p>The FHIR base URL, normalised.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">capabilities</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">frozenset[str]</span> <span class="pre">|</span> <span class="pre">None</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Overrides the deployment-wide capabilities when set.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">scopes_supported</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">ScopeSet</span> <span class="pre">|</span> <span class="pre">None</span></code> → <a class="reference internal" href="api/_autosummary/fracm.scopes.html#fracm.scopes.ScopeSet" title="fracm.scopes.scope_set.ScopeSet"><code class="docutils literal notranslate"><span class="pre">ScopeSet</span></code></a></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>The scopes advertised in discovery. A string is parsed with :func:`fracm.scopes.parse_scopes`.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fhir_version</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">FhirVersion</span></code> → <a class="reference internal" href="api/_autosummary/fracm.fhir.html#fracm.fhir.FhirVersion" title="fracm.fhir.versions.FhirVersion"><code class="docutils literal notranslate"><span class="pre">FhirVersion</span></code></a></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;FhirVersion.R4:</span> <span class="pre">'R4'&gt;</span></code></p></td>
+<td><p>The FHIR release served.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">user_access_brand_bundle</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>URL of the brand bundle, when configured.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">user_access_brand_identifier</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">dict[str,</span> <span class="pre">str]</span> <span class="pre">|</span> <span class="pre">None</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>The primary brand identifier (a FHIR Identifier).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">associated_endpoints</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">tuple[AssociatedEndpoint,</span> <span class="pre">...]</span></code> → <a class="reference internal" href="api/_autosummary/fracm.config.html#fracm.config.AssociatedEndpoint" title="fracm.config.settings.AssociatedEndpoint"><code class="docutils literal notranslate"><span class="pre">AssociatedEndpoint</span></code></a></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">()</span></code></p></td>
+<td><p>Endpoints sharing this server’s authorization (experimental).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">extensions</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">dict[str,</span> <span class="pre">JsonValue]</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{}</span></code></p></td>
+<td><p>Additional discovery fields. Keys must not collide with standard fields.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="associatedendpoint">
+<h3>AssociatedEndpoint<a class="headerlink" href="#associatedendpoint" title="Link to this heading">#</a></h3>
+<div class="fracm-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="fracm-settings table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">url</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">str</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">required</span></code></p></td>
+<td><p>Absolute URL of the associated endpoint.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">capabilities</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">tuple[str,</span> <span class="pre">...]</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">required</span></code></p></td>
+<td><p>SMART capabilities the endpoint offers, for example ``smart-app-state``.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tokensettings">
+<h3>TokenSettings<a class="headerlink" href="#tokensettings" title="Link to this heading">#</a></h3>
+<div class="fracm-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="fracm-settings table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">access_token_lifetime</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">(≥</span> <span class="pre">60,</span> <span class="pre">≤</span> <span class="pre">86400)</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3600</span></code></p></td>
+<td><p>Lifetime of access tokens from the authorization code and refresh grants.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">id_token_lifetime</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">(≥</span> <span class="pre">60,</span> <span class="pre">≤</span> <span class="pre">3600)</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">300</span></code></p></td>
+<td><p>Lifetime of OpenID Connect ID tokens.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">code_lifetime</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">(≥</span> <span class="pre">10,</span> <span class="pre">≤</span> <span class="pre">60)</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">60</span></code></p></td>
+<td><p>Authorization code lifetime. It may be lowered but never exceed 60 s (FR-013).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">offline_refresh_lifetime</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">(≥</span> <span class="pre">3600)</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">7776000</span></code></p></td>
+<td><p>Absolute lifetime of an ``offline_access`` refresh token family.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">offline_refresh_idle</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">(≥</span> <span class="pre">60)</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2592000</span></code></p></td>
+<td><p>An ``offline_access`` refresh token unused for this long expires.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">access_token_alg</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">Literal['RS256']</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'RS256'</span></code></p></td>
+<td><p>Signature algorithm of access and ID tokens.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">assertion_max_lifetime</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">(≥</span> <span class="pre">10,</span> <span class="pre">≤</span> <span class="pre">300)</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">300</span></code></p></td>
+<td><p>Maximum ``exp`` horizon of ``private_key_jwt`` assertions (the IG fixes 5 minutes).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">backend_access_token_lifetime</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">(≥</span> <span class="pre">60,</span> <span class="pre">≤</span> <span class="pre">300)</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">300</span></code></p></td>
+<td><p>Lifetime of ``client_credentials`` access tokens. It may be lowered but never exceed 300 s (backend-services.html#response; Constitution V).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="sessionsettings">
+<h3>SessionSettings<a class="headerlink" href="#sessionsettings" title="Link to this heading">#</a></h3>
+<div class="fracm-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="fracm-settings table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">idle_timeout</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">(≥</span> <span class="pre">60)</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1800</span></code></p></td>
+<td><p>A sign-in session unused for this long ends; this also bounds ``online_access`` tokens.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">absolute_timeout</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">(≥</span> <span class="pre">300)</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">43200</span></code></p></td>
+<td><p>A sign-in session ends this long after sign-in, however active.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transaction_lifetime</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">(≥</span> <span class="pre">60,</span> <span class="pre">≤</span> <span class="pre">3600)</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">600</span></code></p></td>
+<td><p>Time a user has to finish one authorization request (sign-in, patient choice, consent).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">launch_lifetime</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">(≥</span> <span class="pre">10,</span> <span class="pre">≤</span> <span class="pre">3600)</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">300</span></code></p></td>
+<td><p>Lifetime of an EHR ``launch`` value; each value is single-use.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">consent_lifetime</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">(≥</span> <span class="pre">60)</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">7776000</span></code></p></td>
+<td><p>How long a remembered consent lets later requests skip the consent page.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cookie_secure</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">bool</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>Mark cookies ``Secure``. Forced off only when ``allow_http_loopback`` is set.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="keysettings">
+<h3>KeySettings<a class="headerlink" href="#keysettings" title="Link to this heading">#</a></h3>
+<div class="fracm-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="fracm-settings table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rotation_interval</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">(≥</span> <span class="pre">3600)</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">7776000</span></code></p></td>
+<td><p>Seconds between signing-key rotations; the next key is published in advance.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rsa_bits</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">(≥</span> <span class="pre">3072)</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3072</span></code></p></td>
+<td><p>Size of generated RSA signing keys.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">master_keys</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">dict[str,</span> <span class="pre">SecretStr]</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">required</span></code></p></td>
+<td><p>Master key id → base64 of 32 bytes. Old ids still decrypt; the active one encrypts.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">active_master_key_id</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">str</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">required</span></code></p></td>
+<td><p>Id in ``master_keys`` of the key that encrypts new signing keys.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="uisettings">
+<h3>UiSettings<a class="headerlink" href="#uisettings" title="Link to this heading">#</a></h3>
+<div class="fracm-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="fracm-settings table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">default_locale</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">str</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'en'</span></code></p></td>
+<td><p>Locale used when neither ``ui_locales`` nor ``Accept-Language`` matches.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">locales</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">tuple[str,</span> <span class="pre">...]</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">('en',)</span></code></p></td>
+<td><p>Locales the pages are offered in; each needs a catalogue under ``fracm/ui/locales``.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">product_name</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">str</span> <span class="pre">(length</span> <span class="pre">≤</span> <span class="pre">100)</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'fracm'</span></code></p></td>
+<td><p>Name shown in page titles and headers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">logo_url</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>URL of a logo shown in the page header.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">theme</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">dict[str,</span> <span class="pre">str]</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{}</span></code></p></td>
+<td><p>CSS custom properties. Every key must start with ``–fracm-``.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">extra_stylesheet</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>URL of a stylesheet loaded after the built-in one.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">template_dirs</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">tuple[str,</span> <span class="pre">...]</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">()</span></code></p></td>
+<td><p>Directories searched before the built-in templates (override any page or partial).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">allow_insecure_dev_authenticator</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">bool</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>Allow :class:`fracm.authz.DevUserAuthenticator` (loopback issuer only; development only).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="jwksfetchsettings">
+<h3>JwksFetchSettings<a class="headerlink" href="#jwksfetchsettings" title="Link to this heading">#</a></h3>
+<div class="fracm-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="fracm-settings table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">default_ttl</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">(≥</span> <span class="pre">0)</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">300</span></code></p></td>
+<td><p>Cache lifetime in seconds when the response has no caching headers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_ttl</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">(≥</span> <span class="pre">0)</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3600</span></code></p></td>
+<td><p>Upper bound for any cache lifetime, in seconds.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">min_refetch_interval</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">(≥</span> <span class="pre">0)</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">60</span></code></p></td>
+<td><p>Minimum seconds between refetches triggered by an unknown ``kid``.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">timeout</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">float</span> <span class="pre">(&gt;</span> <span class="pre">0)</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5.0</span></code></p></td>
+<td><p>Request timeout in seconds.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_bytes</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">(&gt;</span> <span class="pre">0)</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">65536</span></code></p></td>
+<td><p>Maximum response size.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">allow_private_networks</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">bool</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>Allow loopback, private and link-local destinations (development only).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="dynamic-registration">
+<h2>Dynamic registration<a class="headerlink" href="#dynamic-registration" title="Link to this heading">#</a></h2>
+<section id="registrationsettings">
+<h3>RegistrationSettings<a class="headerlink" href="#registrationsettings" title="Link to this heading">#</a></h3>
+<div class="fracm-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="fracm-settings table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">enabled</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">bool</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>Serve RFC 7591/7592 dynamic client registration.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">initial_access_tokens</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">bool</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>Require an initial access token, issued through the admin API, to register.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">open_registration</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">bool</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>Also accept registrations without an initial access token, limited by ``open_profile``.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">open_profile</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">str</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'open'</span></code></p></td>
+<td><p>Name of the profile applied to open registrations.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">trusted_statement_issuers</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">tuple[TrustedIssuer,</span> <span class="pre">...]</span></code> → <a class="reference internal" href="api/_autosummary/fracm.config.html#fracm.config.TrustedIssuer" title="fracm.config.settings.TrustedIssuer"><code class="docutils literal notranslate"><span class="pre">TrustedIssuer</span></code></a></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">()</span></code></p></td>
+<td><p>Issuers whose software statements are accepted (RFC 7591 §2.3).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">profiles</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">dict[str,</span> <span class="pre">PolicyProfile]</span></code> → <a class="reference internal" href="api/_autosummary/fracm.config.html#fracm.config.PolicyProfile" title="fracm.config.settings.PolicyProfile"><code class="docutils literal notranslate"><span class="pre">PolicyProfile</span></code></a></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dict(…)</span></code></p></td>
+<td><p>Named policy profiles. Each initial access token and trusted issuer names one.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">registration_access_token_rotation</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">bool</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>Issue a new registration access token on every RFC 7592 read or update.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="policyprofile">
+<h3>PolicyProfile<a class="headerlink" href="#policyprofile" title="Link to this heading">#</a></h3>
+<div class="fracm-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="fracm-settings table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">client_types</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">frozenset[ClientType]</span></code> → <a class="reference internal" href="api/_autosummary/fracm.clients.html#fracm.clients.ClientType" title="fracm.oauth.ClientType"><code class="docutils literal notranslate"><span class="pre">ClientType</span></code></a></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">frozenset(…)</span></code></p></td>
+<td><p>The client types that may be registered.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">grant_types</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">frozenset[GrantType]</span></code> → <a class="reference internal" href="api/_autosummary/fracm.clients.html#fracm.clients.GrantType" title="fracm.oauth.GrantType"><code class="docutils literal notranslate"><span class="pre">GrantType</span></code></a></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">frozenset(…)</span></code></p></td>
+<td><p>The grant types that may be registered. Others are removed.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">scope_ceiling</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">ScopeSet</span> <span class="pre">|</span> <span class="pre">None</span></code> → <a class="reference internal" href="api/_autosummary/fracm.scopes.html#fracm.scopes.ScopeSet" title="fracm.scopes.scope_set.ScopeSet"><code class="docutils literal notranslate"><span class="pre">ScopeSet</span></code></a></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>The broadest scopes that may be granted. None means no ceiling.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">audience_ceiling</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">frozenset[str]</span> <span class="pre">|</span> <span class="pre">None</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>The FHIR base URLs that may be granted. None means all.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">secret_lifetime</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">timedelta</span> <span class="pre">|</span> <span class="pre">None</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>The lifetime of issued client secrets. None means they never expire.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">require</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">frozenset[str]</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">frozenset()</span></code></p></td>
+<td><p>Metadata fields that must be present.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">defaults</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">dict[str,</span> <span class="pre">JsonValue]</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{}</span></code></p></td>
+<td><p>Metadata values filled in when absent.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="trustedissuer">
+<h3>TrustedIssuer<a class="headerlink" href="#trustedissuer" title="Link to this heading">#</a></h3>
+<div class="fracm-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="fracm-settings table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">iss</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">str</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">required</span></code></p></td>
+<td><p>The ``iss`` claim of software statements this issuer signs.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">jwks</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">dict[str,</span> <span class="pre">JsonValue]</span> <span class="pre">|</span> <span class="pre">None</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>The issuer’s public JWK Set, inline.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">jwks_uri</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>URL of the issuer’s public JWK Set, fetched with the SSRF-safe fetcher.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">algorithms</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">tuple[str,</span> <span class="pre">...]</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">('RS384',</span> <span class="pre">'ES384')</span></code></p></td>
+<td><p>Signature algorithms accepted for this issuer’s statements.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">profile</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">str</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'default'</span></code></p></td>
+<td><p>Name of the :class:`PolicyProfile` applied to registrations carrying its statements.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="resource-server-guard">
+<h2>Resource-server guard<a class="headerlink" href="#resource-server-guard" title="Link to this heading">#</a></h2>
+<section id="guardsettings">
+<h3>GuardSettings<a class="headerlink" href="#guardsettings" title="Link to this heading">#</a></h3>
+<div class="fracm-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="fracm-settings table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">issuer</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">str</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">required</span></code></p></td>
+<td><p>Issuer of the access tokens the guard accepts.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">endpoints</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">tuple[GuardEndpoint,</span> <span class="pre">...]</span></code> → <a class="reference internal" href="api/_autosummary/fracm.config.html#fracm.config.GuardEndpoint" title="fracm.config.settings.GuardEndpoint"><code class="docutils literal notranslate"><span class="pre">GuardEndpoint</span></code></a></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">required</span></code></p></td>
+<td><p>The FHIR base URLs the guard protects.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">validation</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">Literal['in-process',</span> <span class="pre">'introspection',</span> <span class="pre">'local-jwt']</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">required</span></code></p></td>
+<td><p>How tokens are validated: ``in-process``, ``introspection`` or ``local-jwt``.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">introspection_endpoint</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Introspection URL; required for ``introspection`` validation.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">resource_server_credential</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">SecretStr</span> <span class="pre">|</span> <span class="pre">None</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>This FHIR server’s credential for introspection; required for ``introspection``.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">jwks_uri</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Token-signing keys of the authorization server, for ``local-jwt`` validation.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">introspection_cache_seconds</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">(≥</span> <span class="pre">0,</span> <span class="pre">≤</span> <span class="pre">60)</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Reuse an active introspection answer for at most this long (FR-003; 0 = never).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">leeway_seconds</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">(≥</span> <span class="pre">0,</span> <span class="pre">≤</span> <span class="pre">60)</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Accept tokens this long after ``exp`` (local JWT validation only).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">timeout_seconds</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">float</span> <span class="pre">(&gt;</span> <span class="pre">0,</span> <span class="pre">≤</span> <span class="pre">30)</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2.0</span></code></p></td>
+<td><p>Timeout of calls to the authorization server; on timeout the guard answers 503.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_body_bytes</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">(≥</span> <span class="pre">1024)</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10485760</span></code></p></td>
+<td><p>Largest request body the guard reads to check writes; larger bodies are refused.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">allow_query_token</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">bool</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>Accept ``access_token`` in the query string (RFC 6750 §2.3; discouraged).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">allow_form_token</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">bool</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>Accept ``access_token`` in a form body (RFC 6750 §2.2).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">allow_http_loopback</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">bool</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>Accept ``http://localhost`` URLs (development only).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="guardendpoint">
+<h3>GuardEndpoint<a class="headerlink" href="#guardendpoint" title="Link to this heading">#</a></h3>
+<div class="fracm-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="fracm-settings table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">base_url</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">str</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">required</span></code></p></td>
+<td><p>The FHIR base URL, normalised.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fhir_version</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">FhirVersion</span></code> → <a class="reference internal" href="api/_autosummary/fracm.fhir.html#fracm.fhir.FhirVersion" title="fracm.fhir.versions.FhirVersion"><code class="docutils literal notranslate"><span class="pre">FhirVersion</span></code></a></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;FhirVersion.R4:</span> <span class="pre">'R4'&gt;</span></code></p></td>
+<td><p>The FHIR release served.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">excluded_paths</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">tuple[str,</span> <span class="pre">...]</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">()</span></code></p></td>
+<td><p>Paths under the base URL that the guard passes through untouched, relative and without a leading slash (for example ``(“Basic”,)`` when App State is mounted under the FHIR base, feature 006 research R10). The handler behind them must enforce its own access control.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="app-state-experimental">
+<h2>App State (experimental)<a class="headerlink" href="#app-state-experimental" title="Link to this heading">#</a></h2>
+<div class="fracm-experimental admonition">
+<p class="admonition-title">Experimental</p>
+<p>This feature is experimental in SMART App Launch v2.2.0; its API may change in minor releases.</p>
+</div>
+<section id="appstatesettings">
+<h3>AppStateSettings<a class="headerlink" href="#appstatesettings" title="Link to this heading">#</a></h3>
+<div class="fracm-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="fracm-settings table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">enabled</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">bool</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>Serve App State and advertise ``smart-app-state``.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">url</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Absolute URL of the App State base when it is mounted at its own address (advertised in ``associated_endpoints``). None mounts it under the FHIR base URL.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fhir_base_urls</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">tuple[str,</span> <span class="pre">...]</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">()</span></code></p></td>
+<td><p>The FHIR base URLs whose tokens App State accepts and whose discovery advertises it. Empty means every configured endpoint.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_body_bytes</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">(≥</span> <span class="pre">262144)</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">262144</span></code></p></td>
+<td><p>Largest accepted create or update body (at least 256 KB).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_records_per_subject</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">(≥</span> <span class="pre">1)</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">100</span></code></p></td>
+<td><p>Records an app may hold per subject (at least 1).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_global_records</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">(≥</span> <span class="pre">1)</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">100</span></code></p></td>
+<td><p>Global (subject-less) records an app may hold (at least 1).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">subject_types</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">frozenset[str]</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">frozenset(…)</span></code></p></td>
+<td><p>Supported subject resource types (must include the five the page names).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">extension_value_types</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">frozenset[str]</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">frozenset({'valueString'})</span></code></p></td>
+<td><p>Allowed extension value elements (must include ``valueString``).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">retention_grace</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">timedelta</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">datetime.timedelta(days=30)</span></code></p></td>
+<td><p>How long records of a code no app is trusted with are kept.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="protocols.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Extension points</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="endpoints.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">HTTP endpoints</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#authorization-server">Authorization server</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#authorizationserversettings">AuthorizationServerSettings</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fhirendpointsettings">FhirEndpointSettings</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#associatedendpoint">AssociatedEndpoint</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tokensettings">TokenSettings</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sessionsettings">SessionSettings</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#keysettings">KeySettings</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uisettings">UiSettings</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#jwksfetchsettings">JwksFetchSettings</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dynamic-registration">Dynamic registration</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#registrationsettings">RegistrationSettings</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#policyprofile">PolicyProfile</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#trustedissuer">TrustedIssuer</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resource-server-guard">Resource-server guard</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#guardsettings">GuardSettings</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#guardendpoint">GuardEndpoint</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#app-state-experimental">App State (experimental)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#appstatesettings">AppStateSettings</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager/edit/main/docs/reference/settings.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright fracm contributors, Apache-2.0.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-04.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

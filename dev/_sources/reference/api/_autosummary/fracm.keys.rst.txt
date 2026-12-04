@@ -1,0 +1,70 @@
+﻿fracm.keys
+==========
+
+.. meta::
+   :description: Reference for fracm.keys: every name it exports, with signatures, types and docstrings.
+
+.. automodule:: fracm.keys
+   :no-members:
+
+.. currentmodule:: fracm.keys
+
+
+.. autosummary::
+   :nosignatures:
+
+   DatabaseKeyProvider
+   KeyProvider
+   KeyProviderError
+   PublicJwk
+   SigningKey
+   StaticKeyProvider
+   jwk_thumbprint
+   unwrap_private_key
+   wrap_private_key
+
+
+
+Classes
+-------
+
+
+.. autoclass:: DatabaseKeyProvider
+   :members:
+   :show-inheritance:
+
+.. autoclass:: KeyProvider
+   :members:
+   :show-inheritance:
+
+.. autoclass:: SigningKey
+   :members:
+   :show-inheritance:
+
+.. autoclass:: StaticKeyProvider
+   :members:
+   :show-inheritance:
+
+Exceptions
+----------
+
+
+.. autoexception:: KeyProviderError
+   :members:
+   :show-inheritance:
+
+Functions
+---------
+
+
+.. autofunction:: jwk_thumbprint
+
+.. autofunction:: unwrap_private_key
+
+.. autofunction:: wrap_private_key
+
+Constants and type aliases
+--------------------------
+
+
+.. autodata:: PublicJwk

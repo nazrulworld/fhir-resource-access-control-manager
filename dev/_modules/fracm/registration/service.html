@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>fracm.registration.service &#8212; fracm</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/fracm.css?v=c649f096" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../_static/documentation_options.js?v=f5db2d0a"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=08e7b316"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/fracm/registration/service';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://nazrulworld.github.io/fhir-resource-access-control-manager/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/fracm-a11y.js?v=71861e05"></script>
+    <link rel="canonical" href="https://nazrulworld.github.io/fhir-resource-access-control-manager/dev/_modules/fracm/registration/service.html" />
+    <link rel="icon" href="../../../_static/logo.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.0" />
+    <meta name="docbuild:last-update" content="2026-12-04"/>
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  <meta name="robots" content="noindex">
+
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">fracm</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">fracm.registration.service</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for fracm.registration.service</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Dynamic client registration (RFC 7591) and client configuration (RFC 7592).</span>
+
+<span class="sd">How a registration attempt is authorized (FR-024, clarification Q1):</span>
+
+<span class="sd">1. With a bearer **initial access token** (the default model), its policy profile applies and</span>
+<span class="sd">   one use is consumed in the same transaction that creates the client.</span>
+<span class="sd">2. With a verified **software statement** from a trusted issuer, the issuer's profile applies.</span>
+<span class="sd">   The statement's claims override the plain metadata. If an initial access token is also</span>
+<span class="sd">   present, the stricter of the two profiles applies.</span>
+<span class="sd">3. Otherwise, only if **open registration** is enabled, the restrictive open profile applies.</span>
+<span class="sd">4. Anything else is rejected with ``invalid_token``.</span>
+
+<span class="sd">RFC 7592 updates cannot broaden a client: the client's current type, grant types, scopes and</span>
+<span class="sd">audiences act as the ceiling.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">hmac</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">replace</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">uuid</span><span class="w"> </span><span class="kn">import</span> <span class="n">UUID</span><span class="p">,</span> <span class="n">uuid4</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.clients</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Client</span><span class="p">,</span>
+    <span class="n">ClientService</span><span class="p">,</span>
+    <span class="n">ClientValidationError</span><span class="p">,</span>
+    <span class="n">RegistrationOrigin</span><span class="p">,</span>
+    <span class="n">Secret</span><span class="p">,</span>
+    <span class="n">client_to_metadata</span><span class="p">,</span>
+    <span class="n">draft_from_metadata</span><span class="p">,</span>
+    <span class="n">generate_secret</span><span class="p">,</span>
+    <span class="n">token_digest</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.clients.ports</span><span class="w"> </span><span class="kn">import</span> <span class="n">InitialAccessToken</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">PolicyProfile</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.jose.statements</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">REGISTERED_CLAIMS</span><span class="p">,</span>
+    <span class="n">KeySetProvider</span><span class="p">,</span>
+    <span class="n">SoftwareStatementError</span><span class="p">,</span>
+    <span class="n">verify_software_statement</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.registration.errors</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">RegistrationError</span><span class="p">,</span>
+    <span class="n">RegistrationErrorCode</span><span class="p">,</span>
+    <span class="n">UnknownProfileError</span><span class="p">,</span>
+    <span class="n">from_validation_error</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.registration.policy</span><span class="w"> </span><span class="kn">import</span> <span class="n">apply_profile</span><span class="p">,</span> <span class="n">strictest</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Mapping</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">timedelta</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">JsonValue</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.clients.ports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Clock</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"IssuedInitialAccessToken"</span><span class="p">,</span> <span class="s2">"RegistrationResult"</span><span class="p">,</span> <span class="s2">"RegistrationService"</span><span class="p">]</span>
+
+<span class="n">_FORBIDDEN_ON_REGISTER</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">"client_id"</span><span class="p">,</span> <span class="s2">"client_type"</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">})</span>
+<span class="n">_FORBIDDEN_ON_UPDATE</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">"client_type"</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">})</span>
+
+
+<div class="viewcode-block" id="IssuedInitialAccessToken">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.registration.html#fracm.registration.IssuedInitialAccessToken">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">slots</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">IssuedInitialAccessToken</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A newly issued initial access token. ``value`` is shown once."""</span>
+
+    <span class="n">token</span><span class="p">:</span> <span class="n">InitialAccessToken</span>
+    <span class="n">value</span><span class="p">:</span> <span class="n">Secret</span></div>
+
+
+
+<div class="viewcode-block" id="RegistrationResult">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.registration.html#fracm.registration.RegistrationResult">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">slots</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">RegistrationResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The outcome of a registration or update: the client and the RFC 7591 response body."""</span>
+
+    <span class="n">client</span><span class="p">:</span> <span class="n">Client</span>
+    <span class="n">response</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">]</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_invalid_token</span><span class="p">(</span>
+    <span class="n">description</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"invalid or missing registration credential"</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RegistrationError</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">RegistrationError</span><span class="p">(</span><span class="n">RegistrationErrorCode</span><span class="o">.</span><span class="n">INVALID_TOKEN</span><span class="p">,</span> <span class="n">description</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_invalid_metadata</span><span class="p">(</span><span class="n">description</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RegistrationError</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">RegistrationError</span><span class="p">(</span><span class="n">RegistrationErrorCode</span><span class="o">.</span><span class="n">INVALID_CLIENT_METADATA</span><span class="p">,</span> <span class="n">description</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="RegistrationService">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.registration.html#fracm.registration.RegistrationService">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RegistrationService</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""RFC 7591 / RFC 7592 dynamic client registration.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        clients: The client registry service. Its settings, sessions and clock are reused.</span>
+<span class="sd">        keys: Fetches JWK Sets of trusted statement issuers configured with ``jwks_uri``.</span>
+<span class="sd">        clock: Overrides the client service's clock.</span>
+<span class="sd">    """</span>
+
+<div class="viewcode-block" id="RegistrationService.__init__">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.registration.html#fracm.registration.RegistrationService.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">clients</span><span class="p">:</span> <span class="n">ClientService</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">keys</span><span class="p">:</span> <span class="n">KeySetProvider</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">clock</span><span class="p">:</span> <span class="n">Clock</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">clients</span> <span class="o">=</span> <span class="n">clients</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">settings</span> <span class="o">=</span> <span class="n">clients</span><span class="o">.</span><span class="n">settings</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">registration</span> <span class="o">=</span> <span class="n">clients</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">registration</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">keys</span> <span class="o">=</span> <span class="n">keys</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">clock</span><span class="p">:</span> <span class="n">Clock</span> <span class="o">=</span> <span class="n">clock</span> <span class="ow">or</span> <span class="n">clients</span><span class="o">.</span><span class="n">clock</span></div>
+
+
+    <span class="c1"># ------------------------------------------------------------------ authorization</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_profile</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PolicyProfile</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">registration</span><span class="o">.</span><span class="n">profiles</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_statement</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">JsonValue</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">],</span> <span class="n">PolicyProfile</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">RegistrationError</span><span class="p">(</span>
+                <span class="n">RegistrationErrorCode</span><span class="o">.</span><span class="n">INVALID_SOFTWARE_STATEMENT</span><span class="p">,</span> <span class="s2">"must be a compact JWS string"</span>
+            <span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">claims</span> <span class="o">=</span> <span class="k">await</span> <span class="n">verify_software_statement</span><span class="p">(</span>
+                <span class="n">value</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">registration</span><span class="o">.</span><span class="n">trusted_statement_issuers</span><span class="p">,</span>
+                <span class="n">keys</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">keys</span><span class="p">,</span>
+                <span class="n">now</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">clock</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">timestamp</span><span class="p">()),</span>
+            <span class="p">)</span>
+        <span class="k">except</span> <span class="n">SoftwareStatementError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">RegistrationError</span><span class="p">(</span><span class="n">RegistrationErrorCode</span><span class="p">(</span><span class="n">exc</span><span class="o">.</span><span class="n">code</span><span class="p">),</span> <span class="n">exc</span><span class="o">.</span><span class="n">message</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+        <span class="n">issuer</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span>
+            <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">registration</span><span class="o">.</span><span class="n">trusted_statement_issuers</span> <span class="k">if</span> <span class="n">i</span><span class="o">.</span><span class="n">iss</span> <span class="o">==</span> <span class="n">claims</span><span class="p">[</span><span class="s2">"iss"</span><span class="p">]</span>
+        <span class="p">)</span>
+        <span class="n">metadata</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">claims</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">REGISTERED_CLAIMS</span><span class="p">}</span>
+        <span class="k">return</span> <span class="n">metadata</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_profile</span><span class="p">(</span><span class="n">issuer</span><span class="o">.</span><span class="n">profile</span><span class="p">)</span>
+
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_authorize</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">metadata</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">],</span> <span class="n">bearer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">],</span> <span class="n">PolicyProfile</span><span class="p">,</span> <span class="n">InitialAccessToken</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]:</span>
+        <span class="n">now</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">clock</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
+        <span class="n">merged</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">metadata</span><span class="p">)</span>
+        <span class="n">merged</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"software_statement"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">token</span><span class="p">:</span> <span class="n">InitialAccessToken</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">profile</span><span class="p">:</span> <span class="n">PolicyProfile</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">bearer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">registration</span><span class="o">.</span><span class="n">initial_access_tokens</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">_invalid_token</span><span class="p">()</span>
+            <span class="k">async</span> <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">clients</span><span class="o">.</span><span class="n">sessions</span><span class="p">()</span> <span class="k">as</span> <span class="n">uow</span><span class="p">:</span>
+                <span class="n">token</span> <span class="o">=</span> <span class="k">await</span> <span class="n">uow</span><span class="o">.</span><span class="n">initial_access_tokens</span><span class="o">.</span><span class="n">find_active</span><span class="p">(</span><span class="n">token_digest</span><span class="p">(</span><span class="n">bearer</span><span class="p">),</span> <span class="n">now</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">token</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">_invalid_token</span><span class="p">()</span>
+            <span class="n">profile</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_profile</span><span class="p">(</span><span class="n">token</span><span class="o">.</span><span class="n">profile</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s2">"software_statement"</span> <span class="ow">in</span> <span class="n">metadata</span><span class="p">:</span>
+            <span class="n">claims</span><span class="p">,</span> <span class="n">statement_profile</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_statement</span><span class="p">(</span><span class="n">metadata</span><span class="p">[</span><span class="s2">"software_statement"</span><span class="p">])</span>
+            <span class="n">merged</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">claims</span><span class="p">)</span>
+            <span class="n">profile</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">statement_profile</span> <span class="k">if</span> <span class="n">profile</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">strictest</span><span class="p">(</span><span class="n">profile</span><span class="p">,</span> <span class="n">statement_profile</span><span class="p">)</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="n">profile</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">registration</span><span class="o">.</span><span class="n">open_registration</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">_invalid_token</span><span class="p">(</span><span class="s2">"an initial access token is required"</span><span class="p">)</span>
+            <span class="n">profile</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_profile</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">registration</span><span class="o">.</span><span class="n">open_profile</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">merged</span><span class="p">,</span> <span class="n">profile</span><span class="p">,</span> <span class="n">token</span>
+
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_client_for</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">client_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">bearer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Client</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">bearer</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">_invalid_token</span><span class="p">()</span>
+        <span class="k">async</span> <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">clients</span><span class="o">.</span><span class="n">sessions</span><span class="p">()</span> <span class="k">as</span> <span class="n">uow</span><span class="p">:</span>
+            <span class="n">owner</span> <span class="o">=</span> <span class="k">await</span> <span class="n">uow</span><span class="o">.</span><span class="n">registration_tokens</span><span class="o">.</span><span class="n">find_client</span><span class="p">(</span><span class="n">token_digest</span><span class="p">(</span><span class="n">bearer</span><span class="p">))</span>
+            <span class="n">client</span> <span class="o">=</span> <span class="k">await</span> <span class="n">uow</span><span class="o">.</span><span class="n">clients</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">client_id</span><span class="p">)</span> <span class="k">if</span> <span class="n">owner</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">owner</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">client</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">hmac</span><span class="o">.</span><span class="n">compare_digest</span><span class="p">(</span><span class="n">owner</span><span class="p">,</span> <span class="n">client_id</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">_invalid_token</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">client</span>
+
+    <span class="c1"># ------------------------------------------------------------------ responses</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_response</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">client</span><span class="p">:</span> <span class="n">Client</span><span class="p">,</span>
+        <span class="n">client_uri</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">secret</span><span class="p">:</span> <span class="n">Secret</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">registration_token</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">]:</span>
+        <span class="n">body</span> <span class="o">=</span> <span class="n">client_to_metadata</span><span class="p">(</span><span class="n">client</span><span class="p">)</span>
+        <span class="n">body</span><span class="p">[</span><span class="s2">"client_id_issued_at"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">client</span><span class="o">.</span><span class="n">created_at</span><span class="o">.</span><span class="n">timestamp</span><span class="p">())</span>
+        <span class="n">body</span><span class="p">[</span><span class="s2">"registration_client_uri"</span><span class="p">]</span> <span class="o">=</span> <span class="n">client_uri</span>
+        <span class="k">if</span> <span class="n">secret</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">body</span><span class="p">[</span><span class="s2">"client_secret"</span><span class="p">]</span> <span class="o">=</span> <span class="n">secret</span><span class="o">.</span><span class="n">reveal</span><span class="p">()</span>
+            <span class="n">expires</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">secret_expires_at</span>
+            <span class="n">body</span><span class="p">[</span><span class="s2">"client_secret_expires_at"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">expires</span><span class="o">.</span><span class="n">timestamp</span><span class="p">())</span> <span class="k">if</span> <span class="n">expires</span> <span class="k">else</span> <span class="mi">0</span>
+        <span class="k">if</span> <span class="n">registration_token</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">body</span><span class="p">[</span><span class="s2">"registration_access_token"</span><span class="p">]</span> <span class="o">=</span> <span class="n">registration_token</span>
+        <span class="k">return</span> <span class="n">body</span>
+
+    <span class="c1"># ------------------------------------------------------------------ RFC 7591</span>
+<div class="viewcode-block" id="RegistrationService.register">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.registration.html#fracm.registration.RegistrationService.register">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">metadata</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">],</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">bearer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">client_uri</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">str</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RegistrationResult</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Register a client from RFC 7591 metadata.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            metadata: The decoded request body.</span>
+<span class="sd">            bearer: The bearer token from the ``Authorization`` header, if any.</span>
+<span class="sd">            client_uri: Builds the ``registration_client_uri`` for a client id.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            RegistrationError: With the RFC 7591 error code to return.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">registration</span><span class="o">.</span><span class="n">enabled</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">_invalid_metadata</span><span class="p">(</span><span class="s2">"dynamic client registration is disabled"</span><span class="p">)</span>
+        <span class="n">forbidden</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">_FORBIDDEN_ON_REGISTER</span> <span class="o">&amp;</span> <span class="nb">set</span><span class="p">(</span><span class="n">metadata</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">forbidden</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">_invalid_metadata</span><span class="p">(</span><span class="sa">f</span><span class="s2">"these fields are set by the server: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">forbidden</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">merged</span><span class="p">,</span> <span class="n">profile</span><span class="p">,</span> <span class="n">token</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_authorize</span><span class="p">(</span><span class="n">metadata</span><span class="p">,</span> <span class="n">bearer</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">draft</span> <span class="o">=</span> <span class="n">apply_profile</span><span class="p">(</span><span class="n">draft_from_metadata</span><span class="p">(</span><span class="n">merged</span><span class="p">),</span> <span class="n">profile</span><span class="p">)</span>
+        <span class="k">except</span> <span class="n">ClientValidationError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">from_validation_error</span><span class="p">(</span><span class="n">exc</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+        <span class="n">registration_token</span> <span class="o">=</span> <span class="n">generate_secret</span><span class="p">()</span>
+        <span class="n">now</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">clock</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">async</span> <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">clients</span><span class="o">.</span><span class="n">sessions</span><span class="p">()</span> <span class="k">as</span> <span class="n">uow</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">token</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="k">await</span> <span class="n">uow</span><span class="o">.</span><span class="n">initial_access_tokens</span><span class="o">.</span><span class="n">consume</span><span class="p">(</span><span class="n">token</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">now</span><span class="p">):</span>
+                    <span class="k">raise</span> <span class="n">_invalid_token</span><span class="p">()</span>
+                <span class="n">client</span><span class="p">,</span> <span class="n">issued</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">clients</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+                    <span class="n">draft</span><span class="p">,</span>
+                    <span class="n">actor</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                    <span class="n">origin</span><span class="o">=</span><span class="n">RegistrationOrigin</span><span class="o">.</span><span class="n">DYNAMIC</span><span class="p">,</span>
+                    <span class="n">secret_lifetime</span><span class="o">=</span><span class="n">profile</span><span class="o">.</span><span class="n">secret_lifetime</span><span class="p">,</span>
+                    <span class="n">uow</span><span class="o">=</span><span class="n">uow</span><span class="p">,</span>
+                <span class="p">)</span>
+                <span class="k">await</span> <span class="n">uow</span><span class="o">.</span><span class="n">registration_tokens</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
+                    <span class="n">client</span><span class="o">.</span><span class="n">client_id</span><span class="p">,</span> <span class="n">token_digest</span><span class="p">(</span><span class="n">registration_token</span><span class="p">),</span> <span class="n">now</span>
+                <span class="p">)</span>
+        <span class="k">except</span> <span class="n">ClientValidationError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">from_validation_error</span><span class="p">(</span><span class="n">exc</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+        <span class="n">actor</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"initial-access-token:</span><span class="si">{</span><span class="n">token</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">token</span> <span class="k">else</span> <span class="s2">"dynamic-registration"</span>
+        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">clients</span><span class="o">.</span><span class="n">emit_created</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">actor</span><span class="o">=</span><span class="n">actor</span><span class="p">)</span>
+        <span class="n">body</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_response</span><span class="p">(</span>
+            <span class="n">client</span><span class="p">,</span>
+            <span class="n">client_uri</span><span class="p">(</span><span class="n">client</span><span class="o">.</span><span class="n">client_id</span><span class="p">),</span>
+            <span class="n">secret</span><span class="o">=</span><span class="n">issued</span><span class="o">.</span><span class="n">value</span> <span class="k">if</span> <span class="n">issued</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">registration_token</span><span class="o">=</span><span class="n">registration_token</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">RegistrationResult</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">body</span><span class="p">)</span></div>
+
+
+    <span class="c1"># ------------------------------------------------------------------ RFC 7592</span>
+<div class="viewcode-block" id="RegistrationService.read">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.registration.html#fracm.registration.RegistrationService.read">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">client_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">bearer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">client_uri</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">str</span><span class="p">]</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return the client's current registration (RFC 7592 §2.1)."""</span>
+        <span class="n">client</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_client_for</span><span class="p">(</span><span class="n">client_id</span><span class="p">,</span> <span class="n">bearer</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_response</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">client_uri</span><span class="p">(</span><span class="n">client_id</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="RegistrationService.update">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.registration.html#fracm.registration.RegistrationService.update">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">client_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">metadata</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">],</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">bearer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">client_uri</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">str</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RegistrationResult</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Replace the client's registration (RFC 7592 §2.2).</span>
+
+<span class="sd">        The body must include a matching ``client_id``. Updates cannot broaden the client's</span>
+<span class="sd">        type, grant types, scopes or audiences.</span>
+<span class="sd">        """</span>
+        <span class="n">client</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_client_for</span><span class="p">(</span><span class="n">client_id</span><span class="p">,</span> <span class="n">bearer</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"client_id"</span><span class="p">)</span> <span class="o">!=</span> <span class="n">client_id</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">_invalid_metadata</span><span class="p">(</span><span class="s2">"client_id must be present and match the client"</span><span class="p">)</span>
+        <span class="n">forbidden</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">_FORBIDDEN_ON_UPDATE</span> <span class="o">&amp;</span> <span class="nb">set</span><span class="p">(</span><span class="n">metadata</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">forbidden</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">_invalid_metadata</span><span class="p">(</span><span class="sa">f</span><span class="s2">"these fields cannot be changed: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">forbidden</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">ceiling</span> <span class="o">=</span> <span class="n">PolicyProfile</span><span class="p">(</span>
+            <span class="n">client_types</span><span class="o">=</span><span class="nb">frozenset</span><span class="p">({</span><span class="n">client</span><span class="o">.</span><span class="n">client_type</span><span class="p">}),</span>
+            <span class="n">grant_types</span><span class="o">=</span><span class="n">client</span><span class="o">.</span><span class="n">grant_types</span><span class="p">,</span>
+            <span class="n">scope_ceiling</span><span class="o">=</span><span class="n">client</span><span class="o">.</span><span class="n">allowed_scopes</span><span class="p">,</span>
+            <span class="n">audience_ceiling</span><span class="o">=</span><span class="n">client</span><span class="o">.</span><span class="n">allowed_audiences</span> <span class="ow">or</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">draft</span> <span class="o">=</span> <span class="n">apply_profile</span><span class="p">(</span>
+                <span class="n">draft_from_metadata</span><span class="p">(</span><span class="n">metadata</span><span class="p">,</span> <span class="n">client_type</span><span class="o">=</span><span class="n">client</span><span class="o">.</span><span class="n">client_type</span><span class="p">),</span> <span class="n">ceiling</span>
+            <span class="p">)</span>
+        <span class="k">except</span> <span class="n">ClientValidationError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">from_validation_error</span><span class="p">(</span><span class="n">exc</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+        <span class="c1"># The client cannot see or set administrator-only fields; keep what the admin set.</span>
+        <span class="n">draft</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span>
+            <span class="n">draft</span><span class="p">,</span>
+            <span class="n">pre_authorized</span><span class="o">=</span><span class="n">client</span><span class="o">.</span><span class="n">pre_authorized</span><span class="p">,</span>
+            <span class="n">app_state_trust</span><span class="o">=</span><span class="n">client</span><span class="o">.</span><span class="n">app_state_trust</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">rotated</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">generate_secret</span><span class="p">()</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">registration</span><span class="o">.</span><span class="n">registration_access_token_rotation</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">async</span> <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">clients</span><span class="o">.</span><span class="n">sessions</span><span class="p">()</span> <span class="k">as</span> <span class="n">uow</span><span class="p">:</span>
+                <span class="n">updated</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">clients</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
+                    <span class="n">client_id</span><span class="p">,</span> <span class="n">draft</span><span class="p">,</span> <span class="n">expected_version</span><span class="o">=</span><span class="n">client</span><span class="o">.</span><span class="n">version</span><span class="p">,</span> <span class="n">actor</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">uow</span><span class="o">=</span><span class="n">uow</span>
+                <span class="p">)</span>
+                <span class="k">if</span> <span class="n">rotated</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">await</span> <span class="n">uow</span><span class="o">.</span><span class="n">registration_tokens</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
+                        <span class="n">client_id</span><span class="p">,</span> <span class="n">token_digest</span><span class="p">(</span><span class="n">rotated</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">clock</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
+                    <span class="p">)</span>
+        <span class="k">except</span> <span class="n">ClientValidationError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">from_validation_error</span><span class="p">(</span><span class="n">exc</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+        <span class="n">body</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_response</span><span class="p">(</span><span class="n">updated</span><span class="p">,</span> <span class="n">client_uri</span><span class="p">(</span><span class="n">client_id</span><span class="p">),</span> <span class="n">registration_token</span><span class="o">=</span><span class="n">rotated</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">RegistrationResult</span><span class="p">(</span><span class="n">updated</span><span class="p">,</span> <span class="n">body</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="RegistrationService.delete">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.registration.html#fracm.registration.RegistrationService.delete">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">delete</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">client_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">bearer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Delete the client; its registration access token stops working (RFC 7592 §2.3)."""</span>
+        <span class="n">client</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_client_for</span><span class="p">(</span><span class="n">client_id</span><span class="p">,</span> <span class="n">bearer</span><span class="p">)</span>
+        <span class="k">async</span> <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">clients</span><span class="o">.</span><span class="n">sessions</span><span class="p">()</span> <span class="k">as</span> <span class="n">uow</span><span class="p">:</span>
+            <span class="k">await</span> <span class="n">uow</span><span class="o">.</span><span class="n">clients</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="n">client_id</span><span class="p">)</span>
+        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">clients</span><span class="o">.</span><span class="n">emit_deleted</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">actor</span><span class="o">=</span><span class="sa">f</span><span class="s2">"registration:</span><span class="si">{</span><span class="n">client_id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
+
+
+    <span class="c1"># ------------------------------------------------------------------ initial access tokens</span>
+<div class="viewcode-block" id="RegistrationService.issue_initial_access_token">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.registration.html#fracm.registration.RegistrationService.issue_initial_access_token">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">issue_initial_access_token</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">expires_in</span><span class="p">:</span> <span class="n">timedelta</span><span class="p">,</span>
+        <span class="n">profile</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"default"</span><span class="p">,</span>
+        <span class="n">max_uses</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+        <span class="n">description</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">actor</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">IssuedInitialAccessToken</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Issue an initial access token. Only its SHA-256 digest is stored.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            UnknownProfileError: If ``profile`` is not configured.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">profile</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">registration</span><span class="o">.</span><span class="n">profiles</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"unknown registration profile </span><span class="si">{</span><span class="n">profile</span><span class="si">!r}</span><span class="s2">"</span>
+            <span class="k">raise</span> <span class="n">UnknownProfileError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="n">generate_secret</span><span class="p">()</span>
+        <span class="n">now</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">clock</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
+        <span class="n">token</span> <span class="o">=</span> <span class="n">InitialAccessToken</span><span class="p">(</span>
+            <span class="nb">id</span><span class="o">=</span><span class="n">uuid4</span><span class="p">(),</span>
+            <span class="n">token_digest</span><span class="o">=</span><span class="n">token_digest</span><span class="p">(</span><span class="n">value</span><span class="p">),</span>
+            <span class="n">profile</span><span class="o">=</span><span class="n">profile</span><span class="p">,</span>
+            <span class="n">max_uses</span><span class="o">=</span><span class="n">max_uses</span><span class="p">,</span>
+            <span class="n">uses</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+            <span class="n">expires_at</span><span class="o">=</span><span class="n">now</span> <span class="o">+</span> <span class="n">expires_in</span><span class="p">,</span>
+            <span class="n">created_at</span><span class="o">=</span><span class="n">now</span><span class="p">,</span>
+            <span class="n">description</span><span class="o">=</span><span class="n">description</span><span class="p">,</span>
+            <span class="n">created_by</span><span class="o">=</span><span class="n">actor</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">async</span> <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">clients</span><span class="o">.</span><span class="n">sessions</span><span class="p">()</span> <span class="k">as</span> <span class="n">uow</span><span class="p">:</span>
+            <span class="k">await</span> <span class="n">uow</span><span class="o">.</span><span class="n">initial_access_tokens</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">IssuedInitialAccessToken</span><span class="p">(</span><span class="n">token</span><span class="p">,</span> <span class="n">Secret</span><span class="p">(</span><span class="n">value</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="RegistrationService.list_initial_access_tokens">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.registration.html#fracm.registration.RegistrationService.list_initial_access_tokens">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">list_initial_access_tokens</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">InitialAccessToken</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return all initial access tokens (digests only, never values)."""</span>
+        <span class="k">async</span> <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">clients</span><span class="o">.</span><span class="n">sessions</span><span class="p">()</span> <span class="k">as</span> <span class="n">uow</span><span class="p">:</span>
+            <span class="k">return</span> <span class="k">await</span> <span class="n">uow</span><span class="o">.</span><span class="n">initial_access_tokens</span><span class="o">.</span><span class="n">list</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="RegistrationService.revoke_initial_access_token">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.registration.html#fracm.registration.RegistrationService.revoke_initial_access_token">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">revoke_initial_access_token</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">token_id</span><span class="p">:</span> <span class="n">UUID</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Revoke a token. Return False if it does not exist."""</span>
+        <span class="k">async</span> <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">clients</span><span class="o">.</span><span class="n">sessions</span><span class="p">()</span> <span class="k">as</span> <span class="n">uow</span><span class="p">:</span>
+            <span class="k">return</span> <span class="k">await</span> <span class="n">uow</span><span class="o">.</span><span class="n">initial_access_tokens</span><span class="o">.</span><span class="n">revoke</span><span class="p">(</span><span class="n">token_id</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">clock</span><span class="o">.</span><span class="n">now</span><span class="p">())</span></div>
+</div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright fracm contributors, Apache-2.0.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-04.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
