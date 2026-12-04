@@ -42,6 +42,10 @@ dependencies = [
 ]
 
 [project.urls]
+Documentation = "https://nazrulworld.github.io/fhir-resource-access-control-manager/stable/"
+Changelog = "https://nazrulworld.github.io/fhir-resource-access-control-manager/stable/project/changelog.html"
+Source = "https://github.com/nazrulworld/fhir-resource-access-control-manager"
+Issues = "https://github.com/nazrulworld/fhir-resource-access-control-manager/issues"
 Specification = "https://hl7.org/fhir/smart-app-launch/"
 
 [dependency-groups]
@@ -51,6 +55,17 @@ dev = [
     "pyright>=1.1.414",
     "uvicorn>=0.30",
     "hatchling>=1.33",
+]
+docs = [
+    "myst-parser>=5.2.0",
+    "pydata-sphinx-theme>=0.24.0",
+    "sphinx>=8",
+    "sphinx-autobuild>=2025.8.25",
+    "sphinx-copybutton>=0.5.2",
+    "sphinx-design>=0.8.0",
+    "sphinx-notfound-page>=1.1.0",
+    "sphinx-sitemap>=2.9.1",
+    "types-docutils>=0.23.0.20261122",
 ]
 test = [
     "pytest>=9.2",
@@ -68,7 +83,7 @@ test = [
 ]
 
 [tool.uv]
-default-groups = ["dev", "test"]
+default-groups = ["dev", "test", "docs"]
 
 # --------------------------------------------------------------------------- build
 [tool.hatch.version]
@@ -85,7 +100,7 @@ packages = ["src/fracm"]
 path = "hatch_build.py"
 
 [tool.hatch.build.targets.sdist]
-include = ["src/fracm", "tests", "tools", "hatch_build.py", "README.md", "CHANGELOG.md", "LICENSE"]
+include = ["src/fracm", "tests", "tools", "hatch_build.py", "README.md", "CHANGELOG.md", "LICENSE", "SECURITY.md"]
 
 # --------------------------------------------------------------------------- lint
 [tool.ruff]
@@ -130,8 +145,8 @@ convention = "google"
 [tool.mypy]
 strict = true
 python_version = "3.11"
-files = ["src", "tests", "tools", "examples", "hatch_build.py"]
-mypy_path = "src"
+files = ["src", "tests", "tools", "examples", "hatch_build.py", "docs/conf.py", "docs/_ext"]
+mypy_path = "src:docs/_ext"
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
@@ -141,7 +156,8 @@ ignore_missing_imports = true
 [tool.pyright]
 typeCheckingMode = "strict"
 pythonVersion = "3.11"
-include = ["src", "tests", "tools", "examples", "hatch_build.py"]
+include = ["src", "tests", "tools", "examples", "hatch_build.py", "docs/conf.py", "docs/_ext"]
+extraPaths = ["docs/_ext"]
 venvPath = "."
 venv = ".venv"
 reportMissingTypeStubs = false
@@ -151,18 +167,19 @@ reportMissingTypeStubs = false
 testpaths = ["tests", "src/fracm"]
 addopts = [
     "--strict-markers",
-    "--cov=src/fracm",
+    "--cov",
     "--cov-branch",
     "--cov-report=term-missing",
     "--doctest-modules",
     "--ignore=src/fracm/db/migrations",
-    "-m", "not benchmark and not a11y",
+    "-m", "not benchmark and not a11y and not docs",
 ]
 markers = [
     "benchmark: performance benchmarks (run with -m benchmark --benchmark-only)",
     "smart(statement_id): links a test to a SMART App Launch IG statement for traceability",
     "postgres: needs Docker/PostgreSQL (testcontainers)",
     "a11y: accessibility audit in a real browser (needs playwright chromium)",
+    "docs: checks on the built documentation (needs docs/_build/html and playwright chromium)",
 ]
 filterwarnings = [
     "error",
@@ -173,8 +190,16 @@ xfail_strict = true
 branch = true
 # SQLAlchemy's asyncio layer runs synchronous code (e.g. Alembic's env.py) inside greenlets.
 concurrency = ["thread", "greenlet"]
-source = ["src/fracm"]
-omit = ["src/fracm/_version.py"]
+# Documentation tooling (Sphinx extensions and the publish script) is held to the same gate.
+source = ["src/fracm", "docs/_ext", "tools"]
+omit = [
+    "src/fracm/_version.py",
+    # Maintainer generators run by hand; their output is what the tests check.
+    "tools/gen_compartments.py",
+    "tools/gen_resource_types.py",
+    "tools/i18n.py",
+    "tools/traceability.py",
+]
 
 [tool.coverage.report]
 fail_under = 100

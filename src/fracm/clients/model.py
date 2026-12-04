@@ -180,10 +180,11 @@ class Client:
     version: int
     secret_expires_at: datetime | None = None
     pre_authorized: bool = False
-    """Administrator-set: approve this client's requests without asking for consent."""
+    """Approve this client's requests without asking for consent (set by an administrator)."""
     app_state_trust: tuple[StateCodeTrust, ...] = ()
-    """Administrator-set: the App State codes this client may reach (experimental, feature
-    006 FR-012). Empty means the origin default of :func:`fracm.appstate.effective_trust`."""
+    """The App State codes this client may reach, set by an administrator (experimental,
+    feature 006 FR-012). Empty means the origin default of
+    :func:`fracm.appstate.effective_trust`."""
 
     @property
     def is_backend_service(self) -> bool:

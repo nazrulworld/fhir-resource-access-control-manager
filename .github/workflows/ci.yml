@@ -28,6 +28,8 @@ jobs:
       - run: uv run mypy
       - run: uv run pyright
       - run: uv run python tools/traceability.py --check
+      # The docs publish the committed matrices; they must match the tests.
+      - run: uv run python tools/traceability.py && git diff --exit-code -- 'specs/*/traceability.md'
 
   migrations:
     name: Migrations (alembic check)
@@ -56,6 +58,30 @@ jobs:
       - run: uv sync --locked --all-groups
       - run: uv run python -m fracm.db upgrade
       - run: uv run python -m fracm.db check
+
+  docs:
+    name: Documentation (build, doctest, reader checks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+      - run: uv sync --locked --all-groups
+      # Warnings are errors: broken references, missing API entries, empty docstrings,
+      # missing page descriptions, guide skeleton violations and untested Python blocks.
+      - run: make -C docs html
+      - run: make -C docs doctest
+      - run: uv run playwright install --with-deps chromium
+      - run: uv run pytest -m docs --no-cov
+      - uses: actions/upload-artifact@v4
+        with:
+          name: docs-html
+          path: docs/_build/html
+          retention-days: 7
 
   a11y:
     name: Accessibility (axe-core, WCAG 2.1 AA)

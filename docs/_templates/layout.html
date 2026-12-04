@@ -1,0 +1,5 @@
+{% extends "pydata_sphinx_theme/layout.html" %}
+{% block extrahead %}
+  {{ super() }}
+  {% if fracm_noindex %}<meta name="robots" content="noindex">{% endif %}
+{% endblock %}

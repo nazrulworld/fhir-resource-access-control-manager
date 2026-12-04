@@ -12,6 +12,7 @@ __all__ = ["CATEGORY_SYSTEM", "FIXTURES", "OTHER_PATIENT", "PATIENT"]
 PATIENT: Final = "kit-p1"
 """The patient in context of the kit's patient tokens."""
 OTHER_PATIENT: Final = "kit-p2"
+"""A second patient whose data must never reach the kit's patient tokens."""
 CATEGORY_SYSTEM: Final = "http://terminology.hl7.org/CodeSystem/observation-category"
 
 

@@ -1,0 +1,82 @@
+# Queries a reader would type, and the page each must find among the first ten results (SC-006).
+# Checked by tests/docs/test_search.py against the built site.
+
+[[query]]
+text = "PKCE"
+expect = "guides/authorization-server"
+
+[[query]]
+text = "introspection"
+expect = "guides/introspection-revocation"
+
+[[query]]
+text = "revocation"
+expect = "guides/introspection-revocation"
+
+[[query]]
+text = "App State"
+expect = "guides/app-state"
+
+[[query]]
+text = "patient picker"
+expect = "guides/authorization-server"
+
+[[query]]
+text = "key rotation"
+expect = "guides/keys"
+
+[[query]]
+text = "private_key_jwt"
+expect = "guides/client-authentication"
+
+[[query]]
+text = "backend services"
+expect = "guides/backend-services"
+
+[[query]]
+text = "granular scopes"
+expect = "guides/scopes"
+
+[[query]]
+text = "guard"
+expect = "guides/guard"
+
+[[query]]
+text = "consent"
+expect = "guides/authorization-server"
+
+[[query]]
+text = "EHR launch"
+expect = "guides/authorization-server"
+
+[[query]]
+text = "dynamic registration"
+expect = "guides/dynamic-registration"
+
+[[query]]
+text = "migrations"
+expect = "guides/database"
+
+[[query]]
+text = "CORS"
+expect = "guides/deployment"
+
+[[query]]
+text = "refresh token"
+expect = "guides/tokens"
+
+[[query]]
+text = "discovery"
+expect = "guides/discovery"
+
+[[query]]
+text = "translations"
+expect = "guides/ui"
+
+[[query]]
+text = "conformance kit"
+expect = "guides/guard"
+
+[[query]]
+text = "settings"
+expect = "reference/settings"

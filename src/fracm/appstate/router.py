@@ -97,16 +97,19 @@ def _add_routes(
 
     @router.post(basic, include_in_schema=False)
     async def create(request: Request) -> Response:
+        """Create an App State record (``Basic``); answers 201 with ``ETag`` and ``Location``."""
         body = await _body(request, limit)
         return _response(await service.create(bearer_token(request), body, bases=bases))
 
     @router.get(basic, include_in_schema=False)
     async def search(request: Request) -> Response:
+        """Search the app's records by ``code`` and ``subject`` (or ``subject:missing=true``)."""
         query = request.query_params.multi_items()
         return _response(await service.search(bearer_token(request), query, bases=bases))
 
     @router.put(basic + "/{record_id}", include_in_schema=False)
     async def update(record_id: str, request: Request) -> Response:
+        """Replace a record; ``If-Match`` with its current version is required."""
         body = await _body(request, limit)
         if_match = request.headers.get("if-match")
         result = await service.update(bearer_token(request), record_id, body, if_match, bases=bases)
@@ -114,6 +117,7 @@ def _add_routes(
 
     @router.delete(basic + "/{record_id}", include_in_schema=False)
     async def delete(record_id: str, request: Request) -> Response:
+        """Delete a record; ``If-Match`` with its current version is required."""
         if_match = request.headers.get("if-match")
         result = await service.delete(bearer_token(request), record_id, if_match, bases=bases)
         return _response(result)
@@ -125,6 +129,7 @@ def _add_routes(
         include_in_schema=False,
     )
     async def not_allowed() -> Response:
+        """Refuse every other interaction with 405 (reads by id and history are not offered)."""
         return _not_allowed()
 
     del create, search, update, delete, not_allowed

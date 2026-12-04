@@ -87,6 +87,7 @@ if not ADMIN_TOKEN or not MASTER_KEY:
     raise RuntimeError(msg)
 USERS: dict[str, dict[str, Any]] = json.loads(os.environ.get("FRACM_DEMO_USERS", "{}"))
 
+# docs: start settings
 settings = AuthorizationServerSettings(
     issuer=BASE,
     jwks_uri=f"{BASE}/jwks",
@@ -119,8 +120,10 @@ settings = AuthorizationServerSettings(
     ui=UiSettings(product_name="fracm demo", allow_insecure_dev_authenticator=True),
     app_state=AppStateSettings(enabled=True, url=f"{BASE}/appstate"),  # experimental
 )
+# docs: end settings
 
 
+# docs: start directory
 class DemoDirectory:
     """Patients and FHIR identities from ``FRACM_DEMO_USERS`` (an in-memory UserDirectory)."""
 
@@ -156,6 +159,9 @@ class DemoDirectory:
         return ()
 
 
+# docs: end directory
+
+
 class DemoAuthenticator:
     """Delegates to a :class:`DevUserAuthenticator` built at startup (password hashing is async)."""
 
@@ -184,6 +190,7 @@ class DemoAuthenticator:
         return await self._ready().lookup(user_id)
 
 
+# docs: start server
 engine = create_engine(DATABASE_URL)
 sessions = session_provider(engine)
 authenticator = DemoAuthenticator()
@@ -197,6 +204,7 @@ server = smart_server(
     app_state_store=SqlAppStateStore(engine),
 )
 registration = RegistrationService(server.clients)
+# docs: end server
 
 
 async def authorize(request: Request) -> AdminPrincipal:
@@ -226,6 +234,7 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
     await engine.dispose()
 
 
+# docs: start app
 app = FastAPI(title="fracm SMART server", lifespan=lifespan)
 for router in server.routers:
     app.include_router(router)
@@ -240,9 +249,11 @@ app.include_router(
     prefix="/admin",
 )
 app.include_router(registration_router(registration))
+# docs: end app
 
 # The resource-server guard (feature 005) in front of a demo FHIR server under /fhir. Discovery
 # (/fhir/.well-known/smart-configuration) stays public; everything else needs a valid token.
+# docs: start guard
 fhir_server = ReferenceFhirServer(endpoint=GuardEndpoint(base_url=f"{BASE}/fhir"))
 fhir_server.seed(
     [
@@ -254,3 +265,4 @@ fhir_server.seed(
 )
 app.mount("/fhir", fhir_server)
 app.add_middleware(GuardMiddleware, guard=server.guard(), capabilities=fhir_server.capabilities)
+# docs: end guard

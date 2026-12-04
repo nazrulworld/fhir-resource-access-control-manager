@@ -33,9 +33,21 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `patient/` scope for a type outside the Patient compartment beside a `patient/` wildcard:
   `patient/*.rs patient/Medication.rs` is no longer reduced to `patient/*.rs`, so the
   resource-server guard can read the shared type. `keeps_shared_scope` exposes the rule.
+- The README is now a short overview linking to the documentation.
+- Every settings field and constant in the public API has a docstring; the documentation build
+  fails on public names without one.
 
 ### Added
 
+- Documentation site on GitHub Pages: getting started, a guide per capability, a generated
+  API, settings and HTTP endpoint reference, conformance and security pages with the
+  traceability matrices, and the changelog. Each release line gets its own version
+  (`/MAJOR.MINOR/`, with `/stable/` and `/dev/`), published by `.github/workflows/docs.yml`.
+  Every Python example on it is executed in CI.
+- `examples/quickstart_launch.py` and `examples/backend_services.py`, the runnable examples of
+  the quickstart and the backend-services guide.
+- Package metadata links to the documentation (`Documentation`, `Changelog`, `Source`,
+  `Issues`), and `SECURITY.md` describes private vulnerability reporting.
 - `fracm.appstate` (feature 006, **experimental**): SMART App State. `AppStateService` and
   `app_state_router` serve create, search, `If-Match` update and delete of `Basic` state records;
   trust from the client registry (`fracm_app_state_trust`, admin-only) with an origin default,
