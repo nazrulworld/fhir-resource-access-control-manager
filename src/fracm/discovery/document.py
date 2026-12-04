@@ -64,7 +64,7 @@ def build_smart_configuration(
         ),
         "associated_endpoints": [
             {"url": a.url, "capabilities": sorted(a.capabilities)}
-            for a in endpoint.associated_endpoints
+            for a in settings.associated_endpoints(endpoint)
         ]
         or None,
         "user_access_brand_bundle": endpoint.user_access_brand_bundle,

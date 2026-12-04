@@ -237,7 +237,9 @@ removed after it.
 - **FR-001**: When App State is enabled, the SMART configuration MUST list `smart-app-state` in
   `capabilities`; when it is served at a location distinct from the FHIR base URL, the
   configuration MUST also contain an `associated_endpoints` entry with that absolute URL and
-  `capabilities: ["smart-app-state"]`. When disabled, neither appears.
+  `capabilities: ["smart-app-state"]`. When disabled, fracm adds neither; a deployment whose App
+  State runs on another server may still list `smart-app-state` and its own
+  `associated_endpoints` entry in its configuration (feature 002).
 
 **Interactions**
 

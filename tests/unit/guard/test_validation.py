@@ -419,3 +419,56 @@ async def test_validated_token_repr_has_no_secrets() -> None:
     found: ValidatedToken = await validator.validate("tok-secret-value", audience=R4)
     assert "tok-secret-value" not in repr(found)
     assert server.calls
+
+
+# --- several audiences (feature 006 research R3) ----------------------------------------------
+
+
+OTHER = "https://other.example.org/fhir"
+
+
+async def test_in_process_several_audiences() -> None:
+    f = await token_factory()
+    validator = InProcessValidator(f.inspector, clock=f.clock)
+    token = await f.user("patient/Observation.rs", patient="p1")
+    assert (await validator.validate(token, audiences=(OTHER, R4))).audience == R4
+    assert (await validator.validate(token, audiences=[R4])).audience == R4
+    with pytest.raises(TokenRejected):
+        await validator.validate(token, audiences=(OTHER, R5))
+
+
+async def test_introspection_several_audiences_in_one_call() -> None:
+    validator, server, _ = introspector(cache=30)
+    assert (await validator.validate("tk9f3-1", audiences=(OTHER, R4))).audience == R4
+    assert len(server.calls) == 1
+    assert (await validator.validate("tk9f3-1", audience=R4)).audience == R4
+    assert len(server.calls) == 1  # cached
+    with pytest.raises(TokenRejected):
+        await validator.validate("tk9f3-1", audiences=(OTHER, R5))
+    assert len(server.calls) == 1  # the cached answer knows every audience of the token
+    server.respond(aud=[R5, R4])
+    assert (await validator.validate("tk9f3-2", audiences=(R4, R5))).audience == R4
+
+
+async def test_local_several_audiences() -> None:
+    validator, f = await local()
+    token = await f.user("patient/Observation.rs", patient="p1")
+    assert (await validator.validate(token, audiences=(OTHER, R4))).audience == R4
+    with pytest.raises(TokenRejected):
+        await validator.validate(token, audiences=(OTHER,))
+
+
+@pytest.mark.parametrize("kind", ["in-process", "introspection", "local-jwt"])
+async def test_exactly_one_of_audience_and_audiences(kind: str) -> None:
+    f = await token_factory()
+    validators: dict[str, TokenValidator] = {
+        "in-process": InProcessValidator(f.inspector, clock=f.clock),
+        "introspection": introspector()[0],
+        "local-jwt": (await local())[0],
+    }
+    validator = validators[kind]
+    token = await f.user("patient/Observation.rs", patient="p1")
+    with pytest.raises(ValueError, match="exactly one"):
+        await validator.validate(token)
+    with pytest.raises(ValueError, match="exactly one"):
+        await validator.validate(token, audience=R4, audiences=(R4,))

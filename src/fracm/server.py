@@ -35,6 +35,7 @@ from urllib.parse import urlsplit
 
 import anyio
 
+from fracm.appstate import AppStateService, app_state_router
 from fracm.authz import AuthorizationService
 from fracm.clients import ClientService
 from fracm.config import ConfigurationError, GuardEndpoint, GuardSettings
@@ -68,6 +69,7 @@ if TYPE_CHECKING:
     from fastapi import APIRouter, FastAPI
 
     from fracm.admin.router import AdminAuthorizer
+    from fracm.appstate import AppStateEventListener, AppStateStore
     from fracm.authz import (
         AuthorizationEventListener,
         ConsentPolicy,
@@ -114,6 +116,8 @@ class SmartServer:
         grants: Administrative grant listing and bulk revocation; pass it to
             :func:`fracm.admin.admin_router`.
         settings: The settings the server was built with (used by :meth:`guard`).
+        app_state: SMART App State (experimental, feature 006); set when
+            ``settings.app_state.enabled``. Schedule its ``cleanup()`` daily.
     """
 
     clients: ClientService
@@ -128,6 +132,7 @@ class SmartServer:
     revocation: RevocationService | None = None
     grants: GrantAdministration | None = None
     settings: AuthorizationServerSettings | None = None
+    app_state: AppStateService | None = None
 
     def guard(
         self,
@@ -228,6 +233,8 @@ def smart_server(
     jwks_transport: httpx.AsyncBaseTransport | None = None,
     events: Sequence[AuthorizationEventListener] = (),
     negotiation_policy: NegotiationPolicy = NegotiationPolicy.LENIENT,
+    app_state_store: AppStateStore | None = None,
+    app_state_events: Sequence[AppStateEventListener] = (),
     clock: Clock | None = None,
 ) -> SmartServer:
     """Wire discovery, ``/jwks``, ``/authorize`` with its UI, and ``/token``.
@@ -246,6 +253,12 @@ def smart_server(
     default). The revocation endpoint is mounted at the path of ``revocation_endpoint`` when it
     is set, authenticating clients exactly as ``/token`` does. Discovery advertises exactly the
     endpoints mounted here (FR-020).
+
+    App State (experimental, feature 006) is mounted when ``settings.app_state.enabled``; it
+    then needs ``app_state_store`` (there is no silent in-memory default for production data).
+
+    Raises:
+        ConfigurationError: When App State is enabled without ``app_state_store``.
     """
     registry = clients or ClientService(settings=settings, sessions=sessions, clock=clock)
     tokens = TokenService(settings=settings, keys=keys, sessions=sessions, clock=clock)
@@ -323,6 +336,22 @@ def smart_server(
                 path=_path(settings.revocation_endpoint, "revocation_endpoint"),
             )
         )
+    app_state = None
+    if settings.app_state.enabled:
+        if app_state_store is None:
+            msg = "app_state.enabled requires app_state_store (for example SqlAppStateStore)"
+            raise ConfigurationError((msg,))
+        app_state = AppStateService(
+            settings=settings.app_state.model_copy(
+                update={"fhir_base_urls": settings.app_state_bases}
+            ),
+            store=app_state_store,
+            validator=InProcessValidator(inspector),
+            clients=registry,
+            events=app_state_events,
+            clock=clock,
+        )
+        routers.append(app_state_router(app_state))
     return SmartServer(
         registry,
         tokens,
@@ -335,4 +364,5 @@ def smart_server(
         revocation=revocation,
         grants=GrantAdministration(sessions=sessions, events=events, clock=clock),
         settings=settings,
+        app_state=app_state,
     )

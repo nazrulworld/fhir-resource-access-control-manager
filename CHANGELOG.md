@@ -16,6 +16,18 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- `fracm.appstate` (feature 006, **experimental**): SMART App State. `AppStateService` and
+  `app_state_router` serve create, search, `If-Match` update and delete of `Basic` state records;
+  trust from the client registry (`fracm_app_state_trust`, admin-only) with an origin default,
+  plus `Basic` scopes; record cap, retention `cleanup()`, events. Stores: `InMemoryAppStateStore`,
+  `fracm.db.SqlAppStateStore`, or any `AppStateStore`.
+- `fracm.config.AppStateSettings`; discovery advertises `smart-app-state` and the App State
+  `associated_endpoints` entry when enabled.
+- `fracm.db`: migration `0006` (`fracm_app_state`, `fracm_app_state_orphan`,
+  `fracm_client.app_state_trust`).
+- `GuardEndpoint.excluded_paths`: paths under a guarded FHIR base passed through untouched.
+- Guard token validators accept `audiences=` (one of several FHIR base URLs) besides `audience=`.
+
 - `fracm.scopes`: SMART App Launch v2.2.0 scope handling.
   - `parse_scopes` / `parse_scope` cover:
     - v2 `cruds` scopes and v1 `.read` / `.write` / `.*` scopes;

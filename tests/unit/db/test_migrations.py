@@ -124,6 +124,29 @@ async def test_feature_004_downgrade_round_trip(postgres_server: PostgresServer)
         await engine.dispose()
 
 
+APP_STATE_TABLES = {"fracm_app_state", "fracm_app_state_orphan"}
+
+
+async def test_feature_006_schema(pg_engine: AsyncEngine) -> None:
+    assert await _tables(pg_engine) >= APP_STATE_TABLES
+    assert "app_state_trust" in await _columns(pg_engine, "fracm_client")
+    assert "ix_fracm_app_state_code_subject" in await _index_names(pg_engine, "fracm_app_state")
+
+
+async def test_feature_006_downgrade_round_trip(postgres_server: PostgresServer) -> None:
+    engine = create_engine(postgres_server.url())
+    try:
+        await upgrade(engine)
+        await downgrade(engine, "0005")
+        assert not (APP_STATE_TABLES & await _tables(engine))
+        assert "app_state_trust" not in await _columns(engine, "fracm_client")
+        await upgrade(engine)
+        assert await _tables(engine) >= APP_STATE_TABLES
+        await check(engine)
+    finally:
+        await engine.dispose()
+
+
 async def test_downgrade_and_upgrade_round_trip(postgres_server: PostgresServer) -> None:
     engine = create_engine(postgres_server.url())
     try:

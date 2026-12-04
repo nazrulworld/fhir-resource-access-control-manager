@@ -341,6 +341,7 @@ class ClientService:
         document["client_type"] = str(current.client_type)
         document["status"] = str(current.status)
         document["fracm_pre_authorized"] = current.pre_authorized
+        document["fracm_app_state_trust"] = [t.to_json() for t in current.app_state_trust]
         merged = apply_merge_patch(document, dict(changes))
         if not isinstance(merged, dict):  # pragma: no cover - a dict patch yields a dict
             msg = "patch must be a JSON object"
