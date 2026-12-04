@@ -304,8 +304,14 @@ class Guard:
         self._clock = clock or SystemClock()
 
     def endpoint_for(self, path: str) -> GuardEndpoint | None:
-        """Return the guarded endpoint ``path`` belongs to, or None (not guarded)."""
-        return self.settings.endpoint_for_path(path)
+        """Return the guarded endpoint ``path`` belongs to, or None (not guarded).
+
+        Paths listed in the endpoint's ``excluded_paths`` are not guarded.
+        """
+        endpoint = self.settings.endpoint_for_path(path)
+        if endpoint is None or endpoint.excludes(path):
+            return None
+        return endpoint
 
     async def decide(
         self, request: HttpRequest, *, capabilities: EnforcementCapabilities

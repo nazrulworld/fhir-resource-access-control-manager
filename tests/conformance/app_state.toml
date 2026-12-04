@@ -1,0 +1,100 @@
+# SMART App Launch v2.2.0 app-state.html (experimental) statements implemented by feature 006.
+# Source: https://hl7.org/fhir/smart-app-launch/STU2.2/app-state.html
+
+feature = "006-app-state"
+
+[[statement]]
+id = "SMART-APPSTATE-01"
+level = "SHALL"
+section = "app-state.html#discovery"
+text = "Servers supporting App State advertise `smart-app-state` in the `capabilities` of their FHIR server's `.well-known/smart-configuration`."
+
+[[statement]]
+id = "SMART-APPSTATE-02"
+level = "MAY"
+section = "app-state.html#discovery"
+text = "App State served at a location distinct from the FHIR base is advertised as an `associated_endpoints` entry with capability `smart-app-state`."
+
+[[statement]]
+id = "SMART-APPSTATE-03"
+level = "SHALL"
+section = "app-state.html#api-for-app-state"
+text = "The endpoint supports POST /Basic, PUT /Basic/[id], DELETE /Basic/[id], GET /Basic?code=&subject= and GET /Basic?code=&subject:missing=true."
+
+[[statement]]
+id = "SMART-APPSTATE-04"
+level = "SHALL"
+section = "app-state.html#app-state-data-model"
+text = "`Basic.code.coding[]` includes exactly one app-specified Coding."
+
+[[statement]]
+id = "SMART-APPSTATE-05"
+level = "SHALL"
+section = "app-state.html#app-state-data-model"
+text = "`Basic.subject.reference`, when present, is an absolute reference to a resource in the EHR's primary FHIR server; Patient, Practitioner, PractitionerRole, RelatedPerson and Person are supported."
+
+[[statement]]
+id = "SMART-APPSTATE-06"
+level = "SHALL"
+section = "app-state.html#app-state-data-model"
+text = "`Basic.extension` values are limited to `valueString` unless the EHR documents a broader set."
+
+[[statement]]
+id = "SMART-APPSTATE-07"
+level = "SHALL"
+section = "app-state.html#create-app-state"
+text = "A create request does not include `Basic.id` or `Basic.meta.versionId`."
+
+[[statement]]
+id = "SMART-APPSTATE-08"
+level = "SHALL"
+section = "app-state.html#create-app-state"
+text = "The serialized create body does not exceed 256KB unless the EHR documents a higher limit."
+
+[[statement]]
+id = "SMART-APPSTATE-09"
+level = "SHALL"
+section = "app-state.html#create-app-state"
+text = "A successful create persists the subject, the code and all top-level extensions, assigns `id` and `meta.versionId`, and returns an ETag; otherwise the request is rejected."
+
+[[statement]]
+id = "SMART-APPSTATE-10"
+level = "SHALL"
+section = "app-state.html#update-app-state"
+text = "Update requests include `If-Match`; a stale ETag or a changed `subject` or `code` fails with 412 Precondition Failed; `Basic.id` matches the URL."
+
+[[statement]]
+id = "SMART-APPSTATE-11"
+level = "SHALL"
+section = "app-state.html#delete-app-state"
+text = "Delete requests include `If-Match`; a stale ETag fails with 412; later requests on a deleted id fail as precondition failures."
+
+[[statement]]
+id = "SMART-APPSTATE-12"
+level = "SHALL"
+section = "app-state.html#query-app-state"
+text = "Search matches `code` exactly against the record's single coding and `subject` exactly, with `subject:missing=true` selecting global state."
+
+[[statement]]
+id = "SMART-APPSTATE-13"
+level = "SHALL"
+section = "app-state.html#security-and-access-control"
+text = "Every App State request includes an access token issued by the EHR's authorization server."
+
+[[statement]]
+id = "SMART-APPSTATE-14"
+level = "SHALL"
+section = "app-state.html#security-and-access-control"
+text = "The EHR enforces access controls so that only authorized apps perform the App State interactions."
+
+[[statement]]
+id = "SMART-APPSTATE-15"
+level = "SHALL"
+section = "app-state.html#security-and-access-control"
+text = "State codes are associated with an app only if the app is trusted to access those data, per context (patient, user, global)."
+
+[[statement]]
+id = "SMART-APPSTATE-16"
+level = "SHALL"
+section = "app-state.html#create-app-state"
+text = "The EHR allows at least one record per state code and at least one per (state code, subject)."

@@ -12,6 +12,7 @@ from typing import TYPE_CHECKING, cast
 from sqlalchemy import delete, insert, select, tuple_, update
 from sqlalchemy.exc import IntegrityError
 
+from fracm.appstate.model import StateCodeTrust
 from fracm.clients.errors import ClientConflictError, DuplicateClientError
 from fracm.clients.model import (
     Client,
@@ -54,6 +55,7 @@ def _client_values(client: Client) -> dict[str, object]:
         "secret_expires_at": client.secret_expires_at,
         "client_name": client.client_name,
         "pre_authorized": client.pre_authorized,
+        "app_state_trust": [t.to_json() for t in client.app_state_trust],
         "metadata": dict(client.metadata),
         "status": str(client.status),
         "origin": str(client.origin),
@@ -80,6 +82,10 @@ def _row_to_client(m: RowMapping) -> Client:
         token_endpoint_auth_signing_alg=cast("str | None", m["token_endpoint_auth_signing_alg"]),
         client_name=cast("str | None", m["client_name"]),
         pre_authorized=bool(m["pre_authorized"]),
+        app_state_trust=tuple(
+            StateCodeTrust.from_json(t)
+            for t in cast("list[Mapping[str, JsonValue]]", m["app_state_trust"])
+        ),
         metadata=cast("Mapping[str, JsonValue]", m["metadata"]),
         status=ClientStatus(cast("str", m["status"])),
         origin=RegistrationOrigin(cast("str", m["origin"])),

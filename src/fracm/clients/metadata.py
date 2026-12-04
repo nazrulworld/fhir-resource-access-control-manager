@@ -22,6 +22,7 @@ from fracm.scopes import render_scopes
 if TYPE_CHECKING:
     from pydantic import JsonValue
 
+    from fracm.appstate.model import StateCodeTrust
     from fracm.clients.model import Client
 
 __all__ = [
@@ -32,7 +33,8 @@ __all__ = [
 ]
 
 PRE_AUTHORIZED: Final = "fracm_pre_authorized"
-ADMIN_ONLY_FIELDS: Final = frozenset({PRE_AUTHORIZED})
+APP_STATE_TRUST: Final = "fracm_app_state_trust"
+ADMIN_ONLY_FIELDS: Final = frozenset({PRE_AUTHORIZED, APP_STATE_TRUST})
 """Fields only an administrator may set; rejected in dynamic registration."""
 
 SERVER_MANAGED_FIELDS: Final = frozenset(
@@ -69,6 +71,7 @@ _MAPPED: Final = frozenset(
         "status",
         "software_statement",
         PRE_AUTHORIZED,
+        APP_STATE_TRUST,
     }
 )
 _TYPE_FOR_METHOD: Final = {
@@ -142,8 +145,8 @@ def draft_from_metadata(
             ``client_secret_*`` methods mean symmetric, and ``private_key_jwt`` means
             asymmetric. Without either, a client that sends keys is asymmetric and any other
             client is public.
-        admin: Accept administrator-only fields such as ``fracm_pre_authorized``. Otherwise
-            they are rejected.
+        admin: Accept administrator-only fields such as ``fracm_pre_authorized`` and
+            ``fracm_app_state_trust``. Otherwise they are rejected.
 
     Raises:
         ClientValidationError: When a field has the wrong JSON type or a server-managed field
@@ -172,6 +175,7 @@ def draft_from_metadata(
         )
     elif not isinstance(pre_authorized, bool):
         issues.append(_issue(PRE_AUTHORIZED, f"{PRE_AUTHORIZED} must be a boolean"))
+    trust = _app_state_trust(raw.get(APP_STATE_TRUST, []), issues) if admin else ()
     if lists.get("response_types", ("code",)) != ("code",):
         issues.append(_issue("response_types", "only ['code'] is supported"))
     if issues:
@@ -200,7 +204,29 @@ def draft_from_metadata(
         client_id=strings.get("client_id"),
         status=status or ClientStatus.ACTIVE,
         pre_authorized=pre_authorized is True,
+        app_state_trust=trust,
     )
+
+
+def _app_state_trust(
+    value: object, issues: list[ClientValidationIssue]
+) -> tuple[StateCodeTrust, ...]:
+    """Parse ``fracm_app_state_trust`` (experimental, feature 006 data-model.md §3)."""
+    from fracm.appstate.model import StateCodeTrust  # noqa: PLC0415 - avoids an import cycle
+
+    if not isinstance(value, list):
+        issues.append(_issue(APP_STATE_TRUST, f"{APP_STATE_TRUST} must be a list"))
+        return ()
+    entries: list[StateCodeTrust] = []
+    for item in cast("list[object]", value):
+        try:
+            if not isinstance(item, Mapping):
+                msg = "each entry must be a JSON object"
+                raise ValueError(msg)
+            entries.append(StateCodeTrust.from_json(cast("Mapping[str, JsonValue]", item)))
+        except ValueError as exc:
+            issues.append(_issue(APP_STATE_TRUST, f"{APP_STATE_TRUST}: {exc}"))
+    return tuple(entries)
 
 
 def client_to_metadata(client: Client, *, admin: bool = False) -> dict[str, JsonValue]:
@@ -244,6 +270,7 @@ def client_to_metadata(client: Client, *, admin: bool = False) -> dict[str, Json
                 "updated_at": client.updated_at.isoformat(),
                 "version": client.version,
                 PRE_AUTHORIZED: client.pre_authorized,
+                APP_STATE_TRUST: [t.to_json() for t in client.app_state_trust],
             }
         )
         if client.secret_expires_at is not None:

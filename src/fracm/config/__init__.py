@@ -14,9 +14,11 @@ from fracm.config.capabilities import (
 )
 from fracm.config.errors import ConfigurationError
 from fracm.config.settings import (
+    APP_STATE_SUBJECT_TYPES,
     OPEN_PROFILE,
     SIGNING_ALGORITHMS,
     STANDARD_DISCOVERY_FIELDS,
+    AppStateSettings,
     AssociatedEndpoint,
     AuthorizationServerSettings,
     FhirEndpointSettings,
@@ -35,12 +37,14 @@ from fracm.config.settings import (
 )
 
 __all__ = [
+    "APP_STATE_SUBJECT_TYPES",
     "CLIENT_CAPABILITIES",
     "EXPERIMENTAL_CAPABILITIES",
     "LAUNCH_CAPABILITIES",
     "OPEN_PROFILE",
     "SIGNING_ALGORITHMS",
     "STANDARD_DISCOVERY_FIELDS",
+    "AppStateSettings",
     "AssociatedEndpoint",
     "AuthorizationServerSettings",
     "Capability",

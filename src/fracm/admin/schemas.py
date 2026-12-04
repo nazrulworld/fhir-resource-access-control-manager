@@ -62,6 +62,9 @@ class ClientView(BaseModel):
     jwks: dict[str, JsonValue] | None = None
     client_name: str | None = None
     fracm_pre_authorized: bool = False
+    fracm_app_state_trust: list[dict[str, JsonValue]] = Field(
+        default_factory=list[dict[str, JsonValue]]
+    )
     fhir_audiences: list[str] | None = None
 
 
