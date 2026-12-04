@@ -14,6 +14,7 @@ from urllib.parse import urlsplit
 from fastapi import APIRouter, Request, Response
 
 from fracm.appstate.service import AppStateResult
+from fracm.web.bearer import bearer_token
 
 if TYPE_CHECKING:
     from fracm.appstate.service import AppStateService
@@ -45,14 +46,6 @@ def _not_allowed() -> Response:
     )
 
 
-def _bearer(request: Request) -> str | None:
-    """Return the bearer token of the ``Authorization`` header (RFC 6750 §2.1 only)."""
-    scheme, _, value = request.headers.get("authorization", "").partition(" ")
-    if scheme.lower() != "bearer" or not value.strip():
-        return None
-    return value.strip()
-
-
 async def _body(request: Request, limit: int) -> bytes:
     """Read at most ``limit + 1`` bytes, so oversized bodies are refused without buffering."""
     data = bytearray()
@@ -63,10 +56,19 @@ async def _body(request: Request, limit: int) -> bytes:
     return bytes(data)
 
 
-def _prefixes(service: AppStateService) -> list[str]:
+def _prefixes(service: AppStateService) -> dict[str, tuple[str, ...] | None]:
+    """Map each route prefix to the FHIR bases it serves (None: App State's own address).
+
+    Bases that share a path share a prefix; a token for any of them is accepted there.
+    """
     settings = service.settings
-    urls = [settings.url] if settings.url else list(settings.fhir_base_urls)
-    return sorted({urlsplit(u).path.rstrip("/") for u in urls})
+    if settings.url:
+        return {urlsplit(settings.url).path.rstrip("/"): None}
+    found: dict[str, tuple[str, ...]] = {}
+    for base in settings.fhir_base_urls:
+        prefix = urlsplit(base).path.rstrip("/")
+        found[prefix] = (*found.get(prefix, ()), base)
+    return dict(sorted(found.items()))
 
 
 def app_state_router(service: AppStateService) -> APIRouter:
@@ -79,39 +81,50 @@ def app_state_router(service: AppStateService) -> APIRouter:
     router = APIRouter()
     limit = service.settings.max_body_bytes
 
-    for prefix in _prefixes(service):
-        basic = f"{prefix}/Basic"
-
-        @router.post(basic, include_in_schema=False)
-        async def create(request: Request) -> Response:
-            body = await _body(request, limit)
-            return _response(await service.create(_bearer(request), body))
-
-        @router.get(basic, include_in_schema=False)
-        async def search(request: Request) -> Response:
-            query = request.query_params.multi_items()
-            return _response(await service.search(_bearer(request), query))
-
-        @router.put(basic + "/{record_id}", include_in_schema=False)
-        async def update(record_id: str, request: Request) -> Response:
-            body = await _body(request, limit)
-            if_match = request.headers.get("if-match")
-            return _response(await service.update(_bearer(request), record_id, body, if_match))
-
-        @router.delete(basic + "/{record_id}", include_in_schema=False)
-        async def delete(record_id: str, request: Request) -> Response:
-            if_match = request.headers.get("if-match")
-            return _response(await service.delete(_bearer(request), record_id, if_match))
-
-        @router.api_route(basic, methods=["PATCH", "PUT", "DELETE"], include_in_schema=False)
-        @router.api_route(
-            basic + "/{rest:path}",
-            methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
-            include_in_schema=False,
-        )
-        async def not_allowed() -> Response:
-            return _not_allowed()
-
-        del create, search, update, delete, not_allowed
-
+    for prefix, bases in _prefixes(service).items():
+        _add_routes(router, service, f"{prefix}/Basic", bases, limit)
     return router
+
+
+def _add_routes(
+    router: APIRouter,
+    service: AppStateService,
+    basic: str,
+    bases: tuple[str, ...] | None,
+    limit: int,
+) -> None:
+    """Add the routes of one ``…/Basic`` prefix; ``bases`` binds them to their FHIR bases."""
+
+    @router.post(basic, include_in_schema=False)
+    async def create(request: Request) -> Response:
+        body = await _body(request, limit)
+        return _response(await service.create(bearer_token(request), body, bases=bases))
+
+    @router.get(basic, include_in_schema=False)
+    async def search(request: Request) -> Response:
+        query = request.query_params.multi_items()
+        return _response(await service.search(bearer_token(request), query, bases=bases))
+
+    @router.put(basic + "/{record_id}", include_in_schema=False)
+    async def update(record_id: str, request: Request) -> Response:
+        body = await _body(request, limit)
+        if_match = request.headers.get("if-match")
+        result = await service.update(bearer_token(request), record_id, body, if_match, bases=bases)
+        return _response(result)
+
+    @router.delete(basic + "/{record_id}", include_in_schema=False)
+    async def delete(record_id: str, request: Request) -> Response:
+        if_match = request.headers.get("if-match")
+        result = await service.delete(bearer_token(request), record_id, if_match, bases=bases)
+        return _response(result)
+
+    @router.api_route(basic, methods=["PATCH", "PUT", "DELETE"], include_in_schema=False)
+    @router.api_route(
+        basic + "/{rest:path}",
+        methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
+        include_in_schema=False,
+    )
+    async def not_allowed() -> Response:
+        return _not_allowed()
+
+    del create, search, update, delete, not_allowed

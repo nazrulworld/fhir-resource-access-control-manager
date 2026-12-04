@@ -29,14 +29,38 @@ class InMemoryAppStateStore:
     async def create(self, record: AppStateRecord) -> None:
         """Insert a new record."""
         async with self._lock:
-            if record.id in self._records:
-                msg = "the record id already exists"
-                raise ValueError(msg)
-            self._records[record.id] = record
+            self._insert(record)
 
-    async def search(self, code: StateCode, subject: str | None) -> list[AppStateRecord]:
+    def _insert(self, record: AppStateRecord) -> None:
+        if record.id in self._records:
+            msg = "the record id already exists"
+            raise ValueError(msg)
+        self._records[record.id] = record
+
+    async def create_within(
+        self,
+        record: AppStateRecord,
+        *,
+        limit: int,
+        trust: Sequence[StateCodeTrust],
+        context: TrustContext,
+    ) -> bool:
+        """Insert ``record`` unless the count for its subject reaches ``limit`` (under the lock)."""
+        async with self._lock:
+            if self._count(record.subject, trust, context, record.fhir_base) >= limit:
+                return False
+            self._insert(record)
+            return True
+
+    async def search(
+        self, code: StateCode, subject: str | None, *, fhir_base: str | None = None
+    ) -> list[AppStateRecord]:
         """Return the records with exactly ``code`` and ``subject``, sorted by id."""
-        found = [r for r in self._records.values() if r.code == code and r.subject == subject]
+        found = [
+            r
+            for r in self._records.values()
+            if r.code == code and _same_owner(r, subject, fhir_base)
+        ]
         return sorted(found, key=lambda r: r.id)
 
     async def get(self, record_id: str) -> AppStateRecord | None:
@@ -62,13 +86,27 @@ class InMemoryAppStateStore:
             return True
 
     async def count(
-        self, subject: str | None, trust: Sequence[StateCodeTrust], context: TrustContext
+        self,
+        subject: str | None,
+        trust: Sequence[StateCodeTrust],
+        context: TrustContext,
+        *,
+        fhir_base: str | None = None,
     ) -> int:
         """Count records of ``subject`` whose code ``trust`` matches in ``context``."""
+        return self._count(subject, trust, context, fhir_base)
+
+    def _count(
+        self,
+        subject: str | None,
+        trust: Sequence[StateCodeTrust],
+        context: TrustContext,
+        fhir_base: str | None,
+    ) -> int:
         return sum(
             1
             for r in self._records.values()
-            if r.subject == subject and any(t.matches(r.code, context) for t in trust)
+            if _same_owner(r, subject, fhir_base) and any(t.matches(r.code, context) for t in trust)
         )
 
     async def codes(self) -> list[StateCode]:
@@ -94,3 +132,10 @@ class InMemoryAppStateStore:
     async def clear_orphan(self, code: StateCode) -> None:
         """Remove the mark of ``code``."""
         self._orphans.pop(code, None)
+
+
+def _same_owner(record: AppStateRecord, subject: str | None, fhir_base: str | None) -> bool:
+    """Match the subject; global records also match on their FHIR base."""
+    if record.subject != subject:
+        return False
+    return subject is not None or record.fhir_base == fhir_base

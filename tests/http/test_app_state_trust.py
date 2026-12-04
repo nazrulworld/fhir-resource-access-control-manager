@@ -84,3 +84,29 @@ async def test_dynamic_registration_rejects_the_field(sessions: SessionProvider)
         changed = await http.put(url, json={**update, FIELD: [ORIGIN]}, headers=bearer(token))
         assert changed.status_code == 400
         assert changed.json()["error"] == "invalid_client_metadata"
+
+
+async def test_self_update_keeps_administrator_fields(sessions: SessionProvider) -> None:
+    """An RFC 7592 update cannot see or set admin-only fields, so it must not reset them."""
+    async with build_app(sessions).client() as http:
+        ok = await http.post("/register", json=META, headers=bearer(await iat(http)))
+        client_id = ok.json()["client_id"]
+        admin_url = f"/admin/clients/{client_id}"
+        current = await http.get(admin_url, headers=ADMIN)
+        patched = await http.patch(
+            admin_url,
+            json={FIELD: [ORIGIN], "fracm_pre_authorized": True},
+            headers={**ADMIN, "If-Match": current.headers["etag"]},
+        )
+        assert patched.status_code == 200, patched.text
+        update = {k: v for k, v in ok.json().items() if k in META or k == "client_id"}
+        changed = await http.put(
+            ok.json()["registration_client_uri"],
+            json={**update, "client_name": "Renamed"},
+            headers=bearer(ok.json()["registration_access_token"]),
+        )
+        assert changed.status_code == 200, changed.text
+        after = (await http.get(admin_url, headers=ADMIN)).json()
+        assert after["client_name"] == "Renamed"
+        assert after[FIELD] == [ORIGIN]
+        assert after["fracm_pre_authorized"] is True

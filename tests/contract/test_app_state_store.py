@@ -38,7 +38,11 @@ P, U, G = TrustContext.PATIENT, TrustContext.USER, TrustContext.GLOBAL
 
 
 def record(
-    record_id: str, code: StateCode, subject: str | None, version: int = 1
+    record_id: str,
+    code: StateCode,
+    subject: str | None,
+    version: int = 1,
+    fhir_base: str | None = None,
 ) -> AppStateRecord:
     resource: dict[str, JsonValue] = {
         "resourceType": "Basic",
@@ -49,7 +53,7 @@ def record(
     }
     if subject is not None:
         resource["subject"] = {"reference": subject}
-    return AppStateRecord(record_id, version, code, subject, resource, NOW)
+    return AppStateRecord(record_id, version, code, subject, resource, NOW, fhir_base)
 
 
 @pytest.fixture(params=["memory", pytest.param("postgres", marks=pytest.mark.postgres)])
@@ -132,6 +136,51 @@ async def test_count_with_exact_and_origin_trust(store: AppStateStore) -> None:
     assert await store.count(PA, [percent], P) == 0
 
 
+async def test_count_matches_origins_as_trust_does(store: AppStateStore) -> None:
+    """Every record ``matches`` accepts is counted, whatever its spelling of the origin."""
+    origin = StateCodeTrust(None, A, None, frozenset({P}))
+    systems = [
+        "https://A.EXAMPLE.org/s",
+        "HTTPS://a.example.org/s",
+        "https://a.example.org:443/s",
+        "https://a.example.org?x",
+        "https://a.example.org#f",
+        "https://a.example.org",
+    ]
+    for n, system in enumerate(systems):
+        code = StateCode(system, "k")
+        assert origin.matches(code, P)
+        await store.create(record(f"o{n}", code, PA))
+    await store.create(record("x1", StateCode("https://a.example.org.evil.com/s", "k"), PA))
+    await store.create(record("x2", StateCode("https://a.example.org:8443/s", "k"), PA))
+    assert await store.count(PA, [origin], P) == len(systems)
+
+
+async def test_global_records_are_scoped_by_fhir_base(store: AppStateStore) -> None:
+    other = "https://ehr.example.org/r5"
+    await store.create(record("g1", KEYS, None, fhir_base=FHIR))
+    await store.create(record("g2", KEYS, None, fhir_base=other))
+    await store.create(record("s1", KEYS, PA, fhir_base=FHIR))
+    assert [r.id for r in await store.search(KEYS, None, fhir_base=FHIR)] == ["g1"]
+    assert [r.id for r in await store.search(KEYS, None, fhir_base=other)] == ["g2"]
+    assert [r.id for r in await store.search(KEYS, PA, fhir_base=other)] == ["s1"]
+    exact = StateCodeTrust(f"{A}/codes", None, None, frozenset({G}))
+    assert await store.count(None, [exact], G, fhir_base=FHIR) == 1
+    assert await store.count(None, [exact], G) == 0
+    assert (await store.get("g2")) == record("g2", KEYS, None, fhir_base=other)
+
+
+async def test_create_within_stops_at_the_limit(store: AppStateStore) -> None:
+    origin = StateCodeTrust(None, A, None, frozenset({P}))
+    for n in range(2):
+        assert await store.create_within(
+            record(f"c{n}", KEYS, PA), limit=2, trust=[origin], context=P
+        )
+    assert not await store.create_within(record("c2", KEYS, PA), limit=2, trust=[origin], context=P)
+    assert await store.get("c2") is None
+    assert await store.create_within(record("c3", KEYS, PC), limit=2, trust=[origin], context=P)
+
+
 async def test_codes_delete_code_and_orphans(store: AppStateStore) -> None:
     await seed(store)
     assert {str(c) for c in await store.codes()} == {str(KEYS), str(PREFS), str(OTHER)}
@@ -177,5 +226,40 @@ async def test_concurrent_updates_at_one_version_on_postgres(pg_engine: AsyncEng
     store = SqlAppStateStore(pg_engine)
     try:
         await _race(store)
+    finally:
+        await store.delete_code(KEYS)
+
+
+async def _cap_race(store: AppStateStore) -> None:
+    origin = StateCodeTrust(None, A, None, frozenset({P}))
+    results: list[bool] = []
+
+    async def attempt(n: int) -> None:
+        results.append(
+            await store.create_within(
+                record(f"race{n}", KEYS, PA), limit=3, trust=[origin], context=P
+            )
+        )
+
+    async with anyio.create_task_group() as group:
+        for n in range(12):
+            group.start_soon(attempt, n)
+    assert sorted(results) == [False] * 9 + [True] * 3
+    assert await store.count(PA, [origin], P) == 3
+
+
+async def test_concurrent_capped_creates_in_memory() -> None:
+    """Concurrent creates never exceed the limit."""
+    await _cap_race(InMemoryAppStateStore())
+
+
+@pytest.mark.postgres
+async def test_concurrent_capped_creates_on_postgres(pg_engine: AsyncEngine) -> None:
+    """The limit holds across separate pooled transactions."""
+    from fracm.db import SqlAppStateStore  # noqa: PLC0415
+
+    store = SqlAppStateStore(pg_engine)
+    try:
+        await _cap_race(store)
     finally:
         await store.delete_code(KEYS)

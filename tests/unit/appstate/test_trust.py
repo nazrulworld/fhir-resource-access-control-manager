@@ -82,3 +82,9 @@ def test_explicit_trust_replaces_the_default() -> None:
     explicit = (StateCodeTrust("https://a.example.org", None, "hospital-config", frozenset({G})),)
     client = replace(app("https://b.example.org/cb"), app_state_trust=explicit)
     assert effective_trust(client) == explicit
+
+
+def test_ipv6_loopback_redirect_gets_the_origin_default() -> None:
+    [trust] = effective_trust(app("http://[::1]:8080/cb"))
+    assert trust.system_origin == "http://[::1]:8080"
+    assert trust.matches(StateCode("http://[::1]:8080/state", "k"), P)

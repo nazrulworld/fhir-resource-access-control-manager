@@ -17,7 +17,7 @@ audiences act as the ceiling.
 from __future__ import annotations
 
 import hmac
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING
 from uuid import UUID, uuid4
 
@@ -287,6 +287,12 @@ class RegistrationService:
             )
         except ClientValidationError as exc:
             raise from_validation_error(exc) from exc
+        # The client cannot see or set administrator-only fields; keep what the admin set.
+        draft = replace(
+            draft,
+            pre_authorized=client.pre_authorized,
+            app_state_trust=client.app_state_trust,
+        )
         rotated = (
             generate_secret() if self.registration.registration_access_token_rotation else None
         )
