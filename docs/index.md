@@ -3,7 +3,7 @@ myst:
   html_meta:
     description: "fracm is a typed Python toolkit for building SMART App Launch v2.2.0 authorization servers and protecting FHIR servers."
 ---
-# fracm
+# FHIR resource access control manager
 
 {.fracm-lead}
 A typed Python toolkit implementing [HL7 SMART App Launch](https://hl7.org/fhir/smart-app-launch/)
