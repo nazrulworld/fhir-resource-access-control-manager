@@ -21,16 +21,16 @@ DOCS = Path(__file__).resolve().parent
 sys.path.insert(0, str(DOCS / "_ext"))
 sys.path.insert(0, str(DOCS.parent))  # `examples` for the endpoint catalogue
 
-SITE = "https://nazrulworld.github.io/fhir-resource-access-control-manager/"
+SITE = "https://nazrul.dk/fhir-resource-access-control-manager/"
 REPOSITORY = "https://github.com/nazrulworld/fhir-resource-access-control-manager"
 VERSION_LABEL = os.environ.get("DOCS_VERSION_LABEL", "dev")
 VERSIONS_URL = os.environ.get("DOCS_VERSIONS_URL", "_static/versions.json")
 BASE_URL = os.environ.get("DOCS_BASE_URL", f"{SITE}{VERSION_LABEL}/")
 
 # --------------------------------------------------------------------------- project
-project = "fracm"
-author = "fracm contributors"
-copyright = "fracm contributors, Apache-2.0"
+project = "fhir-resource-access-control-manager"
+author = "fhir-resource-access-control-manager contributors"
+copyright = "fhir-resource-access-control-manager contributors, Apache-2.0"
 release = fracm_version
 version = ".".join(release.split(".")[:2])
 
