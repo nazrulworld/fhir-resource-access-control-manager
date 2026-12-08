@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=1b11dead"></script>
+    <script src="../_static/documentation_options.js?v=fbf5c0fd"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -446,6 +446,7 @@
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Changelog</a></li>
 <li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="migration.html">Upgrading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="releasing.html">Releasing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="license.html">License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="authors.html">Authors</a></li>
 </ul>
@@ -555,6 +556,13 @@ fails on public names without one.</p></li>
 <section id="added">
 <h3>Added<a class="headerlink" href="#added" title="Link to this heading">#</a></h3>
 <ul>
+<li><p>Automated releases (feature 009): pushing a <code class="docutils literal notranslate"><span class="pre">vX.Y.Z</span></code> tag on <code class="docutils literal notranslate"><span class="pre">main</span></code> reruns every CI gate,
+builds once, publishes to TestPyPI and checks the install, then, after a maintainer’s approval,
+publishes the same files to PyPI through Trusted Publishing (no stored tokens). See
+<code class="docutils literal notranslate"><span class="pre">docs/project/releasing.md</span></code>.</p></li>
+<li><p>Each GitHub release attaches <code class="docutils literal notranslate"><span class="pre">fracm-examples-X.Y.Z.zip</span></code>: the examples with a <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>
+pinned to that release and a <code class="docutils literal notranslate"><span class="pre">uv.lock</span></code>, verified on Python 3.11–3.14, plus the distributions
+and <code class="docutils literal notranslate"><span class="pre">SHA256SUMS</span></code>. CI checks the bundle against every build (<code class="docutils literal notranslate"><span class="pre">tools/examples_bundle.py</span></code>).</p></li>
 <li><p>User-access brands (SMART App Launch v2.2.0 brands.html, feature 008), in <code class="docutils literal notranslate"><span class="pre">fracm.brands</span></code>:</p>
 <ul class="simple">
 <li><p>Brand Bundle publishing: each bundle is served publicly at <code class="docutils literal notranslate"><span class="pre">{brands.base_url}/{id}.json</span></code>
