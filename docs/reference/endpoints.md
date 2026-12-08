@@ -10,8 +10,10 @@ feature. Your paths depend on the URLs in your settings and the prefixes you mou
 under; the demo mounts the admin API under `/admin` and App State at `/appstate`.
 
 Not shown: `POST /launches` (EHR launch API), mounted only when you pass
-`launch_api_authorizer` to {py:func}`fracm.server.smart_server`; and the FHIR server itself,
-which is yours, protected by the {doc}`guard <../guides/guard>`.
+`launch_api_authorizer` to {py:func}`fracm.server.smart_server`; the user-access Brand Bundles
+(`GET`/`HEAD`/`OPTIONS {brands.base_url}/{id}.json`, public) and their admin routes
+(`/brand-bundles`, `/brand-links`), mounted when `brands.enabled` ({doc}`../guides/brands`);
+and the FHIR server itself, which is yours, protected by the {doc}`guard <../guides/guard>`.
 
 ```{fracm-endpoints} examples.smart_server:app
 ```

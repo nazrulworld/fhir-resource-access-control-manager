@@ -54,6 +54,9 @@ patients, consent rules and storage through small Protocols.
   SMART v1 and v2 scopes, granular `?param` scopes, access decisions and negotiation.
 - **[Discovery](https://nazrulworld.github.io/fhir-resource-access-control-manager/stable/guides/discovery.html)**:
   `.well-known/smart-configuration` for every FHIR base URL.
+- **[User-access brands](https://nazrulworld.github.io/fhir-resource-access-control-manager/stable/guides/brands.html)**:
+  publish a public Brand Bundle of your brands, portals and endpoints, managed through the admin
+  API, with discovery always linked to it.
 - **[Client registry](https://nazrulworld.github.io/fhir-resource-access-control-manager/stable/guides/client-registry.html)**
   with an admin API, and
   **[dynamic registration](https://nazrulworld.github.io/fhir-resource-access-control-manager/stable/guides/dynamic-registration.html)**

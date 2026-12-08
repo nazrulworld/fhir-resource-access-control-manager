@@ -1,0 +1,49 @@
+{
+  "resourceType": "Bundle",
+  "id": "good-health",
+  "meta": {"lastUpdated": "2026-12-04T10:00:00Z"},
+  "type": "collection",
+  "timestamp": "2026-12-04T10:00:00Z",
+  "entry": [
+    {
+      "fullUrl": "https://ehr.example.org/brands/good-health/Organization/gh",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "gh",
+        "meta": {"lastUpdated": "2026-12-04T10:00:00Z"},
+        "extension": [
+          {"url": "http://hl7.org/fhir/StructureDefinition/organization-brand",
+           "extension": [{"url": "brandLogo", "valueUrl": "https://goodhealth.example.org/logo.svg"}]},
+          {"url": "http://hl7.org/fhir/StructureDefinition/organization-portal",
+           "extension": [
+             {"url": "portalName", "valueString": "Good Health MyChart"},
+             {"url": "portalUrl", "valueUrl": "https://my.goodhealth.example.org"},
+             {"url": "portalEndpoint", "valueReference": {"reference": "Endpoint/gh-r4", "display": "Good Health MyChart"}}
+           ]}
+        ],
+        "identifier": [{"system": "urn:ietf:rfc:3986", "value": "https://goodhealth.example.org"}],
+        "active": true,
+        "type": [{"coding": [{"system": "http://terminology.hl7.org/CodeSystem/organization-type", "code": "prov", "display": "Healthcare Provider"}]}],
+        "name": "Good Health",
+        "telecom": [{"system": "url", "value": "https://www.goodhealth.example.org"}],
+        "address": [{"city": "Aarhus", "country": "DK"}],
+        "endpoint": [{"reference": "Endpoint/gh-r4", "display": "Good Health MyChart"}]
+      }
+    },
+    {
+      "fullUrl": "https://ehr.example.org/brands/good-health/Endpoint/gh-r4",
+      "resource": {
+        "resourceType": "Endpoint",
+        "id": "gh-r4",
+        "meta": {"lastUpdated": "2026-12-04T10:00:00Z"},
+        "extension": [{"url": "http://hl7.org/fhir/StructureDefinition/endpoint-fhir-version", "valueCode": "4.0.1"}],
+        "status": "active",
+        "connectionType": {"system": "http://terminology.hl7.org/CodeSystem/endpoint-connection-type", "code": "hl7-fhir-rest"},
+        "name": "Good Health FHIR R4",
+        "contact": [{"system": "url", "value": "https://developer.goodhealth.example.org"}],
+        "payloadType": [{"coding": [{"system": "http://terminology.hl7.org/CodeSystem/endpoint-payload-type", "code": "none"}]}],
+        "address": "https://ehr.example.org/fhir/r4"
+      }
+    }
+  ]
+}

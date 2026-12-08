@@ -23,4 +23,5 @@ differ from what the tests say.
 004-backend-services-introspection
 005-resource-server-guard
 006-app-state
+008-user-access-brands
 ```

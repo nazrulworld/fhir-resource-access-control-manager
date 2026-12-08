@@ -1,0 +1,137 @@
+# SMART App Launch v2.2.0 brands.html (STU, not experimental) statements implemented by feature 008,
+# plus the invariants of the User Access Brand, User Access Endpoint and User Access Brands Bundle
+# profiles. Source: https://hl7.org/fhir/smart-app-launch/STU2.2/brands.html
+
+feature = "008-user-access-brands"
+
+[[statement]]
+id = "SMART-BRANDS-01"
+level = "SHALL"
+section = "StructureDefinition-user-access-brands-bundle.html"
+text = "A Brand Bundle is a FHIR `Bundle` of type `collection`."
+
+[[statement]]
+id = "SMART-BRANDS-02"
+level = "SHALL"
+section = "brands.html#brand-bundle-metadata"
+text = "`Bundle.timestamp` is the time of the last change to the bundle's content."
+
+[[statement]]
+id = "SMART-BRANDS-03"
+level = "SHALL"
+section = "brands.html#endpoint-metadata"
+text = "Each Endpoint in the bundle is referenced by at least one (primary) brand."
+
+[[statement]]
+id = "SMART-BRANDS-04"
+level = "SHALL"
+section = "brands.html#brand-bundle-hosting"
+text = "Brand Bundles are served with CORS enabled for all GET requests."
+
+[[statement]]
+id = "SMART-BRANDS-05"
+level = "SHOULD"
+section = "brands.html#brand-bundle-hosting"
+text = "Publishers send a weak `ETag` with Brand Bundle responses so that apps can use `If-None-Match`."
+
+[[statement]]
+id = "SMART-BRANDS-06"
+level = "SHALL"
+section = "brands.html#responsibilities"
+text = "The publisher lets health data providers manage every must-support element of their brands and endpoints."
+
+[[statement]]
+id = "SMART-BRANDS-07"
+level = "SHALL"
+section = "brands.html#organization-identifiers"
+text = "Customer-supplied brand identifiers (any system and value) are published as supplied."
+
+[[statement]]
+id = "SMART-BRANDS-08"
+level = "SHALL NOT"
+section = "brands.html#data-absent-reasons"
+text = "Data-absent reasons other than `asked-declined` and `asked-unknown` are not used."
+
+[[statement]]
+id = "SMART-BRANDS-09"
+level = "SHALL"
+section = "brands.html#fhir-server-discovery"
+text = "`user_access_brand_identifier` is populated in discovery when the linked bundle has more than one brand."
+
+[[statement]]
+id = "SMART-BRANDS-10"
+level = "SHALL"
+section = "brands.html#fhir-server-discovery"
+text = "The discovery `user_access_brand_identifier` has a `value` (SHALL) and a `system` (SHOULD)."
+
+[[statement]]
+id = "SMART-BRANDS-11"
+level = "SHALL"
+section = "brands.html#fhir-server-discovery"
+text = "The discovery `user_access_brand_identifier` matches exactly one Organization in the linked bundle."
+
+[[statement]]
+id = "SMART-BRANDS-12"
+level = "SHOULD"
+section = "brands.html#fhir-server-discovery"
+text = "Discovery includes `user_access_brand_bundle` and `user_access_brand_identifier`."
+
+[[statement]]
+id = "SMART-BRANDS-13"
+level = "SHOULD"
+section = "brands.html#brand-bundle"
+text = "A Brand Bundle holds only the provider's affiliated brands and their endpoints."
+
+[[statement]]
+id = "SMART-BRANDS-14"
+level = "SHALL NOT"
+section = "StructureDefinition-user-access-brand.html"
+text = "Chains of \"access provided by\" `partOf` links do not exceed a depth of two."
+
+[[statement]]
+id = "SMART-BRANDS-15"
+level = "SHALL"
+section = "StructureDefinition-user-access-brand.html#uab-1"
+text = "uab-1: every portal endpoint also appears in `Organization.endpoint`."
+
+[[statement]]
+id = "SMART-BRANDS-16"
+level = "SHALL"
+section = "StructureDefinition-user-access-brand.html"
+text = "org-1, org-2 and org-3: an Organization has an identifier or a name, and its telecom and address never use `home`."
+
+[[statement]]
+id = "SMART-BRANDS-17"
+level = "SHALL"
+section = "StructureDefinition-user-access-endpoint.html"
+text = "An Endpoint has an address, status, `hl7-fhir-rest` connectionType, the `none` payloadType, at least one FHIR version and at least one configuration contact URL."
+
+[[statement]]
+id = "SMART-BRANDS-18"
+level = "SHALL"
+section = "StructureDefinition-user-access-brands-bundle.html"
+text = "bdl-7 and bdl-8: entry `fullUrl`s are unique and not versioned."
+
+[[statement]]
+id = "SMART-BRANDS-19"
+level = "SHALL"
+section = "StructureDefinition-user-access-brand.html"
+text = "A brand has exactly one `name` and exactly one website `telecom`."
+
+[[statement]]
+id = "SMART-BRANDS-20"
+level = "SHALL"
+section = "ValueSet-user-access-category.html"
+text = "Brand categories are drawn from the user-access-category value set (required binding)."
+
+[[statement]]
+id = "SMART-BRANDS-21"
+level = "SHOULD"
+section = "brands.html#brand-bundle-metadata"
+text = "Each entry carries `meta.lastUpdated` with the time its resource last changed."
+
+[[statement]]
+id = "SMART-BRANDS-22"
+level = "SHOULD"
+section = "brands.html#brand-hierarchy"
+text = "Vendors support a brand hierarchy beyond the primary brand (affiliated brands with `partOf`)."

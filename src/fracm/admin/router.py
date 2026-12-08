@@ -16,6 +16,7 @@ from fastapi import APIRouter, Depends, Query, Request, Response
 from fastapi.responses import JSONResponse
 
 from fracm.admin._http import Problem, expected_version, json_object
+from fracm.admin.brands import add_brand_routes
 from fracm.admin.grants import add_grant_routes
 from fracm.admin.resource_servers import add_resource_server_routes
 from fracm.admin.schemas import (
@@ -47,6 +48,7 @@ from fracm.web import no_store_headers, problem_response
 if TYPE_CHECKING:
     from pydantic import JsonValue
 
+    from fracm.brands.service import BrandService
     from fracm.clients import Client, ClientService
     from fracm.clients.ports import InitialAccessToken
     from fracm.registration import RegistrationService
@@ -120,6 +122,7 @@ def admin_router(
     authorize: AdminAuthorizer,
     resource_servers: ResourceServerService | None = None,
     grants: GrantAdministration | None = None,
+    brands: BrandService | None = None,
 ) -> APIRouter:
     """Return the administrative router.
 
@@ -133,6 +136,8 @@ def admin_router(
             (feature 004).
         grants: When given, ``GET /grants`` and ``POST /grants/revoke`` are added
             (feature 004).
+        brands: When given, the ``/brand-bundles`` and ``/brand-links`` routes are added
+            (feature 008).
 
     Returns:
         A router with the client routes, plus the initial access token routes when
@@ -151,6 +156,8 @@ def admin_router(
         add_resource_server_routes(router, resource_servers)
     if grants is not None:
         add_grant_routes(router, grants, principal)
+    if brands is not None:
+        add_brand_routes(router, brands, principal)
     return router
 
 

@@ -15,12 +15,14 @@ from fracm.db.repositories import (
     SqlUnitOfWork,
 )
 from fracm.db.repositories.app_state import SqlAppStateStore
+from fracm.db.repositories.brands import SqlBrandStore
 from fracm.db.session import create_engine, session_provider
 from fracm.db.tables import metadata
 
 __all__ = [
     "MigrationDriftError",
     "SqlAppStateStore",
+    "SqlBrandStore",
     "SqlClientRepository",
     "SqlInitialAccessTokenRepository",
     "SqlRegistrationTokenRepository",
