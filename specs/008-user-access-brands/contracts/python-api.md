@@ -109,6 +109,13 @@ class DeleteLink: fhir_base_url: str; expected_version: int
 BrandChange: TypeAlias = PutBundle | DeleteBundle | PutBrand | DeleteBrand | PutEndpoint | ...
 
 class BrandStore(Protocol):
+    # Obligations for every implementation, including integrator stores (FR-029, FR-003):
+    # - revision() MUST return a different value after any change to the data load() returns,
+    #   whether made through commit() or directly in the backing storage. The publisher skips
+    #   loading while the revision is unchanged, so a change without a new revision is never
+    #   published.
+    # - Every change MUST also set changed_at on each bundle it touches (data-model.md §4);
+    #   it becomes Bundle.timestamp.
     async def revision(self) -> int: ...
     async def load(self) -> BrandData: ...
     async def commit(self, changes: Sequence[BrandChange], *, expected_revision: int,

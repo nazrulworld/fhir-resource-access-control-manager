@@ -109,7 +109,9 @@ DiscoveryLink 1 ── 1 FhirEndpointSettings ;  DiscoveryLink * ── 1 BrandB
 Rules apply to the **published view**: entities whose status is in `brands.published_statuses`
 (default `{active}`). Filtering out an endpoint also removes its references from portals and
 `extra_endpoints` (FR-021). A portal left with no endpoints is dropped, with a warning
-`portal-without-endpoints`. Errors (E) block; warnings (W) are reported.
+`portal-without-endpoints`. An endpoint no published brand references is dropped, with a
+warning `endpoint-unreferenced`. Field rules (ids, URLs, names, endpoint fields, references)
+apply to every stored entity whatever its status. Errors (E) block; warnings (W) are reported.
 
 | Code | Sev | Rule | Source |
 |---|---|---|---|
@@ -123,14 +125,12 @@ Rules apply to the **published view**: entities whose status is in `brands.publi
 | `category-unknown` | E | category not in value set | required binding |
 | `identifier-duplicate` | E | two brands in one bundle share an (system, value) | FR-016 |
 | `identifier-not-recommended` | W | brand lacks a `urn:ietf:rfc:3986` identifier whose value is an https origin without `www.` and without a path | FR-010 |
-
 | `address-country` | W | country not ISO 3166-1 alpha-2 | FR-012 |
 | `address-combination` | W | not one of the IG's listed combinations | brands.html |
 | `absent-reason-invalid` | E | data-absent reason other than `asked-unknown`/`asked-declined`, or on an element other than website, portal name, portal URL | FR-030 |
 | `partof-cycle` | E | `part_of` chain loops | FR-014 |
-
-| `access-provider-missing` | E | a brand without portals whose `part_of` is missing or names a brand without portals, unless other brands name it as `part_of`; this also enforces the profile's depth-two limit on "access provided by" | FR-014, FR-015, profile partOf |
-| `endpoint-unreferenced` | E | an endpoint not in any brand's derived `endpoint[]` | FR-020 |
+| `access-provider-missing` | E | a published brand without portals is valid only if (a) its `part_of` names a published brand that has portals, or (b) it has no `part_of` and at least one other published brand names it as `part_of` (a parent-only brand). Any other brand without portals is an error. The parent-only exemption never applies to a brand that has a `part_of`, so a chain A → B → C where only C has portals fails on A even when other brands name A as their parent; this enforces the profile's depth-two limit on "access provided by" | FR-014, FR-015, profile partOf |
+| `endpoint-unreferenced` | W | an endpoint not in any published brand's derived `endpoint[]` is left out of the published bundle (as a portal without endpoints is), so every published endpoint has a primary brand; an error would make adding a new brand and its new endpoint through single-entity admin writes impossible | FR-020 |
 | `endpoint-served-unknown` | E | `served_base_url` not configured | FR-018 |
 | `endpoint-served-as-external` | E | external `address` equals a served base URL | edge case |
 | `endpoint-served-overrides` | E | an endpoint with `served_base_url` also sets `address` or `fhir_versions` | FR-018 |

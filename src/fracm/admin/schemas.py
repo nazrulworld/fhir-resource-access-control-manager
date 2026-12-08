@@ -14,15 +14,24 @@ from pydantic import BaseModel, ConfigDict, Field, JsonValue
 
 __all__ = [
     "AdminPrincipal",
+    "BrandBundleIn",
+    "BrandBundleView",
+    "BrandIn",
+    "BrandPreview",
+    "BrandView",
     "ClientCreated",
     "ClientPage",
     "ClientView",
+    "EndpointIn",
+    "EndpointView",
     "GrantRevokeRequest",
     "GrantRevokeResponse",
     "GrantViewModel",
     "InitialAccessTokenCreate",
     "InitialAccessTokenIssued",
     "InitialAccessTokenView",
+    "LinkIn",
+    "LinkView",
     "ResourceServerCreate",
     "ResourceServerIssued",
     "ResourceServerPatch",
@@ -213,3 +222,146 @@ class GrantRevokeResponse(BaseModel):
     """How many grants were revoked."""
 
     revoked: int
+
+
+# --- user-access brands (feature 008, contracts/admin-api.md "Representations") ----------------
+# These models document the admin brand routes. Bodies are decoded by fracm.brands.codec, which
+# rejects unknown fields and reports every problem with a JSON pointer.
+
+_BRAND_IN = ConfigDict(extra="forbid")
+
+
+class BrandBundleIn(BaseModel):
+    """A Brand Bundle record."""
+
+    model_config = _BRAND_IN
+
+    id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]{0,63}$")
+    name: str = Field(min_length=1, max_length=200)
+    url: str | None = None
+    resource_base: str | None = None
+
+
+class BrandBundleView(BrandBundleIn):
+    """A Brand Bundle record with its resolved address, counts, version and timestamps."""
+
+    changed_at: datetime
+    brand_count: int
+    endpoint_count: int
+    version: int
+    created_at: datetime
+    updated_at: datetime
+
+
+class _IdentifierIn(BaseModel):
+    model_config = _BRAND_IN
+
+    system: str | None = None
+    value: str
+
+
+class _AddressIn(BaseModel):
+    model_config = _BRAND_IN
+
+    lines: list[str] = Field(default_factory=list)
+    city: str | None = None
+    state: str | None = None
+    postal_code: str | None = None
+    country: str | None = None
+
+
+class _LogoIn(BaseModel):
+    model_config = _BRAND_IN
+
+    url: str
+    license_url: str | None = None
+
+
+class _AbsentIn(BaseModel):
+    model_config = _BRAND_IN
+
+    absent: str = Field(description="asked-unknown or asked-declined")
+
+
+class _PortalIn(BaseModel):
+    model_config = _BRAND_IN
+
+    name: str | _AbsentIn | None = None
+    description: str | None = None
+    url: str | _AbsentIn | None = None
+    logo: _LogoIn | None = None
+    endpoints: list[str]
+
+
+class BrandIn(BaseModel):
+    """A User Access Brand with its portals."""
+
+    model_config = _BRAND_IN
+
+    id: str
+    status: str = "active"
+    name: str
+    aliases: list[str] = Field(default_factory=list)
+    identifiers: list[_IdentifierIn] = Field(default_factory=list[_IdentifierIn])
+    website: str | _AbsentIn
+    addresses: list[_AddressIn] = Field(default_factory=list[_AddressIn])
+    categories: list[str] = Field(default_factory=list)
+    logo: _LogoIn | None = None
+    related_bundles: list[str] = Field(default_factory=list)
+    part_of: str | None = None
+    portals: list[_PortalIn] = Field(default_factory=list[_PortalIn])
+    extra_endpoints: list[str] = Field(default_factory=list)
+
+
+class BrandView(BrandIn):
+    """A stored brand with its version and timestamps."""
+
+    version: int
+    created_at: datetime
+    updated_at: datetime
+
+
+class EndpointIn(BaseModel):
+    """A User Access Endpoint: served (``served_base_url``) or external (``address``)."""
+
+    model_config = _BRAND_IN
+
+    id: str
+    status: str = "active"
+    served_base_url: str | None = None
+    address: str | None = None
+    fhir_versions: list[str] = Field(default_factory=list)
+    name: str | None = None
+    configuration_urls: list[str]
+
+
+class EndpointView(EndpointIn):
+    """A stored endpoint with its version and timestamps."""
+
+    version: int
+    created_at: datetime
+    updated_at: datetime
+
+
+class LinkIn(BaseModel):
+    """A served FHIR endpoint's discovery link to a bundle and its primary brand."""
+
+    model_config = _BRAND_IN
+
+    fhir_base_url: str
+    bundle_id: str
+    identifier: _IdentifierIn | None = None
+
+
+class LinkView(LinkIn):
+    """A stored discovery link with its version."""
+
+    version: int
+    updated_at: datetime
+
+
+class BrandPreview(BaseModel):
+    """The FHIR Bundle as published from the stored data, with the rule warnings."""
+
+    bundle: dict[str, JsonValue]
+    warnings: list[dict[str, str]]

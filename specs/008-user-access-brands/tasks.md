@@ -51,7 +51,7 @@ MUST fail before the implementation exists.
 
 ## Phase 1: Setup
 
-- [ ] T001 Create the package skeleton:
+- [X] T001 Create the package skeleton:
   - `src/fracm/brands/__init__.py`, with the module docstring citing brands.html and an empty
     `__all__` to be filled as modules land.
   - `src/fracm/brands/errors.py`, with the errors from contracts/python-api.md "Errors":
@@ -62,7 +62,7 @@ MUST fail before the implementation exists.
     `fracm.errors.FracmError`. `str()` must never include brand values.
 
   Tests go in `tests/unit/brands/test_errors.py`.
-- [ ] T002 [P] Create `tests/conformance/brands.toml` with `feature = "008-user-access-brands"`
+- [X] T002 [P] Create `tests/conformance/brands.toml` with `feature = "008-user-access-brands"`
   and statements `SMART-BRANDS-01…22` (research R14). Each statement gets a level, a section
   `brands.html#…` (or the StructureDefinition page) and short text:
   - 01: Bundle `type` is `collection` (SHALL).
@@ -88,7 +88,7 @@ MUST fail before the implementation exists.
   - 20: Categories bound to user-access-category (required).
   - 21: Entry `meta.lastUpdated` (SHOULD).
   - 22: Brand hierarchy supported (SHOULD).
-- [ ] T003 [P] Move the ETag and CORS helpers from `src/fracm/discovery/router.py` into a new
+- [X] T003 [P] Move the ETag and CORS helpers from `src/fracm/discovery/router.py` into a new
   module `src/fracm/web/http_cache.py`:
   - `etag_matches(header, etag)`, using weak comparison and accepting `*`.
   - `weak_etag(body: bytes) -> str`, returning `W/"<first 22 chars of base64url(sha256)>"`.
@@ -96,10 +96,10 @@ MUST fail before the implementation exists.
 
   The discovery router imports them, and behaviour must not change: the existing discovery tests
   stay green. Add `tests/unit/web/test_http_cache.py`.
-- [ ] T004 [P] Extend `tests/architecture/test_layering.py` to check that
+- [X] T004 [P] Extend `tests/architecture/test_layering.py` to check that
   `fracm.brands.{model,codec,rules,render,errors,events,store,memory,publisher,service}` import
   no framework, and that `fracm.brands.router` is the only brands module importing FastAPI.
-- [ ] T005 [P] Create the test fixtures:
+- [X] T005 [P] Create the test fixtures:
   - `tests/conformance/fixtures/brands/Bundle-example2.json`: copy the IG's
     `https://hl7.org/fhir/smart-app-launch/STU2.2/Bundle-example2.json` (CC0) unchanged, with
     a README line giving its source.
@@ -117,7 +117,7 @@ MUST fail before the implementation exists.
 
 ## Phase 2: Foundational (blocks every story)
 
-- [ ] T006 [P] Create `src/fracm/brands/model.py` per data-model.md §1 and
+- [X] T006 [P] Create `src/fracm/brands/model.py` per data-model.md §1 and
   contracts/python-api.md "Model". Use frozen, slotted dataclasses and StrEnums, with these
   constraints quoted in the docstrings and enforced by tests (not by `__post_init__`; the rules
   module reports them):
@@ -145,7 +145,7 @@ MUST fail before the implementation exists.
     `extra_endpoints`, de-duplicated".
 
   Tests go in `tests/unit/brands/test_model.py`.
-- [ ] T007 [P] Create `src/fracm/brands/codec.py`: `to_json(entity)`, `bundle_from_json`,
+- [X] T007 [P] Create `src/fracm/brands/codec.py`: `to_json(entity)`, `bundle_from_json`,
   `brand_from_json`, `endpoint_from_json` and `link_from_json`, plus
   `seed_from_json(obj) -> BrandSeedData`, using the exact shapes in contracts/admin-api.md
   "Representations".
@@ -156,7 +156,7 @@ MUST fail before the implementation exists.
 
   Tests go in `tests/unit/brands/test_codec.py`, including a property test with hypothesis over
   generated brands.
-- [ ] T008 [P] Create `src/fracm/brands/store.py` (the `BrandStore` Protocol and the
+- [X] T008 [P] Create `src/fracm/brands/store.py` (the `BrandStore` Protocol and the
   `PutBundle…DeleteLink` change dataclasses, with `BrandChange` as their union) and
   `src/fracm/brands/memory.py` (`InMemoryBrandStore`: a deep-immutable snapshot replaced under
   one `anyio.Lock`), per contracts/python-api.md "Store" and research R5. Write
@@ -173,7 +173,7 @@ MUST fail before the implementation exists.
     and `BundleNotEmpty`.
   - `load()` returns tuples sorted by key.
   - Concurrency: 20 commits at the same revision run together, and exactly one succeeds.
-- [ ] T009 Add the database layer for brands (depends on T008):
+- [X] T009 Add the database layer for brands (depends on T008):
   - Tables in `src/fracm/db/tables.py` per data-model.md §6: `fracm_brand_state`,
     `fracm_brand_bundle`, `fracm_brand`, `fracm_brand_endpoint` and `fracm_brand_link`.
     Foreign keys are `ON DELETE RESTRICT`, `url` is unique, and `document` is JSONB.
@@ -186,18 +186,18 @@ MUST fail before the implementation exists.
 
   Extend T008's contract tests to PostgreSQL (`tests/support/postgres.py`). The Alembic models
   and migrations check stays clean.
-- [ ] T010 [P] Create `src/fracm/brands/events.py` with `BrandPublished`,
+- [X] T010 [P] Create `src/fracm/brands/events.py` with `BrandPublished`,
   `BrandPublicationFailed`, `BrandDataChanged`, the `BrandEvent` union, the
   `BrandEventListener` Protocol and `dispatch(listeners, event)`. Listener errors are logged
   and isolated, like `fracm.appstate.events`. Tests go in `tests/unit/brands/test_events.py`,
   including a check that no event's `repr` contains a brand value.
-- [ ] T011 [P] Add `BrandSettings` and `BrandSeed` to `src/fracm/config/settings.py` per
+- [X] T011 [P] Add `BrandSettings` and `BrandSeed` to `src/fracm/config/settings.py` per
   data-model.md §5, and export them from `src/fracm/config/__init__.py`. Fields:
   - `enabled: bool = False`
   - `base_url: str | None = None`: "required when enabled; absolute https; its path is the
     router prefix"
   - `max_age: int | None = None`: "≥ 0; None → `discovery_max_age`"
-    - `refresh_interval: timedelta = 300 s`: "≥ 10 s; background fallback"
+  - `refresh_interval: timedelta = 300 s`: "≥ 10 s; background fallback"
   - `revision_check_interval: timedelta = 1 s`: "0–60 s; 0 = check on every request"
   - `published_statuses: frozenset[str] = {"active"}`: "must include `active`; others from the
     brand and endpoint status sets"
@@ -207,7 +207,7 @@ MUST fail before the implementation exists.
   `brands.base_url` to `_url_problems`. Seed rule validation is wired in T020. Tests go in
   `tests/unit/config/test_brand_settings.py`, covering every bound, the base URL being required
   when enabled, and loopback http allowed only with `allow_http_loopback`.
-- [ ] T012 Create `src/fracm/brands/rules.py`, the framework of the validator:
+- [X] T012 Create `src/fracm/brands/rules.py`, the framework of the validator:
   - `Severity` and `BrandIssue`.
   - `ServedEndpoint` (contracts/python-api.md).
   - `published_view(data, published_statuses)`. It drops brands and endpoints whose status is
@@ -242,7 +242,7 @@ contracts/http-behaviour.md §1 and passes the profile checks.
 
 ### Tests for User Story 1 (write first, must fail)
 
-- [ ] T013 [P] [US1] Write `tests/unit/brands/test_render.py` for `render_bundle` and
+- [X] T013 [P] [US1] Write `tests/unit/brands/test_render.py` for `render_bundle` and
   `serialise`:
   - The exact JSON of contracts/http-behaviour.md §1, compared byte-for-byte after `serialise`.
   - Key order follows FHIR element order.
@@ -254,16 +254,17 @@ contracts/http-behaviour.md §1 and passes the profile checks.
   - A served R4 endpoint gets `valueCode "4.0.1"` and R5 gets `"5.0.0"`.
   - The data-absent `_value` shape on the website, portal name and portal URL.
   - Logo and license sub-extensions.
+  - `related_bundles` rendered as `organization-brand` › `brandBundle` sub-extensions.
   - `Bundle.meta.lastUpdated == timestamp == bundle.changed_at`.
   - Times use `Z`.
-- [ ] T014 [P] [US1] Write `tests/conformance/test_brands_conformance.py::test_profile_*`.
+- [X] T014 [P] [US1] Write `tests/conformance/test_brands_conformance.py::test_profile_*`.
   - Each rendered fixture bundle (good health, example 2, data-absent variants) must:
     - parse with `fhir.resources.R4B` `Bundle`, `Organization` and `Endpoint`;
     - satisfy hand-written invariant checks for uab-1, org-1/2/3, bdl-7/8, the required
       Endpoint elements, name and telecom cardinality, and the category binding.
   - Mark the tests `SMART-BRANDS-01, 02, 15, 16, 17, 18, 19, 20, 21`.
   - Skip if `fhir.resources` is missing, as `tests/unit/fhir/test_resource_types_drift.py` does.
-- [ ] T015 [P] [US1] Write `tests/unit/brands/test_router.py`, an httpx app around
+- [X] T015 [P] [US1] Write `tests/unit/brands/test_router.py`, an httpx app around
   `brand_bundle_router`:
   - GET returns 200 with `application/fhir+json`, `Access-Control-Allow-Origin: *` and
     `Access-Control-Expose-Headers: ETag`, and never `Allow-Credentials`.
@@ -273,27 +274,27 @@ contracts/http-behaviour.md §1 and passes the profile checks.
   - POST, PUT and DELETE return 405.
   - Before the first publication the answer is 503.
   - Mark `SMART-BRANDS-04`.
-- [ ] T016 [P] [US1] Write `tests/unit/brands/test_publisher.py::test_first_publication_*`:
+- [X] T016 [P] [US1] Write `tests/unit/brands/test_publisher.py::test_first_publication_*`:
   - `refresh()` publishes generation 1.
   - It returns False when the revision is unchanged.
   - `snapshot` before the first publication raises `BrandPublicationError`.
-    - Invalid data on the first refresh returns False and leaves no snapshot; `snapshot` still
+  - Invalid data on the first refresh returns False and leaves no snapshot; `snapshot` still
     raises `BrandPublicationError`.
   - `BrandPublished` is emitted.
 
 ### Implementation for User Story 1
 
-- [ ] T017 [US1] In `src/fracm/brands/rules.py`, add the brand and endpoint profile rules from
+- [X] T017 [US1] In `src/fracm/brands/rules.py`, add the brand and endpoint profile rules from
   data-model.md §3: `name-missing`, `website-missing`, `category-unknown`,
   `identifier-duplicate` (FR-016), `identifier-not-recommended` (W), `address-country` (W), `address-combination` (W), `absent-reason-invalid`,
   `endpoint-served-unknown`, `endpoint-served-as-external`, `endpoint-served-overrides`, `endpoint-version-invalid`,
   `endpoint-config-url-missing` and `endpoint-unreferenced` (FR-020). Add one negative test per
   code to `tests/unit/brands/test_rules.py` and mark `SMART-BRANDS-03, 07, 08`.
-- [ ] T018 [US1] Implement `src/fracm/brands/render.py` (research R2, R3; contracts):
+- [X] T018 [US1] Implement `src/fracm/brands/render.py` (research R2, R3; contracts):
   `FHIR_VERSION_CODES`, `render_bundle(data, bundle_id, *, served, base_url)` working on the
   published view, and `serialise(resource)`, which returns
   `json.dumps(..., separators=(",", ":"), ensure_ascii=False).encode()`. T013 and T014 must pass.
-- [ ] T019 [US1] Implement `src/fracm/brands/publisher.py` (research R6, R7):
+- [X] T019 [US1] Implement `src/fracm/brands/publisher.py` (research R6, R7):
   - `PublishedBundle` and `PublishedSnapshot`.
   - `BrandPublisher.refresh()`: revision check, then `load`, `validate`, render each bundle,
     `gzip.compress(body, mtime=0)` (deterministic), `weak_etag(body)` and the timestamp.
@@ -305,12 +306,12 @@ contracts/http-behaviour.md §1 and passes the profile checks.
   `brands.revision_check_interval` has passed since the last check, and concurrent callers share
   one call (single flight under an `anyio.Lock`). `snapshot.links` stays empty until T026. T016
   must pass.
-- [ ] T020 [US1] In `src/fracm/config/settings.py`, validate `brands.seed` while the settings
+- [X] T020 [US1] In `src/fracm/config/settings.py`, validate `brands.seed` while the settings
   are built: convert the seed to `BrandData` (revision 0, `changed_at` = epoch) and run
   `rules.validate` with `ServedEndpoint`s from `endpoints`. Report every error as a
   `ConfigurationError` entry `brands.seed <path>: <code>` (FR-028). Tests go in
   `tests/unit/config/test_brand_settings.py`.
-- [ ] T021 [US1] Implement `src/fracm/brands/router.py`:
+- [X] T021 [US1] Implement `src/fracm/brands/router.py`:
   - `brand_bundle_router(publisher)`: GET and OPTIONS on `{path of base_url}/{bundle_id}.json`,
     calling `await publisher.maybe_refresh()` and then serving `snapshot.bundles[bundle_id]` (the
     URL path must match that bundle's resolved URL),
@@ -323,12 +324,12 @@ contracts/http-behaviour.md §1 and passes the profile checks.
       no store, raise `ConfigurationError("brands.enabled requires brand_store (for example
       SqlBrandStore)")`.
     - Set `SmartServer.brands` and `brand_publisher`, and append `brand_bundle_router`.
-        - `startup()` runs `seed_if_empty`, then `await publisher.refresh()`. A failed publication
+    - `startup()` runs `seed_if_empty`, then `await publisher.refresh()`. A failed publication
       does not stop startup: bundles answer 503 and discovery omits the brand fields. Test both
       in `tests/e2e/test_brands.py::test_invalid_store_at_startup`.
 
   Export the US1 names from `src/fracm/brands/__init__.py`. T015 must pass.
-- [ ] T022 [US1] Write `tests/e2e/test_brands.py::test_publish_one_brand`: `smart_server` with
+- [X] T022 [US1] Write `tests/e2e/test_brands.py::test_publish_one_brand`: `smart_server` with
   `brand_settings()`, a lifespan startup, then a GET of the bundle without credentials. Check
   that the body equals the expected JSON and that the Endpoint address and version come from
   the endpoint settings (FR-018). Mark `SMART-BRANDS-06` (partly; completed in US5).
@@ -348,12 +349,12 @@ configurations where they would disagree are refused.
 
 ### Tests for User Story 2 (write first, must fail)
 
-- [ ] T023 [P] [US2] In `tests/unit/brands/test_rules.py`, add one negative test each for
+- [X] T023 [P] [US2] In `tests/unit/brands/test_rules.py`, add one negative test each for
   `link-endpoint-unknown`, `link-external-conflict`, `link-bundle-unknown`,
   `link-identifier-required`, `link-identifier-unmatched` (zero matches and two matches),
   `link-identifier-no-system` (W), `link-endpoint-absent` and `served-endpoint-unlinked` (W).
   Mark `SMART-BRANDS-09, 10, 11`.
-- [ ] T024 [P] [US2] Write `tests/unit/discovery/test_brand_links.py`:
+- [X] T024 [P] [US2] Write `tests/unit/discovery/test_brand_links.py`:
   - `build_smart_configuration(..., brand_link=(url, Identifier))` emits both fields as in
     contracts/http-behaviour.md §2.
   - With no link, the static settings fields are emitted unchanged (FR-026).
@@ -366,25 +367,25 @@ configurations where they would disagree are refused.
 
 ### Implementation for User Story 2
 
-- [ ] T025 [US2] In `src/fracm/brands/rules.py`, add the link rule group (data-model.md §3).
+- [X] T025 [US2] In `src/fracm/brands/rules.py`, add the link rule group (data-model.md §3).
   Matching uses the published view, the (system, value) pair, and a value-only match when the
   link has no system. In settings, also refuse a seed link for an endpoint that has static
   `user_access_brand_bundle` or `user_access_brand_identifier` (`link-external-conflict`). T023
   must pass.
-- [ ] T026 [US2] In `src/fracm/brands/publisher.py`, compute
+- [X] T026 [US2] In `src/fracm/brands/publisher.py`, compute
   `snapshot.links: {fhir_base_url: (bundle URL, identifier)}` from the published links, and
   keep the warnings in `snapshot.warnings`. Extend `tests/unit/brands/test_publisher.py`.
-- [ ] T027 [US2] Update `src/fracm/discovery/document.py` (adding the `brand_link` keyword) and
+- [X] T027 [US2] Update `src/fracm/discovery/document.py` (adding the `brand_link` keyword) and
   `src/fracm/discovery/router.py` (adding the `brands` keyword: each request first awaits
   `publisher.maybe_refresh()`, and the per-endpoint cache is keyed by
   `publisher.snapshot.generation`). In `src/fracm/server.py`, pass the publisher to
   `discovery_router` when brands are enabled. T024 must pass, and the existing discovery and
   schema tests stay green.
-- [ ] T028 [US2] Extend `tests/e2e/test_brands.py`:
+- [X] T028 [US2] Extend `tests/e2e/test_brands.py`:
   - `test_discovery_matches_bundle`: the endpoint's discovery identifier matches exactly one
     Organization in the fetched bundle.
   - `test_inconsistent_seed_refused`: `ConfigurationError` lists `link-identifier-unmatched`
-        and `link-identifier-required`.
+    and `link-identifier-required`.
   - `test_two_providers_two_bundles`: two served endpoints, each linked to its own bundle. Each
     discovery document points to its own bundle, and each bundle holds only its provider's
     brands and endpoints. Mark `SMART-BRANDS-13`.
@@ -404,7 +405,7 @@ brand (the ETag and timestamp change), restart on PostgreSQL (both unchanged).
 
 ### Tests for User Story 3 (write first, must fail)
 
-- [ ] T029 [P] [US3] Extend `tests/unit/brands/test_router.py`:
+- [X] T029 [P] [US3] Extend `tests/unit/brands/test_router.py`:
   - A weak `ETag` on 200 and 304.
   - `If-None-Match` matching (weak, a list, or `*`) returns 304 with no body and the same
     headers.
@@ -415,7 +416,7 @@ brand (the ETag and timestamp change), restart on PostgreSQL (both unchanged).
   - HEAD returns the same headers with no body.
 
   Mark `SMART-BRANDS-05`.
-- [ ] T030 [P] [US3] Write `tests/e2e/test_brands.py::test_stable_across_restart` on PostgreSQL
+- [X] T030 [P] [US3] Write `tests/e2e/test_brands.py::test_stable_across_restart` on PostgreSQL
   (testcontainers):
   - Two `smart_server` instances on the same database give identical body, ETag and timestamp.
   - A brand update changes all three.
@@ -424,10 +425,10 @@ brand (the ETag and timestamp change), restart on PostgreSQL (both unchanged).
 
 ### Implementation for User Story 3
 
-- [ ] T031 [US3] In `src/fracm/brands/router.py`, add HEAD, the 304 path via
+- [X] T031 [US3] In `src/fracm/brands/router.py`, add HEAD, the 304 path via
   `fracm.web.http_cache.etag_matches`, `Cache-Control`, `Vary` and gzip selection. Parse
   `Accept-Encoding` with q-values and treat `gzip;q=0` as not accepted. T029 and T030 must pass.
-- [ ] T032 [P] [US3] Write `tests/benchmarks/test_brands_perf.py` (`benchmark` marker): a store
+- [X] T032 [P] [US3] Write `tests/benchmarks/test_brands_perf.py` (`benchmark` marker): a store
   with 1,000 brands and 1,000 endpoints in one bundle. Measure p95 of a full GET (< 1 s), p95 of
   a 304 (< 100 ms) and one `refresh()` (< 2 s), as in SC-006 and the plan's Performance Goals. Measure with
   `revision_check_interval` at its default, so the per-request check is included.
@@ -446,18 +447,21 @@ codes.
 
 ### Tests for User Story 4 (write first, must fail)
 
-- [ ] T033 [P] [US4] In `tests/unit/brands/test_rules.py`, add tests for:
+- [X] T033 [P] [US4] In `tests/unit/brands/test_rules.py`, add tests for:
   - `partof-cycle`.
-    - A three-level chain A → B → C where only C has portals: A fails with
+  - A three-level chain A → B → C where only C has portals: A fails with
     `access-provider-missing` (the profile's depth-two limit).
-
-  - `access-provider-missing`, including the allowed case of a parent-only brand.
+  - The same chain where brand X (with its own portal) names A as `part_of`: A still fails with
+    `access-provider-missing`, because the parent-only exemption does not apply to a brand that
+    has a `part_of`.
+  - `access-provider-missing`, including the allowed case of a parent-only brand (no `part_of`
+    of its own).
   - Status filtering: an `off` endpoint disappears from portals and `extra_endpoints`, and an
     emptied portal is dropped with the `portal-without-endpoints` warning.
   - `published_statuses={"active","inactive"}` keeps inactive brands with `active: false`.
 
   Mark `SMART-BRANDS-14, 22`.
-- [ ] T034 [P] [US4] Write `tests/conformance/test_brands_conformance.py::test_example2_golden`.
+- [X] T034 [P] [US4] Write `tests/conformance/test_brands_conformance.py::test_example2_golden`.
   - Render `example2_seed.json` with `resource_base = "https://ehr.example.com"`.
   - Compare it with `Bundle-example2.json` after these normalisations:
     - drop `display` texts and `meta`;
@@ -470,10 +474,11 @@ codes.
 
 ### Implementation for User Story 4
 
-- [ ] T035 [US4] In `src/fracm/brands/rules.py`, add the hierarchy rule group: `partof-cycle` and `access-provider-missing` (FR-014,
-  FR-015). Complete the status filtering
+- [X] T035 [US4] In `src/fracm/brands/rules.py`, add the hierarchy rule group: `partof-cycle` and `access-provider-missing` (FR-014,
+  FR-015), with the parent-only exemption limited to brands without a `part_of`
+  (data-model.md §3). Complete the status filtering
   in `published_view` (FR-021). T033 must pass.
-- [ ] T036 [US4] In `src/fracm/brands/render.py`, add `partOf` (relative reference with
+- [X] T036 [US4] In `src/fracm/brands/render.py`, add `partOf` (relative reference with
   `display`), several portals, `extra_endpoints` ordering, external endpoints with explicit
   `fhir_versions`, and several categories in stored order. T034 must pass.
 
@@ -489,7 +494,7 @@ bundles.
 
 ### Tests for User Story 5 (write first, must fail)
 
-- [ ] T037 [P] [US5] Write `tests/http/test_admin_brands.py` against
+- [X] T037 [P] [US5] Write `tests/http/test_admin_brands.py` against
   `admin_router(..., brands=service)` with the test authorizer. Cover every route in
   contracts/admin-api.md:
   - 201 and 200 with `ETag`.
@@ -506,10 +511,12 @@ bundles.
     `link-endpoint-absent`) and the store is unchanged.
   - Setting a linked served endpoint to `off` returns 422 `link-endpoint-absent` (spec US5
     scenario 8); after the link is deleted the same change succeeds.
+  - Setting the brand a link identifies to `inactive` returns 422 `link-identifier-unmatched`
+    with the link's path (spec Edge Cases), and the store is unchanged.
   - A bundle with no links whose last brand becomes inactive is still served (200) and valid.
 
   Mark `SMART-BRANDS-06`.
-- [ ] T038 [P] [US5] Write `tests/unit/brands/test_service.py`:
+- [X] T038 [P] [US5] Write `tests/unit/brands/test_service.py`:
   - Every write validates the post-change snapshot before `commit`.
   - `BrandStoreConflict` is retried up to 3 times (use a store double that conflicts N times),
     then 409 `concurrent-change`.
@@ -519,22 +526,27 @@ bundles.
     "brand seed ignored: store already holds brand data" when the seed differs (canonical-JSON
     comparison), and none when it is equal. The log has no brand values. This covers
     clarification Q2.
-- [ ] T039 [P] [US5] Extend `tests/unit/brands/test_publisher.py`:
+- [X] T039 [P] [US5] Extend `tests/unit/brands/test_publisher.py`:
   - `test_invalid_store_change_keeps_last_snapshot`: a direct store mutation creates a duplicate
     identifier. `refresh()` returns False, the same ETag is served, and `BrandPublicationFailed`
     has codes only.
   - `refresh_forever` honours `refresh_interval` (anyio clock, or a patched `anyio.sleep`) and
     survives an exception in one iteration.
+  - `test_custom_store_direct_change` (spec US5 scenario 4, FR-029): a minimal integrator store
+    written in the test (not `InMemoryBrandStore`) that implements `BrandStore` on a plain dict.
+    A direct edit that bumps its revision and the bundle's `changed_at` is published by the next
+    `refresh()` with a new ETag and timestamp, without a restart. A direct edit that does not
+    bump the revision is not published, which shows the Protocol obligation.
 
-    Mark `SMART-BRANDS-06`.
-- [ ] T039a [P] [US5] Write `tests/unit/brands/test_publisher.py::test_two_publishers_one_store`
+  Mark `SMART-BRANDS-06`.
+- [X] T039a [P] [US5] Write `tests/unit/brands/test_publisher.py::test_two_publishers_one_store`
   (FR-029): two publishers share one store. An admin write through a `BrandService` on publisher A
   is served by A at once, and by publisher B once `revision_check_interval` has passed (frozen
   clock), but not before. Concurrent `maybe_refresh()` calls on B make one `revision()` call.
 
 ### Implementation for User Story 5
 
-- [ ] T040 [US5] Complete `src/fracm/brands/service.py` per contracts/python-api.md "Service":
+- [X] T040 [US5] Complete `src/fracm/brands/service.py` per contracts/python-api.md "Service":
   - list, get, put and delete for bundles, brands, endpoints and links;
   - `preview`;
   - write steps: load → apply in memory → `validate` (errors raise `BrandValidationError`) →
@@ -544,7 +556,7 @@ bundles.
     428).
 
   T038 must pass.
-- [ ] T041 [US5] Add the admin routes:
+- [X] T041 [US5] Add the admin routes:
   - In `src/fracm/admin/schemas.py`: `BrandBundleIn/View`, `BrandIn/View`, `EndpointIn/View`
     and `LinkIn/View` as Pydantic models with `extra="forbid"`, mirroring the codec shapes.
     The body size limit is 256 KB, enforced by checking `Content-Length` and the body read.
@@ -554,16 +566,16 @@ bundles.
   - In `src/fracm/admin/router.py`: `admin_router(..., brands: BrandService | None = None)`.
 
   T037 must pass.
-- [ ] T042 [US5] In `src/fracm/server.py`, make `SmartServer.lifespan` start
+- [X] T042 [US5] In `src/fracm/server.py`, make `SmartServer.lifespan` start
   `brand_publisher.refresh_forever()` alongside the key check when brands are enabled. Expose
   `SmartServer.brands` for `admin_router(brands=…)`. T039 must pass.
-- [ ] T043 [US5] Add `brand_bundle_route(publisher, bundle_id, *, path)` to
+- [X] T043 [US5] Add `brand_bundle_route(publisher, bundle_id, *, path)` to
   `src/fracm/brands/router.py`. It behaves the same as the default route but at an explicit
   path; a bundle whose `url` lies outside `base_url` is served only this way. In
   `tests/unit/brands/test_router.py`, test a bundle mounted under a FHIR base path. In
   `tests/e2e/test_brands.py::test_external_bundle_unchanged`, check that an endpoint with static
   `user_access_brand_bundle` advertises it unchanged and fracm serves no bundle for it (FR-026).
-- [ ] T044 [US5] Write `tests/e2e/test_brands.py::test_admin_flow` (quickstart Scenario 5):
+- [X] T044 [US5] Write `tests/e2e/test_brands.py::test_admin_flow` (quickstart Scenario 5):
   - create a clinic brand with `part_of: gh`;
   - the next public GET includes it, with a new ETag and timestamp;
   - a stale `PUT` is refused;
@@ -576,10 +588,11 @@ bundles.
 
 ## Phase 8: Polish & Cross-Cutting
 
-- [ ] T045 [P] Docs:
+- [X] T045 [P] Docs:
   - `docs/guides/brands.md` (FR-033), with a runnable doctest that builds and renders one brand,
     one portal and one endpoint with `render_bundle`. It covers:
-    - enabling the feature and choosing a store;
+    - enabling the feature and choosing a store, including what an integrator store must do
+      (a new `revision()` and `changed_at` on every change, direct edits included);
     - seeding and the seed-once rule;
     - the admin API;
     - hierarchy rules;
@@ -589,23 +602,24 @@ bundles.
     - security notes.
   - Add the guide to `docs/guides/index.md`.
   - In `docs/guides/discovery.md`, link brand fields to the guide.
-  - In `docs/conformance/deviations.md`, record the stricter readings (research R3 and R8).
+  - In `docs/conformance/deviations.md`, record the stricter readings (research R3 and R8) and
+    the timestamp and ETag differences (research R7).
   - Update `docs/reference/endpoints.md` and `docs/reference/protocols.md` (`BrandStore`,
     `BrandEventListener`).
   - The settings reference regenerates.
 
   `make -C docs html doctest` passes with warnings as errors.
-- [ ] T046 [P] Write the example `examples/brands_server.py`: a minimal server with brands
+- [X] T046 [P] Write the example `examples/brands_server.py`: a minimal server with brands
   enabled, `InMemoryBrandStore` and the good-health seed, plus `# docs:` markers for the guide.
   Add `tests/e2e/test_brands_example.py`, which imports the app, fetches the bundle and the
   discovery document, and checks they agree.
-- [ ] T047 [P] Update `README.md` with a "User-access brands" section (replacing the "planned"
+- [X] T047 [P] Update `README.md` with a "User-access brands" section (replacing the "planned"
   mention) and add a `CHANGELOG.md` *Added* entry for the brand bundle publishing, admin API,
   discovery integration and migration `0008`.
-- [ ] T048 Regenerate traceability with `uv run python tools/traceability.py`, writing
+- [X] T048 Regenerate traceability with `uv run python tools/traceability.py`, writing
   `specs/008-user-access-brands/traceability.md`, then run `--check`: all of
   `SMART-BRANDS-01…22` must be linked (SC-003).
-- [ ] T049 Run every gate: `ruff check`, `ruff format --check`, `mypy`, `pyright`, `pytest`
+- [X] T049 Run every gate: `ruff check`, `ruff format --check`, `mypy`, `pyright`, `pytest`
   (100% coverage, PostgreSQL included), the Alembic check, the benchmark, traceability and the
   docs build. Then append "Implementation Notes" to this file (deviations, numbers).
 
@@ -652,3 +666,46 @@ T016 publisher    ┘
 3. **US3 and US4** in either order: caching, then hierarchy and the golden example.
 4. **US5**: the admin API, integrator-store refresh, explicit mounts.
 5. **Polish**: docs, example, README and CHANGELOG, traceability, gates.
+
+---
+
+## Implementation Notes
+
+All tasks are done. Every gate passes: ruff (check and format), mypy --strict, pyright strict,
+pytest with 100% line and branch coverage (5,992 tests, PostgreSQL included), the Alembic
+migration check, the benchmarks, `tools/traceability.py --check` (all of `SMART-BRANDS-01…22`
+linked) and `make -C docs html doctest` with warnings as errors.
+
+### Deviations from the design documents
+
+- **`endpoint-unreferenced` is a warning, not an error** (data-model.md §3 updated, and
+  `docs/conformance/deviations.md`). An endpoint that no published brand references is left
+  out of the published bundle, as a portal without endpoints is. With an error, adding a new
+  brand and its new endpoint through single-entity admin writes was impossible: the brand
+  needs a published endpoint, and the endpoint needs a brand. Every published bundle still
+  satisfies FR-020.
+- **`category-unknown` and `absent-reason-invalid` are reported by the codec**, not by
+  `rules.validate`, because the model cannot hold the bad value. They keep their codes and
+  their negative tests (in `test_rules.py`, through the codec).
+- **An external endpoint without an address** is reported as `url-invalid` (no separate code).
+- **`BrandService.put_*` take `create_only`**, so `POST` answers 409 `already-exists` while a
+  `PUT` without `If-Match` on an existing id answers 428 `if-match-required`.
+  `BrandService.data()` returns the stored snapshot (admin views need counts).
+- **`BrandEventListener` is a callable Protocol** (`__call__`), as contracts/python-api.md
+  says, unlike App State's `on_event`.
+- **Admin bodies over 256 KB** answer 413 `body-too-large`. The Pydantic `*In`/`*View`
+  models in `fracm.admin.schemas` document the routes in OpenAPI; bodies are decoded by
+  `fracm.brands.codec`.
+- **Address combinations** accepted without a warning: `state`; `city` + `state`;
+  `postal_code`; `city` + `state` + `postal_code`; `lines` + `city` + `state` + `postal_code`
+  (a country may accompany any of them).
+- **`docs/reference/endpoints.md`** describes the brand routes in prose; `examples/smart_server.py`
+  does not enable brands. `examples/brands_server.py` wires the publisher and routes directly
+  (no admin API).
+- **IG example 2 golden test**: arrays are sorted canonically on both sides (not only those
+  without an IG order), as documented in the test.
+
+### Numbers (T032, local run)
+
+One bundle of 1,000 brands and 1,000 endpoints (1.39 MB): publication 45 ms, full GET p95
+0.5 ms, 304 p95 0.1 ms (SC-006: < 1 s and < 100 ms; plan: publication < 2 s).

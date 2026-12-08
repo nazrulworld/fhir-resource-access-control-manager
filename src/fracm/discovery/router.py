@@ -12,42 +12,78 @@ from typing import TYPE_CHECKING, Final
 
 from fastapi import APIRouter, Request, Response
 
+from fracm.brands.errors import BrandPublicationError
 from fracm.discovery.document import build_smart_configuration
+from fracm.web.http_cache import CORS_PUBLIC_HEADERS, etag_matches
 
 if TYPE_CHECKING:
     from collections.abc import Awaitable, Callable
 
-    from fracm.config import AuthorizationServerSettings
+    from fracm.brands.model import Identifier
+    from fracm.brands.publisher import BrandPublisher
+    from fracm.config import AuthorizationServerSettings, FhirEndpointSettings
 
 __all__ = ["WELL_KNOWN_PATH", "discovery_router"]
 
 WELL_KNOWN_PATH: Final = "/.well-known/smart-configuration"
 """Path of the SMART configuration document, relative to each FHIR base URL."""
 
-_CORS_HEADERS: Final = {
-    "Access-Control-Allow-Origin": "*",
-    "Access-Control-Expose-Headers": "ETag",
-}
+_CORS_HEADERS: Final = CORS_PUBLIC_HEADERS
 
 
-def _etag_matches(header: str | None, etag: str) -> bool:
-    """Return True if an ``If-None-Match`` header matches ``etag`` (RFC 9110 §13.1.2)."""
-    if header is None:
-        return False
-    candidates = {item.strip().removeprefix("W/") for item in header.split(",")}
-    return "*" in candidates or etag in candidates
+class _Document:
+    """One endpoint's serialised document, rebuilt once per brand publication (R9)."""
 
+    def __init__(
+        self,
+        settings: AuthorizationServerSettings,
+        endpoint: FhirEndpointSettings,
+        brands: BrandPublisher | None,
+    ) -> None:
+        self.settings = settings
+        self.endpoint = endpoint
+        self.brands = brands
+        self.headers = {
+            **_CORS_HEADERS,
+            "Cache-Control": f"public, max-age={settings.discovery_max_age}",
+        }
+        self.generation: int | None = None
+        self.body, self.etag = self.build(None)
 
-def _document_endpoint(
-    body: bytes, etag: str, cache_control: str
-) -> Callable[[Request], Awaitable[Response]]:
-    headers = {**_CORS_HEADERS, "Cache-Control": cache_control, "ETag": etag}
+    def build(self, link: tuple[str, Identifier | None] | None) -> tuple[bytes, str]:
+        document = build_smart_configuration(self.settings, self.endpoint, brand_link=link)
+        body = json.dumps(document, separators=(",", ":"), ensure_ascii=False).encode()
+        return body, '"' + hashlib.sha256(body).hexdigest() + '"'
 
-    async def smart_configuration(request: Request) -> Response:
-        """Return the SMART configuration document as JSON, whatever the Accept header."""
-        if _etag_matches(request.headers.get("if-none-match"), etag):
+    async def current(self) -> tuple[bytes, str]:
+        if self.brands is None:
+            return self.body, self.etag
+        await self.brands.maybe_refresh()
+        try:
+            snapshot = self.brands.snapshot
+        except BrandPublicationError:
+            generation, link = 0, None
+        else:
+            generation = snapshot.generation
+            link = snapshot.links.get(self.endpoint.base_url)
+        if generation != self.generation:
+            self.body, self.etag = self.build(link)
+            self.generation = generation
+        return self.body, self.etag
+
+    async def __call__(self, request: Request) -> Response:
+        """Serve the document, or 304 when ``If-None-Match`` matches."""
+        body, etag = await self.current()
+        headers = {**self.headers, "ETag": etag}
+        if etag_matches(request.headers.get("if-none-match"), etag):
             return Response(status_code=304, headers=headers)
         return Response(content=body, media_type="application/json", headers=headers)
+
+
+def _route(document: _Document) -> Callable[[Request], Awaitable[Response]]:
+    async def smart_configuration(request: Request) -> Response:
+        """Return the SMART configuration document as JSON, whatever the Accept header."""
+        return await document(request)
 
     return smart_configuration
 
@@ -65,7 +101,12 @@ async def _preflight() -> Response:
     )
 
 
-def discovery_router(settings: AuthorizationServerSettings, *, path_prefix: str = "") -> APIRouter:
+def discovery_router(
+    settings: AuthorizationServerSettings,
+    *,
+    path_prefix: str = "",
+    brands: BrandPublisher | None = None,
+) -> APIRouter:
     """Return a router serving ``{base path}/.well-known/smart-configuration`` per endpoint.
 
     Args:
@@ -74,6 +115,9 @@ def discovery_router(settings: AuthorizationServerSettings, *, path_prefix: str 
             FHIR server itself is mounted under ``/api``. Use it instead of an
             ``include_router`` prefix when the base URLs already contain the full public path
             and the application is mounted below it.
+        brands: The brand publisher (feature 008). Linked endpoints then advertise the
+            published bundle URL and primary brand identifier; each request first lets the
+            publisher check for changes, and a document is rebuilt once per publication.
 
     Returns:
         A router with one GET and one OPTIONS route per configured FHIR endpoint. Responses
@@ -81,15 +125,11 @@ def discovery_router(settings: AuthorizationServerSettings, *, path_prefix: str 
         (``If-None-Match`` gives 304) and ``Access-Control-Allow-Origin: *``.
     """
     router = APIRouter(tags=["SMART discovery"])
-    cache_control = f"public, max-age={settings.discovery_max_age}"
     for endpoint in settings.endpoints:
-        document = build_smart_configuration(settings, endpoint)
-        body = json.dumps(document, separators=(",", ":"), ensure_ascii=False).encode()
-        etag = '"' + hashlib.sha256(body).hexdigest() + '"'
         path = path_prefix.rstrip("/") + endpoint.path + WELL_KNOWN_PATH
         router.add_api_route(
             path,
-            _document_endpoint(body, etag, cache_control),
+            _route(_Document(settings, endpoint, brands)),
             methods=["GET"],
             summary="SMART configuration",
             response_class=Response,

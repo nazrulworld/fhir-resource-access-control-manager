@@ -16,9 +16,9 @@ if TYPE_CHECKING:
 pytestmark = pytest.mark.anyio
 
 
-def client_for(settings: AuthorizationServerSettings, **kwargs: str) -> httpx.AsyncClient:
+def client_for(settings: AuthorizationServerSettings, path_prefix: str = "") -> httpx.AsyncClient:
     app = FastAPI()
-    app.include_router(discovery_router(settings, **kwargs))
+    app.include_router(discovery_router(settings, path_prefix=path_prefix))
     return httpx.AsyncClient(transport=httpx.ASGITransport(app), base_url="https://ehr.example.org")
 
 

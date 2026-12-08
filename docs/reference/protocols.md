@@ -73,3 +73,10 @@ The default implementations live in {py:mod}`fracm.db` (PostgreSQL) and
 |---|---|
 | {py:class}`fracm.appstate.AppStateStore` | keep App State records in your FHIR database (defaults {py:class}`~fracm.db.SqlAppStateStore`, {py:class}`~fracm.appstate.InMemoryAppStateStore`) |
 | {py:class}`fracm.appstate.AppStateEventListener` | audit App State changes |
+
+## User-access brands
+
+| Protocol | You implement it to |
+|---|---|
+| {py:class}`fracm.brands.BrandStore` | keep brands, portals and endpoints in your own customer database (defaults {py:class}`~fracm.db.SqlBrandStore`, {py:class}`~fracm.brands.InMemoryBrandStore`); return a new revision after every change, direct edits included |
+| {py:class}`fracm.brands.BrandEventListener` | audit brand changes and publication failures |
