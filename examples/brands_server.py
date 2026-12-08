@@ -12,6 +12,10 @@ Then::
 The bundle is public (CORS, weak ETag, gzip). Discovery's ``user_access_brand_bundle`` and
 ``user_access_brand_identifier`` are derived from the published bundle. Brand data lives in an
 in-memory store here; use :class:`fracm.db.SqlBrandStore` in production.
+
+From a release download (``fracm-examples-X.Y.Z.zip``), run ``uv sync --locked`` in
+the unpacked folder, then the same commands with ``brands_server:app`` instead of
+``examples.brands_server:app``.
 """
 
 from __future__ import annotations

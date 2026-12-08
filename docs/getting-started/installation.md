@@ -55,6 +55,12 @@ exits non-zero if the schema does not match the installed version. See
 Scope parsing, the guard and App State know the resource types of the FHIR release an endpoint
 serves. Set {py:attr}`fracm.config.FhirEndpointSettings.fhir_version` to R4 (the default) or R5.
 
+## Examples
+
+Each [GitHub release](https://github.com/nazrulworld/fhir-resource-access-control-manager/releases)
+has a `fracm-examples-X.Y.Z.zip` with the runnable examples, pinned to that release with every
+dependency locked. Unpack it, run `uv sync --locked` in the folder, and follow its README.
+
 ## Next steps
 
 - {doc}`concepts`: the SMART pieces fracm implements and where each lives.

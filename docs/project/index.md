@@ -10,6 +10,7 @@ About the project:
 - {doc}`changelog`: every user-visible change.
 - {doc}`contributing`: development setup, quality gates and writing documentation.
 - {doc}`migration`: upgrading between releases.
+- {doc}`releasing`: how a release is cut and published.
 - {doc}`license` and {doc}`authors`.
 
 ```{toctree}
@@ -18,6 +19,7 @@ About the project:
 changelog
 contributing
 migration
+releasing
 license
 authors
 ```
