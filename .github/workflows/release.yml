@@ -1,0 +1,284 @@
+name: Release
+
+# Releases fracm (feature 009, specs/009-release-packaging/contracts/release-workflow.md):
+#   push tag vMAJOR.MINOR.PATCH -> verify, every CI gate, build once, TestPyPI (+ install check),
+#   approval in the `pypi` environment, PyPI, examples bundle, bundle check, GitHub release.
+#   workflow_dispatch (tag)    -> rebuild the examples bundle and the GitHub release of a
+#                                 version already on PyPI; never uploads to an index.
+# Publishing uses Trusted Publishing (OIDC); there are no stored PyPI tokens.
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to rebuild, for example v0.3.0"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Verify the tag
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+      version: ${{ steps.tag.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.11"
+      - name: Tag and version
+        id: tag
+        env:
+          TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          version="$(python tools/release_checks.py tag-version "$TAG")"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: The tag is on main
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          git fetch origin main
+          commit="$(git rev-list -n1 "$TAG")"
+          if ! git merge-base --is-ancestor "$commit" origin/main; then
+            echo "::error::the tag $TAG is not on main"
+            exit 1
+          fi
+      - name: The changelog has a section for the version
+        run: uv run --no-project python tools/release_notes.py "${{ steps.tag.outputs.version }}" --check
+      - name: The version is new on PyPI
+        if: github.event_name == 'push'
+        run: uv run --no-project python tools/release_checks.py pypi-absent "${{ steps.tag.outputs.version }}"
+      - name: The version is on PyPI (re-run)
+        if: github.event_name == 'workflow_dispatch'
+        run: uv run --no-project python tools/release_checks.py pypi-present "${{ steps.tag.outputs.version }}"
+
+  gates:
+    name: Quality gates
+    needs: verify
+    if: github.event_name == 'push'
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    name: Build the distributions
+    needs: gates
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.11"
+      - run: uv build
+      - name: The files carry exactly the tag's version
+        run: uv run --no-project python tools/release_checks.py dist-version dist "${{ needs.verify.outputs.version }}"
+      - name: The wheel reports the tag's version
+        run: |
+          uv venv "$RUNNER_TEMP/check"
+          uv pip install --python "$RUNNER_TEMP/check" dist/*.whl
+          reported="$("$RUNNER_TEMP/check/bin/python" -c 'import fracm; print(fracm.__version__)')"
+          test "$reported" = "${{ needs.verify.outputs.version }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  testpypi:
+    name: Publish to TestPyPI
+    needs: [verify, build]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/p/fhir-resource-access-control-manager
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+          skip-existing: true
+      - name: Wait for TestPyPI to list the version
+        run: uv run --no-project python tools/release_checks.py wait-index https://test.pypi.org/simple/ "${{ needs.verify.outputs.version }}"
+      - name: Install from TestPyPI (fracm only; its dependencies from PyPI)
+        env:
+          VERSION: ${{ needs.verify.outputs.version }}
+        run: |
+          smoke="$RUNNER_TEMP/testpypi-smoke"
+          mkdir -p "$smoke"
+          cat > "$smoke/pyproject.toml" <<EOF
+          [project]
+          name = "fracm-testpypi-smoke"
+          version = "0"
+          requires-python = ">=3.11"
+          dependencies = ["fhir-resource-access-control-manager==$VERSION"]
+
+          [tool.uv]
+          package = false
+
+          [[tool.uv.index]]
+          name = "testpypi"
+          url = "https://test.pypi.org/simple/"
+          explicit = true
+
+          [tool.uv.sources]
+          fhir-resource-access-control-manager = { index = "testpypi" }
+          EOF
+          cd "$smoke"
+          uv sync
+          test "$(uv run python -c 'import fracm; print(fracm.__version__)')" = "$VERSION"
+
+  pypi:
+    name: Publish to PyPI
+    needs: testpypi
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/fhir-resource-access-control-manager
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  examples:
+    name: Build the examples bundle
+    needs: [verify, pypi]
+    if: ${{ !cancelled() && !failure() && needs.verify.result == 'success' && (needs.pypi.result == 'success' || github.event_name == 'workflow_dispatch') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.verify.outputs.tag }}
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.11"
+      - name: Wait for PyPI to list the version
+        run: uv run --no-project python tools/release_checks.py wait-index https://pypi.org/simple/ "${{ needs.verify.outputs.version }}" --timeout 600
+      - name: Bundle the examples with a pinned project and a fresh lock
+        run: uv run --no-project python tools/examples_bundle.py build --version "${{ needs.verify.outputs.version }}" --out dist-examples
+      - uses: actions/upload-artifact@v4
+        with:
+          name: examples
+          path: dist-examples/*.zip
+          if-no-files-found: error
+
+  examples-verify:
+    name: Install the examples bundle (Python ${{ matrix.python-version }})
+    needs: [verify, examples]
+    if: ${{ !cancelled() && !failure() && needs.examples.result == 'success' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/download-artifact@v4
+        with:
+          name: examples
+          path: ${{ runner.temp }}/download
+      - name: Install with the lock as is
+        env:
+          VERSION: ${{ needs.verify.outputs.version }}
+        run: |
+          cd "$RUNNER_TEMP"
+          unzip -q "download/fracm-examples-$VERSION.zip"
+          cd "fracm-examples-$VERSION"
+          uv sync --locked --python "${{ matrix.python-version }}"
+          test "$(uv run python -c 'import fracm; print(fracm.__version__)')" = "$VERSION"
+      - name: Run the brands example
+        if: matrix.python-version == '3.11'
+        env:
+          VERSION: ${{ needs.verify.outputs.version }}
+          FRACM_PUBLIC_URL: http://localhost:8000
+        run: |
+          cd "$RUNNER_TEMP/fracm-examples-$VERSION"
+          uv run uvicorn brands_server:app --port 8000 &
+          server=$!
+          trap 'kill $server' EXIT
+          for _ in $(seq 30); do
+            if curl -fsS http://localhost:8000/brands/good-health.json -o bundle.json; then
+              grep -q '"resourceType":"Bundle"' bundle.json && exit 0
+            fi
+            sleep 1
+          done
+          echo "::error::the brands example did not answer"
+          exit 1
+
+  github-release:
+    name: GitHub release
+    needs: [verify, examples-verify]
+    if: ${{ !cancelled() && !failure() && needs.examples-verify.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.verify.outputs.tag }}
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.11"
+      - name: Download the published distributions
+        if: github.event_name == 'push'
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - name: Download the published distributions (re-run)
+        if: github.event_name == 'workflow_dispatch'
+        run: uv run --no-project python tools/release_checks.py download-dist "${{ needs.verify.outputs.version }}" dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: examples
+          path: dist-examples/
+      - name: Release notes and checksums
+        run: uv run --no-project python tools/release_notes.py "${{ needs.verify.outputs.version }}" --assets dist/* dist-examples/*.zip --sums SHA256SUMS > release-notes.md
+      - name: Create or update the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.verify.outputs.tag }}
+          VERSION: ${{ needs.verify.outputs.version }}
+        run: |
+          files=(dist/* dist-examples/*.zip SHA256SUMS)
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release edit "$TAG" --notes-file release-notes.md
+            gh release upload "$TAG" "${files[@]}" --clobber
+          else
+            gh release create "$TAG" --verify-tag --title "fracm $VERSION" \
+              --notes-file release-notes.md "${files[@]}"
+          fi

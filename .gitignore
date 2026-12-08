@@ -36,3 +36,8 @@ Thumbs.db
 # Documentation build output
 docs/_build/
 docs/reference/api/_autosummary/
+
+# Release outputs (feature 009)
+dist-examples/
+release-notes.md
+SHA256SUMS

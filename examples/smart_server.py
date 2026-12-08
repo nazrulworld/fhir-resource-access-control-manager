@@ -35,6 +35,10 @@ of that origin, for example ``POST /appstate/Basic`` with ``code`` system
 
 **Development only**: the demo authenticator, the static admin token and plain HTTP on
 localhost are refused or unsafe in production.
+
+From a release download (``fracm-examples-X.Y.Z.zip``), run ``uv sync --locked`` in
+the unpacked folder, then the same commands with ``smart_server:app`` instead of
+``examples.smart_server:app``.
 """
 
 from __future__ import annotations
