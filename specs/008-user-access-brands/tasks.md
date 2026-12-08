@@ -197,7 +197,7 @@ MUST fail before the implementation exists.
   - `base_url: str | None = None`: "required when enabled; absolute https; its path is the
     router prefix"
   - `max_age: int | None = None`: "≥ 0; None → `discovery_max_age`"
-    - `refresh_interval: timedelta = 300 s`: "≥ 10 s; background fallback"
+  - `refresh_interval: timedelta = 300 s`: "≥ 10 s; background fallback"
   - `revision_check_interval: timedelta = 1 s`: "0–60 s; 0 = check on every request"
   - `published_statuses: frozenset[str] = {"active"}`: "must include `active`; others from the
     brand and endpoint status sets"
@@ -254,6 +254,7 @@ contracts/http-behaviour.md §1 and passes the profile checks.
   - A served R4 endpoint gets `valueCode "4.0.1"` and R5 gets `"5.0.0"`.
   - The data-absent `_value` shape on the website, portal name and portal URL.
   - Logo and license sub-extensions.
+  - `related_bundles` rendered as `organization-brand` › `brandBundle` sub-extensions.
   - `Bundle.meta.lastUpdated == timestamp == bundle.changed_at`.
   - Times use `Z`.
 - [ ] T014 [P] [US1] Write `tests/conformance/test_brands_conformance.py::test_profile_*`.
@@ -277,7 +278,7 @@ contracts/http-behaviour.md §1 and passes the profile checks.
   - `refresh()` publishes generation 1.
   - It returns False when the revision is unchanged.
   - `snapshot` before the first publication raises `BrandPublicationError`.
-    - Invalid data on the first refresh returns False and leaves no snapshot; `snapshot` still
+  - Invalid data on the first refresh returns False and leaves no snapshot; `snapshot` still
     raises `BrandPublicationError`.
   - `BrandPublished` is emitted.
 
@@ -323,7 +324,7 @@ contracts/http-behaviour.md §1 and passes the profile checks.
       no store, raise `ConfigurationError("brands.enabled requires brand_store (for example
       SqlBrandStore)")`.
     - Set `SmartServer.brands` and `brand_publisher`, and append `brand_bundle_router`.
-        - `startup()` runs `seed_if_empty`, then `await publisher.refresh()`. A failed publication
+    - `startup()` runs `seed_if_empty`, then `await publisher.refresh()`. A failed publication
       does not stop startup: bundles answer 503 and discovery omits the brand fields. Test both
       in `tests/e2e/test_brands.py::test_invalid_store_at_startup`.
 
@@ -384,7 +385,7 @@ configurations where they would disagree are refused.
   - `test_discovery_matches_bundle`: the endpoint's discovery identifier matches exactly one
     Organization in the fetched bundle.
   - `test_inconsistent_seed_refused`: `ConfigurationError` lists `link-identifier-unmatched`
-        and `link-identifier-required`.
+    and `link-identifier-required`.
   - `test_two_providers_two_bundles`: two served endpoints, each linked to its own bundle. Each
     discovery document points to its own bundle, and each bundle holds only its provider's
     brands and endpoints. Mark `SMART-BRANDS-13`.
@@ -448,10 +449,13 @@ codes.
 
 - [ ] T033 [P] [US4] In `tests/unit/brands/test_rules.py`, add tests for:
   - `partof-cycle`.
-    - A three-level chain A → B → C where only C has portals: A fails with
+  - A three-level chain A → B → C where only C has portals: A fails with
     `access-provider-missing` (the profile's depth-two limit).
-
-  - `access-provider-missing`, including the allowed case of a parent-only brand.
+  - The same chain where brand X (with its own portal) names A as `part_of`: A still fails with
+    `access-provider-missing`, because the parent-only exemption does not apply to a brand that
+    has a `part_of`.
+  - `access-provider-missing`, including the allowed case of a parent-only brand (no `part_of`
+    of its own).
   - Status filtering: an `off` endpoint disappears from portals and `extra_endpoints`, and an
     emptied portal is dropped with the `portal-without-endpoints` warning.
   - `published_statuses={"active","inactive"}` keeps inactive brands with `active: false`.
@@ -471,7 +475,8 @@ codes.
 ### Implementation for User Story 4
 
 - [ ] T035 [US4] In `src/fracm/brands/rules.py`, add the hierarchy rule group: `partof-cycle` and `access-provider-missing` (FR-014,
-  FR-015). Complete the status filtering
+  FR-015), with the parent-only exemption limited to brands without a `part_of`
+  (data-model.md §3). Complete the status filtering
   in `published_view` (FR-021). T033 must pass.
 - [ ] T036 [US4] In `src/fracm/brands/render.py`, add `partOf` (relative reference with
   `display`), several portals, `extra_endpoints` ordering, external endpoints with explicit
@@ -506,6 +511,8 @@ bundles.
     `link-endpoint-absent`) and the store is unchanged.
   - Setting a linked served endpoint to `off` returns 422 `link-endpoint-absent` (spec US5
     scenario 8); after the link is deleted the same change succeeds.
+  - Setting the brand a link identifies to `inactive` returns 422 `link-identifier-unmatched`
+    with the link's path (spec Edge Cases), and the store is unchanged.
   - A bundle with no links whose last brand becomes inactive is still served (200) and valid.
 
   Mark `SMART-BRANDS-06`.
@@ -525,8 +532,13 @@ bundles.
     has codes only.
   - `refresh_forever` honours `refresh_interval` (anyio clock, or a patched `anyio.sleep`) and
     survives an exception in one iteration.
+  - `test_custom_store_direct_change` (spec US5 scenario 4, FR-029): a minimal integrator store
+    written in the test (not `InMemoryBrandStore`) that implements `BrandStore` on a plain dict.
+    A direct edit that bumps its revision and the bundle's `changed_at` is published by the next
+    `refresh()` with a new ETag and timestamp, without a restart. A direct edit that does not
+    bump the revision is not published, which shows the Protocol obligation.
 
-    Mark `SMART-BRANDS-06`.
+  Mark `SMART-BRANDS-06`.
 - [ ] T039a [P] [US5] Write `tests/unit/brands/test_publisher.py::test_two_publishers_one_store`
   (FR-029): two publishers share one store. An admin write through a `BrandService` on publisher A
   is served by A at once, and by publisher B once `revision_check_interval` has passed (frozen
@@ -579,7 +591,8 @@ bundles.
 - [ ] T045 [P] Docs:
   - `docs/guides/brands.md` (FR-033), with a runnable doctest that builds and renders one brand,
     one portal and one endpoint with `render_bundle`. It covers:
-    - enabling the feature and choosing a store;
+    - enabling the feature and choosing a store, including what an integrator store must do
+      (a new `revision()` and `changed_at` on every change, direct edits included);
     - seeding and the seed-once rule;
     - the admin API;
     - hierarchy rules;
@@ -589,7 +602,8 @@ bundles.
     - security notes.
   - Add the guide to `docs/guides/index.md`.
   - In `docs/guides/discovery.md`, link brand fields to the guide.
-  - In `docs/conformance/deviations.md`, record the stricter readings (research R3 and R8).
+  - In `docs/conformance/deviations.md`, record the stricter readings (research R3 and R8) and
+    the timestamp and ETag differences (research R7).
   - Update `docs/reference/endpoints.md` and `docs/reference/protocols.md` (`BrandStore`,
     `BrandEventListener`).
   - The settings reference regenerates.

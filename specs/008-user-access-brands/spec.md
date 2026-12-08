@@ -134,8 +134,8 @@ then change a brand and repeat again.
 2. **Given** an unchanged bundle, **When** an app repeats the request with the previous `ETag`
    in `If-None-Match`, **Then** it receives "304 Not Modified" with no body.
 3. **Given** a brand's content changes, **When** the bundle is next requested, **Then** the
-   `ETag` and `Bundle.timestamp` both change; when content does not change (including across a
-   restart), they stay the same.
+   `ETag` and `Bundle.timestamp` both change; when the stored data does not change (including
+   across a restart), they stay the same.
 4. **Given** a client that accepts compressed responses, **When** it requests the bundle,
    **Then** the response is compressed.
 
@@ -226,7 +226,8 @@ discovery advertises it unchanged.
 - A portal references an endpoint that is not in the bundle, or a portal endpoint is missing
   from the brand's endpoint list: rejected (profile rule uab-1).
 - A brand has no portal and no "access provided by" parent: rejected, because no app could
-  connect through it; a brand used only as a parent for affiliation is allowed.
+  connect through it; a brand used only as a parent for affiliation, with no parent of its own,
+  is allowed.
 - A website, contact or address with the `home` use cannot be expressed; the published bundle
   never carries one (profile rules org-2, org-3).
 - A logo is not an `https:` or `data:` URL: rejected. Logos are published as URLs; fracm does
@@ -273,8 +274,10 @@ discovery advertises it unchanged.
 - **FR-005**: Bundle responses MUST allow cross-origin GET (CORS), including preflight.
 - **FR-006**: Bundle responses MUST carry a weak `ETag` derived from the content and a
   configurable `Cache-Control` maximum age; a request whose `If-None-Match` matches MUST receive
-  "304 Not Modified". The `ETag` and timestamp MUST stay the same while the content is unchanged,
-  including across restarts.
+  "304 Not Modified". The `ETag` and timestamp MUST stay the same while the bundle's stored data
+  and the settings it is rendered from are unchanged, including across restarts. A change to
+  unpublished (for example inactive) entries MAY move them; a settings-only change moves the
+  `ETag` but not the timestamp (both documented as deviations).
 - **FR-007**: The system MUST compress bundle responses when the client accepts compression.
 - **FR-008**: The system MUST support more than one bundle per deployment, each with its own
   address and content.
@@ -301,7 +304,7 @@ discovery advertises it unchanged.
   links deeper than two MUST be rejected. Parent references MUST resolve within the bundle and
   MUST NOT form a cycle.
 - **FR-015**: Every brand MUST either carry at least one portal or reference a parent that does,
-  unless it serves only as a parent of other brands.
+  unless it serves only as a parent of other brands and has no parent of its own.
 - **FR-016**: Two brands in one bundle MUST NOT share an identifier.
 
 **Endpoints**
@@ -359,9 +362,12 @@ discovery advertises it unchanged.
   NOT be published, the last valid bundle MUST keep being served, and the failure MUST be
   reported to the integrator.
 - **FR-029**: Changes through the admin API MUST be reflected in the next bundle response served
-  by the same process, and in every other process of the deployment within 1 second.
+  by the same process, and in every other process of the deployment within the configured
+  revision check interval (1 second by default; an integrator may set 0–60 seconds).
   Changes made directly in an integrator-provided store MUST be published without a restart,
-  within a configurable refresh interval.
+  within a configurable refresh interval. An integrator-provided store MUST report a new revision
+  and a new change time for every bundle whose data it changes, whether the change comes through
+  fracm or directly.
 - **FR-030**: Unknown or declined values MUST be expressible only with the data-absent reasons
   `asked-unknown` and `asked-declined`; any other reason MUST be rejected.
 - **FR-031**: Every URL in a bundle MUST be absolute `https`, except loopback `http` when
@@ -383,11 +389,12 @@ discovery advertises it unchanged.
   addresses, categories, logo and license, optional parent, endpoints, portals, status.
 - **Portal**: A patient portal of a brand: name, description, URL, logo and license, and the
   endpoints it connects to.
-- **Endpoint**: A FHIR base URL offering user access: address, status, FHIR versions, developer
-  configuration URLs, fallback name. Either one of this deployment's FHIR endpoints or an external
-  peer.
-- **Primary brand identifier**: Per served FHIR endpoint, the identifier of the brand that
-  endpoint advertises in discovery; must match exactly one brand in the linked bundle.
+- **Endpoint** (`BrandEndpoint` in code): A FHIR base URL offering user access: address, status,
+  FHIR versions, developer configuration URLs, fallback name. Either one of this deployment's FHIR
+  endpoints or an external peer.
+- **Primary brand identifier** (held by a `DiscoveryLink` in code): Per served FHIR endpoint, the
+  identifier of the brand that endpoint advertises in discovery; must match exactly one brand in
+  the linked bundle.
 - **Brand store**: Where brand, portal and endpoint data is kept: fracm's default database store
   (managed through the admin API, optionally seeded from settings) or an integrator-provided
   store.

@@ -113,6 +113,11 @@ There are no open NEEDS CLARIFICATION items.
     revision and the per-bundle `changed_at`, and raises `BrandStoreConflict` on a revision
     mismatch.
 
+  Every store, including an integrator's, MUST return a new `revision()` after any change to
+  its data, including changes made directly in its storage, and MUST set `changed_at` on each
+  bundle a change touches. Without this, the publisher never sees a direct change (FR-029) and
+  `Bundle.timestamp` does not move (FR-003).
+
   fracm ships `InMemoryBrandStore` and `SqlBrandStore`. The SQL store keeps each brand and
   endpoint as a JSONB document beside indexed keys (bundle id, id, status, version, timestamps)
   and serialises commits through a single revision row taken `FOR UPDATE`. Migration:
@@ -169,9 +174,23 @@ There are no open NEEDS CLARIFICATION items.
     commit as any change touching the bundle, including deletes and status changes.
   - The ETag is `W/"<first 22 chars of base64url(sha256(body))>"`, a hash of the rendered bytes.
 
-  Both depend only on stored data, so they are identical across restarts (FR-006, SC-005).
-  Changing `brands.published_statuses` in settings changes the content and the ETag but not
-  `changed_at`. This is documented, and the operator can bump it with a no-op admin save.
+  Both depend only on stored data and settings, so they are identical across restarts (FR-006,
+  SC-005).
+
+  Known differences between the ETag and the timestamp are recorded in
+  `docs/conformance/deviations.md`:
+  - **Settings changes**: changing these moves the content and the ETag but not `changed_at`:
+    - `brands.published_statuses`;
+    - a served endpoint's `base_url` or FHIR version (FR-018 takes these from settings);
+    - `brands.base_url` or a bundle's `resource_base`, which change `fullUrl`s.
+
+    The operator can bump `changed_at` with a no-op admin save of the bundle record.
+  - **Changes to unpublished data**: editing a brand or endpoint whose status is not published
+    bumps `changed_at`, so the timestamp and ETag move although the published entries are
+    unchanged. This errs on the side of reporting a change, so apps re-download rather than
+    miss one. Tracking the published view's change time in the store would tie stores to
+    settings, and integrator stores could not do it.
+  - "Content" in FR-006 therefore means the bundle's stored data, published or not.
 - **Alternatives**: `timestamp = now` at render time. Rejected because it changes on every
   restart.
 
