@@ -80,6 +80,8 @@ test = [
     "authlib>=1.9",
     "playwright>=1.65",
     "axe-playwright-python>=0.1.10",
+    "pyyaml>=6",
+    "types-PyYAML>=6",
 ]
 
 [tool.uv]

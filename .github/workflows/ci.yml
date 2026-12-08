@@ -2,13 +2,18 @@ name: CI
 
 on:
   push:
+    # Tag pushes run CI through release.yml, which calls this workflow.
+    branches: ["**"]
   pull_request:
+  workflow_call:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  # A run called from release.yml gets its own group (github.workflow is the caller's name), so
+  # a branch run can never cancel a release's gates.
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -96,6 +101,21 @@ jobs:
       - run: uv sync --locked --all-groups
       - run: uv run playwright install --with-deps chromium
       - run: uv run pytest -m a11y --no-cov
+
+  examples-bundle:
+    name: Examples bundle (lock, install, import, run)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.11"
+      - run: uv sync --locked --all-groups
+      - run: uv build
+      # Locks the examples against the wheel just built; publishes nothing (feature 009 FR-016).
+      - run: uv run python tools/examples_bundle.py check --wheel dist/*.whl
 
   test:
     name: Test (Python ${{ matrix.python-version }})

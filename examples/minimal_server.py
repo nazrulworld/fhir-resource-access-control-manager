@@ -17,6 +17,10 @@ Then::
          -d '{"redirect_uris":["https://app.example.org/cb"],"scope":"launch/patient patient/*.rs"}'
 
 The static admin token is for demonstration only. Use your own authentication in production.
+
+From a release download (``fracm-examples-X.Y.Z.zip``), run ``uv sync --locked`` in
+the unpacked folder, then the same commands with ``minimal_server:app`` instead of
+``examples.minimal_server:app``.
 """
 
 from __future__ import annotations
