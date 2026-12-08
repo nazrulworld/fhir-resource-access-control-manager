@@ -1,0 +1,245 @@
+{
+  "bundles": [
+    {
+      "id": "example2",
+      "name": "ExampleHealth (IG example 2)",
+      "url": null,
+      "resource_base": "https://ehr.example.com",
+      "brands": [
+        {
+          "id": "examplehealth",
+          "status": "active",
+          "name": "ExampleHealth",
+          "aliases": [
+            "GoodHealth Hospital",
+            "GoodHealth Mental Health"
+          ],
+          "identifiers": [
+            {
+              "system": "urn:ietf:rfc:3986",
+              "value": "https://examplehealth.org"
+            }
+          ],
+          "website": "https://health.example.com",
+          "addresses": [
+            {
+              "lines": [],
+              "city": "Madison",
+              "state": "WI",
+              "postal_code": null,
+              "country": "US"
+            },
+            {
+              "lines": [],
+              "city": "Anamosa",
+              "state": "IA",
+              "postal_code": null,
+              "country": "US"
+            },
+            {
+              "lines": [],
+              "city": "Cedar Rapids",
+              "state": "IA",
+              "postal_code": null,
+              "country": "US"
+            },
+            {
+              "lines": [],
+              "city": "Des Moines",
+              "state": "IA",
+              "postal_code": null,
+              "country": "US"
+            },
+            {
+              "lines": [],
+              "city": "Dubuque",
+              "state": "IA",
+              "postal_code": null,
+              "country": "US"
+            },
+            {
+              "lines": [],
+              "city": "Fort Dodge",
+              "state": "IA",
+              "postal_code": null,
+              "country": "US"
+            },
+            {
+              "lines": [],
+              "city": "Grinnell",
+              "state": "IA",
+              "postal_code": null,
+              "country": "US"
+            },
+            {
+              "lines": [],
+              "city": "Marshalltown",
+              "state": "IA",
+              "postal_code": null,
+              "country": "US"
+            },
+            {
+              "lines": [],
+              "city": "Peoria",
+              "state": "IA",
+              "postal_code": null,
+              "country": "US"
+            },
+            {
+              "lines": [],
+              "city": "Pekin",
+              "state": "IA",
+              "postal_code": null,
+              "country": "US"
+            },
+            {
+              "lines": [],
+              "city": "Muscatine",
+              "state": "IA",
+              "postal_code": null,
+              "country": "US"
+            },
+            {
+              "lines": [],
+              "city": "Sioux City",
+              "state": "IA",
+              "postal_code": null,
+              "country": "US"
+            }
+          ],
+          "categories": [
+            "prov"
+          ],
+          "logo": {
+            "url": "https://example.org/examplehealth/logo/main.1024x1024.png",
+            "license_url": null
+          },
+          "related_bundles": [],
+          "part_of": null,
+          "portals": [
+            {
+              "name": "My ExampleHealth Portal",
+              "description": null,
+              "url": "https://example.org/examplehealth/patient-portal-url",
+              "logo": {
+                "url": "https://example.org/examplehealth/logo/main.1024x1024.png",
+                "license_url": null
+              },
+              "endpoints": [
+                "examplehealth-r4",
+                "examplehealth-r2"
+              ]
+            }
+          ],
+          "extra_endpoints": []
+        },
+        {
+          "id": "ehchospital",
+          "status": "active",
+          "name": "ExampleHealth Community Hospital",
+          "aliases": [
+            "GoodHealth Madison"
+          ],
+          "identifiers": [
+            {
+              "system": "urn:ietf:rfc:3986",
+              "value": "https://ehchospital.example.org"
+            }
+          ],
+          "website": "https://www.ehchospital.example.com",
+          "addresses": [
+            {
+              "lines": [],
+              "city": "Lake City",
+              "state": "IA",
+              "postal_code": null,
+              "country": "US"
+            }
+          ],
+          "categories": [
+            "prov"
+          ],
+          "logo": {
+            "url": "data:image/svg+xml;base64,PHN2ZyB0aXRsZT0iU3Rld2FydCBNZW1vcmlhbCBIb3Nw...+IDwvc3ZnPgo=",
+            "license_url": null
+          },
+          "related_bundles": [],
+          "part_of": "examplehealth",
+          "portals": [],
+          "extra_endpoints": []
+        },
+        {
+          "id": "ehpmadison",
+          "status": "active",
+          "name": "ExampleHealth Physicians of Madison",
+          "aliases": [
+            "GoodHealth Madison"
+          ],
+          "identifiers": [
+            {
+              "system": "urn:ietf:rfc:3986",
+              "value": "https://ehpmadison.example.com"
+            }
+          ],
+          "website": "https://www.ehpmadison.example.com",
+          "addresses": [
+            {
+              "lines": [],
+              "city": "Madison",
+              "state": "WI",
+              "postal_code": null,
+              "country": "US"
+            }
+          ],
+          "categories": [
+            "prov"
+          ],
+          "logo": {
+            "url": "https://ehpmadison.example.com/logo.png",
+            "license_url": null
+          },
+          "related_bundles": [],
+          "part_of": "examplehealth",
+          "portals": [],
+          "extra_endpoints": []
+        }
+      ],
+      "endpoints": [
+        {
+          "id": "examplehealth-r2",
+          "status": "active",
+          "served_base_url": null,
+          "address": "https://ehr.example.com/ProdFHIR/api/FHIR/R2",
+          "fhir_versions": [
+            "1.0.2"
+          ],
+          "name": "FHIR DSTU2 Endpoint for ExampleHealth",
+          "configuration_urls": [
+            "https://open.ehr.example.com"
+          ]
+        },
+        {
+          "id": "examplehealth-r4",
+          "status": "active",
+          "served_base_url": "https://ehr.example.com/ProdFHIR/api/FHIR/R4",
+          "address": null,
+          "fhir_versions": [],
+          "name": "FHIR R4 Endpoint for ExampleHealth",
+          "configuration_urls": [
+            "https://open.ehr.example.com"
+          ]
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "fhir_base_url": "https://ehr.example.com/ProdFHIR/api/FHIR/R4",
+      "bundle_id": "example2",
+      "identifier": {
+        "system": "urn:ietf:rfc:3986",
+        "value": "https://examplehealth.org"
+      }
+    }
+  ]
+}

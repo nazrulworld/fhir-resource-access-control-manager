@@ -95,6 +95,7 @@ python_use_unqualified_type_names = True
 fracm_api_packages = [
     "fracm.admin",
     "fracm.appstate",
+    "fracm.brands",
     "fracm.authz",
     "fracm.clients",
     "fracm.config",

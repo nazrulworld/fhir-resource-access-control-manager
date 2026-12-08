@@ -37,6 +37,7 @@ import anyio
 
 from fracm.appstate import AppStateService, app_state_router
 from fracm.authz import AuthorizationService
+from fracm.brands import BrandPublisher, BrandService, brand_bundle_router
 from fracm.clients import ClientService
 from fracm.config import ConfigurationError, GuardEndpoint, GuardSettings
 from fracm.discovery import discovery_router
@@ -78,6 +79,7 @@ if TYPE_CHECKING:
         UserAuthenticator,
         UserDirectory,
     )
+    from fracm.brands import BrandEventListener, BrandStore
     from fracm.config import AuthorizationServerSettings
     from fracm.guard import (
         GuardEventListener,
@@ -118,6 +120,9 @@ class SmartServer:
         settings: The settings the server was built with (used by :meth:`guard`).
         app_state: SMART App State (experimental, feature 006); set when
             ``settings.app_state.enabled``. Schedule its ``cleanup()`` daily.
+        brands: User-access brand administration (feature 008); set when
+            ``settings.brands.enabled``. Pass it to :func:`fracm.admin.admin_router`.
+        brand_publisher: Publishes the Brand Bundles; set when ``settings.brands.enabled``.
     """
 
     clients: ClientService
@@ -133,6 +138,8 @@ class SmartServer:
     grants: GrantAdministration | None = None
     settings: AuthorizationServerSettings | None = None
     app_state: AppStateService | None = None
+    brands: BrandService | None = None
+    brand_publisher: BrandPublisher | None = None
 
     def guard(
         self,
@@ -197,9 +204,17 @@ class SmartServer:
             await ensure()
 
     async def startup(self) -> None:
-        """Load the UI and make sure signing keys exist (fail closed). Call once at startup."""
+        """Load the UI and make sure signing keys exist (fail closed). Call once at startup.
+
+        With brands enabled, an empty brand store is seeded from ``brands.seed`` and the first
+        publication runs. Invalid stored brand data does not stop startup: bundles answer 503
+        and discovery omits the brand fields until the data is fixed (feature 008 R6).
+        """
         await self.ui.load()
         await self._ensure_keys()
+        if self.brands is not None and self.settings is not None:
+            await self.brands.seed_if_empty(self.settings.brands.seed)
+            await self.brands.publisher.refresh()
 
     async def check_keys_forever(self) -> None:
         """Run ``ensure_current`` every ``key_check_interval``; failures are logged, not fatal.
@@ -217,12 +232,14 @@ class SmartServer:
 
     @asynccontextmanager
     async def lifespan(self, app: FastAPI) -> AsyncGenerator[None]:
-        """A FastAPI ``lifespan``: :meth:`startup`, then the periodic key check."""
+        """A FastAPI ``lifespan``: :meth:`startup`, the periodic key check and brand refresh."""
         del app
         await self.startup()
         async with anyio.create_task_group() as group:
             if self.key_check_interval is not None:
                 group.start_soon(self.check_keys_forever)
+            if self.brand_publisher is not None:
+                group.start_soon(self.brand_publisher.refresh_forever)
             yield
             group.cancel_scope.cancel()
 
@@ -246,6 +263,8 @@ def smart_server(
     negotiation_policy: NegotiationPolicy = NegotiationPolicy.LENIENT,
     app_state_store: AppStateStore | None = None,
     app_state_events: Sequence[AppStateEventListener] = (),
+    brand_store: BrandStore | None = None,
+    brand_events: Sequence[BrandEventListener] = (),
     clock: Clock | None = None,
 ) -> SmartServer:
     """Wire discovery, ``/jwks``, ``/authorize`` with its UI, and ``/token``.
@@ -268,8 +287,13 @@ def smart_server(
     App State (experimental, feature 006) is mounted when ``settings.app_state.enabled``; it
     then needs ``app_state_store`` (there is no silent in-memory default for production data).
 
+    User-access brands (feature 008) are published when ``settings.brands.enabled``; they need
+    ``brand_store`` (for example :class:`fracm.db.SqlBrandStore`). Discovery then advertises
+    each linked endpoint's bundle and primary brand.
+
     Raises:
-        ConfigurationError: When App State is enabled without ``app_state_store``.
+        ConfigurationError: When App State is enabled without ``app_state_store``, or brands
+            without ``brand_store``.
     """
     registry = clients or ClientService(settings=settings, sessions=sessions, clock=clock)
     tokens = TokenService(settings=settings, keys=keys, sessions=sessions, clock=clock)
@@ -309,8 +333,9 @@ def smart_server(
     )
     client_auth = ClientAuthenticator(clients=registry, assertions=assertions)
     ui = UiState(settings.ui)
+    publisher, brands = _brands(settings, brand_store, brand_events, clock)
     routers = [
-        discovery_router(settings),
+        discovery_router(settings, brands=publisher),
         jwks_router(keys, path=_path(settings.jwks_uri, "jwks_uri")),
         ui_router(
             authz, ui, prefix=_path(settings.authorization_endpoint, "authorization_endpoint")
@@ -363,6 +388,8 @@ def smart_server(
             clock=clock,
         )
         routers.append(app_state_router(app_state))
+    if publisher is not None:
+        routers.append(brand_bundle_router(publisher))
     return SmartServer(
         registry,
         tokens,
@@ -376,4 +403,21 @@ def smart_server(
         grants=GrantAdministration(sessions=sessions, events=events, clock=clock),
         settings=settings,
         app_state=app_state,
+        brands=brands,
+        brand_publisher=publisher,
     )
+
+
+def _brands(
+    settings: AuthorizationServerSettings,
+    store: BrandStore | None,
+    events: Sequence[BrandEventListener],
+    clock: Clock | None,
+) -> tuple[BrandPublisher | None, BrandService | None]:
+    if not settings.brands.enabled:
+        return None, None
+    if store is None:
+        msg = "brands.enabled requires brand_store (for example SqlBrandStore)"
+        raise ConfigurationError((msg,))
+    publisher = BrandPublisher(settings=settings, store=store, events=events, clock=clock)
+    return publisher, BrandService(publisher=publisher, store=store, events=events, clock=clock)

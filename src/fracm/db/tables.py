@@ -7,6 +7,7 @@ environment. All fracm tables are prefixed ``fracm_``.
 from __future__ import annotations
 
 from sqlalchemy import (
+    BigInteger,
     Boolean,
     CheckConstraint,
     Column,
@@ -32,6 +33,11 @@ __all__ = [
     "auth_session",
     "authorization_code",
     "authorization_transaction",
+    "brand",
+    "brand_bundle",
+    "brand_endpoint",
+    "brand_link",
+    "brand_state",
     "client",
     "client_assertion_jti",
     "consent",
@@ -366,4 +372,82 @@ app_state_orphan = Table(
     Column("code_system", Text, primary_key=True),
     Column("code_value", Text, primary_key=True),
     Column("orphaned_since", _TZ, nullable=False),
+)
+
+# --- user-access brands (feature 008, data-model.md §6) -----------------------------------------
+
+brand_state = Table(
+    "fracm_brand_state",
+    metadata,
+    Column("id", Integer, primary_key=True, autoincrement=False),
+    Column("revision", BigInteger, nullable=False),
+    Column("changed_at", _TZ, nullable=False),
+    CheckConstraint("id = 1", name="single_row"),
+)
+"""One row holding the brand store revision; locked ``FOR UPDATE`` by every commit."""
+
+brand_bundle = Table(
+    "fracm_brand_bundle",
+    metadata,
+    Column("id", String(64), primary_key=True),
+    Column("name", Text, nullable=False),
+    Column("url", Text, unique=True),
+    Column("resource_base", Text),
+    Column("changed_at", _TZ, nullable=False),
+    Column("version", Integer, nullable=False),
+    Column("created_at", _TZ, nullable=False),
+    Column("updated_at", _TZ, nullable=False),
+)
+
+brand = Table(
+    "fracm_brand",
+    metadata,
+    Column(
+        "bundle_id",
+        String(64),
+        ForeignKey("fracm_brand_bundle.id", ondelete="RESTRICT"),
+        nullable=False,
+    ),
+    Column("id", String(64), nullable=False),
+    Column("status", String(32), nullable=False),
+    Column("document", JSONB, nullable=False),
+    Column("version", Integer, nullable=False),
+    Column("created_at", _TZ, nullable=False),
+    Column("updated_at", _TZ, nullable=False),
+    PrimaryKeyConstraint("bundle_id", "id"),
+)
+
+brand_endpoint = Table(
+    "fracm_brand_endpoint",
+    metadata,
+    Column(
+        "bundle_id",
+        String(64),
+        ForeignKey("fracm_brand_bundle.id", ondelete="RESTRICT"),
+        nullable=False,
+    ),
+    Column("id", String(64), nullable=False),
+    Column("status", String(32), nullable=False),
+    Column("served_base_url", Text),
+    Column("document", JSONB, nullable=False),
+    Column("version", Integer, nullable=False),
+    Column("created_at", _TZ, nullable=False),
+    Column("updated_at", _TZ, nullable=False),
+    PrimaryKeyConstraint("bundle_id", "id"),
+)
+
+brand_link = Table(
+    "fracm_brand_link",
+    metadata,
+    Column("fhir_base_url", Text, primary_key=True),
+    Column(
+        "bundle_id",
+        String(64),
+        ForeignKey("fracm_brand_bundle.id", ondelete="RESTRICT"),
+        nullable=False,
+    ),
+    Column("identifier_system", Text),
+    Column("identifier_value", Text),
+    Column("version", Integer, nullable=False),
+    Column("updated_at", _TZ, nullable=False),
 )

@@ -23,15 +23,42 @@ from fracm.scopes import render_scopes
 if TYPE_CHECKING:
     from pydantic import JsonValue
 
+    from fracm.brands.model import Identifier
     from fracm.config import AuthorizationServerSettings, FhirEndpointSettings
 
 __all__ = ["build_smart_configuration"]
 
 
+def _brand_fields(
+    endpoint: FhirEndpointSettings, link: tuple[str, Identifier | None] | None
+) -> dict[str, object]:
+    if link is None:
+        identifier = endpoint.user_access_brand_identifier
+        return {
+            "user_access_brand_bundle": endpoint.user_access_brand_bundle,
+            "user_access_brand_identifier": None if identifier is None else dict(identifier),
+        }
+    url, ident = link
+    fields: dict[str, object] = {"user_access_brand_bundle": url}
+    if ident is not None:
+        value: dict[str, str] = {} if ident.system is None else {"system": ident.system}
+        value["value"] = ident.value
+        fields["user_access_brand_identifier"] = value
+    return fields
+
+
 def build_smart_configuration(
-    settings: AuthorizationServerSettings, endpoint: FhirEndpointSettings
+    settings: AuthorizationServerSettings,
+    endpoint: FhirEndpointSettings,
+    *,
+    brand_link: tuple[str, Identifier | None] | None = None,
 ) -> dict[str, JsonValue]:
     """Return the discovery document for ``endpoint`` as JSON-compatible data (FR-010).
+
+    ``brand_link`` is the endpoint's link to a Brand Bundle served by fracm (feature 008
+    FR-022): ``(bundle URL, primary brand identifier)``. When given, it fills
+    ``user_access_brand_bundle`` and ``user_access_brand_identifier``; otherwise the static
+    settings fields are used, for bundles published elsewhere (FR-026).
 
     Fields that are not configured are omitted, never written as ``null`` (FR-004). Arrays are
     sorted so that the document and its ETag are deterministic. The one exception is
@@ -67,12 +94,7 @@ def build_smart_configuration(
             for a in settings.associated_endpoints(endpoint)
         ]
         or None,
-        "user_access_brand_bundle": endpoint.user_access_brand_bundle,
-        "user_access_brand_identifier": (
-            dict(endpoint.user_access_brand_identifier)
-            if endpoint.user_access_brand_identifier is not None
-            else None
-        ),
+        **_brand_fields(endpoint, brand_link),
         "scopes_supported": (
             render_scopes(endpoint.scopes_supported).split()
             if endpoint.scopes_supported is not None

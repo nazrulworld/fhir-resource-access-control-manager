@@ -54,6 +54,8 @@ __all__ = [
     "AppStateSettings",
     "AssociatedEndpoint",
     "AuthorizationServerSettings",
+    "BrandSeed",
+    "BrandSettings",
     "FhirEndpointSettings",
     "GuardEndpoint",
     "GuardSettings",
@@ -483,6 +485,74 @@ class AppStateSettings(BaseModel):
         return self
 
 
+_BRAND_STATUSES: Final = frozenset(
+    {"active", "inactive", "suspended", "error", "off", "entered-in-error", "test"}
+)
+
+
+class BrandSeed(BaseModel):
+    """Brand data loaded into an empty brand store at startup (feature 008 clarification Q2).
+
+    The shape is the admin API's (contracts/admin-api.md): ``bundles`` are ``BrandBundleIn``
+    objects with ``brands`` (``BrandIn``) and ``endpoints`` (``EndpointIn``), and ``links`` are
+    ``LinkIn`` objects. A seed can therefore be exported from one environment and loaded into
+    another. It is validated with the rest of the settings.
+    """
+
+    model_config = _FROZEN
+
+    bundles: tuple[dict[str, JsonValue], ...] = ()
+    """``BrandBundleIn`` objects, each with ``brands`` and ``endpoints`` lists."""
+    links: tuple[dict[str, JsonValue], ...] = ()
+    """``LinkIn`` objects: each served FHIR endpoint's bundle and primary brand identifier."""
+
+
+class BrandSettings(BaseModel):
+    """SMART user-access brands (brands.html, STU; feature 008 data-model.md §5).
+
+    Attributes:
+        enabled: Publish Brand Bundles and derive discovery brand fields from them.
+        base_url: Absolute https URL under which bundles are served as ``{base_url}/{id}.json``;
+            its path is the router prefix. Required when enabled.
+        max_age: ``Cache-Control: max-age`` of bundle responses; None uses
+            ``discovery_max_age``.
+        refresh_interval: How often the background task re-checks the store (at least 10 s).
+        revision_check_interval: How long a request may serve a snapshot before checking the
+            store revision again (0-60 s; 0 checks on every request; FR-029).
+        published_statuses: Brand and endpoint statuses that are published; must include
+            ``active``.
+        seed: Data loaded into an empty store at startup; ignored once the store holds data.
+    """
+
+    model_config = _FROZEN
+
+    enabled: bool = False
+    base_url: str | None = None
+    max_age: int | None = Field(default=None, ge=0)
+    refresh_interval: timedelta = timedelta(seconds=300)
+    revision_check_interval: timedelta = timedelta(seconds=1)
+    published_statuses: frozenset[str] = frozenset({"active"})
+    seed: BrandSeed | None = None
+
+    @model_validator(mode="after")
+    def _validate(self) -> Self:
+        problems: list[str] = []
+        if self.refresh_interval < timedelta(seconds=10):
+            problems.append("brands.refresh_interval must be at least 10 seconds")
+        if not timedelta(0) <= self.revision_check_interval <= timedelta(seconds=60):
+            problems.append("brands.revision_check_interval must be between 0 and 60 seconds")
+        if "active" not in self.published_statuses:
+            problems.append("brands.published_statuses must include 'active'")
+        unknown = sorted(self.published_statuses - _BRAND_STATUSES)
+        if unknown:
+            problems.append(f"brands.published_statuses: unknown statuses {unknown}")
+        if self.enabled and self.base_url is None:
+            problems.append("brands.enabled requires brands.base_url")
+        if problems:
+            raise ConfigurationError(tuple(problems))
+        return self
+
+
 class AuthorizationServerSettings(BaseModel):
     """The authorization server shared by one or more FHIR endpoints (FR-001…FR-010, FR-033)."""
 
@@ -538,6 +608,8 @@ class AuthorizationServerSettings(BaseModel):
     """The default sign-in, patient-picker and consent pages."""
     app_state: AppStateSettings = Field(default_factory=AppStateSettings)
     """SMART App State (experimental, feature 006)."""
+    brands: BrandSettings = Field(default_factory=BrandSettings)
+    """SMART user-access brands (feature 008)."""
 
     @property
     def cookie_secure(self) -> bool:
@@ -625,7 +697,12 @@ class AuthorizationServerSettings(BaseModel):
     # ------------------------------------------------------------------ validation
     @model_validator(mode="after")
     def _validate(self) -> Self:
-        problems = [*self._url_problems(), *self._endpoint_problems(), *self._global_problems()]
+        problems = [
+            *self._url_problems(),
+            *self._endpoint_problems(),
+            *self._global_problems(),
+            *self._brand_seed_problems(),
+        ]
         if problems:
             raise ConfigurationError(tuple(problems))
         return self
@@ -642,6 +719,7 @@ class AuthorizationServerSettings(BaseModel):
             "management_endpoint": self.management_endpoint,
         }
         urls["app_state.url"] = self.app_state.url
+        urls["brands.base_url"] = self.brands.base_url
         for endpoint in self.endpoints:
             urls[f"endpoint {endpoint.base_url!r} base_url"] = endpoint.base_url
             urls[f"endpoint {endpoint.base_url!r} user_access_brand_bundle"] = (
@@ -745,6 +823,29 @@ class AuthorizationServerSettings(BaseModel):
             if url not in known
         )
         return problems
+
+    def _brand_seed_problems(self) -> list[str]:
+        """Validate ``brands.seed`` against the brand rules (feature 008 FR-028)."""
+        brands = self.brands
+        if not brands.enabled or brands.seed is None or brands.base_url is None:
+            return []
+        # Imported here: fracm.brands imports this module.
+        from fracm.brands.codec import seed_from_json  # noqa: PLC0415
+        from fracm.brands.errors import BrandDataError  # noqa: PLC0415
+        from fracm.brands.rules import served_endpoints, validate  # noqa: PLC0415
+
+        try:
+            seed = seed_from_json(brands.seed.model_dump(mode="json"))
+        except BrandDataError as exc:
+            return [f"brands.seed {i.path}: {i.code}" for i in exc.issues]
+        issues = validate(
+            seed.as_data(),
+            served=served_endpoints(self.endpoints),
+            published_statuses=brands.published_statuses,
+            base_url=brands.base_url,
+            allow_http_loopback=self.allow_http_loopback,
+        )
+        return [f"brands.seed {i.path}: {i.code}" for i in issues if i.severity == "error"]
 
     def _registration_problems(self) -> list[str]:
         reg = self.registration
