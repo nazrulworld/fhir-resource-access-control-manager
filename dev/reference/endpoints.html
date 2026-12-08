@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=0455b7ec"></script>
+    <script src="../_static/documentation_options.js?v=1b11dead"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -68,7 +68,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.0" />
-    <meta name="docbuild:last-update" content="2026-12-07"/>
+    <meta name="docbuild:last-update" content="2026-12-08"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -463,6 +463,7 @@
 <li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.guard.html">fracm.guard</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.guard.testing.html">fracm.guard.testing</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.appstate.html">fracm.appstate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.brands.html">fracm.brands</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.db.html">fracm.db</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.fhir.html">fracm.fhir</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.ui.html">fracm.ui</a></li>
@@ -541,8 +542,10 @@
 feature. Your paths depend on the URLs in your settings and the prefixes you mount routers
 under; the demo mounts the admin API under <code class="docutils literal notranslate"><span class="pre">/admin</span></code> and App State at <code class="docutils literal notranslate"><span class="pre">/appstate</span></code>.</p>
 <p>Not shown: <code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/launches</span></code> (EHR launch API), mounted only when you pass
-<code class="docutils literal notranslate"><span class="pre">launch_api_authorizer</span></code> to <a class="reference internal" href="api/_autosummary/fracm.server.html#fracm.server.smart_server" title="fracm.server.smart_server"><code class="xref py py-func docutils literal notranslate"><span class="pre">fracm.server.smart_server()</span></code></a>; and the FHIR server itself,
-which is yours, protected by the <a class="reference internal" href="../guides/guard.html"><span class="doc">guard</span></a>.</p>
+<code class="docutils literal notranslate"><span class="pre">launch_api_authorizer</span></code> to <a class="reference internal" href="api/_autosummary/fracm.server.html#fracm.server.smart_server" title="fracm.server.smart_server"><code class="xref py py-func docutils literal notranslate"><span class="pre">fracm.server.smart_server()</span></code></a>; the user-access Brand Bundles
+(<code class="docutils literal notranslate"><span class="pre">GET</span></code>/<code class="docutils literal notranslate"><span class="pre">HEAD</span></code>/<code class="docutils literal notranslate"><span class="pre">OPTIONS</span> <span class="pre">{brands.base_url}/{id}.json</span></code>, public) and their admin routes
+(<code class="docutils literal notranslate"><span class="pre">/brand-bundles</span></code>, <code class="docutils literal notranslate"><span class="pre">/brand-links</span></code>), mounted when <code class="docutils literal notranslate"><span class="pre">brands.enabled</span></code> (<a class="reference internal" href="../guides/brands.html"><span class="doc">User-access brands</span></a>);
+and the FHIR server itself, which is yours, protected by the <a class="reference internal" href="../guides/guard.html"><span class="doc">guard</span></a>.</p>
 <div class="fracm-table-wrap docutils container">
 <div class="pst-scrollable-table-container"><table class="fracm-endpoints table">
 <thead>
@@ -895,7 +898,7 @@ answers with problem details. See <a class="reference internal" href="errors.htm
     <div class="footer-items__end">
       
         <div class="footer-item"><p class="last-updated">
-  Last updated on 2026-12-07.
+  Last updated on 2026-12-08.
 </p></div>
       
     </div>

@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=0455b7ec"></script>
+    <script src="../../../_static/documentation_options.js?v=1b11dead"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.0" />
-    <meta name="docbuild:last-update" content="2026-12-07"/>
+    <meta name="docbuild:last-update" content="2026-12-08"/>
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -535,6 +535,8 @@
     <span class="s2">"AppStateSettings"</span><span class="p">,</span>
     <span class="s2">"AssociatedEndpoint"</span><span class="p">,</span>
     <span class="s2">"AuthorizationServerSettings"</span><span class="p">,</span>
+    <span class="s2">"BrandSeed"</span><span class="p">,</span>
+    <span class="s2">"BrandSettings"</span><span class="p">,</span>
     <span class="s2">"FhirEndpointSettings"</span><span class="p">,</span>
     <span class="s2">"GuardEndpoint"</span><span class="p">,</span>
     <span class="s2">"GuardSettings"</span><span class="p">,</span>
@@ -1003,6 +1005,80 @@
 
 
 
+<span class="n">_BRAND_STATUSES</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span>
+    <span class="p">{</span><span class="s2">"active"</span><span class="p">,</span> <span class="s2">"inactive"</span><span class="p">,</span> <span class="s2">"suspended"</span><span class="p">,</span> <span class="s2">"error"</span><span class="p">,</span> <span class="s2">"off"</span><span class="p">,</span> <span class="s2">"entered-in-error"</span><span class="p">,</span> <span class="s2">"test"</span><span class="p">}</span>
+<span class="p">)</span>
+
+
+<div class="viewcode-block" id="BrandSeed">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.config.html#fracm.config.BrandSeed">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">BrandSeed</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Brand data loaded into an empty brand store at startup (feature 008 clarification Q2).</span>
+
+<span class="sd">    The shape is the admin API's (contracts/admin-api.md): ``bundles`` are ``BrandBundleIn``</span>
+<span class="sd">    objects with ``brands`` (``BrandIn``) and ``endpoints`` (``EndpointIn``), and ``links`` are</span>
+<span class="sd">    ``LinkIn`` objects. A seed can therefore be exported from one environment and loaded into</span>
+<span class="sd">    another. It is validated with the rest of the settings.</span>
+<span class="sd">    """</span>
+
+    <span class="n">model_config</span> <span class="o">=</span> <span class="n">_FROZEN</span>
+
+    <span class="n">bundles</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+<span class="w">    </span><span class="sd">"""``BrandBundleIn`` objects, each with ``brands`` and ``endpoints`` lists."""</span>
+    <span class="n">links</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+<span class="w">    </span><span class="sd">"""``LinkIn`` objects: each served FHIR endpoint's bundle and primary brand identifier."""</span></div>
+
+
+
+<div class="viewcode-block" id="BrandSettings">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.config.html#fracm.config.BrandSettings">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">BrandSettings</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""SMART user-access brands (brands.html, STU; feature 008 data-model.md §5).</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        enabled: Publish Brand Bundles and derive discovery brand fields from them.</span>
+<span class="sd">        base_url: Absolute https URL under which bundles are served as ``{base_url}/{id}.json``;</span>
+<span class="sd">            its path is the router prefix. Required when enabled.</span>
+<span class="sd">        max_age: ``Cache-Control: max-age`` of bundle responses; None uses</span>
+<span class="sd">            ``discovery_max_age``.</span>
+<span class="sd">        refresh_interval: How often the background task re-checks the store (at least 10 s).</span>
+<span class="sd">        revision_check_interval: How long a request may serve a snapshot before checking the</span>
+<span class="sd">            store revision again (0-60 s; 0 checks on every request; FR-029).</span>
+<span class="sd">        published_statuses: Brand and endpoint statuses that are published; must include</span>
+<span class="sd">            ``active``.</span>
+<span class="sd">        seed: Data loaded into an empty store at startup; ignored once the store holds data.</span>
+<span class="sd">    """</span>
+
+    <span class="n">model_config</span> <span class="o">=</span> <span class="n">_FROZEN</span>
+
+    <span class="n">enabled</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">base_url</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">max_age</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">refresh_interval</span><span class="p">:</span> <span class="n">timedelta</span> <span class="o">=</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>
+    <span class="n">revision_check_interval</span><span class="p">:</span> <span class="n">timedelta</span> <span class="o">=</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">published_statuses</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">"active"</span><span class="p">})</span>
+    <span class="n">seed</span><span class="p">:</span> <span class="n">BrandSeed</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"after"</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_validate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+        <span class="n">problems</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">refresh_interval</span> <span class="o">&lt;</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="mi">10</span><span class="p">):</span>
+            <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"brands.refresh_interval must be at least 10 seconds"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">timedelta</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">revision_check_interval</span> <span class="o">&lt;=</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="mi">60</span><span class="p">):</span>
+            <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"brands.revision_check_interval must be between 0 and 60 seconds"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s2">"active"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">published_statuses</span><span class="p">:</span>
+            <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"brands.published_statuses must include 'active'"</span><span class="p">)</span>
+        <span class="n">unknown</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">published_statuses</span> <span class="o">-</span> <span class="n">_BRAND_STATUSES</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">unknown</span><span class="p">:</span>
+            <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"brands.published_statuses: unknown statuses </span><span class="si">{</span><span class="n">unknown</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">enabled</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">base_url</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"brands.enabled requires brands.base_url"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">problems</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ConfigurationError</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">problems</span><span class="p">))</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
+
+
+
 <div class="viewcode-block" id="AuthorizationServerSettings">
 <a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.config.html#fracm.config.AuthorizationServerSettings">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">AuthorizationServerSettings</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
@@ -1060,6 +1136,8 @@
 <span class="w">    </span><span class="sd">"""The default sign-in, patient-picker and consent pages."""</span>
     <span class="n">app_state</span><span class="p">:</span> <span class="n">AppStateSettings</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="n">AppStateSettings</span><span class="p">)</span>
 <span class="w">    </span><span class="sd">"""SMART App State (experimental, feature 006)."""</span>
+    <span class="n">brands</span><span class="p">:</span> <span class="n">BrandSettings</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="n">BrandSettings</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""SMART user-access brands (feature 008)."""</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">cookie_secure</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
@@ -1168,7 +1246,12 @@
     <span class="c1"># ------------------------------------------------------------------ validation</span>
     <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"after"</span><span class="p">)</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_validate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
-        <span class="n">problems</span> <span class="o">=</span> <span class="p">[</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">_url_problems</span><span class="p">(),</span> <span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">_endpoint_problems</span><span class="p">(),</span> <span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">_global_problems</span><span class="p">()]</span>
+        <span class="n">problems</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">_url_problems</span><span class="p">(),</span>
+            <span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">_endpoint_problems</span><span class="p">(),</span>
+            <span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">_global_problems</span><span class="p">(),</span>
+            <span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">_brand_seed_problems</span><span class="p">(),</span>
+        <span class="p">]</span>
         <span class="k">if</span> <span class="n">problems</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">ConfigurationError</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">problems</span><span class="p">))</span>
         <span class="k">return</span> <span class="bp">self</span>
@@ -1185,6 +1268,7 @@
             <span class="s2">"management_endpoint"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">management_endpoint</span><span class="p">,</span>
         <span class="p">}</span>
         <span class="n">urls</span><span class="p">[</span><span class="s2">"app_state.url"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">app_state</span><span class="o">.</span><span class="n">url</span>
+        <span class="n">urls</span><span class="p">[</span><span class="s2">"brands.base_url"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">brands</span><span class="o">.</span><span class="n">base_url</span>
         <span class="k">for</span> <span class="n">endpoint</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">endpoints</span><span class="p">:</span>
             <span class="n">urls</span><span class="p">[</span><span class="sa">f</span><span class="s2">"endpoint </span><span class="si">{</span><span class="n">endpoint</span><span class="o">.</span><span class="n">base_url</span><span class="si">!r}</span><span class="s2"> base_url"</span><span class="p">]</span> <span class="o">=</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">base_url</span>
             <span class="n">urls</span><span class="p">[</span><span class="sa">f</span><span class="s2">"endpoint </span><span class="si">{</span><span class="n">endpoint</span><span class="o">.</span><span class="n">base_url</span><span class="si">!r}</span><span class="s2"> user_access_brand_bundle"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
@@ -1288,6 +1372,29 @@
             <span class="k">if</span> <span class="n">url</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">known</span>
         <span class="p">)</span>
         <span class="k">return</span> <span class="n">problems</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_brand_seed_problems</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Validate ``brands.seed`` against the brand rules (feature 008 FR-028)."""</span>
+        <span class="n">brands</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">brands</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">brands</span><span class="o">.</span><span class="n">enabled</span> <span class="ow">or</span> <span class="n">brands</span><span class="o">.</span><span class="n">seed</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">brands</span><span class="o">.</span><span class="n">base_url</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">[]</span>
+        <span class="c1"># Imported here: fracm.brands imports this module.</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.brands.codec</span><span class="w"> </span><span class="kn">import</span> <span class="n">seed_from_json</span>  <span class="c1"># noqa: PLC0415</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.brands.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">BrandDataError</span>  <span class="c1"># noqa: PLC0415</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.brands.rules</span><span class="w"> </span><span class="kn">import</span> <span class="n">served_endpoints</span><span class="p">,</span> <span class="n">validate</span>  <span class="c1"># noqa: PLC0415</span>
+
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">seed</span> <span class="o">=</span> <span class="n">seed_from_json</span><span class="p">(</span><span class="n">brands</span><span class="o">.</span><span class="n">seed</span><span class="o">.</span><span class="n">model_dump</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"json"</span><span class="p">))</span>
+        <span class="k">except</span> <span class="n">BrandDataError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"brands.seed </span><span class="si">{</span><span class="n">i</span><span class="o">.</span><span class="n">path</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">i</span><span class="o">.</span><span class="n">code</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">exc</span><span class="o">.</span><span class="n">issues</span><span class="p">]</span>
+        <span class="n">issues</span> <span class="o">=</span> <span class="n">validate</span><span class="p">(</span>
+            <span class="n">seed</span><span class="o">.</span><span class="n">as_data</span><span class="p">(),</span>
+            <span class="n">served</span><span class="o">=</span><span class="n">served_endpoints</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">endpoints</span><span class="p">),</span>
+            <span class="n">published_statuses</span><span class="o">=</span><span class="n">brands</span><span class="o">.</span><span class="n">published_statuses</span><span class="p">,</span>
+            <span class="n">base_url</span><span class="o">=</span><span class="n">brands</span><span class="o">.</span><span class="n">base_url</span><span class="p">,</span>
+            <span class="n">allow_http_loopback</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">allow_http_loopback</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"brands.seed </span><span class="si">{</span><span class="n">i</span><span class="o">.</span><span class="n">path</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">i</span><span class="o">.</span><span class="n">code</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">issues</span> <span class="k">if</span> <span class="n">i</span><span class="o">.</span><span class="n">severity</span> <span class="o">==</span> <span class="s2">"error"</span><span class="p">]</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_registration_problems</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
         <span class="n">reg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">registration</span>
@@ -1529,7 +1636,7 @@
     <div class="footer-items__end">
       
         <div class="footer-item"><p class="last-updated">
-  Last updated on 2026-12-07.
+  Last updated on 2026-12-08.
 </p></div>
       
     </div>

@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=0455b7ec"></script>
+    <script src="../../_static/documentation_options.js?v=1b11dead"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.0" />
-    <meta name="docbuild:last-update" content="2026-12-07"/>
+    <meta name="docbuild:last-update" content="2026-12-08"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -518,6 +518,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.appstate</span><span class="w"> </span><span class="kn">import</span> <span class="n">AppStateService</span><span class="p">,</span> <span class="n">app_state_router</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.authz</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthorizationService</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.brands</span><span class="w"> </span><span class="kn">import</span> <span class="n">BrandPublisher</span><span class="p">,</span> <span class="n">BrandService</span><span class="p">,</span> <span class="n">brand_bundle_router</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.clients</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClientService</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConfigurationError</span><span class="p">,</span> <span class="n">GuardEndpoint</span><span class="p">,</span> <span class="n">GuardSettings</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.discovery</span><span class="w"> </span><span class="kn">import</span> <span class="n">discovery_router</span>
@@ -559,6 +560,7 @@
         <span class="n">UserAuthenticator</span><span class="p">,</span>
         <span class="n">UserDirectory</span><span class="p">,</span>
     <span class="p">)</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.brands</span><span class="w"> </span><span class="kn">import</span> <span class="n">BrandEventListener</span><span class="p">,</span> <span class="n">BrandStore</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthorizationServerSettings</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.guard</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
         <span class="n">GuardEventListener</span><span class="p">,</span>
@@ -601,6 +603,9 @@
 <span class="sd">        settings: The settings the server was built with (used by :meth:`guard`).</span>
 <span class="sd">        app_state: SMART App State (experimental, feature 006); set when</span>
 <span class="sd">            ``settings.app_state.enabled``. Schedule its ``cleanup()`` daily.</span>
+<span class="sd">        brands: User-access brand administration (feature 008); set when</span>
+<span class="sd">            ``settings.brands.enabled``. Pass it to :func:`fracm.admin.admin_router`.</span>
+<span class="sd">        brand_publisher: Publishes the Brand Bundles; set when ``settings.brands.enabled``.</span>
 <span class="sd">    """</span>
 
     <span class="n">clients</span><span class="p">:</span> <span class="n">ClientService</span>
@@ -616,6 +621,8 @@
     <span class="n">grants</span><span class="p">:</span> <span class="n">GrantAdministration</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">settings</span><span class="p">:</span> <span class="n">AuthorizationServerSettings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">app_state</span><span class="p">:</span> <span class="n">AppStateService</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">brands</span><span class="p">:</span> <span class="n">BrandService</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">brand_publisher</span><span class="p">:</span> <span class="n">BrandPublisher</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
 <div class="viewcode-block" id="SmartServer.guard">
 <a class="viewcode-back" href="../../reference/api/_autosummary/fracm.server.html#fracm.server.SmartServer.guard">[docs]</a>
@@ -685,9 +692,17 @@
 <div class="viewcode-block" id="SmartServer.startup">
 <a class="viewcode-back" href="../../reference/api/_autosummary/fracm.server.html#fracm.server.SmartServer.startup">[docs]</a>
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">startup</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Load the UI and make sure signing keys exist (fail closed). Call once at startup."""</span>
+<span class="w">        </span><span class="sd">"""Load the UI and make sure signing keys exist (fail closed). Call once at startup.</span>
+
+<span class="sd">        With brands enabled, an empty brand store is seeded from ``brands.seed`` and the first</span>
+<span class="sd">        publication runs. Invalid stored brand data does not stop startup: bundles answer 503</span>
+<span class="sd">        and discovery omits the brand fields until the data is fixed (feature 008 R6).</span>
+<span class="sd">        """</span>
         <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
-        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ensure_keys</span><span class="p">()</span></div>
+        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ensure_keys</span><span class="p">()</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">brands</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">brands</span><span class="o">.</span><span class="n">seed_if_empty</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">brands</span><span class="o">.</span><span class="n">seed</span><span class="p">)</span>
+            <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">brands</span><span class="o">.</span><span class="n">publisher</span><span class="o">.</span><span class="n">refresh</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="SmartServer.check_keys_forever">
@@ -711,12 +726,14 @@
 <a class="viewcode-back" href="../../reference/api/_autosummary/fracm.server.html#fracm.server.SmartServer.lifespan">[docs]</a>
     <span class="nd">@asynccontextmanager</span>
     <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">lifespan</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">app</span><span class="p">:</span> <span class="n">FastAPI</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AsyncGenerator</span><span class="p">[</span><span class="kc">None</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""A FastAPI ``lifespan``: :meth:`startup`, then the periodic key check."""</span>
+<span class="w">        </span><span class="sd">"""A FastAPI ``lifespan``: :meth:`startup`, the periodic key check and brand refresh."""</span>
         <span class="k">del</span> <span class="n">app</span>
         <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">startup</span><span class="p">()</span>
         <span class="k">async</span> <span class="k">with</span> <span class="n">anyio</span><span class="o">.</span><span class="n">create_task_group</span><span class="p">()</span> <span class="k">as</span> <span class="n">group</span><span class="p">:</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">key_check_interval</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">group</span><span class="o">.</span><span class="n">start_soon</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">check_keys_forever</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">brand_publisher</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">group</span><span class="o">.</span><span class="n">start_soon</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">brand_publisher</span><span class="o">.</span><span class="n">refresh_forever</span><span class="p">)</span>
             <span class="k">yield</span>
             <span class="n">group</span><span class="o">.</span><span class="n">cancel_scope</span><span class="o">.</span><span class="n">cancel</span><span class="p">()</span></div>
 </div>
@@ -744,6 +761,8 @@
     <span class="n">negotiation_policy</span><span class="p">:</span> <span class="n">NegotiationPolicy</span> <span class="o">=</span> <span class="n">NegotiationPolicy</span><span class="o">.</span><span class="n">LENIENT</span><span class="p">,</span>
     <span class="n">app_state_store</span><span class="p">:</span> <span class="n">AppStateStore</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">app_state_events</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">AppStateEventListener</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
+    <span class="n">brand_store</span><span class="p">:</span> <span class="n">BrandStore</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">brand_events</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">BrandEventListener</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
     <span class="n">clock</span><span class="p">:</span> <span class="n">Clock</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SmartServer</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Wire discovery, ``/jwks``, ``/authorize`` with its UI, and ``/token``.</span>
@@ -766,8 +785,13 @@
 <span class="sd">    App State (experimental, feature 006) is mounted when ``settings.app_state.enabled``; it</span>
 <span class="sd">    then needs ``app_state_store`` (there is no silent in-memory default for production data).</span>
 
+<span class="sd">    User-access brands (feature 008) are published when ``settings.brands.enabled``; they need</span>
+<span class="sd">    ``brand_store`` (for example :class:`fracm.db.SqlBrandStore`). Discovery then advertises</span>
+<span class="sd">    each linked endpoint's bundle and primary brand.</span>
+
 <span class="sd">    Raises:</span>
-<span class="sd">        ConfigurationError: When App State is enabled without ``app_state_store``.</span>
+<span class="sd">        ConfigurationError: When App State is enabled without ``app_state_store``, or brands</span>
+<span class="sd">            without ``brand_store``.</span>
 <span class="sd">    """</span>
     <span class="n">registry</span> <span class="o">=</span> <span class="n">clients</span> <span class="ow">or</span> <span class="n">ClientService</span><span class="p">(</span><span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">,</span> <span class="n">sessions</span><span class="o">=</span><span class="n">sessions</span><span class="p">,</span> <span class="n">clock</span><span class="o">=</span><span class="n">clock</span><span class="p">)</span>
     <span class="n">tokens</span> <span class="o">=</span> <span class="n">TokenService</span><span class="p">(</span><span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">,</span> <span class="n">keys</span><span class="o">=</span><span class="n">keys</span><span class="p">,</span> <span class="n">sessions</span><span class="o">=</span><span class="n">sessions</span><span class="p">,</span> <span class="n">clock</span><span class="o">=</span><span class="n">clock</span><span class="p">)</span>
@@ -807,8 +831,9 @@
     <span class="p">)</span>
     <span class="n">client_auth</span> <span class="o">=</span> <span class="n">ClientAuthenticator</span><span class="p">(</span><span class="n">clients</span><span class="o">=</span><span class="n">registry</span><span class="p">,</span> <span class="n">assertions</span><span class="o">=</span><span class="n">assertions</span><span class="p">)</span>
     <span class="n">ui</span> <span class="o">=</span> <span class="n">UiState</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">ui</span><span class="p">)</span>
+    <span class="n">publisher</span><span class="p">,</span> <span class="n">brands</span> <span class="o">=</span> <span class="n">_brands</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="n">brand_store</span><span class="p">,</span> <span class="n">brand_events</span><span class="p">,</span> <span class="n">clock</span><span class="p">)</span>
     <span class="n">routers</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="n">discovery_router</span><span class="p">(</span><span class="n">settings</span><span class="p">),</span>
+        <span class="n">discovery_router</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="n">brands</span><span class="o">=</span><span class="n">publisher</span><span class="p">),</span>
         <span class="n">jwks_router</span><span class="p">(</span><span class="n">keys</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="n">_path</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">jwks_uri</span><span class="p">,</span> <span class="s2">"jwks_uri"</span><span class="p">)),</span>
         <span class="n">ui_router</span><span class="p">(</span>
             <span class="n">authz</span><span class="p">,</span> <span class="n">ui</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="n">_path</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">authorization_endpoint</span><span class="p">,</span> <span class="s2">"authorization_endpoint"</span><span class="p">)</span>
@@ -861,6 +886,8 @@
             <span class="n">clock</span><span class="o">=</span><span class="n">clock</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="n">routers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">app_state_router</span><span class="p">(</span><span class="n">app_state</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">publisher</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">routers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">brand_bundle_router</span><span class="p">(</span><span class="n">publisher</span><span class="p">))</span>
     <span class="k">return</span> <span class="n">SmartServer</span><span class="p">(</span>
         <span class="n">registry</span><span class="p">,</span>
         <span class="n">tokens</span><span class="p">,</span>
@@ -874,8 +901,25 @@
         <span class="n">grants</span><span class="o">=</span><span class="n">GrantAdministration</span><span class="p">(</span><span class="n">sessions</span><span class="o">=</span><span class="n">sessions</span><span class="p">,</span> <span class="n">events</span><span class="o">=</span><span class="n">events</span><span class="p">,</span> <span class="n">clock</span><span class="o">=</span><span class="n">clock</span><span class="p">),</span>
         <span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">,</span>
         <span class="n">app_state</span><span class="o">=</span><span class="n">app_state</span><span class="p">,</span>
+        <span class="n">brands</span><span class="o">=</span><span class="n">brands</span><span class="p">,</span>
+        <span class="n">brand_publisher</span><span class="o">=</span><span class="n">publisher</span><span class="p">,</span>
     <span class="p">)</span></div>
 
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_brands</span><span class="p">(</span>
+    <span class="n">settings</span><span class="p">:</span> <span class="n">AuthorizationServerSettings</span><span class="p">,</span>
+    <span class="n">store</span><span class="p">:</span> <span class="n">BrandStore</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">events</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">BrandEventListener</span><span class="p">],</span>
+    <span class="n">clock</span><span class="p">:</span> <span class="n">Clock</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">BrandPublisher</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">BrandService</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]:</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">settings</span><span class="o">.</span><span class="n">brands</span><span class="o">.</span><span class="n">enabled</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">store</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"brands.enabled requires brand_store (for example SqlBrandStore)"</span>
+        <span class="k">raise</span> <span class="n">ConfigurationError</span><span class="p">((</span><span class="n">msg</span><span class="p">,))</span>
+    <span class="n">publisher</span> <span class="o">=</span> <span class="n">BrandPublisher</span><span class="p">(</span><span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">,</span> <span class="n">store</span><span class="o">=</span><span class="n">store</span><span class="p">,</span> <span class="n">events</span><span class="o">=</span><span class="n">events</span><span class="p">,</span> <span class="n">clock</span><span class="o">=</span><span class="n">clock</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">publisher</span><span class="p">,</span> <span class="n">BrandService</span><span class="p">(</span><span class="n">publisher</span><span class="o">=</span><span class="n">publisher</span><span class="p">,</span> <span class="n">store</span><span class="o">=</span><span class="n">store</span><span class="p">,</span> <span class="n">events</span><span class="o">=</span><span class="n">events</span><span class="p">,</span> <span class="n">clock</span><span class="o">=</span><span class="n">clock</span><span class="p">)</span>
 </pre></div>
 
                 </article>
@@ -930,7 +974,7 @@
     <div class="footer-items__end">
       
         <div class="footer-item"><p class="last-updated">
-  Last updated on 2026-12-07.
+  Last updated on 2026-12-08.
 </p></div>
       
     </div>

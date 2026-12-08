@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=0455b7ec"></script>
+    <script src="../../../_static/documentation_options.js?v=1b11dead"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.0" />
-    <meta name="docbuild:last-update" content="2026-12-07"/>
+    <meta name="docbuild:last-update" content="2026-12-08"/>
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -504,17 +504,44 @@
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">JsonValue</span>
 
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.brands.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">Identifier</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthorizationServerSettings</span><span class="p">,</span> <span class="n">FhirEndpointSettings</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"build_smart_configuration"</span><span class="p">]</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_brand_fields</span><span class="p">(</span>
+    <span class="n">endpoint</span><span class="p">:</span> <span class="n">FhirEndpointSettings</span><span class="p">,</span> <span class="n">link</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Identifier</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]:</span>
+    <span class="k">if</span> <span class="n">link</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">identifier</span> <span class="o">=</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">user_access_brand_identifier</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"user_access_brand_bundle"</span><span class="p">:</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">user_access_brand_bundle</span><span class="p">,</span>
+            <span class="s2">"user_access_brand_identifier"</span><span class="p">:</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">identifier</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">dict</span><span class="p">(</span><span class="n">identifier</span><span class="p">),</span>
+        <span class="p">}</span>
+    <span class="n">url</span><span class="p">,</span> <span class="n">ident</span> <span class="o">=</span> <span class="n">link</span>
+    <span class="n">fields</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"user_access_brand_bundle"</span><span class="p">:</span> <span class="n">url</span><span class="p">}</span>
+    <span class="k">if</span> <span class="n">ident</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">value</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span> <span class="k">if</span> <span class="n">ident</span><span class="o">.</span><span class="n">system</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">{</span><span class="s2">"system"</span><span class="p">:</span> <span class="n">ident</span><span class="o">.</span><span class="n">system</span><span class="p">}</span>
+        <span class="n">value</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]</span> <span class="o">=</span> <span class="n">ident</span><span class="o">.</span><span class="n">value</span>
+        <span class="n">fields</span><span class="p">[</span><span class="s2">"user_access_brand_identifier"</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+    <span class="k">return</span> <span class="n">fields</span>
+
+
 <div class="viewcode-block" id="build_smart_configuration">
 <a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.discovery.html#fracm.discovery.build_smart_configuration">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">build_smart_configuration</span><span class="p">(</span>
-    <span class="n">settings</span><span class="p">:</span> <span class="n">AuthorizationServerSettings</span><span class="p">,</span> <span class="n">endpoint</span><span class="p">:</span> <span class="n">FhirEndpointSettings</span>
+    <span class="n">settings</span><span class="p">:</span> <span class="n">AuthorizationServerSettings</span><span class="p">,</span>
+    <span class="n">endpoint</span><span class="p">:</span> <span class="n">FhirEndpointSettings</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">brand_link</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Identifier</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""Return the discovery document for ``endpoint`` as JSON-compatible data (FR-010).</span>
+
+<span class="sd">    ``brand_link`` is the endpoint's link to a Brand Bundle served by fracm (feature 008</span>
+<span class="sd">    FR-022): ``(bundle URL, primary brand identifier)``. When given, it fills</span>
+<span class="sd">    ``user_access_brand_bundle`` and ``user_access_brand_identifier``; otherwise the static</span>
+<span class="sd">    settings fields are used, for bundles published elsewhere (FR-026).</span>
 
 <span class="sd">    Fields that are not configured are omitted, never written as ``null`` (FR-004). Arrays are</span>
 <span class="sd">    sorted so that the document and its ETag are deterministic. The one exception is</span>
@@ -550,12 +577,7 @@
             <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">settings</span><span class="o">.</span><span class="n">associated_endpoints</span><span class="p">(</span><span class="n">endpoint</span><span class="p">)</span>
         <span class="p">]</span>
         <span class="ow">or</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="s2">"user_access_brand_bundle"</span><span class="p">:</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">user_access_brand_bundle</span><span class="p">,</span>
-        <span class="s2">"user_access_brand_identifier"</span><span class="p">:</span> <span class="p">(</span>
-            <span class="nb">dict</span><span class="p">(</span><span class="n">endpoint</span><span class="o">.</span><span class="n">user_access_brand_identifier</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">user_access_brand_identifier</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
-            <span class="k">else</span> <span class="kc">None</span>
-        <span class="p">),</span>
+        <span class="o">**</span><span class="n">_brand_fields</span><span class="p">(</span><span class="n">endpoint</span><span class="p">,</span> <span class="n">brand_link</span><span class="p">),</span>
         <span class="s2">"scopes_supported"</span><span class="p">:</span> <span class="p">(</span>
             <span class="n">render_scopes</span><span class="p">(</span><span class="n">endpoint</span><span class="o">.</span><span class="n">scopes_supported</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
             <span class="k">if</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">scopes_supported</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
@@ -628,7 +650,7 @@
     <div class="footer-items__end">
       
         <div class="footer-item"><p class="last-updated">
-  Last updated on 2026-12-07.
+  Last updated on 2026-12-08.
 </p></div>
       
     </div>

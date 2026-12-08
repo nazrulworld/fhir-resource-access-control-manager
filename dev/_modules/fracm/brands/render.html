@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>fracm.brands.render &#8212; fracm</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/fracm.css?v=c649f096" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../_static/documentation_options.js?v=1b11dead"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=08e7b316"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/fracm/brands/render';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://nazrul.dk/fhir-resource-access-control-manager/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/fracm-a11y.js?v=71861e05"></script>
+    <link rel="canonical" href="https://nazrul.dk/fhir-resource-access-control-manager/dev/_modules/fracm/brands/render.html" />
+    <link rel="icon" href="../../../_static/logo.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.0" />
+    <meta name="docbuild:last-update" content="2026-12-08"/>
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  <meta name="robots" content="noindex">
+
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">fracm</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">fracm.brands.render</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for fracm.brands.render</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Render a Brand Bundle as FHIR R4 JSON with canonical bytes (research R2, R3; FR-002 to FR-004).</span>
+
+<span class="sd">Output is built from plain dicts in FHIR element order and serialised compactly, so the bytes,</span>
+<span class="sd">and therefore the weak ``ETag``, depend only on the data (FR-006). The User Access Brands</span>
+<span class="sd">profiles are based on R4, so the bundle is R4 whatever FHIR version each endpoint serves.</span>
+
+<span class="sd">Example:</span>
+<span class="sd">    &gt;&gt;&gt; from datetime import UTC, datetime</span>
+<span class="sd">    &gt;&gt;&gt; from fracm.brands.model import Brand, BrandBundle, BrandData, BrandEndpoint, Portal</span>
+<span class="sd">    &gt;&gt;&gt; when = datetime(2026, 12, 4, 10, tzinfo=UTC)</span>
+<span class="sd">    &gt;&gt;&gt; data = BrandData(</span>
+<span class="sd">    ...     revision=1,</span>
+<span class="sd">    ...     bundles=(BrandBundle("good-health", "Good Health", changed_at=when),),</span>
+<span class="sd">    ...     brands=(Brand("good-health", "gh", "Good Health", "https://goodhealth.example.org",</span>
+<span class="sd">    ...                   portals=(Portal(("peer",), name="MyChart"),)),),</span>
+<span class="sd">    ...     endpoints=(BrandEndpoint("good-health", "peer", ("https://dev.example.org",),</span>
+<span class="sd">    ...                              address="https://peer.example.org/fhir",</span>
+<span class="sd">    ...                              fhir_versions=("4.0.1",)),),</span>
+<span class="sd">    ... )</span>
+<span class="sd">    &gt;&gt;&gt; bundle = render_bundle(</span>
+<span class="sd">    ...     data, "good-health", served=(), base_url="https://ehr.example.org/brands"</span>
+<span class="sd">    ... )</span>
+<span class="sd">    &gt;&gt;&gt; for entry in bundle["entry"]:</span>
+<span class="sd">    ...     print(entry["fullUrl"])</span>
+<span class="sd">    https://ehr.example.org/brands/good-health/Organization/gh</span>
+<span class="sd">    https://ehr.example.org/brands/good-health/Endpoint/peer</span>
+<span class="sd">    &gt;&gt;&gt; serialise({"resourceType": "Bundle", "type": "collection"})</span>
+<span class="sd">    b'{"resourceType":"Bundle","type":"collection"}'</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">UTC</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Final</span><span class="p">,</span> <span class="n">cast</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.brands.codec</span><span class="w"> </span><span class="kn">import</span> <span class="n">EPOCH</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.brands.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">Absent</span><span class="p">,</span> <span class="n">BrandStatus</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.brands.rules</span><span class="w"> </span><span class="kn">import</span> <span class="n">bundle_url</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.fhir</span><span class="w"> </span><span class="kn">import</span> <span class="n">FhirVersion</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">JsonValue</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.brands.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">Address</span><span class="p">,</span> <span class="n">Brand</span><span class="p">,</span> <span class="n">BrandData</span><span class="p">,</span> <span class="n">BrandEndpoint</span><span class="p">,</span> <span class="n">Logo</span><span class="p">,</span> <span class="n">Portal</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.brands.rules</span><span class="w"> </span><span class="kn">import</span> <span class="n">ServedEndpoint</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"FHIR_VERSION_CODES"</span><span class="p">,</span> <span class="s2">"format_instant"</span><span class="p">,</span> <span class="s2">"render_bundle"</span><span class="p">,</span> <span class="s2">"serialise"</span><span class="p">]</span>
+
+<span class="n">FHIR_VERSION_CODES</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="n">Mapping</span><span class="p">[</span><span class="n">FhirVersion</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="n">FhirVersion</span><span class="o">.</span><span class="n">R4</span><span class="p">:</span> <span class="s2">"4.0.1"</span><span class="p">,</span>
+    <span class="n">FhirVersion</span><span class="o">.</span><span class="n">R5</span><span class="p">:</span> <span class="s2">"5.0.0"</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="sd">"""The ``endpoint-fhir-version`` code published for each served FHIR release (research R4)."""</span>
+
+<span class="n">_SD</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="s2">"http://hl7.org/fhir/StructureDefinition/"</span>
+<span class="n">_BRAND_EXT</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">_SD</span> <span class="o">+</span> <span class="s2">"organization-brand"</span>
+<span class="n">_PORTAL_EXT</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">_SD</span> <span class="o">+</span> <span class="s2">"organization-portal"</span>
+<span class="n">_VERSION_EXT</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">_SD</span> <span class="o">+</span> <span class="s2">"endpoint-fhir-version"</span>
+<span class="n">_ABSENT_EXT</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">_SD</span> <span class="o">+</span> <span class="s2">"data-absent-reason"</span>
+<span class="n">_ORG_TYPE</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="s2">"http://terminology.hl7.org/CodeSystem/organization-type"</span>
+<span class="n">_CONNECTION</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"system"</span><span class="p">:</span> <span class="s2">"http://terminology.hl7.org/CodeSystem/endpoint-connection-type"</span><span class="p">,</span>
+    <span class="s2">"code"</span><span class="p">:</span> <span class="s2">"hl7-fhir-rest"</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="n">_PAYLOAD</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"system"</span><span class="p">:</span> <span class="s2">"http://terminology.hl7.org/CodeSystem/endpoint-payload-type"</span><span class="p">,</span>
+    <span class="s2">"code"</span><span class="p">:</span> <span class="s2">"none"</span><span class="p">,</span>
+<span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">format_instant</span><span class="p">(</span><span class="n">moment</span><span class="p">:</span> <span class="n">datetime</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return a FHIR instant in UTC with ``Z``; sub-second digits only when non-zero."""</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">moment</span><span class="o">.</span><span class="n">astimezone</span><span class="p">(</span><span class="n">UTC</span><span class="p">)</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2">T%H:%M:%S"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">moment</span><span class="o">.</span><span class="n">microsecond</span><span class="p">:</span>
+        <span class="n">text</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">".</span><span class="si">{</span><span class="n">moment</span><span class="o">.</span><span class="n">microsecond</span><span class="si">:</span><span class="s2">06d</span><span class="si">}</span><span class="s2">"</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"0"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">text</span> <span class="o">+</span> <span class="s2">"Z"</span>
+
+
+<div class="viewcode-block" id="serialise">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.brands.html#fracm.brands.serialise">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">serialise</span><span class="p">(</span><span class="n">resource</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return compact UTF-8 JSON bytes, keeping key order (canonical for an ETag)."""</span>
+    <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">resource</span><span class="p">,</span> <span class="n">separators</span><span class="o">=</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span> <span class="s2">":"</span><span class="p">),</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_absent</span><span class="p">(</span><span class="n">reason</span><span class="p">:</span> <span class="n">Absent</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">]:</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"extension"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"url"</span><span class="p">:</span> <span class="n">_ABSENT_EXT</span><span class="p">,</span> <span class="s2">"valueCode"</span><span class="p">:</span> <span class="n">reason</span><span class="o">.</span><span class="n">reason</span><span class="o">.</span><span class="n">value</span><span class="p">}]}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_sub</span><span class="p">(</span><span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Absent</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">JsonValue</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Return a complex-extension part, with a data-absent ``_value`` where needed."""</span>
+    <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Absent</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">[{</span><span class="s2">"url"</span><span class="p">:</span> <span class="n">url</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"_</span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="n">_absent</span><span class="p">(</span><span class="n">value</span><span class="p">)}]</span>
+    <span class="k">return</span> <span class="p">[{</span><span class="s2">"url"</span><span class="p">:</span> <span class="n">url</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="n">value</span><span class="p">}]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_logo</span><span class="p">(</span><span class="n">prefix</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">logo</span><span class="p">:</span> <span class="n">Logo</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">JsonValue</span><span class="p">]:</span>
+    <span class="k">if</span> <span class="n">logo</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[]</span>
+    <span class="k">return</span> <span class="p">[</span>
+        <span class="o">*</span><span class="n">_sub</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s2">Logo"</span><span class="p">,</span> <span class="s2">"valueUrl"</span><span class="p">,</span> <span class="n">logo</span><span class="o">.</span><span class="n">url</span><span class="p">),</span>
+        <span class="o">*</span><span class="n">_sub</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s2">LogoLicense"</span><span class="p">,</span> <span class="s2">"valueUrl"</span><span class="p">,</span> <span class="n">logo</span><span class="o">.</span><span class="n">license_url</span><span class="p">),</span>
+    <span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_meta</span><span class="p">(</span><span class="n">moment</span><span class="p">:</span> <span class="n">datetime</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">]:</span>
+    <span class="k">return</span> <span class="p">{}</span> <span class="k">if</span> <span class="n">moment</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">{</span><span class="s2">"meta"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"lastUpdated"</span><span class="p">:</span> <span class="n">format_instant</span><span class="p">(</span><span class="n">moment</span><span class="p">)}}</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_Renderer</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">BrandData</span><span class="p">,</span> <span class="n">bundle_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">served</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">ServedEndpoint</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">brands</span> <span class="o">=</span> <span class="p">{</span><span class="n">b</span><span class="o">.</span><span class="n">id</span><span class="p">:</span> <span class="n">b</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">brands</span> <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">bundle_id</span> <span class="o">==</span> <span class="n">bundle_id</span><span class="p">}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">endpoints</span> <span class="o">=</span> <span class="p">{</span><span class="n">e</span><span class="o">.</span><span class="n">id</span><span class="p">:</span> <span class="n">e</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">endpoints</span> <span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">bundle_id</span> <span class="o">==</span> <span class="n">bundle_id</span><span class="p">}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">served</span> <span class="o">=</span> <span class="p">{</span><span class="n">s</span><span class="o">.</span><span class="n">base_url</span><span class="p">:</span> <span class="n">s</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">served</span><span class="p">}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">reference</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="n">fallbacks</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Absent</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">JsonValue</span><span class="p">:</span>
+        <span class="n">display</span> <span class="o">=</span> <span class="nb">next</span><span class="p">((</span><span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">fallbacks</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">f</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">ref</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"reference"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2">"</span><span class="p">}</span>
+        <span class="k">if</span> <span class="n">display</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">ref</span><span class="p">[</span><span class="s2">"display"</span><span class="p">]</span> <span class="o">=</span> <span class="n">display</span>
+        <span class="k">return</span> <span class="n">ref</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">endpoint_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">endpoint_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">endpoint</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">endpoints</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">endpoint_id</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">endpoint</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">name</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">portal</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">brand</span><span class="p">:</span> <span class="n">Brand</span><span class="p">,</span> <span class="n">portal</span><span class="p">:</span> <span class="n">Portal</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">JsonValue</span><span class="p">:</span>
+        <span class="n">parts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">JsonValue</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="o">*</span><span class="n">_sub</span><span class="p">(</span><span class="s2">"portalName"</span><span class="p">,</span> <span class="s2">"valueString"</span><span class="p">,</span> <span class="n">portal</span><span class="o">.</span><span class="n">name</span><span class="p">),</span>
+            <span class="o">*</span><span class="n">_sub</span><span class="p">(</span><span class="s2">"portalDescription"</span><span class="p">,</span> <span class="s2">"valueMarkdown"</span><span class="p">,</span> <span class="n">portal</span><span class="o">.</span><span class="n">description</span><span class="p">),</span>
+            <span class="o">*</span><span class="n">_sub</span><span class="p">(</span><span class="s2">"portalUrl"</span><span class="p">,</span> <span class="s2">"valueUrl"</span><span class="p">,</span> <span class="n">portal</span><span class="o">.</span><span class="n">url</span><span class="p">),</span>
+            <span class="o">*</span><span class="n">_logo</span><span class="p">(</span><span class="s2">"portal"</span><span class="p">,</span> <span class="n">portal</span><span class="o">.</span><span class="n">logo</span><span class="p">),</span>
+        <span class="p">]</span>
+        <span class="n">parts</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"url"</span><span class="p">:</span> <span class="s2">"portalEndpoint"</span><span class="p">,</span>
+                <span class="s2">"valueReference"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">reference</span><span class="p">(</span>
+                    <span class="s2">"Endpoint"</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">portal</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">endpoint_name</span><span class="p">(</span><span class="n">e</span><span class="p">),</span> <span class="n">brand</span><span class="o">.</span><span class="n">name</span>
+                <span class="p">),</span>
+            <span class="p">}</span>
+            <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">portal</span><span class="o">.</span><span class="n">endpoints</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"url"</span><span class="p">:</span> <span class="n">_PORTAL_EXT</span><span class="p">,</span> <span class="s2">"extension"</span><span class="p">:</span> <span class="n">parts</span><span class="p">}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">organization</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">brand</span><span class="p">:</span> <span class="n">Brand</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">]:</span>
+        <span class="n">org</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"resourceType"</span><span class="p">:</span> <span class="s2">"Organization"</span><span class="p">,</span> <span class="s2">"id"</span><span class="p">:</span> <span class="n">brand</span><span class="o">.</span><span class="n">id</span><span class="p">}</span>
+        <span class="n">org</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">_meta</span><span class="p">(</span><span class="n">brand</span><span class="o">.</span><span class="n">updated_at</span><span class="p">))</span>
+        <span class="n">extensions</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">JsonValue</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">brand_parts</span> <span class="o">=</span> <span class="p">[</span><span class="o">*</span><span class="n">_logo</span><span class="p">(</span><span class="s2">"brand"</span><span class="p">,</span> <span class="n">brand</span><span class="o">.</span><span class="n">logo</span><span class="p">)]</span>
+        <span class="n">brand_parts</span><span class="o">.</span><span class="n">extend</span><span class="p">({</span><span class="s2">"url"</span><span class="p">:</span> <span class="s2">"brandBundle"</span><span class="p">,</span> <span class="s2">"valueUrl"</span><span class="p">:</span> <span class="n">u</span><span class="p">}</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">brand</span><span class="o">.</span><span class="n">related_bundles</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">brand_parts</span><span class="p">:</span>
+            <span class="n">extensions</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"url"</span><span class="p">:</span> <span class="n">_BRAND_EXT</span><span class="p">,</span> <span class="s2">"extension"</span><span class="p">:</span> <span class="n">brand_parts</span><span class="p">})</span>
+        <span class="n">extensions</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">portal</span><span class="p">(</span><span class="n">brand</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">brand</span><span class="o">.</span><span class="n">portals</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">extensions</span><span class="p">:</span>
+            <span class="n">org</span><span class="p">[</span><span class="s2">"extension"</span><span class="p">]</span> <span class="o">=</span> <span class="n">extensions</span>
+        <span class="k">if</span> <span class="n">brand</span><span class="o">.</span><span class="n">identifiers</span><span class="p">:</span>
+            <span class="n">org</span><span class="p">[</span><span class="s2">"identifier"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="p">{</span><span class="s2">"system"</span><span class="p">:</span> <span class="n">i</span><span class="o">.</span><span class="n">system</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="n">i</span><span class="o">.</span><span class="n">value</span><span class="p">}</span> <span class="k">if</span> <span class="n">i</span><span class="o">.</span><span class="n">system</span> <span class="k">else</span> <span class="p">{</span><span class="s2">"value"</span><span class="p">:</span> <span class="n">i</span><span class="o">.</span><span class="n">value</span><span class="p">}</span>
+                <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">brand</span><span class="o">.</span><span class="n">identifiers</span>
+            <span class="p">]</span>
+        <span class="n">org</span><span class="p">[</span><span class="s2">"active"</span><span class="p">]</span> <span class="o">=</span> <span class="n">brand</span><span class="o">.</span><span class="n">status</span> <span class="ow">is</span> <span class="n">BrandStatus</span><span class="o">.</span><span class="n">ACTIVE</span>
+        <span class="k">if</span> <span class="n">brand</span><span class="o">.</span><span class="n">categories</span><span class="p">:</span>
+            <span class="n">org</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="p">{</span><span class="s2">"coding"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"system"</span><span class="p">:</span> <span class="n">_ORG_TYPE</span><span class="p">,</span> <span class="s2">"code"</span><span class="p">:</span> <span class="n">c</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="s2">"display"</span><span class="p">:</span> <span class="n">c</span><span class="o">.</span><span class="n">display</span><span class="p">}]}</span>
+                <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">brand</span><span class="o">.</span><span class="n">categories</span>
+            <span class="p">]</span>
+        <span class="n">org</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span> <span class="o">=</span> <span class="n">brand</span><span class="o">.</span><span class="n">name</span>
+        <span class="k">if</span> <span class="n">brand</span><span class="o">.</span><span class="n">aliases</span><span class="p">:</span>
+            <span class="n">org</span><span class="p">[</span><span class="s2">"alias"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">brand</span><span class="o">.</span><span class="n">aliases</span><span class="p">)</span>
+        <span class="n">website</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"system"</span><span class="p">:</span> <span class="s2">"url"</span><span class="p">}</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">brand</span><span class="o">.</span><span class="n">website</span><span class="p">,</span> <span class="n">Absent</span><span class="p">):</span>
+            <span class="n">website</span><span class="p">[</span><span class="s2">"_value"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_absent</span><span class="p">(</span><span class="n">brand</span><span class="o">.</span><span class="n">website</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">website</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]</span> <span class="o">=</span> <span class="n">brand</span><span class="o">.</span><span class="n">website</span>
+        <span class="n">org</span><span class="p">[</span><span class="s2">"telecom"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">website</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">brand</span><span class="o">.</span><span class="n">addresses</span><span class="p">:</span>
+            <span class="n">org</span><span class="p">[</span><span class="s2">"address"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">_address</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">brand</span><span class="o">.</span><span class="n">addresses</span><span class="p">]</span>
+        <span class="n">parent</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">brands</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">brand</span><span class="o">.</span><span class="n">part_of</span><span class="p">)</span> <span class="k">if</span> <span class="n">brand</span><span class="o">.</span><span class="n">part_of</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">parent</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">org</span><span class="p">[</span><span class="s2">"partOf"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">reference</span><span class="p">(</span><span class="s2">"Organization"</span><span class="p">,</span> <span class="n">parent</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">parent</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">refs</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">reference</span><span class="p">(</span><span class="s2">"Endpoint"</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">endpoint_display</span><span class="p">(</span><span class="n">brand</span><span class="p">,</span> <span class="n">e</span><span class="p">))</span>
+            <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">brand</span><span class="o">.</span><span class="n">endpoint_ids</span>
+        <span class="p">]</span>
+        <span class="k">if</span> <span class="n">refs</span><span class="p">:</span>
+            <span class="n">org</span><span class="p">[</span><span class="s2">"endpoint"</span><span class="p">]</span> <span class="o">=</span> <span class="n">refs</span>
+        <span class="k">return</span> <span class="n">org</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">endpoint_display</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">brand</span><span class="p">:</span> <span class="n">Brand</span><span class="p">,</span> <span class="n">endpoint_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="n">Absent</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+        <span class="n">names</span> <span class="o">=</span> <span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">brand</span><span class="o">.</span><span class="n">portals</span> <span class="k">if</span> <span class="n">endpoint_id</span> <span class="ow">in</span> <span class="n">p</span><span class="o">.</span><span class="n">endpoints</span><span class="p">)</span>
+        <span class="n">portal_name</span> <span class="o">=</span> <span class="nb">next</span><span class="p">((</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">names</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="nb">str</span><span class="p">)),</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">portal_name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">endpoint_name</span><span class="p">(</span><span class="n">endpoint_id</span><span class="p">),</span> <span class="n">brand</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">endpoint</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">endpoint</span><span class="p">:</span> <span class="n">BrandEndpoint</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">]:</span>
+        <span class="n">served</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">served</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">endpoint</span><span class="o">.</span><span class="n">served_base_url</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">served_base_url</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="k">else</span> <span class="kc">None</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">served</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">versions</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">FHIR_VERSION_CODES</span><span class="p">[</span><span class="n">served</span><span class="o">.</span><span class="n">fhir_version</span><span class="p">],)</span>
+            <span class="n">address</span> <span class="o">=</span> <span class="n">served</span><span class="o">.</span><span class="n">base_url</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">versions</span> <span class="o">=</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">fhir_versions</span>
+            <span class="n">address</span> <span class="o">=</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">address</span> <span class="ow">or</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">served_base_url</span> <span class="ow">or</span> <span class="s2">""</span>
+        <span class="n">resource</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"resourceType"</span><span class="p">:</span> <span class="s2">"Endpoint"</span><span class="p">,</span> <span class="s2">"id"</span><span class="p">:</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">id</span><span class="p">}</span>
+        <span class="n">resource</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">_meta</span><span class="p">(</span><span class="n">endpoint</span><span class="o">.</span><span class="n">updated_at</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">versions</span><span class="p">:</span>
+            <span class="n">resource</span><span class="p">[</span><span class="s2">"extension"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">"url"</span><span class="p">:</span> <span class="n">_VERSION_EXT</span><span class="p">,</span> <span class="s2">"valueCode"</span><span class="p">:</span> <span class="n">v</span><span class="p">}</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">versions</span><span class="p">]</span>
+        <span class="n">resource</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">=</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">status</span><span class="o">.</span><span class="n">value</span>
+        <span class="n">resource</span><span class="p">[</span><span class="s2">"connectionType"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">_CONNECTION</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">resource</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span> <span class="o">=</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">name</span>
+        <span class="n">resource</span><span class="p">[</span><span class="s2">"contact"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">"system"</span><span class="p">:</span> <span class="s2">"url"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">:</span> <span class="n">u</span><span class="p">}</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">configuration_urls</span><span class="p">]</span>
+        <span class="n">resource</span><span class="p">[</span><span class="s2">"payloadType"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">"coding"</span><span class="p">:</span> <span class="p">[</span><span class="nb">dict</span><span class="p">(</span><span class="n">_PAYLOAD</span><span class="p">)]}]</span>
+        <span class="n">resource</span><span class="p">[</span><span class="s2">"address"</span><span class="p">]</span> <span class="o">=</span> <span class="n">address</span>
+        <span class="k">return</span> <span class="n">resource</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_address</span><span class="p">(</span><span class="n">address</span><span class="p">:</span> <span class="n">Address</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">]:</span>
+    <span class="n">out</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">if</span> <span class="n">address</span><span class="o">.</span><span class="n">lines</span><span class="p">:</span>
+        <span class="n">out</span><span class="p">[</span><span class="s2">"line"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">address</span><span class="o">.</span><span class="n">lines</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">(</span>
+        <span class="p">(</span><span class="s2">"city"</span><span class="p">,</span> <span class="n">address</span><span class="o">.</span><span class="n">city</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"state"</span><span class="p">,</span> <span class="n">address</span><span class="o">.</span><span class="n">state</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"postalCode"</span><span class="p">,</span> <span class="n">address</span><span class="o">.</span><span class="n">postal_code</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"country"</span><span class="p">,</span> <span class="n">address</span><span class="o">.</span><span class="n">country</span><span class="p">),</span>
+    <span class="p">):</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">out</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+
+<div class="viewcode-block" id="render_bundle">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.brands.html#fracm.brands.render_bundle">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">render_bundle</span><span class="p">(</span>
+    <span class="n">data</span><span class="p">:</span> <span class="n">BrandData</span><span class="p">,</span> <span class="n">bundle_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">served</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">ServedEndpoint</span><span class="p">],</span> <span class="n">base_url</span><span class="p">:</span> <span class="nb">str</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Return the FHIR ``Bundle`` (type ``collection``) for ``bundle_id``.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        data: The published view (see :func:`fracm.brands.rules.published_view`).</span>
+<span class="sd">        bundle_id: The bundle to render; it must exist in ``data``.</span>
+<span class="sd">        served: This deployment's FHIR endpoints; a served endpoint's address and FHIR version</span>
+<span class="sd">            come from here (FR-018).</span>
+<span class="sd">        base_url: ``brands.base_url``, for bundles without their own ``url``.</span>
+
+<span class="sd">    Entries are brands then endpoints, each sorted by id; ``fullUrl`` is</span>
+<span class="sd">    ``{resource_base}/{Type}/{id}`` and references are relative (research R3).</span>
+<span class="sd">    """</span>
+    <span class="n">bundle</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">b</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">bundles</span> <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">id</span> <span class="o">==</span> <span class="n">bundle_id</span><span class="p">)</span>
+    <span class="n">base</span> <span class="o">=</span> <span class="n">bundle</span><span class="o">.</span><span class="n">resource_base</span> <span class="ow">or</span> <span class="n">bundle_url</span><span class="p">(</span><span class="n">bundle</span><span class="p">,</span> <span class="n">base_url</span><span class="p">)</span><span class="o">.</span><span class="n">removesuffix</span><span class="p">(</span><span class="s2">".json"</span><span class="p">)</span>
+    <span class="n">renderer</span> <span class="o">=</span> <span class="n">_Renderer</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">bundle_id</span><span class="p">,</span> <span class="n">served</span><span class="p">)</span>
+    <span class="n">changed</span> <span class="o">=</span> <span class="n">format_instant</span><span class="p">(</span><span class="n">bundle</span><span class="o">.</span><span class="n">changed_at</span> <span class="ow">or</span> <span class="n">EPOCH</span><span class="p">)</span>
+    <span class="n">entries</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">JsonValue</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">{</span><span class="s2">"fullUrl"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">base</span><span class="si">}</span><span class="s2">/Organization/</span><span class="si">{</span><span class="n">b</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"resource"</span><span class="p">:</span> <span class="n">renderer</span><span class="o">.</span><span class="n">organization</span><span class="p">(</span><span class="n">b</span><span class="p">)}</span>
+        <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">renderer</span><span class="o">.</span><span class="n">brands</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
+    <span class="p">]</span>
+    <span class="n">entries</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span>
+        <span class="p">{</span><span class="s2">"fullUrl"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">base</span><span class="si">}</span><span class="s2">/Endpoint/</span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"resource"</span><span class="p">:</span> <span class="n">renderer</span><span class="o">.</span><span class="n">endpoint</span><span class="p">(</span><span class="n">e</span><span class="p">)}</span>
+        <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">e</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">renderer</span><span class="o">.</span><span class="n">endpoints</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">cast</span><span class="p">(</span>
+        <span class="s2">"dict[str, JsonValue]"</span><span class="p">,</span>
+        <span class="p">{</span>
+            <span class="s2">"resourceType"</span><span class="p">:</span> <span class="s2">"Bundle"</span><span class="p">,</span>
+            <span class="s2">"id"</span><span class="p">:</span> <span class="n">bundle</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+            <span class="s2">"meta"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"lastUpdated"</span><span class="p">:</span> <span class="n">changed</span><span class="p">},</span>
+            <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"collection"</span><span class="p">,</span>
+            <span class="s2">"timestamp"</span><span class="p">:</span> <span class="n">changed</span><span class="p">,</span>
+            <span class="s2">"entry"</span><span class="p">:</span> <span class="n">entries</span><span class="p">,</span>
+        <span class="p">},</span>
+    <span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright fhir-resource-access-control-manager contributors, Apache-2.0.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-08.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

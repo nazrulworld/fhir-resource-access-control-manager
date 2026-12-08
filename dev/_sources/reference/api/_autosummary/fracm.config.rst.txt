@@ -23,6 +23,8 @@
    AppStateSettings
    AssociatedEndpoint
    AuthorizationServerSettings
+   BrandSeed
+   BrandSettings
    Capability
    ConfigurationError
    FhirEndpointSettings
@@ -56,6 +58,14 @@ Classes
    :show-inheritance:
 
 .. autoclass:: AuthorizationServerSettings
+   :members:
+   :show-inheritance:
+
+.. autoclass:: BrandSeed
+   :members:
+   :show-inheritance:
+
+.. autoclass:: BrandSettings
    :members:
    :show-inheritance:
 

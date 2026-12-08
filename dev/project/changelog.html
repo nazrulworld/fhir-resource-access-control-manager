@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=0455b7ec"></script>
+    <script src="../_static/documentation_options.js?v=1b11dead"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -68,7 +68,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.0" />
-    <meta name="docbuild:last-update" content="2026-12-07"/>
+    <meta name="docbuild:last-update" content="2026-12-08"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -555,6 +555,32 @@ fails on public names without one.</p></li>
 <section id="added">
 <h3>Added<a class="headerlink" href="#added" title="Link to this heading">#</a></h3>
 <ul>
+<li><p>User-access brands (SMART App Launch v2.2.0 brands.html, feature 008), in <code class="docutils literal notranslate"><span class="pre">fracm.brands</span></code>:</p>
+<ul class="simple">
+<li><p>Brand Bundle publishing: each bundle is served publicly at <code class="docutils literal notranslate"><span class="pre">{brands.base_url}/{id}.json</span></code>
+as FHIR R4 JSON (User Access Brands Bundle, Brand and Endpoint profiles), with CORS, a weak
+<code class="docutils literal notranslate"><span class="pre">ETag</span></code> (<code class="docutils literal notranslate"><span class="pre">If-None-Match</span></code> gives 304), <code class="docutils literal notranslate"><span class="pre">Cache-Control</span></code>, gzip and HEAD. <code class="docutils literal notranslate"><span class="pre">brand_bundle_route</span></code>
+mounts a bundle at another address. Bundles are rendered once per change and never
+published while the data breaks a rule.</p></li>
+<li><p>Validation of every brands.html rule and profile invariant (identifiers, hierarchy depth,
+portals and endpoints, categories, data-absent reasons, https URLs, discovery links), with
+rule codes and JSON pointers; <code class="docutils literal notranslate"><span class="pre">validate</span></code> and <code class="docutils literal notranslate"><span class="pre">render_bundle</span></code> also work without HTTP.</p></li>
+<li><p>A replaceable <code class="docutils literal notranslate"><span class="pre">BrandStore</span></code> (<code class="docutils literal notranslate"><span class="pre">InMemoryBrandStore</span></code>, <code class="docutils literal notranslate"><span class="pre">fracm.db.SqlBrandStore</span></code>) and
+<code class="docutils literal notranslate"><span class="pre">BrandService</span></code>; <code class="docutils literal notranslate"><span class="pre">admin_router(...,</span> <span class="pre">brands=...)</span></code> adds <code class="docutils literal notranslate"><span class="pre">/brand-bundles</span></code> and <code class="docutils literal notranslate"><span class="pre">/brand-links</span></code>.</p></li>
+<li><p>Discovery integration: <code class="docutils literal notranslate"><span class="pre">discovery_router(...,</span> <span class="pre">brands=...)</span></code> and
+<code class="docutils literal notranslate"><span class="pre">build_smart_configuration(...,</span> <span class="pre">brand_link=...)</span></code> derive <code class="docutils literal notranslate"><span class="pre">user_access_brand_bundle</span></code> and
+<code class="docutils literal notranslate"><span class="pre">user_access_brand_identifier</span></code> from the published bundle. Static fields keep working for
+bundles published elsewhere.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BrandSettings</span></code> and <code class="docutils literal notranslate"><span class="pre">BrandSeed</span></code> (<code class="docutils literal notranslate"><span class="pre">AuthorizationServerSettings.brands</span></code>, disabled by
+default); the seed is loaded only into an empty store.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">smart_server(...,</span> <span class="pre">brand_store=...,</span> <span class="pre">brand_events=...)</span></code> and <code class="docutils literal notranslate"><span class="pre">SmartServer.brands</span></code> /
+<code class="docutils literal notranslate"><span class="pre">brand_publisher</span></code>; startup seeds and publishes, and the lifespan refreshes periodically.</p></li>
+<li><p>Database migration <code class="docutils literal notranslate"><span class="pre">0008_user_access_brands</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fracm.web.http_cache</span></code> (<code class="docutils literal notranslate"><span class="pre">etag_matches</span></code>, <code class="docutils literal notranslate"><span class="pre">weak_etag</span></code>, <code class="docutils literal notranslate"><span class="pre">CORS_PUBLIC_HEADERS</span></code>), shared with
+discovery.</p></li>
+<li><p>Guide <code class="docutils literal notranslate"><span class="pre">docs/guides/brands.md</span></code> and the example <code class="docutils literal notranslate"><span class="pre">examples/brands_server.py</span></code>.</p></li>
+</ul>
+</li>
 <li><p>Documentation site on GitHub Pages: getting started, a guide per capability, a generated
 API, settings and HTTP endpoint reference, conformance and security pages with the
 traceability matrices, and the changelog. Each release line gets its own version
@@ -833,7 +859,7 @@ batches, <code class="docutils literal notranslate"><span class="pre">user/</spa
     <div class="footer-items__end">
       
         <div class="footer-item"><p class="last-updated">
-  Last updated on 2026-12-07.
+  Last updated on 2026-12-08.
 </p></div>
       
     </div>

@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=0455b7ec"></script>
+    <script src="../../../_static/documentation_options.js?v=1b11dead"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -68,7 +68,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.0" />
-    <meta name="docbuild:last-update" content="2026-12-07"/>
+    <meta name="docbuild:last-update" content="2026-12-08"/>
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -463,6 +463,7 @@
 <li class="toctree-l2"><a class="reference internal" href="fracm.guard.html">fracm.guard</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fracm.guard.testing.html">fracm.guard.testing</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fracm.appstate.html">fracm.appstate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.brands.html">fracm.brands</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fracm.db.html">fracm.db</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fracm.fhir.html">fracm.fhir</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fracm.ui.html">fracm.ui</a></li>
@@ -728,7 +729,7 @@
 <h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">#</a></h2>
 <dl class="py function">
 <dt class="sig sig-object py" id="fracm.admin.admin_router">
-<span class="sig-prename descclassname"><span class="pre">fracm.admin.</span></span><span class="sig-name descname"><span class="pre">admin_router</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">clients</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">registration</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">authorize</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resource_servers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grants</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/admin/router.html#admin_router"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.admin.admin_router" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">fracm.admin.</span></span><span class="sig-name descname"><span class="pre">admin_router</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">clients</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">registration</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">authorize</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resource_servers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grants</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">brands</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/admin/router.html#admin_router"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.admin.admin_router" title="Link to this definition">#</a></dt>
 <dd><p>Return the administrative router.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -742,6 +743,8 @@ route. Raise <code class="docutils literal notranslate"><span class="pre">fastap
 (feature 004).</p></li>
 <li><p><strong>grants</strong> (<a class="reference internal" href="fracm.revocation.html#fracm.revocation.GrantAdministration" title="fracm.revocation.GrantAdministration"><em>GrantAdministration</em></a><em> | </em><em>None</em>) – When given, <code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/grants</span></code> and <code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/grants/revoke</span></code> are added
 (feature 004).</p></li>
+<li><p><strong>brands</strong> (<a class="reference internal" href="fracm.brands.html#fracm.brands.BrandService" title="fracm.brands.BrandService"><em>BrandService</em></a><em> | </em><em>None</em>) – When given, the <code class="docutils literal notranslate"><span class="pre">/brand-bundles</span></code> and <code class="docutils literal notranslate"><span class="pre">/brand-links</span></code> routes are added
+(feature 008).</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -922,7 +925,7 @@ route. Raise <code class="docutils literal notranslate"><span class="pre">fastap
     <div class="footer-items__end">
       
         <div class="footer-item"><p class="last-updated">
-  Last updated on 2026-12-07.
+  Last updated on 2026-12-08.
 </p></div>
       
     </div>

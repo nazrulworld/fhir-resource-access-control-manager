@@ -9,7 +9,7 @@ Each guide covers one task: its purpose, prerequisites, a tested example, config
 security considerations and the specification sections behind it.
 
 **Scopes and discovery**
-: {doc}`scopes` · {doc}`discovery` · {doc}`configuration`
+: {doc}`scopes` · {doc}`discovery` · {doc}`brands` · {doc}`configuration`
 
 **Clients**
 : {doc}`client-registry` · {doc}`dynamic-registration` · {doc}`client-authentication`
@@ -35,6 +35,7 @@ security considerations and the specification sections behind it.
 
 scopes
 discovery
+brands
 configuration
 ```
 

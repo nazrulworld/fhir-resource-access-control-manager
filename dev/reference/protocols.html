@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=0455b7ec"></script>
+    <script src="../_static/documentation_options.js?v=1b11dead"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -68,7 +68,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.0" />
-    <meta name="docbuild:last-update" content="2026-12-07"/>
+    <meta name="docbuild:last-update" content="2026-12-08"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -463,6 +463,7 @@
 <li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.guard.html">fracm.guard</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.guard.testing.html">fracm.guard.testing</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.appstate.html">fracm.appstate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.brands.html">fracm.brands</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.db.html">fracm.db</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.fhir.html">fracm.fhir</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.ui.html">fracm.ui</a></li>
@@ -711,6 +712,25 @@ default by passing your own object. Each name links to its full reference.</p>
 </table>
 </div>
 </section>
+<section id="user-access-brands">
+<h2>User-access brands<a class="headerlink" href="#user-access-brands" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Protocol</p></th>
+<th class="head"><p>You implement it to</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="api/_autosummary/fracm.brands.html#fracm.brands.BrandStore" title="fracm.brands.BrandStore"><code class="xref py py-class docutils literal notranslate"><span class="pre">fracm.brands.BrandStore</span></code></a></p></td>
+<td><p>keep brands, portals and endpoints in your own customer database (defaults <a class="reference internal" href="api/_autosummary/fracm.db.html#fracm.db.SqlBrandStore" title="fracm.db.SqlBrandStore"><code class="xref py py-class docutils literal notranslate"><span class="pre">SqlBrandStore</span></code></a>, <a class="reference internal" href="api/_autosummary/fracm.brands.html#fracm.brands.InMemoryBrandStore" title="fracm.brands.InMemoryBrandStore"><code class="xref py py-class docutils literal notranslate"><span class="pre">InMemoryBrandStore</span></code></a>); return a new revision after every change, direct edits included</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/_autosummary/fracm.brands.html#fracm.brands.BrandEventListener" title="fracm.brands.BrandEventListener"><code class="xref py py-class docutils literal notranslate"><span class="pre">fracm.brands.BrandEventListener</span></code></a></p></td>
+<td><p>audit brand changes and publication failures</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
 </section>
 
 
@@ -766,6 +786,7 @@ default by passing your own object. Each name links to its full reference.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#keys-and-tokens">Keys and tokens</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resource-server-guard">Resource-server guard</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#app-state-experimental">App State (experimental)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#user-access-brands">User-access brands</a></li>
 </ul>
   </nav></div>
 
@@ -823,7 +844,7 @@ default by passing your own object. Each name links to its full reference.</p>
     <div class="footer-items__end">
       
         <div class="footer-item"><p class="last-updated">
-  Last updated on 2026-12-07.
+  Last updated on 2026-12-08.
 </p></div>
       
     </div>

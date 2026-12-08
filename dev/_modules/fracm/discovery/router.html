@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=0455b7ec"></script>
+    <script src="../../../_static/documentation_options.js?v=1b11dead"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.0" />
-    <meta name="docbuild:last-update" content="2026-12-07"/>
+    <meta name="docbuild:last-update" content="2026-12-08"/>
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -493,42 +493,78 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">APIRouter</span><span class="p">,</span> <span class="n">Request</span><span class="p">,</span> <span class="n">Response</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.brands.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">BrandPublicationError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.discovery.document</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_smart_configuration</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.web.http_cache</span><span class="w"> </span><span class="kn">import</span> <span class="n">CORS_PUBLIC_HEADERS</span><span class="p">,</span> <span class="n">etag_matches</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Awaitable</span><span class="p">,</span> <span class="n">Callable</span>
 
-    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthorizationServerSettings</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.brands.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">Identifier</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.brands.publisher</span><span class="w"> </span><span class="kn">import</span> <span class="n">BrandPublisher</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthorizationServerSettings</span><span class="p">,</span> <span class="n">FhirEndpointSettings</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"WELL_KNOWN_PATH"</span><span class="p">,</span> <span class="s2">"discovery_router"</span><span class="p">]</span>
 
 <span class="n">WELL_KNOWN_PATH</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="s2">"/.well-known/smart-configuration"</span>
 <span class="sd">"""Path of the SMART configuration document, relative to each FHIR base URL."""</span>
 
-<span class="n">_CORS_HEADERS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"Access-Control-Allow-Origin"</span><span class="p">:</span> <span class="s2">"*"</span><span class="p">,</span>
-    <span class="s2">"Access-Control-Expose-Headers"</span><span class="p">:</span> <span class="s2">"ETag"</span><span class="p">,</span>
-<span class="p">}</span>
+<span class="n">_CORS_HEADERS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">CORS_PUBLIC_HEADERS</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_etag_matches</span><span class="p">(</span><span class="n">header</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">etag</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Return True if an ``If-None-Match`` header matches ``etag`` (RFC 9110 §13.1.2)."""</span>
-    <span class="k">if</span> <span class="n">header</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">return</span> <span class="kc">False</span>
-    <span class="n">candidates</span> <span class="o">=</span> <span class="p">{</span><span class="n">item</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">removeprefix</span><span class="p">(</span><span class="s2">"W/"</span><span class="p">)</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">header</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">)}</span>
-    <span class="k">return</span> <span class="s2">"*"</span> <span class="ow">in</span> <span class="n">candidates</span> <span class="ow">or</span> <span class="n">etag</span> <span class="ow">in</span> <span class="n">candidates</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_Document</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""One endpoint's serialised document, rebuilt once per brand publication (R9)."""</span>
 
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">settings</span><span class="p">:</span> <span class="n">AuthorizationServerSettings</span><span class="p">,</span>
+        <span class="n">endpoint</span><span class="p">:</span> <span class="n">FhirEndpointSettings</span><span class="p">,</span>
+        <span class="n">brands</span><span class="p">:</span> <span class="n">BrandPublisher</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">settings</span> <span class="o">=</span> <span class="n">settings</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">endpoint</span> <span class="o">=</span> <span class="n">endpoint</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">brands</span> <span class="o">=</span> <span class="n">brands</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">headers</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="o">**</span><span class="n">_CORS_HEADERS</span><span class="p">,</span>
+            <span class="s2">"Cache-Control"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"public, max-age=</span><span class="si">{</span><span class="n">settings</span><span class="o">.</span><span class="n">discovery_max_age</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">generation</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">etag</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_document_endpoint</span><span class="p">(</span>
-    <span class="n">body</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">etag</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">cache_control</span><span class="p">:</span> <span class="nb">str</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Request</span><span class="p">],</span> <span class="n">Awaitable</span><span class="p">[</span><span class="n">Response</span><span class="p">]]:</span>
-    <span class="n">headers</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="n">_CORS_HEADERS</span><span class="p">,</span> <span class="s2">"Cache-Control"</span><span class="p">:</span> <span class="n">cache_control</span><span class="p">,</span> <span class="s2">"ETag"</span><span class="p">:</span> <span class="n">etag</span><span class="p">}</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">link</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Identifier</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bytes</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+        <span class="n">document</span> <span class="o">=</span> <span class="n">build_smart_configuration</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">settings</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">endpoint</span><span class="p">,</span> <span class="n">brand_link</span><span class="o">=</span><span class="n">link</span><span class="p">)</span>
+        <span class="n">body</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">document</span><span class="p">,</span> <span class="n">separators</span><span class="o">=</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span> <span class="s2">":"</span><span class="p">),</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">body</span><span class="p">,</span> <span class="s1">'"'</span> <span class="o">+</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">body</span><span class="p">)</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span> <span class="o">+</span> <span class="s1">'"'</span>
 
-    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">smart_configuration</span><span class="p">(</span><span class="n">request</span><span class="p">:</span> <span class="n">Request</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Response</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Return the SMART configuration document as JSON, whatever the Accept header."""</span>
-        <span class="k">if</span> <span class="n">_etag_matches</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"if-none-match"</span><span class="p">),</span> <span class="n">etag</span><span class="p">):</span>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">current</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bytes</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">brands</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">etag</span>
+        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">brands</span><span class="o">.</span><span class="n">maybe_refresh</span><span class="p">()</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">snapshot</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">brands</span><span class="o">.</span><span class="n">snapshot</span>
+        <span class="k">except</span> <span class="n">BrandPublicationError</span><span class="p">:</span>
+            <span class="n">generation</span><span class="p">,</span> <span class="n">link</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="kc">None</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">generation</span> <span class="o">=</span> <span class="n">snapshot</span><span class="o">.</span><span class="n">generation</span>
+            <span class="n">link</span> <span class="o">=</span> <span class="n">snapshot</span><span class="o">.</span><span class="n">links</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">endpoint</span><span class="o">.</span><span class="n">base_url</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">generation</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">generation</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">etag</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="n">link</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">generation</span> <span class="o">=</span> <span class="n">generation</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">etag</span>
+
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">:</span> <span class="n">Request</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Response</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Serve the document, or 304 when ``If-None-Match`` matches."""</span>
+        <span class="n">body</span><span class="p">,</span> <span class="n">etag</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">current</span><span class="p">()</span>
+        <span class="n">headers</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">headers</span><span class="p">,</span> <span class="s2">"ETag"</span><span class="p">:</span> <span class="n">etag</span><span class="p">}</span>
+        <span class="k">if</span> <span class="n">etag_matches</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"if-none-match"</span><span class="p">),</span> <span class="n">etag</span><span class="p">):</span>
             <span class="k">return</span> <span class="n">Response</span><span class="p">(</span><span class="n">status_code</span><span class="o">=</span><span class="mi">304</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">Response</span><span class="p">(</span><span class="n">content</span><span class="o">=</span><span class="n">body</span><span class="p">,</span> <span class="n">media_type</span><span class="o">=</span><span class="s2">"application/json"</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_route</span><span class="p">(</span><span class="n">document</span><span class="p">:</span> <span class="n">_Document</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Request</span><span class="p">],</span> <span class="n">Awaitable</span><span class="p">[</span><span class="n">Response</span><span class="p">]]:</span>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">smart_configuration</span><span class="p">(</span><span class="n">request</span><span class="p">:</span> <span class="n">Request</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Response</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the SMART configuration document as JSON, whatever the Accept header."""</span>
+        <span class="k">return</span> <span class="k">await</span> <span class="n">document</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">smart_configuration</span>
 
@@ -548,7 +584,12 @@
 
 <div class="viewcode-block" id="discovery_router">
 <a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.discovery.html#fracm.discovery.discovery_router">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">discovery_router</span><span class="p">(</span><span class="n">settings</span><span class="p">:</span> <span class="n">AuthorizationServerSettings</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">path_prefix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">APIRouter</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">discovery_router</span><span class="p">(</span>
+    <span class="n">settings</span><span class="p">:</span> <span class="n">AuthorizationServerSettings</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">path_prefix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
+    <span class="n">brands</span><span class="p">:</span> <span class="n">BrandPublisher</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">APIRouter</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Return a router serving ``{base path}/.well-known/smart-configuration`` per endpoint.</span>
 
 <span class="sd">    Args:</span>
@@ -557,6 +598,9 @@
 <span class="sd">            FHIR server itself is mounted under ``/api``. Use it instead of an</span>
 <span class="sd">            ``include_router`` prefix when the base URLs already contain the full public path</span>
 <span class="sd">            and the application is mounted below it.</span>
+<span class="sd">        brands: The brand publisher (feature 008). Linked endpoints then advertise the</span>
+<span class="sd">            published bundle URL and primary brand identifier; each request first lets the</span>
+<span class="sd">            publisher check for changes, and a document is rebuilt once per publication.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        A router with one GET and one OPTIONS route per configured FHIR endpoint. Responses</span>
@@ -564,15 +608,11 @@
 <span class="sd">        (``If-None-Match`` gives 304) and ``Access-Control-Allow-Origin: *``.</span>
 <span class="sd">    """</span>
     <span class="n">router</span> <span class="o">=</span> <span class="n">APIRouter</span><span class="p">(</span><span class="n">tags</span><span class="o">=</span><span class="p">[</span><span class="s2">"SMART discovery"</span><span class="p">])</span>
-    <span class="n">cache_control</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"public, max-age=</span><span class="si">{</span><span class="n">settings</span><span class="o">.</span><span class="n">discovery_max_age</span><span class="si">}</span><span class="s2">"</span>
     <span class="k">for</span> <span class="n">endpoint</span> <span class="ow">in</span> <span class="n">settings</span><span class="o">.</span><span class="n">endpoints</span><span class="p">:</span>
-        <span class="n">document</span> <span class="o">=</span> <span class="n">build_smart_configuration</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="n">endpoint</span><span class="p">)</span>
-        <span class="n">body</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">document</span><span class="p">,</span> <span class="n">separators</span><span class="o">=</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span> <span class="s2">":"</span><span class="p">),</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span>
-        <span class="n">etag</span> <span class="o">=</span> <span class="s1">'"'</span> <span class="o">+</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">body</span><span class="p">)</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span> <span class="o">+</span> <span class="s1">'"'</span>
         <span class="n">path</span> <span class="o">=</span> <span class="n">path_prefix</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)</span> <span class="o">+</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">path</span> <span class="o">+</span> <span class="n">WELL_KNOWN_PATH</span>
         <span class="n">router</span><span class="o">.</span><span class="n">add_api_route</span><span class="p">(</span>
             <span class="n">path</span><span class="p">,</span>
-            <span class="n">_document_endpoint</span><span class="p">(</span><span class="n">body</span><span class="p">,</span> <span class="n">etag</span><span class="p">,</span> <span class="n">cache_control</span><span class="p">),</span>
+            <span class="n">_route</span><span class="p">(</span><span class="n">_Document</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="n">endpoint</span><span class="p">,</span> <span class="n">brands</span><span class="p">)),</span>
             <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"GET"</span><span class="p">],</span>
             <span class="n">summary</span><span class="o">=</span><span class="s2">"SMART configuration"</span><span class="p">,</span>
             <span class="n">response_class</span><span class="o">=</span><span class="n">Response</span><span class="p">,</span>
@@ -637,7 +677,7 @@
     <div class="footer-items__end">
       
         <div class="footer-item"><p class="last-updated">
-  Last updated on 2026-12-07.
+  Last updated on 2026-12-08.
 </p></div>
       
     </div>

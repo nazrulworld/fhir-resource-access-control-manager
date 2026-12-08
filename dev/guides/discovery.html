@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=0455b7ec"></script>
+    <script src="../_static/documentation_options.js?v=1b11dead"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,14 +61,14 @@
     <link rel="icon" href="../_static/logo.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Configuration" href="configuration.html" />
+    <link rel="next" title="User-access brands" href="brands.html" />
     <link rel="prev" title="Working with SMART scopes" href="scopes.html" />
   
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.0" />
-    <meta name="docbuild:last-update" content="2026-12-07"/>
+    <meta name="docbuild:last-update" content="2026-12-08"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -446,6 +446,7 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="scopes.html">Working with SMART scopes</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Discovery</a></li>
+<li class="toctree-l1"><a class="reference internal" href="brands.html">User-access brands</a></li>
 <li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Clients</span></p>
@@ -592,7 +593,9 @@ where to authorize, which scopes and client types are supported, and what the se
 <li><p><code class="docutils literal notranslate"><span class="pre">introspection_endpoint</span></code>, <code class="docutils literal notranslate"><span class="pre">revocation_endpoint</span></code>, <code class="docutils literal notranslate"><span class="pre">registration_endpoint</span></code> and
 <code class="docutils literal notranslate"><span class="pre">management_endpoint</span></code> are advertised only when set. Set them only for endpoints you mount.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">discovery_max_age</span></code> sets <code class="docutils literal notranslate"><span class="pre">Cache-Control:</span> <span class="pre">max-age</span></code>.</p></li>
-<li><p>User-access brands: <code class="docutils literal notranslate"><span class="pre">user_access_brand_bundle</span></code> and <code class="docutils literal notranslate"><span class="pre">user_access_brand_identifier</span></code>.</p></li>
+<li><p>User-access brands: <code class="docutils literal notranslate"><span class="pre">user_access_brand_bundle</span></code> and <code class="docutils literal notranslate"><span class="pre">user_access_brand_identifier</span></code>. With
+brands enabled they are derived from the published Brand Bundle (<a class="reference internal" href="brands.html"><span class="doc">User-access brands</span></a>); set them
+in the endpoint settings only for a bundle published elsewhere.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">associated_endpoints</span></code> lists endpoints sharing this authorization (experimental).</p></li>
 </ul>
 <p>All settings are listed in <a class="reference internal" href="../reference/settings.html"><span class="doc">Settings</span></a>.</p>
@@ -644,11 +647,11 @@ browser apps can read it.</p></li>
       </div>
     </a>
     <a class="right-next"
-       href="configuration.html"
+       href="brands.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Configuration</p>
+        <p class="prev-next-title">User-access brands</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -735,7 +738,7 @@ browser apps can read it.</p></li>
     <div class="footer-items__end">
       
         <div class="footer-item"><p class="last-updated">
-  Last updated on 2026-12-07.
+  Last updated on 2026-12-08.
 </p></div>
       
     </div>

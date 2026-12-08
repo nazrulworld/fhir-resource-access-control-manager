@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=0455b7ec"></script>
+    <script src="../../../_static/documentation_options.js?v=1b11dead"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.0" />
-    <meta name="docbuild:last-update" content="2026-12-07"/>
+    <meta name="docbuild:last-update" content="2026-12-08"/>
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -497,6 +497,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">fastapi.responses</span><span class="w"> </span><span class="kn">import</span> <span class="n">JSONResponse</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.admin._http</span><span class="w"> </span><span class="kn">import</span> <span class="n">Problem</span><span class="p">,</span> <span class="n">expected_version</span><span class="p">,</span> <span class="n">json_object</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.admin.brands</span><span class="w"> </span><span class="kn">import</span> <span class="n">add_brand_routes</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.admin.grants</span><span class="w"> </span><span class="kn">import</span> <span class="n">add_grant_routes</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.admin.resource_servers</span><span class="w"> </span><span class="kn">import</span> <span class="n">add_resource_server_routes</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.admin.schemas</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
@@ -528,6 +529,7 @@
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">JsonValue</span>
 
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.brands.service</span><span class="w"> </span><span class="kn">import</span> <span class="n">BrandService</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.clients</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span><span class="p">,</span> <span class="n">ClientService</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.clients.ports</span><span class="w"> </span><span class="kn">import</span> <span class="n">InitialAccessToken</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.registration</span><span class="w"> </span><span class="kn">import</span> <span class="n">RegistrationService</span>
@@ -603,6 +605,7 @@
     <span class="n">authorize</span><span class="p">:</span> <span class="n">AdminAuthorizer</span><span class="p">,</span>
     <span class="n">resource_servers</span><span class="p">:</span> <span class="n">ResourceServerService</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">grants</span><span class="p">:</span> <span class="n">GrantAdministration</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">brands</span><span class="p">:</span> <span class="n">BrandService</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">APIRouter</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Return the administrative router.</span>
 
@@ -616,6 +619,8 @@
 <span class="sd">            (feature 004).</span>
 <span class="sd">        grants: When given, ``GET /grants`` and ``POST /grants/revoke`` are added</span>
 <span class="sd">            (feature 004).</span>
+<span class="sd">        brands: When given, the ``/brand-bundles`` and ``/brand-links`` routes are added</span>
+<span class="sd">            (feature 008).</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        A router with the client routes, plus the initial access token routes when</span>
@@ -634,6 +639,8 @@
         <span class="n">add_resource_server_routes</span><span class="p">(</span><span class="n">router</span><span class="p">,</span> <span class="n">resource_servers</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">grants</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">add_grant_routes</span><span class="p">(</span><span class="n">router</span><span class="p">,</span> <span class="n">grants</span><span class="p">,</span> <span class="n">principal</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">brands</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">add_brand_routes</span><span class="p">(</span><span class="n">router</span><span class="p">,</span> <span class="n">brands</span><span class="p">,</span> <span class="n">principal</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">router</span></div>
 
 
@@ -879,7 +886,7 @@
     <div class="footer-items__end">
       
         <div class="footer-item"><p class="last-updated">
-  Last updated on 2026-12-07.
+  Last updated on 2026-12-08.
 </p></div>
       
     </div>

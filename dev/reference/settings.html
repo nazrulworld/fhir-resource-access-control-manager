@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=0455b7ec"></script>
+    <script src="../_static/documentation_options.js?v=1b11dead"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -68,7 +68,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.0" />
-    <meta name="docbuild:last-update" content="2026-12-07"/>
+    <meta name="docbuild:last-update" content="2026-12-08"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -463,6 +463,7 @@
 <li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.guard.html">fracm.guard</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.guard.testing.html">fracm.guard.testing</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.appstate.html">fracm.appstate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.brands.html">fracm.brands</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.db.html">fracm.db</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.fhir.html">fracm.fhir</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/_autosummary/fracm.ui.html">fracm.ui</a></li>
@@ -679,6 +680,11 @@ at once. Durations are seconds unless the type says <code class="docutils litera
 <td><p><span><code class="docutils literal notranslate"><span class="pre">AppStateSettings</span></code> → <a class="reference internal" href="api/_autosummary/fracm.config.html#fracm.config.AppStateSettings" title="fracm.config.settings.AppStateSettings"><code class="docutils literal notranslate"><span class="pre">AppStateSettings</span></code></a></span></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">AppStateSettings(…)</span></code></p></td>
 <td><p>SMART App State (experimental, feature 006).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">brands</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">BrandSettings</span></code> → <a class="reference internal" href="api/_autosummary/fracm.config.html#fracm.config.BrandSettings" title="fracm.config.settings.BrandSettings"><code class="docutils literal notranslate"><span class="pre">BrandSettings</span></code></a></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BrandSettings(…)</span></code></p></td>
+<td><p>SMART user-access brands (feature 008).</p></td>
 </tr>
 </tbody>
 </table>
@@ -1350,6 +1356,88 @@ at once. Durations are seconds unless the type says <code class="docutils litera
 </div>
 </section>
 </section>
+<section id="user-access-brands">
+<h2>User-access brands<a class="headerlink" href="#user-access-brands" title="Link to this heading">#</a></h2>
+<section id="brandsettings">
+<h3>BrandSettings<a class="headerlink" href="#brandsettings" title="Link to this heading">#</a></h3>
+<div class="fracm-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="fracm-settings table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">enabled</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">bool</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>Publish Brand Bundles and derive discovery brand fields from them.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">base_url</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Absolute https URL under which bundles are served as ``{base_url}/{id}.json``; its path is the router prefix. Required when enabled.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_age</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">(≥</span> <span class="pre">0)</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>``Cache-Control: max-age`` of bundle responses; None uses ``discovery_max_age``.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">refresh_interval</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">timedelta</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">datetime.timedelta(seconds=300)</span></code></p></td>
+<td><p>How often the background task re-checks the store (at least 10 s).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">revision_check_interval</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">timedelta</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">datetime.timedelta(seconds=1)</span></code></p></td>
+<td><p>How long a request may serve a snapshot before checking the store revision again (0-60 s; 0 checks on every request; FR-029).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">published_statuses</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">frozenset[str]</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">frozenset({'active'})</span></code></p></td>
+<td><p>Brand and endpoint statuses that are published; must include ``active``.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">seed</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">BrandSeed</span> <span class="pre">|</span> <span class="pre">None</span></code> → <a class="reference internal" href="api/_autosummary/fracm.config.html#fracm.config.BrandSeed" title="fracm.config.settings.BrandSeed"><code class="docutils literal notranslate"><span class="pre">BrandSeed</span></code></a></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Data loaded into an empty store at startup; ignored once the store holds data.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="brandseed">
+<h3>BrandSeed<a class="headerlink" href="#brandseed" title="Link to this heading">#</a></h3>
+<div class="fracm-table-wrap docutils container">
+<div class="pst-scrollable-table-container"><table class="fracm-settings table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bundles</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">tuple[dict[str,</span> <span class="pre">JsonValue],</span> <span class="pre">...]</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">()</span></code></p></td>
+<td><p>``BrandBundleIn`` objects, each with ``brands`` and ``endpoints`` lists.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">links</span></code></p></td>
+<td><p><span><code class="docutils literal notranslate"><span class="pre">tuple[dict[str,</span> <span class="pre">JsonValue],</span> <span class="pre">...]</span></code></span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">()</span></code></p></td>
+<td><p>``LinkIn`` objects: each served FHIR endpoint’s bundle and primary brand identifier.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
 </section>
 
 
@@ -1425,6 +1513,11 @@ at once. Durations are seconds unless the type says <code class="docutils litera
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#appstatesettings">AppStateSettings</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#user-access-brands">User-access brands</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#brandsettings">BrandSettings</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#brandseed">BrandSeed</a></li>
+</ul>
+</li>
 </ul>
   </nav></div>
 
@@ -1482,7 +1575,7 @@ at once. Durations are seconds unless the type says <code class="docutils litera
     <div class="footer-items__end">
       
         <div class="footer-item"><p class="last-updated">
-  Last updated on 2026-12-07.
+  Last updated on 2026-12-08.
 </p></div>
       
     </div>

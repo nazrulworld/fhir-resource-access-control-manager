@@ -1,0 +1,319 @@
+﻿fracm.brands
+============
+
+.. meta::
+   :description: Reference for fracm.brands: every name it exports, with signatures, types and docstrings.
+
+.. automodule:: fracm.brands
+   :no-members:
+
+.. currentmodule:: fracm.brands
+
+
+.. autosummary::
+   :nosignatures:
+
+   FHIR_VERSION_CODES
+   Absent
+   Address
+   Brand
+   BrandAlreadyExists
+   BrandBundle
+   BrandCategory
+   BrandChange
+   BrandData
+   BrandDataChanged
+   BrandDataError
+   BrandEndpoint
+   BrandError
+   BrandEvent
+   BrandEventListener
+   BrandIfMatchRequired
+   BrandIssue
+   BrandNotFound
+   BrandPublicationError
+   BrandPublicationFailed
+   BrandPublished
+   BrandPublisher
+   BrandSeedData
+   BrandService
+   BrandStatus
+   BrandStore
+   BrandStoreConflict
+   BrandValidationError
+   BrandVersionConflict
+   BundleNotEmpty
+   DataAbsentReason
+   DeleteBrand
+   DeleteBundle
+   DeleteEndpoint
+   DeleteLink
+   DiscoveryLink
+   EndpointStatus
+   Identifier
+   InMemoryBrandStore
+   Logo
+   Portal
+   PublishedBundle
+   PublishedSnapshot
+   PutBrand
+   PutBundle
+   PutEndpoint
+   PutLink
+   ServedEndpoint
+   Severity
+   apply_changes
+   brand_bundle_route
+   brand_bundle_router
+   brand_from_json
+   bundle_from_json
+   bundle_url
+   endpoint_from_json
+   link_from_json
+   published_view
+   render_bundle
+   seed_from_json
+   serialise
+   served_endpoints
+   to_json
+   validate
+
+
+
+Classes
+-------
+
+
+.. autoclass:: Absent
+   :members:
+   :show-inheritance:
+
+.. autoclass:: Address
+   :members:
+   :show-inheritance:
+
+.. autoclass:: Brand
+   :members:
+   :show-inheritance:
+
+.. autoclass:: BrandBundle
+   :members:
+   :show-inheritance:
+
+.. autoclass:: BrandCategory
+   :members:
+   :show-inheritance:
+
+.. autoclass:: BrandData
+   :members:
+   :show-inheritance:
+
+.. autoclass:: BrandDataChanged
+   :members:
+   :show-inheritance:
+
+.. autoclass:: BrandEndpoint
+   :members:
+   :show-inheritance:
+
+.. autoclass:: BrandEventListener
+   :members:
+   :show-inheritance:
+
+.. autoclass:: BrandIssue
+   :members:
+   :show-inheritance:
+
+.. autoclass:: BrandPublicationFailed
+   :members:
+   :show-inheritance:
+
+.. autoclass:: BrandPublished
+   :members:
+   :show-inheritance:
+
+.. autoclass:: BrandPublisher
+   :members:
+   :show-inheritance:
+
+.. autoclass:: BrandSeedData
+   :members:
+   :show-inheritance:
+
+.. autoclass:: BrandService
+   :members:
+   :show-inheritance:
+
+.. autoclass:: BrandStatus
+   :members:
+   :show-inheritance:
+
+.. autoclass:: BrandStore
+   :members:
+   :show-inheritance:
+
+.. autoclass:: DataAbsentReason
+   :members:
+   :show-inheritance:
+
+.. autoclass:: DeleteBrand
+   :members:
+   :show-inheritance:
+
+.. autoclass:: DeleteBundle
+   :members:
+   :show-inheritance:
+
+.. autoclass:: DeleteEndpoint
+   :members:
+   :show-inheritance:
+
+.. autoclass:: DeleteLink
+   :members:
+   :show-inheritance:
+
+.. autoclass:: DiscoveryLink
+   :members:
+   :show-inheritance:
+
+.. autoclass:: EndpointStatus
+   :members:
+   :show-inheritance:
+
+.. autoclass:: Identifier
+   :members:
+   :show-inheritance:
+
+.. autoclass:: InMemoryBrandStore
+   :members:
+   :show-inheritance:
+
+.. autoclass:: Logo
+   :members:
+   :show-inheritance:
+
+.. autoclass:: Portal
+   :members:
+   :show-inheritance:
+
+.. autoclass:: PublishedBundle
+   :members:
+   :show-inheritance:
+
+.. autoclass:: PublishedSnapshot
+   :members:
+   :show-inheritance:
+
+.. autoclass:: PutBrand
+   :members:
+   :show-inheritance:
+
+.. autoclass:: PutBundle
+   :members:
+   :show-inheritance:
+
+.. autoclass:: PutEndpoint
+   :members:
+   :show-inheritance:
+
+.. autoclass:: PutLink
+   :members:
+   :show-inheritance:
+
+.. autoclass:: ServedEndpoint
+   :members:
+   :show-inheritance:
+
+.. autoclass:: Severity
+   :members:
+   :show-inheritance:
+
+Exceptions
+----------
+
+
+.. autoexception:: BrandAlreadyExists
+   :members:
+   :show-inheritance:
+
+.. autoexception:: BrandDataError
+   :members:
+   :show-inheritance:
+
+.. autoexception:: BrandError
+   :members:
+   :show-inheritance:
+
+.. autoexception:: BrandIfMatchRequired
+   :members:
+   :show-inheritance:
+
+.. autoexception:: BrandNotFound
+   :members:
+   :show-inheritance:
+
+.. autoexception:: BrandPublicationError
+   :members:
+   :show-inheritance:
+
+.. autoexception:: BrandStoreConflict
+   :members:
+   :show-inheritance:
+
+.. autoexception:: BrandValidationError
+   :members:
+   :show-inheritance:
+
+.. autoexception:: BrandVersionConflict
+   :members:
+   :show-inheritance:
+
+.. autoexception:: BundleNotEmpty
+   :members:
+   :show-inheritance:
+
+Functions
+---------
+
+
+.. autofunction:: apply_changes
+
+.. autofunction:: brand_bundle_route
+
+.. autofunction:: brand_bundle_router
+
+.. autofunction:: brand_from_json
+
+.. autofunction:: bundle_from_json
+
+.. autofunction:: bundle_url
+
+.. autofunction:: endpoint_from_json
+
+.. autofunction:: link_from_json
+
+.. autofunction:: published_view
+
+.. autofunction:: render_bundle
+
+.. autofunction:: seed_from_json
+
+.. autofunction:: serialise
+
+.. autofunction:: served_endpoints
+
+.. autofunction:: to_json
+
+.. autofunction:: validate
+
+Constants and type aliases
+--------------------------
+
+
+.. autodata:: FHIR_VERSION_CODES
+
+.. autodata:: BrandChange
+   :no-value:
+
+.. autodata:: BrandEvent
+   :no-value:

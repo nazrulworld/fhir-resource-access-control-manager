@@ -37,6 +37,7 @@ notice.
    fracm.guard
    fracm.guard.testing
    fracm.appstate
+   fracm.brands
    fracm.db
    fracm.fhir
    fracm.ui

@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=0455b7ec"></script>
+    <script src="../_static/documentation_options.js?v=1b11dead"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -68,7 +68,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.0" />
-    <meta name="docbuild:last-update" content="2026-12-07"/>
+    <meta name="docbuild:last-update" content="2026-12-08"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -453,6 +453,7 @@
 <li class="toctree-l2"><a class="reference internal" href="traceability/004-backend-services-introspection.html">Traceability Matrix: 004-backend-services-introspection</a></li>
 <li class="toctree-l2"><a class="reference internal" href="traceability/005-resource-server-guard.html">Traceability Matrix: 005-resource-server-guard</a></li>
 <li class="toctree-l2"><a class="reference internal" href="traceability/006-app-state.html">Traceability Matrix: 006-app-state</a></li>
+<li class="toctree-l2"><a class="reference internal" href="traceability/008-user-access-brands.html">Traceability Matrix: 008-user-access-brands</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="security.html">Security</a></li>
@@ -594,6 +595,41 @@ safer reading and documents it here, as its constitution requires.</p>
 <td><p>Off by default; opt in per guard</p></td>
 <td><p>They leak into logs and histories</p></td>
 </tr>
+<tr class="row-odd"><td><p>Brand Bundle <code class="docutils literal notranslate"><span class="pre">meta.lastUpdated</span></code></p></td>
+<td><p>The brands page recommends entry dates; the profile makes <code class="docutils literal notranslate"><span class="pre">Bundle.meta.lastUpdated</span></code> 1..1</p></td>
+<td><p>Always set, equal to <code class="docutils literal notranslate"><span class="pre">Bundle.timestamp</span></code></p></td>
+<td><p>Satisfies both readings</p></td>
+</tr>
+<tr class="row-even"><td><p>Served endpoint in its linked bundle</p></td>
+<td><p>Implied by discovery pointing at the bundle</p></td>
+<td><p>A served endpoint that links to a fracm bundle must appear in it (<code class="docutils literal notranslate"><span class="pre">link-endpoint-absent</span></code>)</p></td>
+<td><p>Apps following discovery always find the endpoint</p></td>
+</tr>
+<tr class="row-odd"><td><p>Brand categories</p></td>
+<td><p>The page uses informal labels (clinical, network, aggregator)</p></td>
+<td><p>Only the value set’s codes (<code class="docutils literal notranslate"><span class="pre">prov</span></code>, <code class="docutils literal notranslate"><span class="pre">health-information-network</span></code>, <code class="docutils literal notranslate"><span class="pre">health-data-aggregator</span></code>, …)</p></td>
+<td><p>The binding is required</p></td>
+</tr>
+<tr class="row-even"><td><p>Recommended identifier system</p></td>
+<td><p>The page’s text has a stray space in <code class="docutils literal notranslate"><span class="pre">urn:ietf:rfc:3986</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">urn:ietf:rfc:3986</span></code></p></td>
+<td><p>The space is a typo</p></td>
+</tr>
+<tr class="row-odd"><td><p>Unreferenced brand endpoints</p></td>
+<td><p>Every endpoint is referenced by at least one brand</p></td>
+<td><p>An endpoint no published brand references is left out of the bundle with a warning</p></td>
+<td><p>The bundle always satisfies the rule, and a new brand and endpoint can be added one at a time</p></td>
+</tr>
+<tr class="row-even"><td><p>Brand Bundle timestamp and ETag</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Bundle.timestamp</span></code> is the last content change</p></td>
+<td><p>A settings-only change (<code class="docutils literal notranslate"><span class="pre">published_statuses</span></code>, a served endpoint’s base URL or FHIR version, <code class="docutils literal notranslate"><span class="pre">brands.base_url</span></code>) changes the content and <code class="docutils literal notranslate"><span class="pre">ETag</span></code> but not the timestamp; editing an unpublished brand or endpoint moves both</p></td>
+<td><p>The store keeps change times; a no-op admin save of the bundle record bumps the timestamp. Reporting a change too often is safer than missing one</p></td>
+</tr>
+<tr class="row-odd"><td><p>Address combinations</p></td>
+<td><p>The brands page lists US-style combinations</p></td>
+<td><p>Other combinations give a warning, not an error</p></td>
+<td><p>fracm serves non-US deployments</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -692,7 +728,7 @@ safer reading and documents it here, as its constitution requires.</p>
     <div class="footer-items__end">
       
         <div class="footer-item"><p class="last-updated">
-  Last updated on 2026-12-07.
+  Last updated on 2026-12-08.
 </p></div>
       
     </div>

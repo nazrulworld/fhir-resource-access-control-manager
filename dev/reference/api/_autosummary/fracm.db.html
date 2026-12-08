@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=0455b7ec"></script>
+    <script src="../../../_static/documentation_options.js?v=1b11dead"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -62,13 +62,13 @@
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="fracm.fhir" href="fracm.fhir.html" />
-    <link rel="prev" title="fracm.appstate" href="fracm.appstate.html" />
+    <link rel="prev" title="fracm.brands" href="fracm.brands.html" />
   
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.0" />
-    <meta name="docbuild:last-update" content="2026-12-07"/>
+    <meta name="docbuild:last-update" content="2026-12-08"/>
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -463,6 +463,7 @@
 <li class="toctree-l2"><a class="reference internal" href="fracm.guard.html">fracm.guard</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fracm.guard.testing.html">fracm.guard.testing</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fracm.appstate.html">fracm.appstate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.brands.html">fracm.brands</a></li>
 <li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">fracm.db</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fracm.fhir.html">fracm.fhir</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fracm.ui.html">fracm.ui</a></li>
@@ -555,37 +556,40 @@
 <tr class="row-even"><td><p><a class="reference internal" href="#fracm.db.SqlAppStateStore" title="fracm.db.SqlAppStateStore"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SqlAppStateStore</span></code></a></p></td>
 <td><p>App State records in <code class="docutils literal notranslate"><span class="pre">fracm_app_state</span></code>, <strong>experimental</strong> (feature 006).</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.db.SqlClientRepository" title="fracm.db.SqlClientRepository"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SqlClientRepository</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.db.SqlBrandStore" title="fracm.db.SqlBrandStore"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SqlBrandStore</span></code></a></p></td>
+<td><p>Brand data in the <code class="docutils literal notranslate"><span class="pre">fracm_brand_*</span></code> tables (migration <code class="docutils literal notranslate"><span class="pre">0008</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.db.SqlClientRepository" title="fracm.db.SqlClientRepository"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SqlClientRepository</span></code></a></p></td>
 <td><p><code class="xref py py-class docutils literal notranslate"><span class="pre">ClientRepository</span></code> on PostgreSQL.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fracm.db.SqlInitialAccessTokenRepository" title="fracm.db.SqlInitialAccessTokenRepository"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SqlInitialAccessTokenRepository</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.db.SqlInitialAccessTokenRepository" title="fracm.db.SqlInitialAccessTokenRepository"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SqlInitialAccessTokenRepository</span></code></a></p></td>
 <td><p><code class="xref py py-class docutils literal notranslate"><span class="pre">InitialAccessTokenRepository</span></code> on PostgreSQL.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.db.SqlRegistrationTokenRepository" title="fracm.db.SqlRegistrationTokenRepository"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SqlRegistrationTokenRepository</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.db.SqlRegistrationTokenRepository" title="fracm.db.SqlRegistrationTokenRepository"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SqlRegistrationTokenRepository</span></code></a></p></td>
 <td><p><code class="xref py py-class docutils literal notranslate"><span class="pre">RegistrationTokenRepository</span></code> on PostgreSQL.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fracm.db.SqlUnitOfWork" title="fracm.db.SqlUnitOfWork"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SqlUnitOfWork</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.db.SqlUnitOfWork" title="fracm.db.SqlUnitOfWork"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SqlUnitOfWork</span></code></a></p></td>
 <td><p>The repositories bound to one connection and transaction.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.db.alembic_config" title="fracm.db.alembic_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">alembic_config</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.db.alembic_config" title="fracm.db.alembic_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">alembic_config</span></code></a></p></td>
 <td><p>Return an Alembic <code class="docutils literal notranslate"><span class="pre">Config</span></code> pointing at fracm's packaged migration scripts.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fracm.db.check" title="fracm.db.check"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.db.check" title="fracm.db.check"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check</span></code></a></p></td>
 <td><p>Verify that the migrated schema matches <code class="docutils literal notranslate"><span class="pre">fracm.db.tables.metadata</span></code> (<code class="docutils literal notranslate"><span class="pre">alembic</span> <span class="pre">check</span></code>).</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.db.create_engine" title="fracm.db.create_engine"><code class="xref py py-obj docutils literal notranslate"><span class="pre">create_engine</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.db.create_engine" title="fracm.db.create_engine"><code class="xref py py-obj docutils literal notranslate"><span class="pre">create_engine</span></code></a></p></td>
 <td><p>Create an async engine for a <code class="docutils literal notranslate"><span class="pre">postgresql+asyncpg://</span></code> URL.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fracm.db.downgrade" title="fracm.db.downgrade"><code class="xref py py-obj docutils literal notranslate"><span class="pre">downgrade</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.db.downgrade" title="fracm.db.downgrade"><code class="xref py py-obj docutils literal notranslate"><span class="pre">downgrade</span></code></a></p></td>
 <td><p>Downgrade fracm's tables to <code class="docutils literal notranslate"><span class="pre">revision</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;base&quot;</span></code> removes them).</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.db.metadata" title="fracm.db.metadata"><code class="xref py py-obj docutils literal notranslate"><span class="pre">metadata</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.db.metadata" title="fracm.db.metadata"><code class="xref py py-obj docutils literal notranslate"><span class="pre">metadata</span></code></a></p></td>
 <td><p>SQLAlchemy metadata of every fracm table; pass it to Alembic or <code class="docutils literal notranslate"><span class="pre">create_all</span></code> in tests.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fracm.db.session_provider" title="fracm.db.session_provider"><code class="xref py py-obj docutils literal notranslate"><span class="pre">session_provider</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.db.session_provider" title="fracm.db.session_provider"><code class="xref py py-obj docutils literal notranslate"><span class="pre">session_provider</span></code></a></p></td>
 <td><p>Return a <code class="xref py py-class docutils literal notranslate"><span class="pre">SessionProvider</span></code> for <code class="docutils literal notranslate"><span class="pre">bind</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.db.upgrade" title="fracm.db.upgrade"><code class="xref py py-obj docutils literal notranslate"><span class="pre">upgrade</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.db.upgrade" title="fracm.db.upgrade"><code class="xref py py-obj docutils literal notranslate"><span class="pre">upgrade</span></code></a></p></td>
 <td><p>Upgrade fracm's tables to <code class="docutils literal notranslate"><span class="pre">revision</span></code> (default: the latest).</p></td>
 </tr>
 </tbody>
@@ -801,6 +805,75 @@ base) serialises concurrent creates, so the limit holds across processes.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.db.SqlBrandStore">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.db.</span></span><span class="sig-name descname"><span class="pre">SqlBrandStore</span></span><a class="reference internal" href="../../../_modules/fracm/db/repositories/brands.html#SqlBrandStore"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.db.SqlBrandStore" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Brand data in the <code class="docutils literal notranslate"><span class="pre">fracm_brand_*</span></code> tables (migration <code class="docutils literal notranslate"><span class="pre">0008</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>bind</strong> – An engine (each operation is its own transaction) or a connection (each
+operation is a SAVEPOINT inside the connection’s transaction).</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.db.SqlBrandStore.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bind</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/db/repositories/brands.html#SqlBrandStore.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.db.SqlBrandStore.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>bind</strong> (<a class="reference external" href="https://docs.sqlalchemy.org/en/20/orm/extensions/asyncio.html#sqlalchemy.ext.asyncio.AsyncEngine" title="(in SQLAlchemy v2.0)"><em>AsyncEngine</em></a><em> | </em><a class="reference external" href="https://docs.sqlalchemy.org/en/20/orm/extensions/asyncio.html#sqlalchemy.ext.asyncio.AsyncConnection" title="(in SQLAlchemy v2.0)"><em>AsyncConnection</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.db.SqlBrandStore.revision">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">revision</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/db/repositories/brands.html#SqlBrandStore.revision"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.db.SqlBrandStore.revision" title="Link to this definition">#</a></dt>
+<dd><p>Return the current revision.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>int</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.db.SqlBrandStore.load">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/db/repositories/brands.html#SqlBrandStore.load"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.db.SqlBrandStore.load" title="Link to this definition">#</a></dt>
+<dd><p>Return a consistent snapshot (the revision row is held <code class="docutils literal notranslate"><span class="pre">FOR</span> <span class="pre">SHARE</span></code> meanwhile).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="fracm.brands.html#fracm.brands.BrandData" title="fracm.brands.model.BrandData"><em>BrandData</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.db.SqlBrandStore.commit">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">commit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">changes</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">expected_revision</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">now</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/db/repositories/brands.html#SqlBrandStore.commit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.db.SqlBrandStore.commit" title="Link to this definition">#</a></dt>
+<dd><p>Apply <code class="docutils literal notranslate"><span class="pre">changes</span></code> atomically (see <a class="reference internal" href="fracm.brands.html#fracm.brands.apply_changes" title="fracm.brands.apply_changes"><code class="xref py py-func docutils literal notranslate"><span class="pre">fracm.brands.store.apply_changes()</span></code></a>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="fracm.brands.html#fracm.brands.BrandStoreConflict" title="fracm.brands.BrandStoreConflict"><strong>BrandStoreConflict</strong></a> – The revision is no longer <code class="docutils literal notranslate"><span class="pre">expected_revision</span></code>.</p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>changes</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><a class="reference internal" href="fracm.brands.html#fracm.brands.BrandChange" title="fracm.brands.BrandChange"><em>BrandChange</em></a><em>]</em>)</p></li>
+<li><p><strong>expected_revision</strong> (<em>int</em>)</p></li>
+<li><p><strong>now</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>int</em></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1255,12 +1328,12 @@ use this, and so can integrators who want fracm’s changes inside their own tra
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="fracm.appstate.html"
+       href="fracm.brands.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">fracm.appstate</p>
+        <p class="prev-next-title">fracm.brands</p>
       </div>
     </a>
     <a class="right-next"
@@ -1306,6 +1379,13 @@ use this, and so can integrators who want fracm’s changes inside their own tra
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.db.SqlAppStateStore.orphans"><code class="docutils literal notranslate"><span class="pre">SqlAppStateStore.orphans()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.db.SqlAppStateStore.mark_orphan"><code class="docutils literal notranslate"><span class="pre">SqlAppStateStore.mark_orphan()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.db.SqlAppStateStore.clear_orphan"><code class="docutils literal notranslate"><span class="pre">SqlAppStateStore.clear_orphan()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.db.SqlBrandStore"><code class="docutils literal notranslate"><span class="pre">SqlBrandStore</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.db.SqlBrandStore.__init__"><code class="docutils literal notranslate"><span class="pre">SqlBrandStore.__init__()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.db.SqlBrandStore.revision"><code class="docutils literal notranslate"><span class="pre">SqlBrandStore.revision()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.db.SqlBrandStore.load"><code class="docutils literal notranslate"><span class="pre">SqlBrandStore.load()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.db.SqlBrandStore.commit"><code class="docutils literal notranslate"><span class="pre">SqlBrandStore.commit()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.db.SqlClientRepository"><code class="docutils literal notranslate"><span class="pre">SqlClientRepository</span></code></a><ul class="nav section-nav flex-column">
@@ -1415,7 +1495,7 @@ use this, and so can integrators who want fracm’s changes inside their own tra
     <div class="footer-items__end">
       
         <div class="footer-item"><p class="last-updated">
-  Last updated on 2026-12-07.
+  Last updated on 2026-12-08.
 </p></div>
       
     </div>

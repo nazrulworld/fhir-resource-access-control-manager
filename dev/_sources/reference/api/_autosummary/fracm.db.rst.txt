@@ -15,6 +15,7 @@
 
    MigrationDriftError
    SqlAppStateStore
+   SqlBrandStore
    SqlClientRepository
    SqlInitialAccessTokenRepository
    SqlRegistrationTokenRepository
@@ -34,6 +35,10 @@ Classes
 
 
 .. autoclass:: SqlAppStateStore
+   :members:
+   :show-inheritance:
+
+.. autoclass:: SqlBrandStore
    :members:
    :show-inheritance:
 

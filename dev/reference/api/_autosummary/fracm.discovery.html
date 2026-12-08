@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=0455b7ec"></script>
+    <script src="../../../_static/documentation_options.js?v=1b11dead"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -68,7 +68,7 @@
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.0" />
-    <meta name="docbuild:last-update" content="2026-12-07"/>
+    <meta name="docbuild:last-update" content="2026-12-08"/>
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -463,6 +463,7 @@
 <li class="toctree-l2"><a class="reference internal" href="fracm.guard.html">fracm.guard</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fracm.guard.testing.html">fracm.guard.testing</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fracm.appstate.html">fracm.appstate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.brands.html">fracm.brands</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fracm.db.html">fracm.db</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fracm.fhir.html">fracm.fhir</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fracm.ui.html">fracm.ui</a></li>
@@ -559,8 +560,12 @@
 <h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">#</a></h2>
 <dl class="py function">
 <dt class="sig sig-object py" id="fracm.discovery.build_smart_configuration">
-<span class="sig-prename descclassname"><span class="pre">fracm.discovery.</span></span><span class="sig-name descname"><span class="pre">build_smart_configuration</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">settings</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">endpoint</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/discovery/document.html#build_smart_configuration"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.discovery.build_smart_configuration" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">fracm.discovery.</span></span><span class="sig-name descname"><span class="pre">build_smart_configuration</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">settings</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">endpoint</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">brand_link</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/discovery/document.html#build_smart_configuration"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.discovery.build_smart_configuration" title="Link to this definition">#</a></dt>
 <dd><p>Return the discovery document for <code class="docutils literal notranslate"><span class="pre">endpoint</span></code> as JSON-compatible data (FR-010).</p>
+<p><code class="docutils literal notranslate"><span class="pre">brand_link</span></code> is the endpoint’s link to a Brand Bundle served by fracm (feature 008
+FR-022): <code class="docutils literal notranslate"><span class="pre">(bundle</span> <span class="pre">URL,</span> <span class="pre">primary</span> <span class="pre">brand</span> <span class="pre">identifier)</span></code>. When given, it fills
+<code class="docutils literal notranslate"><span class="pre">user_access_brand_bundle</span></code> and <code class="docutils literal notranslate"><span class="pre">user_access_brand_identifier</span></code>; otherwise the static
+settings fields are used, for bundles published elsewhere (FR-026).</p>
 <p>Fields that are not configured are omitted, never written as <code class="docutils literal notranslate"><span class="pre">null</span></code> (FR-004). Arrays are
 sorted so that the document and its ETag are deterministic. The one exception is
 <code class="docutils literal notranslate"><span class="pre">scopes_supported</span></code>, which uses the canonical scope order from <a class="reference internal" href="fracm.scopes.html#module-fracm.scopes" title="fracm.scopes"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fracm.scopes</span></code></a>.
@@ -571,6 +576,7 @@ do not collide with standard fields.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>settings</strong> (<a class="reference internal" href="fracm.config.html#fracm.config.AuthorizationServerSettings" title="fracm.config.AuthorizationServerSettings"><em>AuthorizationServerSettings</em></a>)</p></li>
 <li><p><strong>endpoint</strong> (<a class="reference internal" href="fracm.config.html#fracm.config.FhirEndpointSettings" title="fracm.config.FhirEndpointSettings"><em>FhirEndpointSettings</em></a>)</p></li>
+<li><p><strong>brand_link</strong> (<em>tuple</em><em>[</em><em>str</em><em>, </em><a class="reference internal" href="fracm.brands.html#fracm.brands.Identifier" title="fracm.brands.Identifier"><em>Identifier</em></a><em> | </em><em>None</em><em>] </em><em>| </em><em>None</em>)</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
@@ -581,7 +587,7 @@ do not collide with standard fields.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="fracm.discovery.discovery_router">
-<span class="sig-prename descclassname"><span class="pre">fracm.discovery.</span></span><span class="sig-name descname"><span class="pre">discovery_router</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">settings</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">path_prefix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/discovery/router.html#discovery_router"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.discovery.discovery_router" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">fracm.discovery.</span></span><span class="sig-name descname"><span class="pre">discovery_router</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">settings</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">path_prefix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">brands</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/discovery/router.html#discovery_router"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.discovery.discovery_router" title="Link to this definition">#</a></dt>
 <dd><p>Return a router serving <code class="docutils literal notranslate"><span class="pre">{base</span> <span class="pre">path}/.well-known/smart-configuration</span></code> per endpoint.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -591,6 +597,9 @@ do not collide with standard fields.</p>
 FHIR server itself is mounted under <code class="docutils literal notranslate"><span class="pre">/api</span></code>. Use it instead of an
 <code class="docutils literal notranslate"><span class="pre">include_router</span></code> prefix when the base URLs already contain the full public path
 and the application is mounted below it.</p></li>
+<li><p><strong>brands</strong> (<a class="reference internal" href="fracm.brands.html#fracm.brands.BrandPublisher" title="fracm.brands.BrandPublisher"><em>BrandPublisher</em></a><em> | </em><em>None</em>) – The brand publisher (feature 008). Linked endpoints then advertise the
+published bundle URL and primary brand identifier; each request first lets the
+publisher check for changes, and a document is rebuilt once per publication.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -729,7 +738,7 @@ carry <code class="docutils literal notranslate"><span class="pre">Cache-Control
     <div class="footer-items__end">
       
         <div class="footer-item"><p class="last-updated">
-  Last updated on 2026-12-07.
+  Last updated on 2026-12-08.
 </p></div>
       
     </div>
