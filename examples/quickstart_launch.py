@@ -1,6 +1,6 @@
 r"""Complete a SMART standalone launch against the demo server (the documentation quickstart).
 
-Start ``examples/smart_server.py`` first (see its docstring), then run::
+Start ``examples/smart_server.py`` first (see its docstring). Run it::
 
     export FRACM_DEMO_ADMIN_TOKEN=change-me      # the same value the server uses
     uv run python examples/quickstart_launch.py
@@ -9,6 +9,9 @@ The script registers a public client, prints an authorization URL for you to ope
 browser, and asks for the address the browser was redirected to. It then exchanges the code for
 an access token and prints the token response. Each step is a function so that the test suite
 (``tests/e2e/test_quickstart_example.py``) can run the same code.
+
+From a release download (``fracm-examples-X.Y.Z.zip``), run ``uv sync --locked`` in the
+unpacked folder, then ``uv run python quickstart_launch.py``.
 """
 
 from __future__ import annotations

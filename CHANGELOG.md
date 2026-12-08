@@ -39,6 +39,14 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Automated releases (feature 009): pushing a `vX.Y.Z` tag on `main` reruns every CI gate,
+  builds once, publishes to TestPyPI and checks the install, then, after a maintainer's approval,
+  publishes the same files to PyPI through Trusted Publishing (no stored tokens). See
+  `docs/project/releasing.md`.
+- Each GitHub release attaches `fracm-examples-X.Y.Z.zip`: the examples with a `pyproject.toml`
+  pinned to that release and a `uv.lock`, verified on Python 3.11–3.14, plus the distributions
+  and `SHA256SUMS`. CI checks the bundle against every build (`tools/examples_bundle.py`).
+
 - User-access brands (SMART App Launch v2.2.0 brands.html, feature 008), in `fracm.brands`:
   - Brand Bundle publishing: each bundle is served publicly at `{brands.base_url}/{id}.json`
     as FHIR R4 JSON (User Access Brands Bundle, Brand and Endpoint profiles), with CORS, a weak

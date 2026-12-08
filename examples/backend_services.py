@@ -1,6 +1,6 @@
 r"""A SMART backend service obtains a ``system/`` token from the demo server (docs guide).
 
-Start ``examples/smart_server.py`` first (see its docstring), then run::
+Start ``examples/smart_server.py`` first (see its docstring). Run it::
 
     export FRACM_DEMO_ADMIN_TOKEN=change-me      # the same value the server uses
     uv run python examples/backend_services.py
@@ -8,6 +8,9 @@ Start ``examples/smart_server.py`` first (see its docstring), then run::
 The script creates an ES384 key pair, registers a backend client with the public key, signs a
 ``private_key_jwt`` assertion and exchanges it for an access token with the
 ``client_credentials`` grant. ``tests/e2e/test_backend_services_example.py`` runs the same code.
+
+From a release download (``fracm-examples-X.Y.Z.zip``), run ``uv sync --locked`` in the
+unpacked folder, then ``uv run python backend_services.py``.
 """
 
 from __future__ import annotations
