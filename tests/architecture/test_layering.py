@@ -141,3 +141,45 @@ def test_appstate_public_names_are_marked_experimental() -> None:
     for name in appstate.__all__:
         doc = inspect.getdoc(getattr(appstate, name)) or ""
         assert "experimental" in doc.lower(), name
+
+
+_BRAND_PURE = (
+    "model",
+    "codec",
+    "rules",
+    "render",
+    "errors",
+    "events",
+    "store",
+    "memory",
+    "publisher",
+    "service",
+)
+
+
+@pytest.mark.parametrize("name", _BRAND_PURE)
+def test_brand_domain_modules_avoid_frameworks(name: str) -> None:
+    """Brand domain modules stay framework-free (feature 008, plan Constitution Check II)."""
+    module = SRC / "brands" / f"{name}.py"
+    assert not (_roots(_imports(module)) & (FRAMEWORKS | {"jinja2"})), module
+
+
+def test_only_the_brand_router_imports_fastapi() -> None:
+    modules = _modules("brands")
+    assert {m.stem for m in modules} == {*_BRAND_PURE, "__init__", "router"}
+    for module in modules:
+        if module.name == "router.py":
+            assert "fastapi" in _roots(_imports(module))
+        else:
+            assert "fastapi" not in _roots(_imports(module)), module
+
+
+def test_brand_public_names_are_not_marked_experimental() -> None:
+    """User-access brands are STU in SMART v2.2.0, not experimental (spec Maturity note)."""
+    import inspect  # noqa: PLC0415
+
+    from fracm import brands  # noqa: PLC0415
+
+    for name in brands.__all__:
+        doc = inspect.getdoc(getattr(brands, name)) or ""
+        assert "**experimental**" not in doc, name

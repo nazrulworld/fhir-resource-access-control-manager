@@ -90,3 +90,15 @@ at once. Durations are seconds unless the type says `timedelta`. See the
 
 ```{fracm-settings} fracm.config.AppStateSettings
 ```
+
+## User-access brands
+
+### BrandSettings
+
+```{fracm-settings} fracm.config.BrandSettings
+```
+
+### BrandSeed
+
+```{fracm-settings} fracm.config.BrandSeed
+```

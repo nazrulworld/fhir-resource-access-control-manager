@@ -147,6 +147,38 @@ async def test_feature_006_downgrade_round_trip(postgres_server: PostgresServer)
         await engine.dispose()
 
 
+BRAND_TABLES = {
+    "fracm_brand_state",
+    "fracm_brand_bundle",
+    "fracm_brand",
+    "fracm_brand_endpoint",
+    "fracm_brand_link",
+}
+
+
+async def test_feature_008_schema(pg_engine: AsyncEngine) -> None:
+    from fracm.db import SqlBrandStore  # noqa: PLC0415
+
+    assert await _tables(pg_engine) >= BRAND_TABLES
+    assert await SqlBrandStore(pg_engine).revision() >= 0
+
+
+async def test_feature_008_downgrade_round_trip(postgres_server: PostgresServer) -> None:
+    from fracm.db import SqlBrandStore  # noqa: PLC0415
+
+    engine = create_engine(postgres_server.url())
+    try:
+        await upgrade(engine)
+        await downgrade(engine, "0007")
+        assert not (BRAND_TABLES & await _tables(engine))
+        await upgrade(engine)
+        assert await _tables(engine) >= BRAND_TABLES
+        assert await SqlBrandStore(engine).revision() == 0
+        await check(engine)
+    finally:
+        await engine.dispose()
+
+
 async def test_downgrade_and_upgrade_round_trip(postgres_server: PostgresServer) -> None:
     engine = create_engine(postgres_server.url())
     try:

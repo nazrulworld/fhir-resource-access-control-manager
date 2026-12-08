@@ -39,6 +39,30 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- User-access brands (SMART App Launch v2.2.0 brands.html, feature 008), in `fracm.brands`:
+  - Brand Bundle publishing: each bundle is served publicly at `{brands.base_url}/{id}.json`
+    as FHIR R4 JSON (User Access Brands Bundle, Brand and Endpoint profiles), with CORS, a weak
+    `ETag` (`If-None-Match` gives 304), `Cache-Control`, gzip and HEAD. `brand_bundle_route`
+    mounts a bundle at another address. Bundles are rendered once per change and never
+    published while the data breaks a rule.
+  - Validation of every brands.html rule and profile invariant (identifiers, hierarchy depth,
+    portals and endpoints, categories, data-absent reasons, https URLs, discovery links), with
+    rule codes and JSON pointers; `validate` and `render_bundle` also work without HTTP.
+  - A replaceable `BrandStore` (`InMemoryBrandStore`, `fracm.db.SqlBrandStore`) and
+    `BrandService`; `admin_router(..., brands=...)` adds `/brand-bundles` and `/brand-links`.
+  - Discovery integration: `discovery_router(..., brands=...)` and
+    `build_smart_configuration(..., brand_link=...)` derive `user_access_brand_bundle` and
+    `user_access_brand_identifier` from the published bundle. Static fields keep working for
+    bundles published elsewhere.
+  - `BrandSettings` and `BrandSeed` (`AuthorizationServerSettings.brands`, disabled by
+    default); the seed is loaded only into an empty store.
+  - `smart_server(..., brand_store=..., brand_events=...)` and `SmartServer.brands` /
+    `brand_publisher`; startup seeds and publishes, and the lifespan refreshes periodically.
+  - Database migration `0008_user_access_brands`.
+  - `fracm.web.http_cache` (`etag_matches`, `weak_etag`, `CORS_PUBLIC_HEADERS`), shared with
+    discovery.
+  - Guide `docs/guides/brands.md` and the example `examples/brands_server.py`.
+
 - Documentation site on GitHub Pages: getting started, a guide per capability, a generated
   API, settings and HTTP endpoint reference, conformance and security pages with the
   traceability matrices, and the changelog. Each release line gets its own version

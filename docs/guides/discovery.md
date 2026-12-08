@@ -58,7 +58,9 @@ Serve it for every configured endpoint by mounting the router, as the minimal ex
 - `introspection_endpoint`, `revocation_endpoint`, `registration_endpoint` and
   `management_endpoint` are advertised only when set. Set them only for endpoints you mount.
 - `discovery_max_age` sets `Cache-Control: max-age`.
-- User-access brands: `user_access_brand_bundle` and `user_access_brand_identifier`.
+- User-access brands: `user_access_brand_bundle` and `user_access_brand_identifier`. With
+  brands enabled they are derived from the published Brand Bundle ({doc}`brands`); set them
+  in the endpoint settings only for a bundle published elsewhere.
 - `associated_endpoints` lists endpoints sharing this authorization (experimental).
 
 All settings are listed in {doc}`../reference/settings`.
