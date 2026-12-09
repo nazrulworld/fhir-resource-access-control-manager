@@ -73,7 +73,7 @@ jobs:
 
   build:
     name: Build the distributions
-    needs: gates
+    needs: [verify, gates]
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
