@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Protect your FHIR server with fracm's resource-server guard: token validation, scopes, patient context, granular constraints and a conformance kit." name="description" />
+
+    <title>Protecting a FHIR server with the guard &#8212; fracm</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/fracm.css?v=c649f096" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=08e7b316"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'guides/guard';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://nazrul.dk/fhir-resource-access-control-manager/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../_static/fracm-a11y.js?v=71861e05"></script>
+    <link rel="canonical" href="https://nazrul.dk/fhir-resource-access-control-manager/0.1/guides/guard.html" />
+    <link rel="icon" href="../_static/logo.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="App State" href="app-state.html" />
+    <link rel="prev" title="Introspection and revocation" href="introspection-revocation.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1" />
+    <meta name="docbuild:last-update" content="2026-12-09"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  
+
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">fracm</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Scopes and discovery</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="scopes.html">Working with SMART scopes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="discovery.html">Discovery</a></li>
+<li class="toctree-l1"><a class="reference internal" href="brands.html">User-access brands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Clients</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="client-registry.html">The client registry and admin API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dynamic-registration.html">Dynamic client registration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="client-authentication.html">Client authentication</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Authorization server</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="authorization-server.html">The authorization server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tokens.html">Tokens</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keys.html">Signing keys</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ui.html">Customising the default UI</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Backend and token services</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="backend-services.html">Backend services</a></li>
+<li class="toctree-l1"><a class="reference internal" href="introspection-revocation.html">Introspection and revocation</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Resource server</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Protecting a FHIR server with the guard</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Experimental</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="app-state.html">App State</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Operations</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="database.html">Database</a></li>
+<li class="toctree-l1"><a class="reference internal" href="deployment.html">Deployment checklist</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Guides</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Protecting a FHIR server with the guard</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="protecting-a-fhir-server-with-the-guard">
+<h1>Protecting a FHIR server with the guard<a class="headerlink" href="#protecting-a-fhir-server-with-the-guard" title="Link to this heading">#</a></h1>
+<section id="purpose">
+<h2>Purpose<a class="headerlink" href="#purpose" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../reference/api/_autosummary/fracm.guard.html#module-fracm.guard" title="fracm.guard"><code class="xref py py-mod docutils literal notranslate"><span class="pre">fracm.guard</span></code></a> enforces SMART tokens and scopes in front of your own FHIR application.
+It is raw ASGI middleware, so it works with FastAPI, Starlette or any ASGI server, and it covers
+whole FHIR base paths, so no route can be forgotten.</p>
+</section>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>A FHIR server written as an ASGI application.</p></li>
+<li><p>Either the fracm authorization server in the same process, or the address of an
+authorization server to introspect against or whose keys to trust.</p></li>
+</ul>
+</section>
+<section id="example">
+<h2>Example<a class="headerlink" href="#example" title="Link to this heading">#</a></h2>
+<p>When the authorization server runs in the same process, <code class="docutils literal notranslate"><span class="pre">server.guard()</span></code> validates tokens
+against its records directly, so revocation is immediate. The demo protects its in-memory FHIR
+server this way:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fhir_server</span> <span class="o">=</span> <span class="n">ReferenceFhirServer</span><span class="p">(</span><span class="n">endpoint</span><span class="o">=</span><span class="n">GuardEndpoint</span><span class="p">(</span><span class="n">base_url</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">BASE</span><span class="si">}</span><span class="s2">/fhir"</span><span class="p">))</span>
+<span class="n">fhir_server</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span>
+    <span class="p">[</span>
+        <span class="p">{</span><span class="s2">"resourceType"</span><span class="p">:</span> <span class="s2">"Patient"</span><span class="p">,</span> <span class="s2">"id"</span><span class="p">:</span> <span class="s2">"p1"</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"resourceType"</span><span class="p">:</span> <span class="s2">"Patient"</span><span class="p">,</span> <span class="s2">"id"</span><span class="p">:</span> <span class="s2">"p2"</span><span class="p">},</span>
+        <span class="p">{</span><span class="s2">"resourceType"</span><span class="p">:</span> <span class="s2">"Observation"</span><span class="p">,</span> <span class="s2">"id"</span><span class="p">:</span> <span class="s2">"obs-p1"</span><span class="p">,</span> <span class="s2">"subject"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"reference"</span><span class="p">:</span> <span class="s2">"Patient/p1"</span><span class="p">}},</span>
+        <span class="p">{</span><span class="s2">"resourceType"</span><span class="p">:</span> <span class="s2">"Observation"</span><span class="p">,</span> <span class="s2">"id"</span><span class="p">:</span> <span class="s2">"obs-p2"</span><span class="p">,</span> <span class="s2">"subject"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"reference"</span><span class="p">:</span> <span class="s2">"Patient/p2"</span><span class="p">}},</span>
+    <span class="p">]</span>
+<span class="p">)</span>
+<span class="n">app</span><span class="o">.</span><span class="n">mount</span><span class="p">(</span><span class="s2">"/fhir"</span><span class="p">,</span> <span class="n">fhir_server</span><span class="p">)</span>
+<span class="n">app</span><span class="o">.</span><span class="n">add_middleware</span><span class="p">(</span><span class="n">GuardMiddleware</span><span class="p">,</span> <span class="n">guard</span><span class="o">=</span><span class="n">server</span><span class="o">.</span><span class="n">guard</span><span class="p">(),</span> <span class="n">capabilities</span><span class="o">=</span><span class="n">fhir_server</span><span class="o">.</span><span class="n">capabilities</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>A FHIR server in another process configures <a class="reference internal" href="../reference/api/_autosummary/fracm.config.html#fracm.config.GuardSettings" title="fracm.config.GuardSettings"><code class="xref py py-class docutils literal notranslate"><span class="pre">GuardSettings</span></code></a> and a
+validator instead:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">SecretStr</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">fracm.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">GuardEndpoint</span><span class="p">,</span> <span class="n">GuardSettings</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">fracm.guard</span><span class="w"> </span><span class="kn">import</span> <span class="n">EnforcementCapabilities</span><span class="p">,</span> <span class="n">Guard</span><span class="p">,</span> <span class="n">GuardMiddleware</span><span class="p">,</span> <span class="n">IntrospectionValidator</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">settings</span> <span class="o">=</span> <span class="n">GuardSettings</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">issuer</span><span class="o">=</span><span class="s2">"https://auth.example.org"</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">endpoints</span><span class="o">=</span><span class="p">(</span><span class="n">GuardEndpoint</span><span class="p">(</span><span class="n">base_url</span><span class="o">=</span><span class="s2">"https://ehr.example.org/fhir"</span><span class="p">),),</span>
+<span class="gp">... </span>    <span class="n">validation</span><span class="o">=</span><span class="s2">"introspection"</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">introspection_endpoint</span><span class="o">=</span><span class="s2">"https://auth.example.org/introspect"</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">resource_server_credential</span><span class="o">=</span><span class="n">SecretStr</span><span class="p">(</span><span class="s2">"credential-from-the-admin-api"</span><span class="p">),</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">guard</span> <span class="o">=</span> <span class="n">Guard</span><span class="p">(</span><span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">,</span> <span class="n">validator</span><span class="o">=</span><span class="n">IntrospectionValidator</span><span class="p">(</span><span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">fhir_app</span><span class="p">(</span><span class="n">scope</span><span class="p">,</span> <span class="n">receive</span><span class="p">,</span> <span class="n">send</span><span class="p">):</span> <span class="o">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">app</span> <span class="o">=</span> <span class="n">GuardMiddleware</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">fhir_app</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">guard</span><span class="o">=</span><span class="n">guard</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">capabilities</span><span class="o">=</span><span class="n">EnforcementCapabilities</span><span class="p">(</span><span class="n">patient_membership</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">search_constraints</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+<span class="gp">... </span><span class="p">)</span>
+</pre></div>
+</div>
+<section id="required-constraints">
+<h3>Required constraints<a class="headerlink" href="#required-constraints" title="Link to this heading">#</a></h3>
+<p>Some rules need stored data: does this Observation belong to the launch patient? Is it in the
+granted category? The guard hands these to your FHIR server as required constraints in
+<a class="reference internal" href="../reference/api/_autosummary/fracm.guard.html#fracm.guard.access_context" title="fracm.guard.access_context"><code class="xref py py-func docutils literal notranslate"><span class="pre">fracm.guard.access_context()</span></code></a>. Apply each one in your data access, then acknowledge
+it. The conformance kit’s reference server shows both halves:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>    <span class="k">def</span><span class="w"> </span><span class="nf">_allowed</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">resource</span><span class="p">:</span> <span class="n">Resource</span><span class="p">,</span> <span class="n">required</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">RequiredConstraint</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="n">rtype</span> <span class="o">=</span> <span class="n">resource</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"resourceType"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">constraint</span> <span class="ow">in</span> <span class="n">required</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">constraint</span><span class="o">.</span><span class="n">resource_type</span> <span class="o">!=</span> <span class="n">rtype</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">constraint</span><span class="p">,</span> <span class="n">PatientMembership</span><span class="p">):</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_member</span><span class="p">(</span><span class="n">resource</span><span class="p">,</span> <span class="n">constraint</span><span class="o">.</span><span class="n">patient_id</span><span class="p">):</span>
+                    <span class="k">return</span> <span class="kc">False</span>
+            <span class="k">elif</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_satisfies_alternative</span><span class="p">(</span><span class="n">resource</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">constraint</span><span class="o">.</span><span class="n">alternatives</span><span class="p">):</span>
+                <span class="k">return</span> <span class="kc">False</span>
+        <span class="k">return</span> <span class="kc">True</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">scope</span><span class="p">:</span> <span class="n">Scope</span><span class="p">,</span> <span class="n">receive</span><span class="p">:</span> <span class="n">Receive</span><span class="p">,</span> <span class="n">send</span><span class="p">:</span> <span class="n">Send</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Serve one request."""</span>
+        <span class="k">if</span> <span class="n">scope</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"type"</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"http"</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="n">body</span> <span class="o">=</span> <span class="sa">b</span><span class="s2">""</span>
+        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="n">message</span> <span class="o">=</span> <span class="k">await</span> <span class="n">receive</span><span class="p">()</span>
+            <span class="n">body</span> <span class="o">+=</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"bytes"</span><span class="p">,</span> <span class="n">message</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"body"</span><span class="p">,</span> <span class="sa">b</span><span class="s2">""</span><span class="p">))</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">message</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"more_body"</span><span class="p">):</span>
+                <span class="k">break</span>
+        <span class="n">context</span> <span class="o">=</span> <span class="n">scope</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">SCOPE_KEY</span><span class="p">)</span>
+        <span class="n">required</span> <span class="o">=</span> <span class="n">context</span><span class="o">.</span><span class="n">required</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">context</span><span class="p">,</span> <span class="n">AccessContext</span><span class="p">)</span> <span class="k">else</span> <span class="p">()</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">status</span><span class="p">,</span> <span class="n">payload</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_handle</span><span class="p">(</span><span class="n">scope</span><span class="p">,</span> <span class="n">body</span><span class="p">,</span> <span class="n">required</span><span class="p">)</span>
+        <span class="k">except</span> <span class="n">_Problem</span> <span class="k">as</span> <span class="n">problem</span><span class="p">:</span>
+            <span class="n">status</span><span class="p">,</span> <span class="n">payload</span> <span class="o">=</span> <span class="n">problem</span><span class="o">.</span><span class="n">status</span><span class="p">,</span> <span class="n">problem</span><span class="o">.</span><span class="n">body</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">context</span><span class="p">,</span> <span class="n">AccessContext</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">constraint</span> <span class="ow">in</span> <span class="n">context</span><span class="o">.</span><span class="n">required</span><span class="p">:</span>
+                <span class="n">context</span><span class="o">.</span><span class="n">acknowledge</span><span class="p">(</span><span class="n">constraint</span><span class="p">)</span>
+        <span class="n">headers</span> <span class="o">=</span> <span class="p">[(</span><span class="sa">b</span><span class="s2">"content-type"</span><span class="p">,</span> <span class="n">FHIR_JSON</span><span class="o">.</span><span class="n">encode</span><span class="p">())]</span> <span class="k">if</span> <span class="n">payload</span> <span class="k">else</span> <span class="p">[]</span>
+        <span class="k">await</span> <span class="n">send</span><span class="p">({</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"http.response.start"</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">:</span> <span class="n">status</span><span class="p">,</span> <span class="s2">"headers"</span><span class="p">:</span> <span class="n">headers</span><span class="p">})</span>
+        <span class="k">await</span> <span class="n">send</span><span class="p">({</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"http.response.body"</span><span class="p">,</span> <span class="s2">"body"</span><span class="p">:</span> <span class="n">payload</span><span class="p">})</span>
+</pre></div>
+</div>
+<p>A constraint left unacknowledged turns the response into a 500 before any byte leaves. A
+server that did not declare a kind of constraint in <a class="reference internal" href="../reference/api/_autosummary/fracm.guard.html#fracm.guard.EnforcementCapabilities" title="fracm.guard.EnforcementCapabilities"><code class="xref py py-class docutils literal notranslate"><span class="pre">EnforcementCapabilities</span></code></a>
+never receives a request that needs it: the guard refuses it instead.</p>
+</section>
+<section id="conformance-kit">
+<h3>Conformance kit<a class="headerlink" href="#conformance-kit" title="Link to this heading">#</a></h3>
+<p><a class="reference internal" href="../reference/api/_autosummary/fracm.guard.testing.html#fracm.guard.testing.run_conformance" title="fracm.guard.testing.run_conformance"><code class="xref py py-func docutils literal notranslate"><span class="pre">fracm.guard.testing.run_conformance()</span></code></a> runs scenarios against your guarded application
+and reports every case where data of another patient or category leaked. Implement a
+<a class="reference internal" href="../reference/api/_autosummary/fracm.guard.testing.html#fracm.guard.testing.Seeder" title="fracm.guard.testing.Seeder"><code class="xref py py-class docutils literal notranslate"><span class="pre">Seeder</span></code></a> that loads its fixtures into your store and a
+<a class="reference internal" href="../reference/api/_autosummary/fracm.guard.testing.html#fracm.guard.testing.TokenSource" title="fracm.guard.testing.TokenSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">TokenSource</span></code></a> that issues tokens, then run it in your test
+suite.</p>
+</section>
+</section>
+<section id="configuration">
+<h2>Configuration<a class="headerlink" href="#configuration" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Validation</strong> (<a class="reference internal" href="../reference/api/_autosummary/fracm.config.html#fracm.config.GuardSettings.validation" title="fracm.config.GuardSettings.validation"><code class="xref py py-attr docutils literal notranslate"><span class="pre">validation</span></code></a>): <code class="docutils literal notranslate"><span class="pre">in-process</span></code>
+(immediate revocation), <code class="docutils literal notranslate"><span class="pre">introspection</span></code> (no caching by default; <code class="docutils literal notranslate"><span class="pre">introspection_cache_seconds</span></code>
+up to 60) or <code class="docutils literal notranslate"><span class="pre">local-jwt</span></code> (signature check; revocation seen only at expiry).</p></li>
+<li><p><strong>Tokens</strong> come from <code class="docutils literal notranslate"><span class="pre">Authorization:</span> <span class="pre">Bearer</span></code>. <code class="docutils literal notranslate"><span class="pre">allow_query_token</span></code> and <code class="docutils literal notranslate"><span class="pre">allow_form_token</span></code> are
+off by default.</p></li>
+<li><p><strong>Policies</strong>: <a class="reference internal" href="../reference/api/_autosummary/fracm.guard.html#fracm.guard.OperationPolicy" title="fracm.guard.OperationPolicy"><code class="xref py py-class docutils literal notranslate"><span class="pre">OperationPolicy</span></code></a> (operations, batches, transactions,
+system-level search), <a class="reference internal" href="../reference/api/_autosummary/fracm.guard.html#fracm.guard.UserAccessPolicy" title="fracm.guard.UserAccessPolicy"><code class="xref py py-class docutils literal notranslate"><span class="pre">UserAccessPolicy</span></code></a> (requests allowed only by
+<code class="docutils literal notranslate"><span class="pre">user/</span></code> scopes) and <a class="reference internal" href="../reference/api/_autosummary/fracm.guard.html#fracm.guard.SharedResourcePolicy" title="fracm.guard.SharedResourcePolicy"><code class="xref py py-class docutils literal notranslate"><span class="pre">SharedResourcePolicy</span></code></a>. Without a policy, those
+requests are refused.</p></li>
+<li><p><strong>Excluded paths</strong>: <a class="reference internal" href="../reference/api/_autosummary/fracm.config.html#fracm.config.GuardEndpoint.excluded_paths" title="fracm.config.GuardEndpoint.excluded_paths"><code class="xref py py-attr docutils literal notranslate"><span class="pre">excluded_paths</span></code></a> passes paths such as
+App State’s <code class="docutils literal notranslate"><span class="pre">Basic</span></code> through untouched.</p></li>
+<li><p><strong>Events</strong>: <a class="reference internal" href="../reference/api/_autosummary/fracm.guard.html#fracm.guard.GuardEventListener" title="fracm.guard.GuardEventListener"><code class="xref py py-class docutils literal notranslate"><span class="pre">GuardEventListener</span></code></a> receives every decision with its
+reason.</p></li>
+</ul>
+</section>
+<section id="security-considerations">
+<h2>Security considerations<a class="headerlink" href="#security-considerations" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Every failure answers 401 with an RFC 6750 challenge; an unreachable authorization server
+answers 503: the guard fails closed.</p></li>
+<li><p>Refusals are 403 <code class="docutils literal notranslate"><span class="pre">insufficient_scope</span></code> naming a scope that would allow the request.
+Diagnostics are fixed texts; reasons go only to your event listener.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">patient/</span></code> searches are narrowed to the launch patient; other patients named in the URL,
+the search or a write body are refused. Shared types are readable only when a scope names
+them.</p></li>
+<li><p>Request bodies are read up to <code class="docutils literal notranslate"><span class="pre">max_body_bytes</span></code>; larger bodies are refused.</p></li>
+</ul>
+</section>
+<section id="specification-references">
+<h2>Specification references<a class="headerlink" href="#specification-references" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="fracm-spec-link reference external" href="https://hl7.org/fhir/smart-app-launch/STU2.2/scopes-and-launch-context.html">SMART scopes-and-launch-context</a></p></li>
+<li><p><span class="target" id="index-0"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc6750.html"><strong>RFC 6750</strong></a>, <span class="target" id="index-1"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc7662.html"><strong>RFC 7662</strong></a></p></li>
+</ul>
+</section>
+<section id="next-steps">
+<h2>Next steps<a class="headerlink" href="#next-steps" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="introspection-revocation.html"><span class="doc">Introspection and revocation</span></a>: register the FHIR server for introspection.</p></li>
+<li><p><a class="reference internal" href="../reference/errors.html"><span class="doc">Errors</span></a>: every status the guard returns.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="introspection-revocation.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Introspection and revocation</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="app-state.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">App State</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#purpose">Purpose</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prerequisites">Prerequisites</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example">Example</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#required-constraints">Required constraints</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conformance-kit">Conformance kit</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration">Configuration</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#security-considerations">Security considerations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#specification-references">Specification references</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#next-steps">Next steps</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager/edit/main/docs/guides/guard.md">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright fhir-resource-access-control-manager contributors, Apache-2.0.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-09.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,50 @@
+﻿fracm.ui
+========
+
+.. meta::
+   :description: Reference for fracm.ui: every name it exports, with signatures, types and docstrings.
+
+.. automodule:: fracm.ui
+   :no-members:
+
+.. currentmodule:: fracm.ui
+
+
+.. autosummary::
+   :nosignatures:
+
+   ScopeDescription
+   UiRuntime
+   csrf_token
+   describe_scopes
+   negotiate_locale
+   security_headers
+   verify_csrf
+
+
+
+Classes
+-------
+
+
+.. autoclass:: ScopeDescription
+   :members:
+   :show-inheritance:
+
+.. autoclass:: UiRuntime
+   :members:
+   :show-inheritance:
+
+Functions
+---------
+
+
+.. autofunction:: csrf_token
+
+.. autofunction:: describe_scopes
+
+.. autofunction:: negotiate_locale
+
+.. autofunction:: security_headers
+
+.. autofunction:: verify_csrf

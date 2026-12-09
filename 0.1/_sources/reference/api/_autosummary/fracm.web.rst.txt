@@ -1,0 +1,37 @@
+﻿fracm.web
+=========
+
+.. meta::
+   :description: Reference for fracm.web: every name it exports, with signatures, types and docstrings.
+
+.. automodule:: fracm.web
+   :no-members:
+
+.. currentmodule:: fracm.web
+
+
+.. autosummary::
+   :nosignatures:
+
+   PROBLEM_TYPE_PREFIX
+   no_store_headers
+   oauth_error_response
+   problem_response
+
+
+
+Functions
+---------
+
+
+.. autofunction:: no_store_headers
+
+.. autofunction:: oauth_error_response
+
+.. autofunction:: problem_response
+
+Constants and type aliases
+--------------------------
+
+
+.. autodata:: PROBLEM_TYPE_PREFIX

@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>fracm.config.settings &#8212; fracm</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/fracm.css?v=c649f096" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=08e7b316"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/fracm/config/settings';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://nazrul.dk/fhir-resource-access-control-manager/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/fracm-a11y.js?v=71861e05"></script>
+    <link rel="canonical" href="https://nazrul.dk/fhir-resource-access-control-manager/0.1/_modules/fracm/config/settings.html" />
+    <link rel="icon" href="../../../_static/logo.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1" />
+    <meta name="docbuild:last-update" content="2026-12-09"/>
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  
+
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">fracm</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">fracm.config.settings</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for fracm.config.settings</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Server configuration: the single source for discovery, validation and policy (FR-001…FR-010).</span>
+
+<span class="sd">All models are frozen. A single after-validator on :class:`AuthorizationServerSettings` checks</span>
+<span class="sd">every consistency rule and raises one :class:`ConfigurationError` listing **all** problems.</span>
+
+<span class="sd">Example:</span>
+<span class="sd">    &gt;&gt;&gt; s = AuthorizationServerSettings(</span>
+<span class="sd">    ...     token_endpoint="https://auth.example.org/token",</span>
+<span class="sd">    ...     capabilities={"client-confidential-asymmetric"},</span>
+<span class="sd">    ...     backend_services_enabled=True,</span>
+<span class="sd">    ...     endpoints=[FhirEndpointSettings(base_url="https://ehr.example.org/fhir")],</span>
+<span class="sd">    ... )</span>
+<span class="sd">    &gt;&gt;&gt; s.grant_types_supported(s.endpoints[0])</span>
+<span class="sd">    ('client_credentials',)</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">base64</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">binascii</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">timedelta</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Final</span><span class="p">,</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">Self</span><span class="p">,</span> <span class="n">cast</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">urllib.parse</span><span class="w"> </span><span class="kn">import</span> <span class="n">unquote</span><span class="p">,</span> <span class="n">urlsplit</span><span class="p">,</span> <span class="n">urlunsplit</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">BaseModel</span><span class="p">,</span>
+    <span class="n">ConfigDict</span><span class="p">,</span>
+    <span class="n">Field</span><span class="p">,</span>
+    <span class="n">JsonValue</span><span class="p">,</span>
+    <span class="n">SecretStr</span><span class="p">,</span>
+    <span class="n">field_validator</span><span class="p">,</span>
+    <span class="n">model_validator</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.config.capabilities</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">CLIENT_CAPABILITIES</span><span class="p">,</span>
+    <span class="n">LAUNCH_CAPABILITIES</span><span class="p">,</span>
+    <span class="n">Capability</span><span class="p">,</span>
+    <span class="n">parse_capability</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.config.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConfigurationError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.fhir</span><span class="w"> </span><span class="kn">import</span> <span class="n">FhirVersion</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.oauth</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClientType</span><span class="p">,</span> <span class="n">GrantType</span><span class="p">,</span> <span class="n">TokenEndpointAuthMethod</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.scopes</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParseOptions</span><span class="p">,</span> <span class="n">ScopeSet</span><span class="p">,</span> <span class="n">parse_scopes</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterable</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"APP_STATE_SUBJECT_TYPES"</span><span class="p">,</span>
+    <span class="s2">"OPEN_PROFILE"</span><span class="p">,</span>
+    <span class="s2">"SIGNING_ALGORITHMS"</span><span class="p">,</span>
+    <span class="s2">"STANDARD_DISCOVERY_FIELDS"</span><span class="p">,</span>
+    <span class="s2">"AppStateSettings"</span><span class="p">,</span>
+    <span class="s2">"AssociatedEndpoint"</span><span class="p">,</span>
+    <span class="s2">"AuthorizationServerSettings"</span><span class="p">,</span>
+    <span class="s2">"BrandSeed"</span><span class="p">,</span>
+    <span class="s2">"BrandSettings"</span><span class="p">,</span>
+    <span class="s2">"FhirEndpointSettings"</span><span class="p">,</span>
+    <span class="s2">"GuardEndpoint"</span><span class="p">,</span>
+    <span class="s2">"GuardSettings"</span><span class="p">,</span>
+    <span class="s2">"GuardValidation"</span><span class="p">,</span>
+    <span class="s2">"JwksFetchSettings"</span><span class="p">,</span>
+    <span class="s2">"KeySettings"</span><span class="p">,</span>
+    <span class="s2">"PolicyProfile"</span><span class="p">,</span>
+    <span class="s2">"RegistrationSettings"</span><span class="p">,</span>
+    <span class="s2">"SessionSettings"</span><span class="p">,</span>
+    <span class="s2">"TokenSettings"</span><span class="p">,</span>
+    <span class="s2">"TrustedIssuer"</span><span class="p">,</span>
+    <span class="s2">"UiSettings"</span><span class="p">,</span>
+    <span class="s2">"normalize_base_url"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="n">_FROZEN</span> <span class="o">=</span> <span class="n">ConfigDict</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">extra</span><span class="o">=</span><span class="s2">"forbid"</span><span class="p">,</span> <span class="n">arbitrary_types_allowed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">SIGNING_ALGORITHMS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span>
+    <span class="p">{</span><span class="s2">"RS256"</span><span class="p">,</span> <span class="s2">"RS384"</span><span class="p">,</span> <span class="s2">"RS512"</span><span class="p">,</span> <span class="s2">"PS256"</span><span class="p">,</span> <span class="s2">"PS384"</span><span class="p">,</span> <span class="s2">"PS512"</span><span class="p">,</span> <span class="s2">"ES256"</span><span class="p">,</span> <span class="s2">"ES384"</span><span class="p">,</span> <span class="s2">"ES512"</span><span class="p">}</span>
+<span class="p">)</span>
+<span class="sd">"""Algorithms allowed for ``private_key_jwt`` and software statements."""</span>
+
+<span class="n">STANDARD_DISCOVERY_FIELDS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"issuer"</span><span class="p">,</span>
+        <span class="s2">"jwks_uri"</span><span class="p">,</span>
+        <span class="s2">"authorization_endpoint"</span><span class="p">,</span>
+        <span class="s2">"grant_types_supported"</span><span class="p">,</span>
+        <span class="s2">"token_endpoint"</span><span class="p">,</span>
+        <span class="s2">"token_endpoint_auth_methods_supported"</span><span class="p">,</span>
+        <span class="s2">"token_endpoint_auth_signing_alg_values_supported"</span><span class="p">,</span>
+        <span class="s2">"registration_endpoint"</span><span class="p">,</span>
+        <span class="s2">"smart_app_state_endpoint"</span><span class="p">,</span>
+        <span class="s2">"associated_endpoints"</span><span class="p">,</span>
+        <span class="s2">"user_access_brand_bundle"</span><span class="p">,</span>
+        <span class="s2">"user_access_brand_identifier"</span><span class="p">,</span>
+        <span class="s2">"scopes_supported"</span><span class="p">,</span>
+        <span class="s2">"response_types_supported"</span><span class="p">,</span>
+        <span class="s2">"management_endpoint"</span><span class="p">,</span>
+        <span class="s2">"introspection_endpoint"</span><span class="p">,</span>
+        <span class="s2">"revocation_endpoint"</span><span class="p">,</span>
+        <span class="s2">"capabilities"</span><span class="p">,</span>
+        <span class="s2">"code_challenge_methods_supported"</span><span class="p">,</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+<span class="sd">"""Fields defined by conformance.html. Extensions must not use these names."""</span>
+
+<span class="n">_DERIVED_AUTH_METHODS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="n">Capability</span><span class="o">.</span><span class="n">CLIENT_PUBLIC</span><span class="p">:</span> <span class="n">TokenEndpointAuthMethod</span><span class="o">.</span><span class="n">NONE</span><span class="p">,</span>
+    <span class="n">Capability</span><span class="o">.</span><span class="n">CLIENT_CONFIDENTIAL_SYMMETRIC</span><span class="p">:</span> <span class="n">TokenEndpointAuthMethod</span><span class="o">.</span><span class="n">CLIENT_SECRET_BASIC</span><span class="p">,</span>
+    <span class="n">Capability</span><span class="o">.</span><span class="n">CLIENT_CONFIDENTIAL_ASYMMETRIC</span><span class="p">:</span> <span class="n">TokenEndpointAuthMethod</span><span class="o">.</span><span class="n">PRIVATE_KEY_JWT</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="n">_EXTRA_AUTH_REQUIRES</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="n">TokenEndpointAuthMethod</span><span class="o">.</span><span class="n">CLIENT_SECRET_POST</span><span class="o">.</span><span class="n">value</span><span class="p">:</span> <span class="n">Capability</span><span class="o">.</span><span class="n">CLIENT_CONFIDENTIAL_SYMMETRIC</span><span class="p">,</span>
+    <span class="s2">"client_secret_jwt"</span><span class="p">:</span> <span class="n">Capability</span><span class="o">.</span><span class="n">CLIENT_CONFIDENTIAL_SYMMETRIC</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="n">_LOOPBACK_HOSTS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">"localhost"</span><span class="p">,</span> <span class="s2">"127.0.0.1"</span><span class="p">,</span> <span class="s2">"::1"</span><span class="p">})</span>
+
+
+<div class="viewcode-block" id="normalize_base_url">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.config.html#fracm.config.normalize_base_url">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">normalize_base_url</span><span class="p">(</span><span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Lowercase the scheme and host, and drop a trailing slash, query and fragment."""</span>
+    <span class="n">parts</span> <span class="o">=</span> <span class="n">urlsplit</span><span class="p">(</span><span class="n">url</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">parts</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">urlunsplit</span><span class="p">((</span><span class="n">parts</span><span class="o">.</span><span class="n">scheme</span><span class="o">.</span><span class="n">lower</span><span class="p">(),</span> <span class="n">parts</span><span class="o">.</span><span class="n">netloc</span><span class="o">.</span><span class="n">lower</span><span class="p">(),</span> <span class="n">path</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="s2">""</span><span class="p">))</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_url_problem</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">allow_http_loopback</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">parts</span> <span class="o">=</span> <span class="n">urlsplit</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">parts</span><span class="o">.</span><span class="n">scheme</span> <span class="o">==</span> <span class="s2">"https"</span> <span class="ow">and</span> <span class="n">parts</span><span class="o">.</span><span class="n">netloc</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">allow_http_loopback</span> <span class="ow">and</span> <span class="n">parts</span><span class="o">.</span><span class="n">scheme</span> <span class="o">==</span> <span class="s2">"http"</span> <span class="ow">and</span> <span class="p">(</span><span class="n">parts</span><span class="o">.</span><span class="n">hostname</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span> <span class="ow">in</span> <span class="n">_LOOPBACK_HOSTS</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> must be an absolute https URL: </span><span class="si">{</span><span class="n">url</span><span class="si">!r}</span><span class="s2">"</span>
+
+
+<div class="viewcode-block" id="AssociatedEndpoint">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.config.html#fracm.config.AssociatedEndpoint">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">AssociatedEndpoint</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""An endpoint that shares this server's authorization (experimental)."""</span>
+
+    <span class="n">model_config</span> <span class="o">=</span> <span class="n">_FROZEN</span>
+
+    <span class="n">url</span><span class="p">:</span> <span class="nb">str</span>
+<span class="w">    </span><span class="sd">"""Absolute URL of the associated endpoint."""</span>
+    <span class="n">capabilities</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+<span class="w">    </span><span class="sd">"""SMART capabilities the endpoint offers, for example ``smart-app-state``."""</span></div>
+
+
+
+<div class="viewcode-block" id="PolicyProfile">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.config.html#fracm.config.PolicyProfile">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">PolicyProfile</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Rules that authorize, narrow and default dynamic registrations (FR-025).</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        client_types: The client types that may be registered.</span>
+<span class="sd">        grant_types: The grant types that may be registered. Others are removed.</span>
+<span class="sd">        scope_ceiling: The broadest scopes that may be granted. None means no ceiling.</span>
+<span class="sd">        audience_ceiling: The FHIR base URLs that may be granted. None means all.</span>
+<span class="sd">        secret_lifetime: The lifetime of issued client secrets. None means they never expire.</span>
+<span class="sd">        require: Metadata fields that must be present.</span>
+<span class="sd">        defaults: Metadata values filled in when absent.</span>
+<span class="sd">    """</span>
+
+    <span class="n">model_config</span> <span class="o">=</span> <span class="n">_FROZEN</span>
+
+    <span class="n">client_types</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="n">ClientType</span><span class="p">]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">ClientType</span><span class="p">)</span>
+    <span class="n">grant_types</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="n">GrantType</span><span class="p">]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">GrantType</span><span class="p">)</span>
+    <span class="n">scope_ceiling</span><span class="p">:</span> <span class="n">ScopeSet</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">audience_ceiling</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">secret_lifetime</span><span class="p">:</span> <span class="n">timedelta</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">require</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">()</span>
+    <span class="n">defaults</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
+
+    <span class="nd">@field_validator</span><span class="p">(</span><span class="s2">"scope_ceiling"</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"before"</span><span class="p">)</span>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_parse_ceiling</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">parse_scopes</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="n">value</span>
+
+    <span class="nd">@field_validator</span><span class="p">(</span><span class="s2">"audience_ceiling"</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"before"</span><span class="p">)</span>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_normalize_audiences</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">set</span> <span class="o">|</span> <span class="nb">frozenset</span> <span class="o">|</span> <span class="nb">list</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">):</span>
+            <span class="n">items</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"Iterable[object]"</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+            <span class="k">return</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">normalize_base_url</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">))</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">items</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">value</span></div>
+
+
+
+<span class="n">OPEN_PROFILE</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">PolicyProfile</span><span class="p">(</span>
+    <span class="n">client_types</span><span class="o">=</span><span class="nb">frozenset</span><span class="p">({</span><span class="n">ClientType</span><span class="o">.</span><span class="n">PUBLIC</span><span class="p">}),</span>
+    <span class="n">grant_types</span><span class="o">=</span><span class="nb">frozenset</span><span class="p">({</span><span class="n">GrantType</span><span class="o">.</span><span class="n">AUTHORIZATION_CODE</span><span class="p">,</span> <span class="n">GrantType</span><span class="o">.</span><span class="n">REFRESH_TOKEN</span><span class="p">}),</span>
+    <span class="n">scope_ceiling</span><span class="o">=</span><span class="n">parse_scopes</span><span class="p">(</span>
+        <span class="s2">"launch launch/patient openid fhirUser offline_access online_access patient/*.rs"</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+<span class="sd">"""The restrictive profile for open registration (research R7)."""</span>
+
+
+<div class="viewcode-block" id="TrustedIssuer">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.config.html#fracm.config.TrustedIssuer">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">TrustedIssuer</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A trusted issuer of software statements (RFC 7591 §2.3).</span>
+
+<span class="sd">    Exactly one of ``jwks`` and ``jwks_uri`` must be set.</span>
+<span class="sd">    """</span>
+
+    <span class="n">model_config</span> <span class="o">=</span> <span class="n">_FROZEN</span>
+
+    <span class="n">iss</span><span class="p">:</span> <span class="nb">str</span>
+<span class="w">    </span><span class="sd">"""The ``iss`` claim of software statements this issuer signs."""</span>
+    <span class="n">jwks</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">"""The issuer's public JWK Set, inline."""</span>
+    <span class="n">jwks_uri</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">"""URL of the issuer's public JWK Set, fetched with the SSRF-safe fetcher."""</span>
+    <span class="n">algorithms</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"RS384"</span><span class="p">,</span> <span class="s2">"ES384"</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Signature algorithms accepted for this issuer's statements."""</span>
+    <span class="n">profile</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"default"</span>
+<span class="w">    </span><span class="sd">"""Name of the :class:`PolicyProfile` applied to registrations carrying its statements."""</span></div>
+
+
+
+<div class="viewcode-block" id="JwksFetchSettings">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.config.html#fracm.config.JwksFetchSettings">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">JwksFetchSettings</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Limits for fetching client JWK Sets (FR-029, FR-030)."""</span>
+
+    <span class="n">model_config</span> <span class="o">=</span> <span class="n">_FROZEN</span>
+
+    <span class="n">default_ttl</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Cache lifetime in seconds when the response has no caching headers."""</span>
+    <span class="n">max_ttl</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="mi">3600</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Upper bound for any cache lifetime, in seconds."""</span>
+    <span class="n">min_refetch_interval</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Minimum seconds between refetches triggered by an unknown ``kid``."""</span>
+    <span class="n">timeout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">gt</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Request timeout in seconds."""</span>
+    <span class="n">max_bytes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="mi">65536</span><span class="p">,</span> <span class="n">gt</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Maximum response size."""</span>
+    <span class="n">allow_private_networks</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="w">    </span><span class="sd">"""Allow loopback, private and link-local destinations (development only)."""</span></div>
+
+
+
+<div class="viewcode-block" id="RegistrationSettings">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.config.html#fracm.config.RegistrationSettings">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RegistrationSettings</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Dynamic client registration settings (FR-021…FR-027, FR-024 access models)."""</span>
+
+    <span class="n">model_config</span> <span class="o">=</span> <span class="n">_FROZEN</span>
+
+    <span class="n">enabled</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="w">    </span><span class="sd">"""Serve RFC 7591/7592 dynamic client registration."""</span>
+    <span class="n">initial_access_tokens</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="w">    </span><span class="sd">"""Require an initial access token, issued through the admin API, to register."""</span>
+    <span class="n">open_registration</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="w">    </span><span class="sd">"""Also accept registrations without an initial access token, limited by ``open_profile``."""</span>
+    <span class="n">open_profile</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"open"</span>
+<span class="w">    </span><span class="sd">"""Name of the profile applied to open registrations."""</span>
+    <span class="n">trusted_statement_issuers</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">TrustedIssuer</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+<span class="w">    </span><span class="sd">"""Issuers whose software statements are accepted (RFC 7591 §2.3)."""</span>
+    <span class="n">profiles</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">PolicyProfile</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default_factory</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="p">{</span><span class="s2">"default"</span><span class="p">:</span> <span class="n">PolicyProfile</span><span class="p">(),</span> <span class="s2">"open"</span><span class="p">:</span> <span class="n">OPEN_PROFILE</span><span class="p">}</span>
+    <span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Named policy profiles. Each initial access token and trusted issuer names one."""</span>
+    <span class="n">registration_access_token_rotation</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="w">    </span><span class="sd">"""Issue a new registration access token on every RFC 7592 read or update."""</span></div>
+
+
+
+<div class="viewcode-block" id="FhirEndpointSettings">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.config.html#fracm.config.FhirEndpointSettings">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">FhirEndpointSettings</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""One FHIR base URL served by this deployment (FR-033).</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        base_url: The FHIR base URL, normalised.</span>
+<span class="sd">        capabilities: Overrides the deployment-wide capabilities when set.</span>
+<span class="sd">        scopes_supported: The scopes advertised in discovery. A string is parsed with</span>
+<span class="sd">            :func:`fracm.scopes.parse_scopes`.</span>
+<span class="sd">        fhir_version: The FHIR release served.</span>
+<span class="sd">        user_access_brand_bundle: URL of the brand bundle, when configured.</span>
+<span class="sd">        user_access_brand_identifier: The primary brand identifier (a FHIR Identifier).</span>
+<span class="sd">        associated_endpoints: Endpoints sharing this server's authorization (experimental).</span>
+<span class="sd">        extensions: Additional discovery fields. Keys must not collide with standard fields.</span>
+<span class="sd">    """</span>
+
+    <span class="n">model_config</span> <span class="o">=</span> <span class="n">_FROZEN</span>
+
+    <span class="n">base_url</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">capabilities</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">scopes_supported</span><span class="p">:</span> <span class="n">ScopeSet</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">fhir_version</span><span class="p">:</span> <span class="n">FhirVersion</span> <span class="o">=</span> <span class="n">FhirVersion</span><span class="o">.</span><span class="n">R4</span>
+    <span class="n">user_access_brand_bundle</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">user_access_brand_identifier</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">associated_endpoints</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">AssociatedEndpoint</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+    <span class="n">extensions</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
+
+    <span class="nd">@field_validator</span><span class="p">(</span><span class="s2">"base_url"</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"after"</span><span class="p">)</span>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_normalize</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">normalize_base_url</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"before"</span><span class="p">)</span>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_parse_scopes</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Parse a ``scopes_supported`` string against this endpoint's FHIR version."""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">data</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"dict[str, object]"</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
+        <span class="n">raw</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"scopes_supported"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">values</span>
+        <span class="n">version</span> <span class="o">=</span> <span class="n">FhirVersion</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">values</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fhir_version"</span><span class="p">,</span> <span class="n">FhirVersion</span><span class="o">.</span><span class="n">R4</span><span class="p">)))</span>
+        <span class="n">options</span> <span class="o">=</span> <span class="n">ParseOptions</span><span class="p">(</span><span class="n">fhir_version</span><span class="o">=</span><span class="n">version</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">{</span><span class="o">**</span><span class="n">values</span><span class="p">,</span> <span class="s2">"scopes_supported"</span><span class="p">:</span> <span class="n">parse_scopes</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">)}</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">path</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the path component of ``base_url`` (empty for a root URL)."""</span>
+        <span class="k">return</span> <span class="n">urlsplit</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">base_url</span><span class="p">)</span><span class="o">.</span><span class="n">path</span></div>
+
+
+
+<span class="n">_DAY</span> <span class="o">=</span> <span class="mi">86400</span>
+
+
+<div class="viewcode-block" id="TokenSettings">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.config.html#fracm.config.TokenSettings">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">TokenSettings</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Token lifetimes and algorithms (feature 003, data-model.md §1). Durations are seconds."""</span>
+
+    <span class="n">model_config</span> <span class="o">=</span> <span class="n">_FROZEN</span>
+
+    <span class="n">access_token_lifetime</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="mi">3600</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">le</span><span class="o">=</span><span class="mi">86400</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Lifetime of access tokens from the authorization code and refresh grants."""</span>
+    <span class="n">id_token_lifetime</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">le</span><span class="o">=</span><span class="mi">3600</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Lifetime of OpenID Connect ID tokens."""</span>
+    <span class="n">code_lifetime</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">le</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Authorization code lifetime. It may be lowered but never exceed 60 s (FR-013)."""</span>
+    <span class="n">offline_refresh_lifetime</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="mi">90</span> <span class="o">*</span> <span class="n">_DAY</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">3600</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Absolute lifetime of an ``offline_access`` refresh token family."""</span>
+    <span class="n">offline_refresh_idle</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="mi">30</span> <span class="o">*</span> <span class="n">_DAY</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""An ``offline_access`` refresh token unused for this long expires."""</span>
+    <span class="n">access_token_alg</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"RS256"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"RS256"</span>
+<span class="w">    </span><span class="sd">"""Signature algorithm of access and ID tokens."""</span>
+    <span class="n">assertion_max_lifetime</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">le</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Maximum ``exp`` horizon of ``private_key_jwt`` assertions (the IG fixes 5 minutes)."""</span>
+    <span class="n">backend_access_token_lifetime</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">le</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Lifetime of ``client_credentials`` access tokens. It may be lowered but never exceed</span>
+<span class="sd">    300 s (backend-services.html#response; Constitution V)."""</span></div>
+
+
+
+<div class="viewcode-block" id="SessionSettings">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.config.html#fracm.config.SessionSettings">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SessionSettings</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Authorization session, transaction, launch and consent lifetimes. Durations are seconds."""</span>
+
+    <span class="n">model_config</span> <span class="o">=</span> <span class="n">_FROZEN</span>
+
+    <span class="n">idle_timeout</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="mi">1800</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""A sign-in session unused for this long ends; this also bounds ``online_access`` tokens."""</span>
+    <span class="n">absolute_timeout</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="mi">12</span> <span class="o">*</span> <span class="mi">3600</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""A sign-in session ends this long after sign-in, however active."""</span>
+    <span class="n">transaction_lifetime</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="mi">600</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">le</span><span class="o">=</span><span class="mi">3600</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Time a user has to finish one authorization request (sign-in, patient choice, consent)."""</span>
+    <span class="n">launch_lifetime</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">le</span><span class="o">=</span><span class="mi">3600</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Lifetime of an EHR ``launch`` value; each value is single-use."""</span>
+    <span class="n">consent_lifetime</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="mi">90</span> <span class="o">*</span> <span class="n">_DAY</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""How long a remembered consent lets later requests skip the consent page."""</span>
+    <span class="n">cookie_secure</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="w">    </span><span class="sd">"""Mark cookies ``Secure``. Forced off only when ``allow_http_loopback`` is set."""</span></div>
+
+
+
+<div class="viewcode-block" id="KeySettings">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.config.html#fracm.config.KeySettings">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">KeySettings</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Settings of the built-in :class:`fracm.keys.DatabaseKeyProvider` (FR-020b)."""</span>
+
+    <span class="n">model_config</span> <span class="o">=</span> <span class="n">_FROZEN</span>
+
+    <span class="n">rotation_interval</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="mi">90</span> <span class="o">*</span> <span class="n">_DAY</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">3600</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Seconds between signing-key rotations; the next key is published in advance."""</span>
+    <span class="n">rsa_bits</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="mi">3072</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">3072</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Size of generated RSA signing keys."""</span>
+    <span class="n">master_keys</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">SecretStr</span><span class="p">]</span>
+<span class="w">    </span><span class="sd">"""Master key id → base64 of 32 bytes. Old ids still decrypt; the active one encrypts."""</span>
+    <span class="n">active_master_key_id</span><span class="p">:</span> <span class="nb">str</span>
+<span class="w">    </span><span class="sd">"""Id in ``master_keys`` of the key that encrypts new signing keys."""</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"after"</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_master_keys</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+        <span class="n">problems</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="sa">f</span><span class="s2">"master key </span><span class="si">{</span><span class="n">kid</span><span class="si">!r}</span><span class="s2"> must be base64 of exactly 32 bytes"</span>
+            <span class="k">for</span> <span class="n">kid</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">master_keys</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">_b64</span><span class="p">(</span><span class="n">value</span><span class="o">.</span><span class="n">get_secret_value</span><span class="p">()))</span> <span class="o">!=</span> <span class="mi">32</span>
+        <span class="p">]</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">active_master_key_id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">master_keys</span><span class="p">:</span>
+            <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"active_master_key_id </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">active_master_key_id</span><span class="si">!r}</span><span class="s2"> is not configured"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">problems</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ConfigurationError</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">problems</span><span class="p">))</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+<div class="viewcode-block" id="KeySettings.master_key">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.config.html#fracm.config.KeySettings.master_key">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">master_key</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the decoded master key ``key_id``. Raises ``KeyError`` if unknown."""</span>
+        <span class="k">return</span> <span class="n">_b64</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">master_keys</span><span class="p">[</span><span class="n">key_id</span><span class="p">]</span><span class="o">.</span><span class="n">get_secret_value</span><span class="p">())</span></div>
+</div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_b64</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64decode</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">validate</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">except</span> <span class="p">(</span><span class="n">binascii</span><span class="o">.</span><span class="n">Error</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
+        <span class="k">return</span> <span class="sa">b</span><span class="s2">""</span>
+
+
+<div class="viewcode-block" id="UiSettings">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.config.html#fracm.config.UiSettings">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">UiSettings</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The default UI: locales, theming and overrides (FR-024a/b)."""</span>
+
+    <span class="n">model_config</span> <span class="o">=</span> <span class="n">_FROZEN</span>
+
+    <span class="n">default_locale</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"en"</span>
+<span class="w">    </span><span class="sd">"""Locale used when neither ``ui_locales`` nor ``Accept-Language`` matches."""</span>
+    <span class="n">locales</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"en"</span><span class="p">,)</span>
+<span class="w">    </span><span class="sd">"""Locales the pages are offered in; each needs a catalogue under ``fracm/ui/locales``."""</span>
+    <span class="n">product_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="s2">"fracm"</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Name shown in page titles and headers."""</span>
+    <span class="n">logo_url</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">"""URL of a logo shown in the page header."""</span>
+    <span class="n">theme</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""CSS custom properties. Every key must start with ``--fracm-``."""</span>
+    <span class="n">extra_stylesheet</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">"""URL of a stylesheet loaded after the built-in one."""</span>
+    <span class="n">template_dirs</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+<span class="w">    </span><span class="sd">"""Directories searched before the built-in templates (override any page or partial)."""</span>
+    <span class="n">allow_insecure_dev_authenticator</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="w">    </span><span class="sd">"""Allow :class:`fracm.authz.DevUserAuthenticator` (loopback issuer only; development only)."""</span>
+
+    <span class="nd">@field_validator</span><span class="p">(</span><span class="s2">"theme"</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"after"</span><span class="p">)</span>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_theme_keys</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+        <span class="n">bad</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">value</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">k</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"--fracm-"</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">bad</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"theme keys must start with '--fracm-': </span><span class="si">{</span><span class="n">bad</span><span class="si">}</span><span class="s2">"</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="n">unsafe</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">value</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">c</span> <span class="ow">in</span> <span class="n">v</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="s2">";</span><span class="si">{}</span><span class="s2">&lt;&gt;"</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">unsafe</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"theme values must not contain ';</span><span class="se">{{}}</span><span class="s2">&lt;&gt;': </span><span class="si">{</span><span class="n">unsafe</span><span class="si">}</span><span class="s2">"</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">value</span></div>
+
+
+
+<span class="c1"># --- App State (feature 006, experimental, data-model.md §4) -------------------------------------</span>
+
+<span class="n">APP_STATE_SUBJECT_TYPES</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span>
+    <span class="p">{</span><span class="s2">"Patient"</span><span class="p">,</span> <span class="s2">"Practitioner"</span><span class="p">,</span> <span class="s2">"PractitionerRole"</span><span class="p">,</span> <span class="s2">"RelatedPerson"</span><span class="p">,</span> <span class="s2">"Person"</span><span class="p">}</span>
+<span class="p">)</span>
+<span class="sd">"""Subject types every App State endpoint SHALL support (app-state.html)."""</span>
+
+<span class="n">_APP_STATE_MIN_BODY</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="mi">256</span> <span class="o">*</span> <span class="mi">1024</span>
+
+
+<div class="viewcode-block" id="AppStateSettings">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.config.html#fracm.config.AppStateSettings">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">AppStateSettings</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""SMART App State, **experimental** (app-state.html; feature 006 FR-001, FR-016, FR-018).</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        enabled: Serve App State and advertise ``smart-app-state``.</span>
+<span class="sd">        url: Absolute URL of the App State base when it is mounted at its own address</span>
+<span class="sd">            (advertised in ``associated_endpoints``). None mounts it under the FHIR base URL.</span>
+<span class="sd">        fhir_base_urls: The FHIR base URLs whose tokens App State accepts and whose discovery</span>
+<span class="sd">            advertises it. Empty means every configured endpoint.</span>
+<span class="sd">        max_body_bytes: Largest accepted create or update body (at least 256 KB).</span>
+<span class="sd">        max_records_per_subject: Records an app may hold per subject (at least 1).</span>
+<span class="sd">        max_global_records: Global (subject-less) records an app may hold (at least 1).</span>
+<span class="sd">        subject_types: Supported subject resource types (must include the five the page names).</span>
+<span class="sd">        extension_value_types: Allowed extension value elements (must include ``valueString``).</span>
+<span class="sd">        retention_grace: How long records of a code no app is trusted with are kept.</span>
+<span class="sd">    """</span>
+
+    <span class="n">model_config</span> <span class="o">=</span> <span class="n">_FROZEN</span>
+
+    <span class="n">enabled</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">url</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">fhir_base_urls</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+    <span class="n">max_body_bytes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="n">_APP_STATE_MIN_BODY</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="n">_APP_STATE_MIN_BODY</span><span class="p">)</span>
+    <span class="n">max_records_per_subject</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">max_global_records</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">subject_types</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">APP_STATE_SUBJECT_TYPES</span>
+    <span class="n">extension_value_types</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">"valueString"</span><span class="p">})</span>
+    <span class="n">retention_grace</span><span class="p">:</span> <span class="n">timedelta</span> <span class="o">=</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+
+    <span class="nd">@field_validator</span><span class="p">(</span><span class="s2">"fhir_base_urls"</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"after"</span><span class="p">)</span>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_normalize_bases</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">normalize_base_url</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">value</span><span class="p">)</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"after"</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_validate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+        <span class="n">problems</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">missing</span> <span class="o">=</span> <span class="n">APP_STATE_SUBJECT_TYPES</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">subject_types</span>
+        <span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
+            <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"app_state.subject_types must include </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">missing</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s2">"valueString"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">extension_value_types</span><span class="p">:</span>
+            <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"app_state.extension_value_types must include valueString"</span><span class="p">)</span>
+        <span class="n">bad</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">extension_value_types</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">t</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"value"</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">bad</span><span class="p">:</span>
+            <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"app_state.extension_value_types: not value elements </span><span class="si">{</span><span class="n">bad</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">retention_grace</span> <span class="o">&lt;</span> <span class="n">timedelta</span><span class="p">(</span><span class="mi">0</span><span class="p">):</span>
+            <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"app_state.retention_grace must not be negative"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">problems</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ConfigurationError</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">problems</span><span class="p">))</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
+
+
+
+<span class="n">_BRAND_STATUSES</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span>
+    <span class="p">{</span><span class="s2">"active"</span><span class="p">,</span> <span class="s2">"inactive"</span><span class="p">,</span> <span class="s2">"suspended"</span><span class="p">,</span> <span class="s2">"error"</span><span class="p">,</span> <span class="s2">"off"</span><span class="p">,</span> <span class="s2">"entered-in-error"</span><span class="p">,</span> <span class="s2">"test"</span><span class="p">}</span>
+<span class="p">)</span>
+
+
+<div class="viewcode-block" id="BrandSeed">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.config.html#fracm.config.BrandSeed">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">BrandSeed</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Brand data loaded into an empty brand store at startup (feature 008 clarification Q2).</span>
+
+<span class="sd">    The shape is the admin API's (contracts/admin-api.md): ``bundles`` are ``BrandBundleIn``</span>
+<span class="sd">    objects with ``brands`` (``BrandIn``) and ``endpoints`` (``EndpointIn``), and ``links`` are</span>
+<span class="sd">    ``LinkIn`` objects. A seed can therefore be exported from one environment and loaded into</span>
+<span class="sd">    another. It is validated with the rest of the settings.</span>
+<span class="sd">    """</span>
+
+    <span class="n">model_config</span> <span class="o">=</span> <span class="n">_FROZEN</span>
+
+    <span class="n">bundles</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+<span class="w">    </span><span class="sd">"""``BrandBundleIn`` objects, each with ``brands`` and ``endpoints`` lists."""</span>
+    <span class="n">links</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">JsonValue</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+<span class="w">    </span><span class="sd">"""``LinkIn`` objects: each served FHIR endpoint's bundle and primary brand identifier."""</span></div>
+
+
+
+<div class="viewcode-block" id="BrandSettings">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.config.html#fracm.config.BrandSettings">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">BrandSettings</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""SMART user-access brands (brands.html, STU; feature 008 data-model.md §5).</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        enabled: Publish Brand Bundles and derive discovery brand fields from them.</span>
+<span class="sd">        base_url: Absolute https URL under which bundles are served as ``{base_url}/{id}.json``;</span>
+<span class="sd">            its path is the router prefix. Required when enabled.</span>
+<span class="sd">        max_age: ``Cache-Control: max-age`` of bundle responses; None uses</span>
+<span class="sd">            ``discovery_max_age``.</span>
+<span class="sd">        refresh_interval: How often the background task re-checks the store (at least 10 s).</span>
+<span class="sd">        revision_check_interval: How long a request may serve a snapshot before checking the</span>
+<span class="sd">            store revision again (0-60 s; 0 checks on every request; FR-029).</span>
+<span class="sd">        published_statuses: Brand and endpoint statuses that are published; must include</span>
+<span class="sd">            ``active``.</span>
+<span class="sd">        seed: Data loaded into an empty store at startup; ignored once the store holds data.</span>
+<span class="sd">    """</span>
+
+    <span class="n">model_config</span> <span class="o">=</span> <span class="n">_FROZEN</span>
+
+    <span class="n">enabled</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">base_url</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">max_age</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">refresh_interval</span><span class="p">:</span> <span class="n">timedelta</span> <span class="o">=</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>
+    <span class="n">revision_check_interval</span><span class="p">:</span> <span class="n">timedelta</span> <span class="o">=</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">published_statuses</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">"active"</span><span class="p">})</span>
+    <span class="n">seed</span><span class="p">:</span> <span class="n">BrandSeed</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"after"</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_validate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+        <span class="n">problems</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">refresh_interval</span> <span class="o">&lt;</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="mi">10</span><span class="p">):</span>
+            <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"brands.refresh_interval must be at least 10 seconds"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">timedelta</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">revision_check_interval</span> <span class="o">&lt;=</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="mi">60</span><span class="p">):</span>
+            <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"brands.revision_check_interval must be between 0 and 60 seconds"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s2">"active"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">published_statuses</span><span class="p">:</span>
+            <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"brands.published_statuses must include 'active'"</span><span class="p">)</span>
+        <span class="n">unknown</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">published_statuses</span> <span class="o">-</span> <span class="n">_BRAND_STATUSES</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">unknown</span><span class="p">:</span>
+            <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"brands.published_statuses: unknown statuses </span><span class="si">{</span><span class="n">unknown</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">enabled</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">base_url</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"brands.enabled requires brands.base_url"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">problems</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ConfigurationError</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">problems</span><span class="p">))</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
+
+
+
+<div class="viewcode-block" id="AuthorizationServerSettings">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.config.html#fracm.config.AuthorizationServerSettings">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">AuthorizationServerSettings</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The authorization server shared by one or more FHIR endpoints (FR-001…FR-010, FR-033)."""</span>
+
+    <span class="n">model_config</span> <span class="o">=</span> <span class="n">_FROZEN</span>
+
+    <span class="n">token_endpoint</span><span class="p">:</span> <span class="nb">str</span>
+<span class="w">    </span><span class="sd">"""Absolute URL of the token endpoint."""</span>
+    <span class="n">issuer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">"""Issuer identifier of tokens; required for OpenID Connect (``sso-openid-connect``)."""</span>
+    <span class="n">authorization_endpoint</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">"""Absolute URL of the authorization endpoint; required for launch capabilities."""</span>
+    <span class="n">jwks_uri</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">"""Absolute URL where the token-signing public keys are published."""</span>
+    <span class="n">registration_endpoint</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">"""Absolute URL of dynamic client registration, advertised in discovery."""</span>
+    <span class="n">introspection_endpoint</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">"""Absolute URL of RFC 7662 token introspection; set it only when the endpoint is mounted."""</span>
+    <span class="n">revocation_endpoint</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">"""Absolute URL of RFC 7009 token revocation; set it only when the endpoint is mounted."""</span>
+    <span class="n">management_endpoint</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">"""URL where users manage their authorizations, advertised in discovery."""</span>
+    <span class="n">capabilities</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">()</span>
+<span class="w">    </span><span class="sd">"""SMART capabilities of every FHIR endpoint, unless the endpoint overrides them."""</span>
+    <span class="n">backend_services_enabled</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="w">    </span><span class="sd">"""Accept the ``client_credentials`` grant for backend services."""</span>
+    <span class="n">token_endpoint_auth_signing_alg_values_supported</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"RS384"</span><span class="p">,</span> <span class="s2">"ES384"</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Algorithms accepted for ``private_key_jwt`` client assertions."""</span>
+    <span class="n">extra_grant_types</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+<span class="w">    </span><span class="sd">"""Grant types advertised in addition to those derived from the capabilities."""</span>
+    <span class="n">extra_auth_methods</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+<span class="w">    </span><span class="sd">"""Client authentication methods advertised in addition to the derived ones."""</span>
+    <span class="n">response_types_supported</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"code"</span><span class="p">,)</span>
+<span class="w">    </span><span class="sd">"""Accepted ``response_type`` values."""</span>
+    <span class="n">discovery_max_age</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="mi">3600</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""``Cache-Control: max-age`` of the discovery document, in seconds."""</span>
+    <span class="n">endpoints</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FhirEndpointSettings</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">min_length</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""The FHIR base URLs this server authorizes access to."""</span>
+    <span class="n">registration</span><span class="p">:</span> <span class="n">RegistrationSettings</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="n">RegistrationSettings</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Dynamic client registration."""</span>
+    <span class="n">jwks_fetch</span><span class="p">:</span> <span class="n">JwksFetchSettings</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="n">JwksFetchSettings</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Limits for fetching client JWK Sets."""</span>
+    <span class="n">allow_http_loopback</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="w">    </span><span class="sd">"""Accept ``http://localhost`` URLs (development only; the IG requires TLS)."""</span>
+    <span class="n">allow_non_system_scopes_for_backend</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="w">    </span><span class="sd">"""Let backend-services clients hold ``patient/`` or ``user/`` scopes."""</span>
+    <span class="n">tokens</span><span class="p">:</span> <span class="n">TokenSettings</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="n">TokenSettings</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Token lifetimes and algorithms."""</span>
+    <span class="n">session</span><span class="p">:</span> <span class="n">SessionSettings</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="n">SessionSettings</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Sign-in session, transaction, launch and consent lifetimes."""</span>
+    <span class="n">keys</span><span class="p">:</span> <span class="n">KeySettings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">"""Required only by :class:`fracm.keys.DatabaseKeyProvider`."""</span>
+    <span class="n">ui</span><span class="p">:</span> <span class="n">UiSettings</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="n">UiSettings</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""The default sign-in, patient-picker and consent pages."""</span>
+    <span class="n">app_state</span><span class="p">:</span> <span class="n">AppStateSettings</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="n">AppStateSettings</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""SMART App State (experimental, feature 006)."""</span>
+    <span class="n">brands</span><span class="p">:</span> <span class="n">BrandSettings</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="n">BrandSettings</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""SMART user-access brands (feature 008)."""</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">cookie_secure</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return whether cookies are marked ``Secure`` (never in http loopback development)."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">cookie_secure</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">allow_http_loopback</span>
+
+    <span class="c1"># ------------------------------------------------------------------ derived values</span>
+<div class="viewcode-block" id="AuthorizationServerSettings.configured_capabilities">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.config.html#fracm.config.AuthorizationServerSettings.configured_capabilities">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">configured_capabilities</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">endpoint</span><span class="p">:</span> <span class="n">FhirEndpointSettings</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return the capabilities configured for ``endpoint`` (without derived ones)."""</span>
+        <span class="n">caps</span> <span class="o">=</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">capabilities</span> <span class="k">if</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">capabilities</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">capabilities</span>
+        <span class="k">return</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">caps</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="AuthorizationServerSettings.effective_capabilities">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.config.html#fracm.config.AuthorizationServerSettings.effective_capabilities">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">effective_capabilities</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">endpoint</span><span class="p">:</span> <span class="n">FhirEndpointSettings</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return the endpoint's capabilities, falling back to the deployment default.</span>
+
+<span class="sd">        ``smart-app-state`` is added for endpoints App State serves when it is enabled.</span>
+<span class="sd">        """</span>
+        <span class="n">caps</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">configured_capabilities</span><span class="p">(</span><span class="n">endpoint</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">serves_app_state</span><span class="p">(</span><span class="n">endpoint</span><span class="p">):</span>
+            <span class="n">caps</span> <span class="o">|=</span> <span class="p">{</span><span class="n">Capability</span><span class="o">.</span><span class="n">SMART_APP_STATE</span><span class="o">.</span><span class="n">value</span><span class="p">}</span>
+        <span class="k">return</span> <span class="n">caps</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">app_state_bases</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return the FHIR base URLs App State serves (empty when it is disabled)."""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">app_state</span><span class="o">.</span><span class="n">enabled</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">()</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">app_state</span><span class="o">.</span><span class="n">fhir_base_urls</span> <span class="ow">or</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">base_url</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">endpoints</span><span class="p">)</span>
+
+<div class="viewcode-block" id="AuthorizationServerSettings.serves_app_state">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.config.html#fracm.config.AuthorizationServerSettings.serves_app_state">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">serves_app_state</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">endpoint</span><span class="p">:</span> <span class="n">FhirEndpointSettings</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return whether App State is enabled for ``endpoint`` (experimental)."""</span>
+        <span class="k">return</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">base_url</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">app_state_bases</span></div>
+
+
+<div class="viewcode-block" id="AuthorizationServerSettings.associated_endpoints">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.config.html#fracm.config.AuthorizationServerSettings.associated_endpoints">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">associated_endpoints</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">endpoint</span><span class="p">:</span> <span class="n">FhirEndpointSettings</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">AssociatedEndpoint</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return the endpoint's associated endpoints, plus App State's own address.</span>
+
+<span class="sd">        When App State serves ``endpoint`` at its own ``url`` (feature 006 FR-001), that URL is</span>
+<span class="sd">        listed with ``smart-app-state``, merged into a configured entry for the same URL.</span>
+<span class="sd">        """</span>
+        <span class="n">entries</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">endpoint</span><span class="o">.</span><span class="n">associated_endpoints</span><span class="p">)</span>
+        <span class="n">url</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">app_state</span><span class="o">.</span><span class="n">url</span>
+        <span class="k">if</span> <span class="n">url</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">serves_app_state</span><span class="p">(</span><span class="n">endpoint</span><span class="p">):</span>
+            <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">entries</span><span class="p">)</span>
+        <span class="n">cap</span> <span class="o">=</span> <span class="n">Capability</span><span class="o">.</span><span class="n">SMART_APP_STATE</span><span class="o">.</span><span class="n">value</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">entry</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">entries</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">entry</span><span class="o">.</span><span class="n">url</span> <span class="o">==</span> <span class="n">url</span><span class="p">:</span>
+                <span class="n">merged</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">sorted</span><span class="p">({</span><span class="o">*</span><span class="n">entry</span><span class="o">.</span><span class="n">capabilities</span><span class="p">,</span> <span class="n">cap</span><span class="p">}))</span>
+                <span class="n">entries</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">AssociatedEndpoint</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="n">url</span><span class="p">,</span> <span class="n">capabilities</span><span class="o">=</span><span class="n">merged</span><span class="p">)</span>
+                <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">entries</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">(</span><span class="o">*</span><span class="n">entries</span><span class="p">,</span> <span class="n">AssociatedEndpoint</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="n">url</span><span class="p">,</span> <span class="n">capabilities</span><span class="o">=</span><span class="p">(</span><span class="n">cap</span><span class="p">,)))</span></div>
+
+
+<div class="viewcode-block" id="AuthorizationServerSettings.grant_types_supported">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.config.html#fracm.config.AuthorizationServerSettings.grant_types_supported">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">grant_types_supported</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">endpoint</span><span class="p">:</span> <span class="n">FhirEndpointSettings</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return the sorted grant types for ``endpoint`` (data-model.md §1)."""</span>
+        <span class="n">caps</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">effective_capabilities</span><span class="p">(</span><span class="n">endpoint</span><span class="p">)</span>
+        <span class="n">grants</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">extra_grant_types</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">caps</span> <span class="o">&amp;</span> <span class="n">LAUNCH_CAPABILITIES</span><span class="p">:</span>
+            <span class="n">grants</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">GrantType</span><span class="o">.</span><span class="n">AUTHORIZATION_CODE</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">caps</span> <span class="o">&amp;</span> <span class="p">{</span><span class="n">Capability</span><span class="o">.</span><span class="n">PERMISSION_OFFLINE</span><span class="p">,</span> <span class="n">Capability</span><span class="o">.</span><span class="n">PERMISSION_ONLINE</span><span class="p">}:</span>
+            <span class="n">grants</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">GrantType</span><span class="o">.</span><span class="n">REFRESH_TOKEN</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">backend_services_enabled</span><span class="p">:</span>
+            <span class="n">grants</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">GrantType</span><span class="o">.</span><span class="n">CLIENT_CREDENTIALS</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">g</span><span class="p">)</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">grants</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="AuthorizationServerSettings.token_endpoint_auth_methods_supported">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.config.html#fracm.config.AuthorizationServerSettings.token_endpoint_auth_methods_supported">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">token_endpoint_auth_methods_supported</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">endpoint</span><span class="p">:</span> <span class="n">FhirEndpointSettings</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return the sorted client authentication methods for ``endpoint``."""</span>
+        <span class="n">caps</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">effective_capabilities</span><span class="p">(</span><span class="n">endpoint</span><span class="p">)</span>
+        <span class="n">methods</span> <span class="o">=</span> <span class="p">{</span><span class="nb">str</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">_DERIVED_AUTH_METHODS</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">caps</span><span class="p">}</span>
+        <span class="n">methods</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">extra_auth_methods</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">methods</span><span class="p">))</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">code_challenge_methods_supported</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return the PKCE methods. Always ``("S256",)``: SMART forbids ``plain``."""</span>
+        <span class="k">return</span> <span class="p">(</span><span class="s2">"S256"</span><span class="p">,)</span>
+
+<div class="viewcode-block" id="AuthorizationServerSettings.endpoint_for">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.config.html#fracm.config.AuthorizationServerSettings.endpoint_for">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">endpoint_for</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">base_url</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FhirEndpointSettings</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the endpoint whose normalised base URL equals ``base_url``, if any."""</span>
+        <span class="n">wanted</span> <span class="o">=</span> <span class="n">normalize_base_url</span><span class="p">(</span><span class="n">base_url</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">next</span><span class="p">((</span><span class="n">e</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">endpoints</span> <span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">base_url</span> <span class="o">==</span> <span class="n">wanted</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span></div>
+
+
+    <span class="c1"># ------------------------------------------------------------------ validation</span>
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"after"</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_validate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+        <span class="n">problems</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">_url_problems</span><span class="p">(),</span>
+            <span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">_endpoint_problems</span><span class="p">(),</span>
+            <span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">_global_problems</span><span class="p">(),</span>
+            <span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">_brand_seed_problems</span><span class="p">(),</span>
+        <span class="p">]</span>
+        <span class="k">if</span> <span class="n">problems</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ConfigurationError</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">problems</span><span class="p">))</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_url_problems</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+        <span class="n">urls</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"token_endpoint"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">token_endpoint</span><span class="p">,</span>
+            <span class="s2">"issuer"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">issuer</span><span class="p">,</span>
+            <span class="s2">"authorization_endpoint"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">authorization_endpoint</span><span class="p">,</span>
+            <span class="s2">"jwks_uri"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">jwks_uri</span><span class="p">,</span>
+            <span class="s2">"registration_endpoint"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">registration_endpoint</span><span class="p">,</span>
+            <span class="s2">"introspection_endpoint"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">introspection_endpoint</span><span class="p">,</span>
+            <span class="s2">"revocation_endpoint"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">revocation_endpoint</span><span class="p">,</span>
+            <span class="s2">"management_endpoint"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">management_endpoint</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="n">urls</span><span class="p">[</span><span class="s2">"app_state.url"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">app_state</span><span class="o">.</span><span class="n">url</span>
+        <span class="n">urls</span><span class="p">[</span><span class="s2">"brands.base_url"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">brands</span><span class="o">.</span><span class="n">base_url</span>
+        <span class="k">for</span> <span class="n">endpoint</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">endpoints</span><span class="p">:</span>
+            <span class="n">urls</span><span class="p">[</span><span class="sa">f</span><span class="s2">"endpoint </span><span class="si">{</span><span class="n">endpoint</span><span class="o">.</span><span class="n">base_url</span><span class="si">!r}</span><span class="s2"> base_url"</span><span class="p">]</span> <span class="o">=</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">base_url</span>
+            <span class="n">urls</span><span class="p">[</span><span class="sa">f</span><span class="s2">"endpoint </span><span class="si">{</span><span class="n">endpoint</span><span class="o">.</span><span class="n">base_url</span><span class="si">!r}</span><span class="s2"> user_access_brand_bundle"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">endpoint</span><span class="o">.</span><span class="n">user_access_brand_bundle</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="p">[</span>
+            <span class="n">problem</span>
+            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">url</span> <span class="ow">in</span> <span class="n">urls</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">url</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="p">(</span><span class="n">problem</span> <span class="o">:=</span> <span class="n">_url_problem</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">url</span><span class="p">,</span> <span class="n">allow_http_loopback</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">allow_http_loopback</span><span class="p">))</span>
+        <span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_endpoint_problems</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+        <span class="n">problems</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">seen</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">endpoint</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">endpoints</span><span class="p">:</span>
+            <span class="n">label</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"endpoint </span><span class="si">{</span><span class="n">endpoint</span><span class="o">.</span><span class="n">base_url</span><span class="si">!r}</span><span class="s2">"</span>
+            <span class="k">if</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">base_url</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
+                <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">: duplicate base_url"</span><span class="p">)</span>
+            <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">endpoint</span><span class="o">.</span><span class="n">base_url</span><span class="p">)</span>
+            <span class="n">caps</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">effective_capabilities</span><span class="p">(</span><span class="n">endpoint</span><span class="p">)</span>
+            <span class="n">problems</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_capability_problems</span><span class="p">(</span><span class="n">caps</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">scopes_supported</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">problems</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">: invalid scope </span><span class="si">{</span><span class="n">issue</span><span class="o">.</span><span class="n">token</span><span class="si">!r}</span><span class="s2"> in scopes_supported (</span><span class="si">{</span><span class="n">issue</span><span class="o">.</span><span class="n">code</span><span class="si">}</span><span class="s2">)"</span>
+                    <span class="k">for</span> <span class="n">issue</span> <span class="ow">in</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">scopes_supported</span><span class="o">.</span><span class="n">errors</span>
+                <span class="p">)</span>
+            <span class="n">problems</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">: extension field </span><span class="si">{</span><span class="n">key</span><span class="si">!r}</span><span class="s2"> collides with a standard discovery field"</span>
+                <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">endpoint</span><span class="o">.</span><span class="n">extensions</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">STANDARD_DISCOVERY_FIELDS</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">problems</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_capability_problems</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">caps</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+        <span class="n">problems</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">cap</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">caps</span><span class="p">):</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">parse_capability</span><span class="p">(</span><span class="n">cap</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+                <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">exc</span><span class="p">))</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">caps</span> <span class="o">&amp;</span> <span class="n">CLIENT_CAPABILITIES</span><span class="p">:</span>
+            <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"enable at least one client-* capability"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">caps</span> <span class="o">&amp;</span> <span class="n">LAUNCH_CAPABILITIES</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">authorization_endpoint</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"launch-ehr/launch-standalone require authorization_endpoint"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">Capability</span><span class="o">.</span><span class="n">SSO_OPENID_CONNECT</span> <span class="ow">in</span> <span class="n">caps</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">issuer</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"sso-openid-connect requires issuer"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">jwks_uri</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"sso-openid-connect requires jwks_uri"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">Capability</span><span class="o">.</span><span class="n">CLIENT_CONFIDENTIAL_ASYMMETRIC</span> <span class="ow">in</span> <span class="n">caps</span> <span class="ow">and</span> <span class="ow">not</span> <span class="p">(</span>
+            <span class="p">{</span><span class="s2">"RS384"</span><span class="p">,</span> <span class="s2">"ES384"</span><span class="p">}</span> <span class="o">&amp;</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">token_endpoint_auth_signing_alg_values_supported</span><span class="p">)</span>
+        <span class="p">):</span>
+            <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="s2">"private_key_jwt requires RS384 or ES384 in "</span>
+                <span class="s2">"token_endpoint_auth_signing_alg_values_supported"</span>
+            <span class="p">)</span>
+        <span class="k">for</span> <span class="n">extra</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">extra_auth_methods</span><span class="p">:</span>
+            <span class="n">needed</span> <span class="o">=</span> <span class="n">_EXTRA_AUTH_REQUIRES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">extra</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">needed</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">needed</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">caps</span><span class="p">:</span>
+                <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"extra auth method </span><span class="si">{</span><span class="n">extra</span><span class="si">!r}</span><span class="s2"> requires </span><span class="si">{</span><span class="n">needed</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">problems</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_global_problems</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+        <span class="n">problems</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">all_caps</span> <span class="o">=</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]()</span><span class="o">.</span><span class="n">union</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">effective_capabilities</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">endpoints</span><span class="p">))</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">backend_services_enabled</span> <span class="ow">and</span> <span class="p">(</span>
+            <span class="n">Capability</span><span class="o">.</span><span class="n">CLIENT_CONFIDENTIAL_ASYMMETRIC</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">all_caps</span>
+        <span class="p">):</span>
+            <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="s2">"backend_services_enabled requires an endpoint with client-confidential-asymmetric"</span>
+            <span class="p">)</span>
+        <span class="n">unknown_algs</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">token_endpoint_auth_signing_alg_values_supported</span><span class="p">)</span> <span class="o">-</span> <span class="p">(</span>
+            <span class="n">SIGNING_ALGORITHMS</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">unknown_algs</span><span class="p">:</span>
+            <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unsupported signing algorithms: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">unknown_algs</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">problems</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"extra_grant_types: </span><span class="si">{</span><span class="n">g</span><span class="si">!r}</span><span class="s2"> is derived from capabilities and cannot be added"</span>
+            <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">extra_grant_types</span>
+            <span class="k">if</span> <span class="n">g</span> <span class="ow">in</span> <span class="p">{</span><span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">GrantType</span><span class="p">}</span>
+        <span class="p">)</span>
+        <span class="n">problems</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"extra_auth_methods: </span><span class="si">{</span><span class="n">m</span><span class="si">!r}</span><span class="s2"> is derived from capabilities and cannot be added"</span>
+            <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">extra_auth_methods</span>
+            <span class="k">if</span> <span class="n">m</span> <span class="ow">in</span> <span class="p">{</span><span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">_DERIVED_AUTH_METHODS</span><span class="o">.</span><span class="n">values</span><span class="p">()}</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">tokens</span><span class="o">.</span><span class="n">offline_refresh_idle</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">tokens</span><span class="o">.</span><span class="n">offline_refresh_lifetime</span><span class="p">:</span>
+            <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"tokens.offline_refresh_idle must not exceed offline_refresh_lifetime"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">idle_timeout</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">absolute_timeout</span><span class="p">:</span>
+            <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"session.idle_timeout must not exceed session.absolute_timeout"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">default_locale</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">locales</span><span class="p">:</span>
+            <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ui.default_locale </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">default_locale</span><span class="si">!r}</span><span class="s2"> is not in ui.locales"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">response_types_supported</span> <span class="o">!=</span> <span class="p">(</span><span class="s2">"code"</span><span class="p">,):</span>
+            <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"response_types_supported must be exactly ['code']"</span><span class="p">)</span>
+        <span class="n">problems</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_registration_problems</span><span class="p">())</span>
+        <span class="n">known</span> <span class="o">=</span> <span class="p">{</span><span class="n">e</span><span class="o">.</span><span class="n">base_url</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">endpoints</span><span class="p">}</span>
+        <span class="n">problems</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"app_state.fhir_base_urls: unknown endpoint </span><span class="si">{</span><span class="n">url</span><span class="si">!r}</span><span class="s2">"</span>
+            <span class="k">for</span> <span class="n">url</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">app_state</span><span class="o">.</span><span class="n">fhir_base_urls</span>
+            <span class="k">if</span> <span class="n">url</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">known</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">problems</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_brand_seed_problems</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Validate ``brands.seed`` against the brand rules (feature 008 FR-028)."""</span>
+        <span class="n">brands</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">brands</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">brands</span><span class="o">.</span><span class="n">enabled</span> <span class="ow">or</span> <span class="n">brands</span><span class="o">.</span><span class="n">seed</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">brands</span><span class="o">.</span><span class="n">base_url</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">[]</span>
+        <span class="c1"># Imported here: fracm.brands imports this module.</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.brands.codec</span><span class="w"> </span><span class="kn">import</span> <span class="n">seed_from_json</span>  <span class="c1"># noqa: PLC0415</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.brands.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">BrandDataError</span>  <span class="c1"># noqa: PLC0415</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.brands.rules</span><span class="w"> </span><span class="kn">import</span> <span class="n">served_endpoints</span><span class="p">,</span> <span class="n">validate</span>  <span class="c1"># noqa: PLC0415</span>
+
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">seed</span> <span class="o">=</span> <span class="n">seed_from_json</span><span class="p">(</span><span class="n">brands</span><span class="o">.</span><span class="n">seed</span><span class="o">.</span><span class="n">model_dump</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"json"</span><span class="p">))</span>
+        <span class="k">except</span> <span class="n">BrandDataError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"brands.seed </span><span class="si">{</span><span class="n">i</span><span class="o">.</span><span class="n">path</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">i</span><span class="o">.</span><span class="n">code</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">exc</span><span class="o">.</span><span class="n">issues</span><span class="p">]</span>
+        <span class="n">issues</span> <span class="o">=</span> <span class="n">validate</span><span class="p">(</span>
+            <span class="n">seed</span><span class="o">.</span><span class="n">as_data</span><span class="p">(),</span>
+            <span class="n">served</span><span class="o">=</span><span class="n">served_endpoints</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">endpoints</span><span class="p">),</span>
+            <span class="n">published_statuses</span><span class="o">=</span><span class="n">brands</span><span class="o">.</span><span class="n">published_statuses</span><span class="p">,</span>
+            <span class="n">base_url</span><span class="o">=</span><span class="n">brands</span><span class="o">.</span><span class="n">base_url</span><span class="p">,</span>
+            <span class="n">allow_http_loopback</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">allow_http_loopback</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"brands.seed </span><span class="si">{</span><span class="n">i</span><span class="o">.</span><span class="n">path</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">i</span><span class="o">.</span><span class="n">code</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">issues</span> <span class="k">if</span> <span class="n">i</span><span class="o">.</span><span class="n">severity</span> <span class="o">==</span> <span class="s2">"error"</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_registration_problems</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+        <span class="n">reg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">registration</span>
+        <span class="n">problems</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">if</span> <span class="n">reg</span><span class="o">.</span><span class="n">enabled</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">registration_endpoint</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"registration.enabled requires registration_endpoint"</span><span class="p">)</span>
+        <span class="n">needed</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"default"</span><span class="p">,</span> <span class="n">reg</span><span class="o">.</span><span class="n">open_profile</span><span class="p">}</span> <span class="o">|</span> <span class="p">{</span><span class="n">i</span><span class="o">.</span><span class="n">profile</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">reg</span><span class="o">.</span><span class="n">trusted_statement_issuers</span><span class="p">}</span>
+        <span class="n">problems</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"registration profile </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> is not defined"</span>
+            <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">needed</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">reg</span><span class="o">.</span><span class="n">profiles</span><span class="p">))</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="n">issuer</span> <span class="ow">in</span> <span class="n">reg</span><span class="o">.</span><span class="n">trusted_statement_issuers</span><span class="p">:</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">issuer</span><span class="o">.</span><span class="n">jwks</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">issuer</span><span class="o">.</span><span class="n">jwks_uri</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">):</span>
+                <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"trusted issuer </span><span class="si">{</span><span class="n">issuer</span><span class="o">.</span><span class="n">iss</span><span class="si">!r}</span><span class="s2">: set exactly one of jwks and jwks_uri"</span>
+                <span class="p">)</span>
+            <span class="n">bad</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">issuer</span><span class="o">.</span><span class="n">algorithms</span><span class="p">)</span> <span class="o">-</span> <span class="n">SIGNING_ALGORITHMS</span>
+            <span class="k">if</span> <span class="n">bad</span><span class="p">:</span>
+                <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"trusted issuer </span><span class="si">{</span><span class="n">issuer</span><span class="o">.</span><span class="n">iss</span><span class="si">!r}</span><span class="s2">: unsupported algorithms </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">bad</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+                <span class="p">)</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">profile</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">reg</span><span class="o">.</span><span class="n">profiles</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+            <span class="k">if</span> <span class="n">profile</span><span class="o">.</span><span class="n">scope_ceiling</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">problems</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"registration profile </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">: invalid scope </span><span class="si">{</span><span class="n">issue</span><span class="o">.</span><span class="n">token</span><span class="si">!r}</span><span class="s2">"</span>
+                    <span class="k">for</span> <span class="n">issue</span> <span class="ow">in</span> <span class="n">profile</span><span class="o">.</span><span class="n">scope_ceiling</span><span class="o">.</span><span class="n">errors</span>
+                <span class="p">)</span>
+            <span class="k">if</span> <span class="n">profile</span><span class="o">.</span><span class="n">audience_ceiling</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">known</span> <span class="o">=</span> <span class="p">{</span><span class="n">e</span><span class="o">.</span><span class="n">base_url</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">endpoints</span><span class="p">}</span>
+                <span class="n">problems</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"registration profile </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">: unknown audience </span><span class="si">{</span><span class="n">aud</span><span class="si">!r}</span><span class="s2">"</span>
+                    <span class="k">for</span> <span class="n">aud</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">profile</span><span class="o">.</span><span class="n">audience_ceiling</span> <span class="o">-</span> <span class="n">known</span><span class="p">)</span>
+                <span class="p">)</span>
+        <span class="k">return</span> <span class="n">problems</span></div>
+
+
+
+<span class="c1"># --- resource-server guard (feature 005, data-model.md §1) --------------------------------------</span>
+
+<span class="n">_MIB</span> <span class="o">=</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span>
+
+<span class="n">GuardValidation</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"in-process"</span><span class="p">,</span> <span class="s2">"introspection"</span><span class="p">,</span> <span class="s2">"local-jwt"</span><span class="p">]</span>
+<span class="sd">"""How the guard validates tokens (research R4). There is deliberately no default."""</span>
+
+
+<div class="viewcode-block" id="GuardEndpoint">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.config.html#fracm.config.GuardEndpoint">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">GuardEndpoint</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A FHIR base URL protected by the guard.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        base_url: The FHIR base URL, normalised.</span>
+<span class="sd">        fhir_version: The FHIR release served.</span>
+<span class="sd">        excluded_paths: Paths under the base URL that the guard passes through untouched,</span>
+<span class="sd">            relative and without a leading slash (for example ``("Basic",)`` when App State is</span>
+<span class="sd">            mounted under the FHIR base, feature 006 research R10). The handler behind them</span>
+<span class="sd">            must enforce its own access control.</span>
+<span class="sd">    """</span>
+
+    <span class="n">model_config</span> <span class="o">=</span> <span class="n">_FROZEN</span>
+
+    <span class="n">base_url</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">fhir_version</span><span class="p">:</span> <span class="n">FhirVersion</span> <span class="o">=</span> <span class="n">FhirVersion</span><span class="o">.</span><span class="n">R4</span>
+    <span class="n">excluded_paths</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+
+    <span class="nd">@field_validator</span><span class="p">(</span><span class="s2">"base_url"</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"after"</span><span class="p">)</span>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_normalize</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">normalize_base_url</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="nd">@field_validator</span><span class="p">(</span><span class="s2">"excluded_paths"</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"after"</span><span class="p">)</span>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_excluded</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+        <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">value</span><span class="p">:</span>
+            <span class="n">segments</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">s</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">""</span><span class="p">,</span> <span class="s2">"."</span><span class="p">,</span> <span class="s2">".."</span><span class="p">}</span> <span class="ow">or</span> <span class="s2">"%"</span> <span class="ow">in</span> <span class="n">s</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">segments</span><span class="p">):</span>
+                <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"excluded path </span><span class="si">{</span><span class="n">path</span><span class="si">!r}</span><span class="s2"> must be relative, without empty, '.', '..' "</span>
+                    <span class="s2">"or encoded segments"</span>
+                <span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">value</span>
+
+<div class="viewcode-block" id="GuardEndpoint.excludes">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.config.html#fracm.config.GuardEndpoint.excludes">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">excludes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return whether ``path`` (a full request path under this base) is excluded."""</span>
+        <span class="k">if</span> <span class="n">path</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">path</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="si">}</span><span class="s2">/"</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="n">rest</span> <span class="o">=</span> <span class="n">path</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">)</span> <span class="p">:]</span><span class="o">.</span><span class="n">removeprefix</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)</span>
+        <span class="n">segments</span> <span class="o">=</span> <span class="p">[</span><span class="n">unquote</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">rest</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"/"</span><span class="p">)]</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">s</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"."</span><span class="p">,</span> <span class="s2">".."</span><span class="p">}</span> <span class="ow">or</span> <span class="s2">"/"</span> <span class="ow">in</span> <span class="n">s</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">segments</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span> <span class="ow">in</span> <span class="n">segments</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>
+            <span class="k">return</span> <span class="kc">False</span>  <span class="c1"># never exclude a path that could resolve elsewhere; guard it</span>
+        <span class="k">return</span> <span class="nb">any</span><span class="p">(</span><span class="n">rest</span> <span class="o">==</span> <span class="n">e</span> <span class="ow">or</span> <span class="n">rest</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">/"</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">excluded_paths</span><span class="p">)</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">path</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the path component of ``base_url`` (empty for a root URL)."""</span>
+        <span class="k">return</span> <span class="n">urlsplit</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">base_url</span><span class="p">)</span><span class="o">.</span><span class="n">path</span></div>
+
+
+
+<div class="viewcode-block" id="GuardSettings">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.config.html#fracm.config.GuardSettings">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">GuardSettings</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Configuration of the resource-server guard (feature 005, FR-001 to FR-006, FR-019).</span>
+
+<span class="sd">    It is independent of :class:`AuthorizationServerSettings`, because the guard may run in a</span>
+<span class="sd">    FHIR server without the authorization server.</span>
+<span class="sd">    """</span>
+
+    <span class="n">model_config</span> <span class="o">=</span> <span class="n">_FROZEN</span>
+
+    <span class="n">issuer</span><span class="p">:</span> <span class="nb">str</span>
+<span class="w">    </span><span class="sd">"""Issuer of the access tokens the guard accepts."""</span>
+    <span class="n">endpoints</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">GuardEndpoint</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">min_length</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""The FHIR base URLs the guard protects."""</span>
+    <span class="n">validation</span><span class="p">:</span> <span class="n">GuardValidation</span>
+<span class="w">    </span><span class="sd">"""How tokens are validated: ``in-process``, ``introspection`` or ``local-jwt``."""</span>
+    <span class="n">introspection_endpoint</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">"""Introspection URL; required for ``introspection`` validation."""</span>
+    <span class="n">resource_server_credential</span><span class="p">:</span> <span class="n">SecretStr</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">"""This FHIR server's credential for introspection; required for ``introspection``."""</span>
+    <span class="n">jwks_uri</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">"""Token-signing keys of the authorization server, for ``local-jwt`` validation."""</span>
+    <span class="n">introspection_cache_seconds</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">le</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Reuse an active introspection answer for at most this long (FR-003; 0 = never)."""</span>
+    <span class="n">leeway_seconds</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">le</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Accept tokens this long after ``exp`` (local JWT validation only)."""</span>
+    <span class="n">timeout_seconds</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">gt</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">le</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Timeout of calls to the authorization server; on timeout the guard answers 503."""</span>
+    <span class="n">max_body_bytes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="mi">10</span> <span class="o">*</span> <span class="n">_MIB</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="mi">1024</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Largest request body the guard reads to check writes; larger bodies are refused."""</span>
+    <span class="n">allow_query_token</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="w">    </span><span class="sd">"""Accept ``access_token`` in the query string (RFC 6750 §2.3; discouraged)."""</span>
+    <span class="n">allow_form_token</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="w">    </span><span class="sd">"""Accept ``access_token`` in a form body (RFC 6750 §2.2)."""</span>
+    <span class="n">allow_http_loopback</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="w">    </span><span class="sd">"""Accept ``http://localhost`` URLs (development only)."""</span>
+
+<div class="viewcode-block" id="GuardSettings.endpoint_for_path">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.config.html#fracm.config.GuardSettings.endpoint_for_path">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">endpoint_for_path</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GuardEndpoint</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the endpoint whose base path is ``path`` or a prefix of it, if any.</span>
+
+<span class="sd">        The longest matching base path wins, so nested base URLs are told apart.</span>
+<span class="sd">        """</span>
+        <span class="n">matches</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">e</span>
+            <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">endpoints</span>
+            <span class="k">if</span> <span class="n">path</span> <span class="o">==</span> <span class="n">e</span><span class="o">.</span><span class="n">path</span> <span class="ow">or</span> <span class="n">path</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">path</span><span class="si">}</span><span class="s2">/"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="ow">not</span> <span class="n">e</span><span class="o">.</span><span class="n">path</span> <span class="ow">and</span> <span class="n">path</span><span class="p">)</span>
+        <span class="p">]</span>
+        <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="n">matches</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">e</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">path</span><span class="p">),</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></div>
+
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"after"</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_validate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Self</span><span class="p">:</span>
+        <span class="n">problems</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">urls</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"issuer"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">issuer</span><span class="p">}</span>
+        <span class="n">urls</span> <span class="o">|=</span> <span class="p">{</span>
+            <span class="n">name</span><span class="p">:</span> <span class="n">value</span>
+            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">(</span>
+                <span class="p">(</span><span class="s2">"introspection_endpoint"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">introspection_endpoint</span><span class="p">),</span>
+                <span class="p">(</span><span class="s2">"jwks_uri"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">jwks_uri</span><span class="p">),</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="p">}</span>
+        <span class="n">urls</span> <span class="o">|=</span> <span class="p">{</span><span class="sa">f</span><span class="s2">"endpoint </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">base_url</span><span class="si">!r}</span><span class="s2">"</span><span class="p">:</span> <span class="n">e</span><span class="o">.</span><span class="n">base_url</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">endpoints</span><span class="p">}</span>
+        <span class="n">problems</span> <span class="o">+=</span> <span class="p">[</span>
+            <span class="n">problem</span>
+            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">url</span> <span class="ow">in</span> <span class="n">urls</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">problem</span> <span class="o">:=</span> <span class="n">_url_problem</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">url</span><span class="p">,</span> <span class="n">allow_http_loopback</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">allow_http_loopback</span><span class="p">))</span>
+        <span class="p">]</span>
+        <span class="n">seen</span> <span class="o">=</span> <span class="p">[</span><span class="n">e</span><span class="o">.</span><span class="n">base_url</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">endpoints</span><span class="p">]</span>
+        <span class="n">problems</span> <span class="o">+=</span> <span class="p">[</span>
+            <span class="sa">f</span><span class="s2">"duplicate endpoint </span><span class="si">{</span><span class="n">u</span><span class="si">!r}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">({</span><span class="n">u</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">seen</span> <span class="k">if</span> <span class="n">seen</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">})</span>
+        <span class="p">]</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">validation</span> <span class="o">==</span> <span class="s2">"introspection"</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">introspection_endpoint</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"validation 'introspection' requires introspection_endpoint"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">resource_server_credential</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">problems</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"validation 'introspection' requires resource_server_credential"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">problems</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ConfigurationError</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">problems</span><span class="p">))</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright fhir-resource-access-control-manager contributors, Apache-2.0.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-09.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

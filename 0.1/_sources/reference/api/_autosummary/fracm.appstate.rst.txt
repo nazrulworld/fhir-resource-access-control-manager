@@ -1,0 +1,91 @@
+﻿fracm.appstate
+==============
+
+.. meta::
+   :description: Reference for fracm.appstate: every name it exports, with signatures, types and docstrings.
+
+.. automodule:: fracm.appstate
+   :no-members:
+
+.. currentmodule:: fracm.appstate
+
+
+.. autosummary::
+   :nosignatures:
+
+   AppStateEvent
+   AppStateEventListener
+   AppStateEventType
+   AppStateRecord
+   AppStateResult
+   AppStateService
+   AppStateStore
+   CleanupReport
+   InMemoryAppStateStore
+   StateCode
+   StateCodeTrust
+   TrustContext
+   app_state_router
+   effective_trust
+
+
+
+Classes
+-------
+
+
+.. autoclass:: AppStateEvent
+   :members:
+   :show-inheritance:
+
+.. autoclass:: AppStateEventListener
+   :members:
+   :show-inheritance:
+
+.. autoclass:: AppStateEventType
+   :members:
+   :show-inheritance:
+
+.. autoclass:: AppStateRecord
+   :members:
+   :show-inheritance:
+
+.. autoclass:: AppStateResult
+   :members:
+   :show-inheritance:
+
+.. autoclass:: AppStateService
+   :members:
+   :show-inheritance:
+
+.. autoclass:: AppStateStore
+   :members:
+   :show-inheritance:
+
+.. autoclass:: CleanupReport
+   :members:
+   :show-inheritance:
+
+.. autoclass:: InMemoryAppStateStore
+   :members:
+   :show-inheritance:
+
+.. autoclass:: StateCode
+   :members:
+   :show-inheritance:
+
+.. autoclass:: StateCodeTrust
+   :members:
+   :show-inheritance:
+
+.. autoclass:: TrustContext
+   :members:
+   :show-inheritance:
+
+Functions
+---------
+
+
+.. autofunction:: app_state_router
+
+.. autofunction:: effective_trust

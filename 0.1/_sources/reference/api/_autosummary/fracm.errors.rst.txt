@@ -1,0 +1,26 @@
+﻿fracm.errors
+============
+
+.. meta::
+   :description: Reference for fracm.errors: every name it exports, with signatures, types and docstrings.
+
+.. automodule:: fracm.errors
+   :no-members:
+
+.. currentmodule:: fracm.errors
+
+
+.. autosummary::
+   :nosignatures:
+
+   FracmError
+
+
+
+Exceptions
+----------
+
+
+.. autoexception:: FracmError
+   :members:
+   :show-inheritance:

@@ -1,0 +1,2035 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Reference for fracm.appstate: every name it exports, with signatures, types and docstrings." name="description" />
+
+    <title>fracm.appstate &#8212; fracm</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/fracm.css?v=c649f096" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=08e7b316"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/api/_autosummary/fracm.appstate';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://nazrul.dk/fhir-resource-access-control-manager/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/fracm-a11y.js?v=71861e05"></script>
+    <link rel="canonical" href="https://nazrul.dk/fhir-resource-access-control-manager/0.1/reference/api/_autosummary/fracm.appstate.html" />
+    <link rel="icon" href="../../../_static/logo.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="fracm.brands" href="fracm.brands.html" />
+    <link rel="prev" title="fracm.guard.testing" href="fracm.guard.testing.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1" />
+    <meta name="docbuild:last-update" content="2026-12-09"/>
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  
+
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">fracm</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">Python API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="fracm.scopes.html">fracm.scopes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.config.html">fracm.config</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.server.html">fracm.server</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.discovery.html">fracm.discovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.clients.html">fracm.clients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.storage.html">fracm.storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.admin.html">fracm.admin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.registration.html">fracm.registration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.authz.html">fracm.authz</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.tokens.html">fracm.tokens</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.token_endpoint.html">fracm.token_endpoint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.keys.html">fracm.keys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.jose.html">fracm.jose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.introspection.html">fracm.introspection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.revocation.html">fracm.revocation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.resource_servers.html">fracm.resource_servers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.guard.html">fracm.guard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.guard.testing.html">fracm.guard.testing</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">fracm.appstate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.brands.html">fracm.brands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.db.html">fracm.db</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.fhir.html">fracm.fhir</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.ui.html">fracm.ui</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.web.html">fracm.web</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.errors.html">fracm.errors</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../protocols.html">Extension points</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../settings.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../endpoints.html">HTTP endpoints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../errors.html">Errors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command-line tools</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Python API</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">fracm.appstate</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-fracm.appstate">
+<span id="fracm-appstate"></span><h1>fracm.appstate<a class="headerlink" href="#module-fracm.appstate" title="Link to this heading">#</a></h1>
+<p>SMART App State, <strong>experimental</strong> (SMART App Launch v2.2.0 app-state.html; feature 006).</p>
+<p>The SMART specification marks App State experimental; so is everything exported here. Apps
+keep small pieces of state as FHIR <code class="docutils literal notranslate"><span class="pre">Basic</span></code> records, each tagged with an app-chosen code and
+optionally tied to one subject. <a class="reference internal" href="#fracm.appstate.AppStateService" title="fracm.appstate.AppStateService"><code class="xref py py-class docutils literal notranslate"><span class="pre">AppStateService</span></code></a> enforces the rules; records live in an
+<a class="reference internal" href="#fracm.appstate.AppStateStore" title="fracm.appstate.AppStateStore"><code class="xref py py-class docutils literal notranslate"><span class="pre">AppStateStore</span></code></a> (in memory, PostgreSQL via <a class="reference internal" href="fracm.db.html#fracm.db.SqlAppStateStore" title="fracm.db.SqlAppStateStore"><code class="xref py py-class docutils literal notranslate"><span class="pre">fracm.db.SqlAppStateStore</span></code></a>, or an
+integrator’s own store); <a class="reference internal" href="#fracm.appstate.app_state_router" title="fracm.appstate.app_state_router"><code class="xref py py-func docutils literal notranslate"><span class="pre">app_state_router()</span></code></a> serves the HTTP endpoint.</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.appstate.AppStateEvent" title="fracm.appstate.AppStateEvent"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AppStateEvent</span></code></a></p></td>
+<td><p>One App State request outcome, <strong>experimental</strong> (FR-017).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.appstate.AppStateEventListener" title="fracm.appstate.AppStateEventListener"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AppStateEventListener</span></code></a></p></td>
+<td><p>Receives App State events, <strong>experimental</strong>, for example to write an audit log.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.appstate.AppStateEventType" title="fracm.appstate.AppStateEventType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AppStateEventType</span></code></a></p></td>
+<td><p>What happened, <strong>experimental</strong>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.appstate.AppStateRecord" title="fracm.appstate.AppStateRecord"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AppStateRecord</span></code></a></p></td>
+<td><p>A stored App State record, <strong>experimental</strong> (data-model.md §2).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.appstate.AppStateResult" title="fracm.appstate.AppStateResult"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AppStateResult</span></code></a></p></td>
+<td><p>The outcome of one App State request, <strong>experimental</strong>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.appstate.AppStateService" title="fracm.appstate.AppStateService"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AppStateService</span></code></a></p></td>
+<td><p>Create, search, update and delete App State, <strong>experimental</strong> (FR-002-FR-017).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.appstate.AppStateStore" title="fracm.appstate.AppStateStore"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AppStateStore</span></code></a></p></td>
+<td><p>Persistence of App State records, <strong>experimental</strong>; replaceable by integrators (FR-018).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.appstate.CleanupReport" title="fracm.appstate.CleanupReport"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CleanupReport</span></code></a></p></td>
+<td><p>What one <a class="reference internal" href="#fracm.appstate.AppStateService.cleanup" title="fracm.appstate.AppStateService.cleanup"><code class="xref py py-meth docutils literal notranslate"><span class="pre">AppStateService.cleanup()</span></code></a> run did, <strong>experimental</strong> (FR-016).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.appstate.InMemoryAppStateStore" title="fracm.appstate.InMemoryAppStateStore"><code class="xref py py-obj docutils literal notranslate"><span class="pre">InMemoryAppStateStore</span></code></a></p></td>
+<td><p>Keeps App State records in a dict, <strong>experimental</strong>; changes are serialised by one lock.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.appstate.StateCode" title="fracm.appstate.StateCode"><code class="xref py py-obj docutils literal notranslate"><span class="pre">StateCode</span></code></a></p></td>
+<td><p>A state code <code class="docutils literal notranslate"><span class="pre">system|code</span></code> chosen by the app, <strong>experimental</strong> (app-state.html).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.appstate.StateCodeTrust" title="fracm.appstate.StateCodeTrust"><code class="xref py py-obj docutils literal notranslate"><span class="pre">StateCodeTrust</span></code></a></p></td>
+<td><p>Which state codes an app may reach, <strong>experimental</strong> (data-model.md §3, FR-012).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.appstate.TrustContext" title="fracm.appstate.TrustContext"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TrustContext</span></code></a></p></td>
+<td><p>The context of App State access, <strong>experimental</strong> (app-state.html, access control).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.appstate.app_state_router" title="fracm.appstate.app_state_router"><code class="xref py py-obj docutils literal notranslate"><span class="pre">app_state_router</span></code></a></p></td>
+<td><p>Return the App State router, <strong>experimental</strong> (FR-002, FR-018).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.appstate.effective_trust" title="fracm.appstate.effective_trust"><code class="xref py py-obj docutils literal notranslate"><span class="pre">effective_trust</span></code></a></p></td>
+<td><p>Return the state codes <code class="docutils literal notranslate"><span class="pre">client</span></code> may reach, <strong>experimental</strong> (data-model.md §3).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateEvent">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.appstate.</span></span><span class="sig-name descname"><span class="pre">AppStateEvent</span></span><a class="reference internal" href="../../../_modules/fracm/appstate/events.html#AppStateEvent"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.AppStateEvent" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>One App State request outcome, <strong>experimental</strong> (FR-017).</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateEvent.type">
+<span class="sig-name descname"><span class="pre">type</span></span><a class="headerlink" href="#fracm.appstate.AppStateEvent.type" title="Link to this definition">#</a></dt>
+<dd><p>The outcome.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#fracm.appstate.AppStateEventType" title="fracm.appstate.AppStateEventType"><em>AppStateEventType</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateEvent.occurred_at">
+<span class="sig-name descname"><span class="pre">occurred_at</span></span><a class="headerlink" href="#fracm.appstate.AppStateEvent.occurred_at" title="Link to this definition">#</a></dt>
+<dd><p>When it happened.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateEvent.client_id">
+<span class="sig-name descname"><span class="pre">client_id</span></span><a class="headerlink" href="#fracm.appstate.AppStateEvent.client_id" title="Link to this definition">#</a></dt>
+<dd><p>The token’s client, when the token was valid.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em> | <em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateEvent.user">
+<span class="sig-name descname"><span class="pre">user</span></span><a class="headerlink" href="#fracm.appstate.AppStateEvent.user" title="Link to this definition">#</a></dt>
+<dd><p>The token’s subject (<code class="docutils literal notranslate"><span class="pre">sub</span></code>), when the token was valid.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em> | <em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateEvent.interaction">
+<span class="sig-name descname"><span class="pre">interaction</span></span><a class="headerlink" href="#fracm.appstate.AppStateEvent.interaction" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">create</span></code>, <code class="docutils literal notranslate"><span class="pre">update</span></code>, <code class="docutils literal notranslate"><span class="pre">delete</span></code> or <code class="docutils literal notranslate"><span class="pre">search</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateEvent.code">
+<span class="sig-name descname"><span class="pre">code</span></span><a class="headerlink" href="#fracm.appstate.AppStateEvent.code" title="Link to this definition">#</a></dt>
+<dd><p>The state code <code class="docutils literal notranslate"><span class="pre">system|code</span></code>, when known.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em> | <em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateEvent.subject_type">
+<span class="sig-name descname"><span class="pre">subject_type</span></span><a class="headerlink" href="#fracm.appstate.AppStateEvent.subject_type" title="Link to this definition">#</a></dt>
+<dd><p>The subject’s resource type (never its id), when there is a subject.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em> | <em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateEvent.context">
+<span class="sig-name descname"><span class="pre">context</span></span><a class="headerlink" href="#fracm.appstate.AppStateEvent.context" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">patient</span></code>, <code class="docutils literal notranslate"><span class="pre">user</span></code> or <code class="docutils literal notranslate"><span class="pre">global</span></code>, when decided.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em> | <em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateEvent.reason">
+<span class="sig-name descname"><span class="pre">reason</span></span><a class="headerlink" href="#fracm.appstate.AppStateEvent.reason" title="Link to this definition">#</a></dt>
+<dd><p>A fixed reason code for refusals.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em> | <em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateEvent.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">occurred_at</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interaction</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">client_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">user</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">code</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subject_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reason</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.appstate.AppStateEvent.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>type</strong> (<a class="reference internal" href="#fracm.appstate.AppStateEventType" title="fracm.appstate.AppStateEventType"><em>AppStateEventType</em></a>)</p></li>
+<li><p><strong>occurred_at</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a>)</p></li>
+<li><p><strong>interaction</strong> (<em>str</em>)</p></li>
+<li><p><strong>client_id</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>user</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>code</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>subject_type</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>context</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>reason</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateEventListener">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.appstate.</span></span><span class="sig-name descname"><span class="pre">AppStateEventListener</span></span><a class="reference internal" href="../../../_modules/fracm/appstate/events.html#AppStateEventListener"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.AppStateEventListener" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Protocol" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code></a></p>
+<p>Receives App State events, <strong>experimental</strong>, for example to write an audit log.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateEventListener.on_event">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">on_event</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/events.html#AppStateEventListener.on_event"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.AppStateEventListener.on_event" title="Link to this definition">#</a></dt>
+<dd><p>Handle an event. Exceptions are logged and never change the outcome.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>event</strong> (<a class="reference internal" href="#fracm.appstate.AppStateEvent" title="fracm.appstate.events.AppStateEvent"><em>AppStateEvent</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateEventListener.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.appstate.AppStateEventListener.__init__" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateEventType">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.appstate.</span></span><span class="sig-name descname"><span class="pre">AppStateEventType</span></span><a class="reference internal" href="../../../_modules/fracm/appstate/events.html#AppStateEventType"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.AppStateEventType" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/enum.html#enum.StrEnum" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></a></p>
+<p>What happened, <strong>experimental</strong>.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateEventType.__new__">
+<span class="sig-name descname"><span class="pre">__new__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.appstate.AppStateEventType.__new__" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateRecord">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.appstate.</span></span><span class="sig-name descname"><span class="pre">AppStateRecord</span></span><a class="reference internal" href="../../../_modules/fracm/appstate/model.html#AppStateRecord"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.AppStateRecord" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>A stored App State record, <strong>experimental</strong> (data-model.md §2).</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateRecord.id">
+<span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#fracm.appstate.AppStateRecord.id" title="Link to this definition">#</a></dt>
+<dd><p>The server-assigned FHIR id.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateRecord.version">
+<span class="sig-name descname"><span class="pre">version</span></span><a class="headerlink" href="#fracm.appstate.AppStateRecord.version" title="Link to this definition">#</a></dt>
+<dd><p>The version, starting at 1 (<code class="docutils literal notranslate"><span class="pre">meta.versionId</span></code> is its decimal string).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>int</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateRecord.code">
+<span class="sig-name descname"><span class="pre">code</span></span><a class="headerlink" href="#fracm.appstate.AppStateRecord.code" title="Link to this definition">#</a></dt>
+<dd><p>The record’s single state code; never changes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#fracm.appstate.StateCode" title="fracm.appstate.StateCode"><em>StateCode</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateRecord.subject">
+<span class="sig-name descname"><span class="pre">subject</span></span><a class="headerlink" href="#fracm.appstate.AppStateRecord.subject" title="Link to this definition">#</a></dt>
+<dd><p>The absolute subject reference, or None for global state; never changes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em> | <em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateRecord.resource">
+<span class="sig-name descname"><span class="pre">resource</span></span><a class="headerlink" href="#fracm.appstate.AppStateRecord.resource" title="Link to this definition">#</a></dt>
+<dd><p>The stored <code class="docutils literal notranslate"><span class="pre">Basic</span></code> resource, including <code class="docutils literal notranslate"><span class="pre">id</span></code> and <code class="docutils literal notranslate"><span class="pre">meta</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a>[<em>str</em>, <em>JsonValue</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateRecord.last_updated">
+<span class="sig-name descname"><span class="pre">last_updated</span></span><a class="headerlink" href="#fracm.appstate.AppStateRecord.last_updated" title="Link to this definition">#</a></dt>
+<dd><p>When the record was created or last updated (UTC).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateRecord.fhir_base">
+<span class="sig-name descname"><span class="pre">fhir_base</span></span><a class="headerlink" href="#fracm.appstate.AppStateRecord.fhir_base" title="Link to this definition">#</a></dt>
+<dd><p>The FHIR base URL the record was created through. Global records are
+scoped to it, so endpoints never share global state; None for records stored
+before it was recorded.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em> | <em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateRecord.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">version</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">code</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subject</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resource</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">last_updated</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fhir_base</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.appstate.AppStateRecord.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> (<em>str</em>)</p></li>
+<li><p><strong>version</strong> (<em>int</em>)</p></li>
+<li><p><strong>code</strong> (<a class="reference internal" href="#fracm.appstate.StateCode" title="fracm.appstate.StateCode"><em>StateCode</em></a>)</p></li>
+<li><p><strong>subject</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>resource</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a><em>[</em><em>str</em><em>, </em><em>JsonValue</em><em>]</em>)</p></li>
+<li><p><strong>last_updated</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a>)</p></li>
+<li><p><strong>fhir_base</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateRecord.etag">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">etag</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#fracm.appstate.AppStateRecord.etag" title="Link to this definition">#</a></dt>
+<dd><p>Return the weak ETag <code class="docutils literal notranslate"><span class="pre">W/&quot;&lt;version&gt;&quot;</span></code> (research R7).</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateResult">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.appstate.</span></span><span class="sig-name descname"><span class="pre">AppStateResult</span></span><a class="reference internal" href="../../../_modules/fracm/appstate/service.html#AppStateResult"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.AppStateResult" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>The outcome of one App State request, <strong>experimental</strong>.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateResult.status">
+<span class="sig-name descname"><span class="pre">status</span></span><a class="headerlink" href="#fracm.appstate.AppStateResult.status" title="Link to this definition">#</a></dt>
+<dd><p>The HTTP status.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>int</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateResult.body">
+<span class="sig-name descname"><span class="pre">body</span></span><a class="headerlink" href="#fracm.appstate.AppStateResult.body" title="Link to this definition">#</a></dt>
+<dd><p>The FHIR JSON body (<code class="docutils literal notranslate"><span class="pre">Basic</span></code>, <code class="docutils literal notranslate"><span class="pre">Bundle</span></code> or <code class="docutils literal notranslate"><span class="pre">OperationOutcome</span></code>), or None.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a>[<em>str</em>, <em>JsonValue</em>] | <em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateResult.headers">
+<span class="sig-name descname"><span class="pre">headers</span></span><a class="headerlink" href="#fracm.appstate.AppStateResult.headers" title="Link to this definition">#</a></dt>
+<dd><p>Extra response headers (<code class="docutils literal notranslate"><span class="pre">ETag</span></code>, <code class="docutils literal notranslate"><span class="pre">Location</span></code>, <code class="docutils literal notranslate"><span class="pre">WWW-Authenticate</span></code>, …).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a>[<em>str</em>, <em>str</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateResult.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">status</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">body</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">headers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.appstate.AppStateResult.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>status</strong> (<em>int</em>)</p></li>
+<li><p><strong>body</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a><em>[</em><em>str</em><em>, </em><em>JsonValue</em><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>headers</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a><em>[</em><em>str</em><em>, </em><em>str</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateService">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.appstate.</span></span><span class="sig-name descname"><span class="pre">AppStateService</span></span><a class="reference internal" href="../../../_modules/fracm/appstate/service.html#AppStateService"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.AppStateService" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Create, search, update and delete App State, <strong>experimental</strong> (FR-002-FR-017).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>settings</strong> – App State settings; <code class="docutils literal notranslate"><span class="pre">fhir_base_urls</span></code> must list the served FHIR bases (as
+<a class="reference internal" href="fracm.server.html#fracm.server.smart_server" title="fracm.server.smart_server"><code class="xref py py-func docutils literal notranslate"><span class="pre">fracm.server.smart_server()</span></code></a> resolves them).</p></li>
+<li><p><strong>store</strong> – Where records live (FR-018).</p></li>
+<li><p><strong>validator</strong> – Validates bearer tokens (feature 005 validators).</p></li>
+<li><p><strong>clients</strong> – The client registry, for trust (FR-012) and cleanup (FR-016).</p></li>
+<li><p><strong>events</strong> – Receive one event per request outcome (FR-017).</p></li>
+<li><p><strong>clock</strong> – The time source.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – When <code class="docutils literal notranslate"><span class="pre">settings.fhir_base_urls</span></code> is empty.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateService.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">settings</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">store</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">validator</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clients</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">events</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clock</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/service.html#AppStateService.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.AppStateService.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>settings</strong> (<a class="reference internal" href="fracm.config.html#fracm.config.AppStateSettings" title="fracm.config.AppStateSettings"><em>AppStateSettings</em></a>)</p></li>
+<li><p><strong>store</strong> (<a class="reference internal" href="#fracm.appstate.AppStateStore" title="fracm.appstate.AppStateStore"><em>AppStateStore</em></a>)</p></li>
+<li><p><strong>validator</strong> (<a class="reference internal" href="fracm.guard.html#fracm.guard.TokenValidator" title="fracm.guard.TokenValidator"><em>TokenValidator</em></a>)</p></li>
+<li><p><strong>clients</strong> (<a class="reference internal" href="fracm.clients.html#fracm.clients.ClientService" title="fracm.clients.ClientService"><em>ClientService</em></a>)</p></li>
+<li><p><strong>events</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><a class="reference internal" href="#fracm.appstate.AppStateEventListener" title="fracm.appstate.AppStateEventListener"><em>AppStateEventListener</em></a><em>]</em>)</p></li>
+<li><p><strong>clock</strong> (<a class="reference internal" href="fracm.storage.html#fracm.storage.Clock" title="fracm.storage.Clock"><em>Clock</em></a><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateService.create">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">create</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">token</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">body</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">bases</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/service.html#AppStateService.create"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.AppStateService.create" title="Link to this definition">#</a></dt>
+<dd><p>Create a record (<code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/Basic</span></code>, app-state.html “Create”).</p>
+<p><code class="docutils literal notranslate"><span class="pre">bases</span></code> (every method): the FHIR base URLs the request was addressed to, when App
+State is mounted under them; the token must be issued for one of them.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>token</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>body</strong> (<em>bytes</em>)</p></li>
+<li><p><strong>bases</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fracm.appstate.AppStateResult" title="fracm.appstate.AppStateResult"><em>AppStateResult</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateService.search">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">search</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">token</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">query</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">bases</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/service.html#AppStateService.search"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.AppStateService.search" title="Link to this definition">#</a></dt>
+<dd><p>Search by code and subject (<code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/Basic?code=&amp;subject=</span></code>, app-state.html “Query”).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>token</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>query</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><em>tuple</em><em>[</em><em>str</em><em>, </em><em>str</em><em>]</em><em>]</em>)</p></li>
+<li><p><strong>bases</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fracm.appstate.AppStateResult" title="fracm.appstate.AppStateResult"><em>AppStateResult</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateService.update">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">token</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">record_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">body</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">if_match</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">bases</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/service.html#AppStateService.update"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.AppStateService.update" title="Link to this definition">#</a></dt>
+<dd><p>Replace a record (<code class="docutils literal notranslate"><span class="pre">PUT</span> <span class="pre">/Basic/[id]</span></code> with <code class="docutils literal notranslate"><span class="pre">If-Match</span></code>, app-state.html “Update”).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>token</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>record_id</strong> (<em>str</em>)</p></li>
+<li><p><strong>body</strong> (<em>bytes</em>)</p></li>
+<li><p><strong>if_match</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>bases</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fracm.appstate.AppStateResult" title="fracm.appstate.AppStateResult"><em>AppStateResult</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateService.delete">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">delete</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">token</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">record_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">if_match</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">bases</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/service.html#AppStateService.delete"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.AppStateService.delete" title="Link to this definition">#</a></dt>
+<dd><p>Delete a record (<code class="docutils literal notranslate"><span class="pre">DELETE</span> <span class="pre">/Basic/[id]</span></code> with <code class="docutils literal notranslate"><span class="pre">If-Match</span></code>, app-state.html “Delete”).</p>
+<p>A missing, deleted or unreachable record and a stale version are all 412, so ids reveal
+nothing (FR-015).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>token</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>record_id</strong> (<em>str</em>)</p></li>
+<li><p><strong>if_match</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>bases</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fracm.appstate.AppStateResult" title="fracm.appstate.AppStateResult"><em>AppStateResult</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateService.cleanup">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">cleanup</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/service.html#AppStateService.cleanup"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.AppStateService.cleanup" title="Link to this definition">#</a></dt>
+<dd><p>Apply the retention rule once, <strong>experimental</strong> (FR-016, research R9).</p>
+<p>Codes no registered app is trusted with are marked; their records are deleted once the
+mark is older than <code class="docutils literal notranslate"><span class="pre">retention_grace</span></code>; marks of codes trusted again are removed.
+Schedule it at least daily: the grace period starts at the first run after trust ended.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#fracm.appstate.CleanupReport" title="fracm.appstate.service.CleanupReport"><em>CleanupReport</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateStore">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.appstate.</span></span><span class="sig-name descname"><span class="pre">AppStateStore</span></span><a class="reference internal" href="../../../_modules/fracm/appstate/store.html#AppStateStore"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.AppStateStore" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Protocol" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code></a></p>
+<p>Persistence of App State records, <strong>experimental</strong>; replaceable by integrators (FR-018).</p>
+<p>fracm enforces every App State rule before calling the store. A store must match codes and
+subjects exactly and make <a class="reference internal" href="#fracm.appstate.AppStateStore.update" title="fracm.appstate.AppStateStore.update"><code class="xref py py-meth docutils literal notranslate"><span class="pre">update()</span></code></a> and <a class="reference internal" href="#fracm.appstate.AppStateStore.delete" title="fracm.appstate.AppStateStore.delete"><code class="xref py py-meth docutils literal notranslate"><span class="pre">delete()</span></code></a> atomic compare-and-set
+operations on the version (FR-004, FR-005).</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateStore.create">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">create</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">record</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/store.html#AppStateStore.create"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.AppStateStore.create" title="Link to this definition">#</a></dt>
+<dd><p>Insert a new record (its id is new).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>record</strong> (<a class="reference internal" href="#fracm.appstate.AppStateRecord" title="fracm.appstate.AppStateRecord"><em>AppStateRecord</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateStore.create_within">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">create_within</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">record</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">limit</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trust</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/store.html#AppStateStore.create_within"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.AppStateStore.create_within" title="Link to this definition">#</a></dt>
+<dd><p>Insert <code class="docutils literal notranslate"><span class="pre">record</span></code> unless <a class="reference internal" href="#fracm.appstate.AppStateStore.count" title="fracm.appstate.AppStateStore.count"><code class="xref py py-meth docutils literal notranslate"><span class="pre">count()</span></code></a> for it already reaches <code class="docutils literal notranslate"><span class="pre">limit</span></code>; atomic.</p>
+<p>The count and the insert must not interleave with another <code class="docutils literal notranslate"><span class="pre">create_within</span></code> for the
+same subject (or, for global records, the same <code class="docutils literal notranslate"><span class="pre">fhir_base</span></code>), so concurrent creates
+cannot exceed <code class="docutils literal notranslate"><span class="pre">limit</span></code>. Return False, inserting nothing, when the limit is reached.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>record</strong> (<a class="reference internal" href="#fracm.appstate.AppStateRecord" title="fracm.appstate.AppStateRecord"><em>AppStateRecord</em></a>)</p></li>
+<li><p><strong>limit</strong> (<em>int</em>)</p></li>
+<li><p><strong>trust</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><a class="reference internal" href="#fracm.appstate.StateCodeTrust" title="fracm.appstate.StateCodeTrust"><em>StateCodeTrust</em></a><em>]</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="#fracm.appstate.TrustContext" title="fracm.appstate.TrustContext"><em>TrustContext</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>bool</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateStore.search">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">search</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subject</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">fhir_base</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/store.html#AppStateStore.search"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.AppStateStore.search" title="Link to this definition">#</a></dt>
+<dd><p>Return the records with exactly <code class="docutils literal notranslate"><span class="pre">code</span></code> and <code class="docutils literal notranslate"><span class="pre">subject</span></code> (None: global), by id.</p>
+<p>Global records match only when their <code class="docutils literal notranslate"><span class="pre">fhir_base</span></code> equals <code class="docutils literal notranslate"><span class="pre">fhir_base</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>code</strong> (<a class="reference internal" href="#fracm.appstate.StateCode" title="fracm.appstate.StateCode"><em>StateCode</em></a>)</p></li>
+<li><p><strong>subject</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>fhir_base</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>list</em>[<a class="reference internal" href="#fracm.appstate.AppStateRecord" title="fracm.appstate.AppStateRecord"><em>AppStateRecord</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateStore.get">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">record_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/store.html#AppStateStore.get"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.AppStateStore.get" title="Link to this definition">#</a></dt>
+<dd><p>Return the record, or None.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>record_id</strong> (<em>str</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fracm.appstate.AppStateRecord" title="fracm.appstate.AppStateRecord"><em>AppStateRecord</em></a> | <em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateStore.update">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">record</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">expected_version</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/store.html#AppStateStore.update"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.AppStateStore.update" title="Link to this definition">#</a></dt>
+<dd><p>Replace the record if it exists at <code class="docutils literal notranslate"><span class="pre">expected_version</span></code>; False otherwise (atomic).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>record</strong> (<a class="reference internal" href="#fracm.appstate.AppStateRecord" title="fracm.appstate.AppStateRecord"><em>AppStateRecord</em></a>)</p></li>
+<li><p><strong>expected_version</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>bool</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateStore.delete">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">delete</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">record_id</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">expected_version</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/store.html#AppStateStore.delete"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.AppStateStore.delete" title="Link to this definition">#</a></dt>
+<dd><p>Delete the record if it exists at <code class="docutils literal notranslate"><span class="pre">expected_version</span></code>; False otherwise (atomic).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>record_id</strong> (<em>str</em>)</p></li>
+<li><p><strong>expected_version</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>bool</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateStore.count">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">count</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">subject</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trust</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">fhir_base</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/store.html#AppStateStore.count"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.AppStateStore.count" title="Link to this definition">#</a></dt>
+<dd><p>Count records of <code class="docutils literal notranslate"><span class="pre">subject</span></code> (None: global) whose code <code class="docutils literal notranslate"><span class="pre">trust</span></code> matches in <code class="docutils literal notranslate"><span class="pre">context</span></code>.</p>
+<p>Global records count only when their <code class="docutils literal notranslate"><span class="pre">fhir_base</span></code> equals <code class="docutils literal notranslate"><span class="pre">fhir_base</span></code>.</p>
+<p>Implementations may pre-filter, but every counted record must satisfy
+<a class="reference internal" href="#fracm.appstate.StateCodeTrust.matches" title="fracm.appstate.StateCodeTrust.matches"><code class="xref py py-meth docutils literal notranslate"><span class="pre">StateCodeTrust.matches()</span></code></a> for some entry (data-model.md §6).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>subject</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>trust</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><a class="reference internal" href="#fracm.appstate.StateCodeTrust" title="fracm.appstate.StateCodeTrust"><em>StateCodeTrust</em></a><em>]</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="#fracm.appstate.TrustContext" title="fracm.appstate.TrustContext"><em>TrustContext</em></a>)</p></li>
+<li><p><strong>fhir_base</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>int</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateStore.codes">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">codes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/store.html#AppStateStore.codes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.AppStateStore.codes" title="Link to this definition">#</a></dt>
+<dd><p>Return the distinct stored codes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>list</em>[<a class="reference internal" href="#fracm.appstate.StateCode" title="fracm.appstate.StateCode"><em>StateCode</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateStore.delete_code">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">delete_code</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/store.html#AppStateStore.delete_code"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.AppStateStore.delete_code" title="Link to this definition">#</a></dt>
+<dd><p>Delete every record with <code class="docutils literal notranslate"><span class="pre">code</span></code>; return how many were deleted.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>code</strong> (<a class="reference internal" href="#fracm.appstate.StateCode" title="fracm.appstate.StateCode"><em>StateCode</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>int</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateStore.orphans">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">orphans</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/store.html#AppStateStore.orphans"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.AppStateStore.orphans" title="Link to this definition">#</a></dt>
+<dd><p>Return the codes marked as trusted by no app, with the time they were first seen so.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a>[<a class="reference internal" href="#fracm.appstate.StateCode" title="fracm.appstate.StateCode"><em>StateCode</em></a>, <a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateStore.mark_orphan">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">mark_orphan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">since</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/store.html#AppStateStore.mark_orphan"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.AppStateStore.mark_orphan" title="Link to this definition">#</a></dt>
+<dd><p>Mark <code class="docutils literal notranslate"><span class="pre">code</span></code> as trusted by no app since <code class="docutils literal notranslate"><span class="pre">since</span></code> (keeps an existing mark).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>code</strong> (<a class="reference internal" href="#fracm.appstate.StateCode" title="fracm.appstate.StateCode"><em>StateCode</em></a>)</p></li>
+<li><p><strong>since</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateStore.clear_orphan">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">clear_orphan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/store.html#AppStateStore.clear_orphan"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.AppStateStore.clear_orphan" title="Link to this definition">#</a></dt>
+<dd><p>Remove the mark of <code class="docutils literal notranslate"><span class="pre">code</span></code>, if any.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>code</strong> (<a class="reference internal" href="#fracm.appstate.StateCode" title="fracm.appstate.StateCode"><em>StateCode</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.AppStateStore.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.appstate.AppStateStore.__init__" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.appstate.CleanupReport">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.appstate.</span></span><span class="sig-name descname"><span class="pre">CleanupReport</span></span><a class="reference internal" href="../../../_modules/fracm/appstate/service.html#CleanupReport"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.CleanupReport" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>What one <a class="reference internal" href="#fracm.appstate.AppStateService.cleanup" title="fracm.appstate.AppStateService.cleanup"><code class="xref py py-meth docutils literal notranslate"><span class="pre">AppStateService.cleanup()</span></code></a> run did, <strong>experimental</strong> (FR-016).</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.appstate.CleanupReport.marked">
+<span class="sig-name descname"><span class="pre">marked</span></span><a class="headerlink" href="#fracm.appstate.CleanupReport.marked" title="Link to this definition">#</a></dt>
+<dd><p>Codes newly found trusted by no app.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>int</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.appstate.CleanupReport.cleared">
+<span class="sig-name descname"><span class="pre">cleared</span></span><a class="headerlink" href="#fracm.appstate.CleanupReport.cleared" title="Link to this definition">#</a></dt>
+<dd><p>Codes trusted again (marks removed).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>int</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.appstate.CleanupReport.deleted_codes">
+<span class="sig-name descname"><span class="pre">deleted_codes</span></span><a class="headerlink" href="#fracm.appstate.CleanupReport.deleted_codes" title="Link to this definition">#</a></dt>
+<dd><p>Codes whose records were removed after the grace period.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>int</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.appstate.CleanupReport.deleted_records">
+<span class="sig-name descname"><span class="pre">deleted_records</span></span><a class="headerlink" href="#fracm.appstate.CleanupReport.deleted_records" title="Link to this definition">#</a></dt>
+<dd><p>Records removed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>int</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.CleanupReport.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">marked</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cleared</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deleted_codes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deleted_records</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.appstate.CleanupReport.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>marked</strong> (<em>int</em>)</p></li>
+<li><p><strong>cleared</strong> (<em>int</em>)</p></li>
+<li><p><strong>deleted_codes</strong> (<em>int</em>)</p></li>
+<li><p><strong>deleted_records</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.appstate.InMemoryAppStateStore">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.appstate.</span></span><span class="sig-name descname"><span class="pre">InMemoryAppStateStore</span></span><a class="reference internal" href="../../../_modules/fracm/appstate/memory.html#InMemoryAppStateStore"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.InMemoryAppStateStore" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Keeps App State records in a dict, <strong>experimental</strong>; changes are serialised by one lock.</p>
+<p>Data is lost when the process ends; use <a class="reference internal" href="fracm.db.html#fracm.db.SqlAppStateStore" title="fracm.db.SqlAppStateStore"><code class="xref py py-class docutils literal notranslate"><span class="pre">fracm.db.SqlAppStateStore</span></code></a> in production.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.InMemoryAppStateStore.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/memory.html#InMemoryAppStateStore.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.InMemoryAppStateStore.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.InMemoryAppStateStore.create">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">create</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">record</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/memory.html#InMemoryAppStateStore.create"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.InMemoryAppStateStore.create" title="Link to this definition">#</a></dt>
+<dd><p>Insert a new record.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>record</strong> (<a class="reference internal" href="#fracm.appstate.AppStateRecord" title="fracm.appstate.AppStateRecord"><em>AppStateRecord</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.InMemoryAppStateStore.create_within">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">create_within</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">record</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">limit</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trust</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/memory.html#InMemoryAppStateStore.create_within"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.InMemoryAppStateStore.create_within" title="Link to this definition">#</a></dt>
+<dd><p>Insert <code class="docutils literal notranslate"><span class="pre">record</span></code> unless the count for its subject reaches <code class="docutils literal notranslate"><span class="pre">limit</span></code> (under the lock).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>record</strong> (<a class="reference internal" href="#fracm.appstate.AppStateRecord" title="fracm.appstate.AppStateRecord"><em>AppStateRecord</em></a>)</p></li>
+<li><p><strong>limit</strong> (<em>int</em>)</p></li>
+<li><p><strong>trust</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><a class="reference internal" href="#fracm.appstate.StateCodeTrust" title="fracm.appstate.StateCodeTrust"><em>StateCodeTrust</em></a><em>]</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="#fracm.appstate.TrustContext" title="fracm.appstate.TrustContext"><em>TrustContext</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>bool</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.InMemoryAppStateStore.search">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">search</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subject</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">fhir_base</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/memory.html#InMemoryAppStateStore.search"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.InMemoryAppStateStore.search" title="Link to this definition">#</a></dt>
+<dd><p>Return the records with exactly <code class="docutils literal notranslate"><span class="pre">code</span></code> and <code class="docutils literal notranslate"><span class="pre">subject</span></code>, sorted by id.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>code</strong> (<a class="reference internal" href="#fracm.appstate.StateCode" title="fracm.appstate.StateCode"><em>StateCode</em></a>)</p></li>
+<li><p><strong>subject</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>fhir_base</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>list</em>[<a class="reference internal" href="#fracm.appstate.AppStateRecord" title="fracm.appstate.AppStateRecord"><em>AppStateRecord</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.InMemoryAppStateStore.get">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">record_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/memory.html#InMemoryAppStateStore.get"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.InMemoryAppStateStore.get" title="Link to this definition">#</a></dt>
+<dd><p>Return the record, or None.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>record_id</strong> (<em>str</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fracm.appstate.AppStateRecord" title="fracm.appstate.AppStateRecord"><em>AppStateRecord</em></a> | <em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.InMemoryAppStateStore.update">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">record</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">expected_version</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/memory.html#InMemoryAppStateStore.update"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.InMemoryAppStateStore.update" title="Link to this definition">#</a></dt>
+<dd><p>Replace the record if it is at <code class="docutils literal notranslate"><span class="pre">expected_version</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>record</strong> (<a class="reference internal" href="#fracm.appstate.AppStateRecord" title="fracm.appstate.AppStateRecord"><em>AppStateRecord</em></a>)</p></li>
+<li><p><strong>expected_version</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>bool</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.InMemoryAppStateStore.delete">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">delete</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">record_id</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">expected_version</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/memory.html#InMemoryAppStateStore.delete"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.InMemoryAppStateStore.delete" title="Link to this definition">#</a></dt>
+<dd><p>Delete the record if it is at <code class="docutils literal notranslate"><span class="pre">expected_version</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>record_id</strong> (<em>str</em>)</p></li>
+<li><p><strong>expected_version</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>bool</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.InMemoryAppStateStore.count">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">count</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">subject</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trust</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">fhir_base</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/memory.html#InMemoryAppStateStore.count"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.InMemoryAppStateStore.count" title="Link to this definition">#</a></dt>
+<dd><p>Count records of <code class="docutils literal notranslate"><span class="pre">subject</span></code> whose code <code class="docutils literal notranslate"><span class="pre">trust</span></code> matches in <code class="docutils literal notranslate"><span class="pre">context</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>subject</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>trust</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><a class="reference internal" href="#fracm.appstate.StateCodeTrust" title="fracm.appstate.StateCodeTrust"><em>StateCodeTrust</em></a><em>]</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="#fracm.appstate.TrustContext" title="fracm.appstate.TrustContext"><em>TrustContext</em></a>)</p></li>
+<li><p><strong>fhir_base</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>int</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.InMemoryAppStateStore.codes">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">codes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/memory.html#InMemoryAppStateStore.codes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.InMemoryAppStateStore.codes" title="Link to this definition">#</a></dt>
+<dd><p>Return the distinct stored codes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>list</em>[<a class="reference internal" href="#fracm.appstate.StateCode" title="fracm.appstate.StateCode"><em>StateCode</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.InMemoryAppStateStore.delete_code">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">delete_code</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/memory.html#InMemoryAppStateStore.delete_code"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.InMemoryAppStateStore.delete_code" title="Link to this definition">#</a></dt>
+<dd><p>Delete every record with <code class="docutils literal notranslate"><span class="pre">code</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>code</strong> (<a class="reference internal" href="#fracm.appstate.StateCode" title="fracm.appstate.StateCode"><em>StateCode</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>int</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.InMemoryAppStateStore.orphans">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">orphans</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/memory.html#InMemoryAppStateStore.orphans"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.InMemoryAppStateStore.orphans" title="Link to this definition">#</a></dt>
+<dd><p>Return the orphan marks.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a>[<a class="reference internal" href="#fracm.appstate.StateCode" title="fracm.appstate.StateCode"><em>StateCode</em></a>, <a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.InMemoryAppStateStore.mark_orphan">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">mark_orphan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">since</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/memory.html#InMemoryAppStateStore.mark_orphan"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.InMemoryAppStateStore.mark_orphan" title="Link to this definition">#</a></dt>
+<dd><p>Mark <code class="docutils literal notranslate"><span class="pre">code</span></code>, keeping an existing mark.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>code</strong> (<a class="reference internal" href="#fracm.appstate.StateCode" title="fracm.appstate.StateCode"><em>StateCode</em></a>)</p></li>
+<li><p><strong>since</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.InMemoryAppStateStore.clear_orphan">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">clear_orphan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/memory.html#InMemoryAppStateStore.clear_orphan"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.InMemoryAppStateStore.clear_orphan" title="Link to this definition">#</a></dt>
+<dd><p>Remove the mark of <code class="docutils literal notranslate"><span class="pre">code</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>code</strong> (<a class="reference internal" href="#fracm.appstate.StateCode" title="fracm.appstate.StateCode"><em>StateCode</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.appstate.StateCode">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.appstate.</span></span><span class="sig-name descname"><span class="pre">StateCode</span></span><a class="reference internal" href="../../../_modules/fracm/appstate/model.html#StateCode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.StateCode" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>A state code <code class="docutils literal notranslate"><span class="pre">system|code</span></code> chosen by the app, <strong>experimental</strong> (app-state.html).</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.appstate.StateCode.system">
+<span class="sig-name descname"><span class="pre">system</span></span><a class="headerlink" href="#fracm.appstate.StateCode.system" title="Link to this definition">#</a></dt>
+<dd><p>An absolute URI without <code class="docutils literal notranslate"><span class="pre">|</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.appstate.StateCode.code">
+<span class="sig-name descname"><span class="pre">code</span></span><a class="headerlink" href="#fracm.appstate.StateCode.code" title="Link to this definition">#</a></dt>
+<dd><p>A non-empty code without <code class="docutils literal notranslate"><span class="pre">|</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.StateCode.parse">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/model.html#StateCode.parse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.StateCode.parse" title="Link to this definition">#</a></dt>
+<dd><p>Parse <code class="docutils literal notranslate"><span class="pre">system|code</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – When <code class="docutils literal notranslate"><span class="pre">value</span></code> is not exactly one <code class="docutils literal notranslate"><span class="pre">system|code</span></code> pair.</p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>value</strong> (<em>str</em>)</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#fracm.appstate.StateCode" title="fracm.appstate.model.StateCode"><em>StateCode</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.StateCode.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">system</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">code</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.appstate.StateCode.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>system</strong> (<em>str</em>)</p></li>
+<li><p><strong>code</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.appstate.StateCodeTrust">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.appstate.</span></span><span class="sig-name descname"><span class="pre">StateCodeTrust</span></span><a class="reference internal" href="../../../_modules/fracm/appstate/model.html#StateCodeTrust"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.StateCodeTrust" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Which state codes an app may reach, <strong>experimental</strong> (data-model.md §3, FR-012).</p>
+<p>Exactly one of <code class="docutils literal notranslate"><span class="pre">system</span></code> (an exact system) and <code class="docutils literal notranslate"><span class="pre">system_origin</span></code> (every system with that
+origin) is set.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.appstate.StateCodeTrust.system">
+<span class="sig-name descname"><span class="pre">system</span></span><a class="headerlink" href="#fracm.appstate.StateCodeTrust.system" title="Link to this definition">#</a></dt>
+<dd><p>An exact code system.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em> | <em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.appstate.StateCodeTrust.system_origin">
+<span class="sig-name descname"><span class="pre">system_origin</span></span><a class="headerlink" href="#fracm.appstate.StateCodeTrust.system_origin" title="Link to this definition">#</a></dt>
+<dd><p>An origin <code class="docutils literal notranslate"><span class="pre">scheme://host[:port]</span></code>; matches every system with exactly
+that origin.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em> | <em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.appstate.StateCodeTrust.code">
+<span class="sig-name descname"><span class="pre">code</span></span><a class="headerlink" href="#fracm.appstate.StateCodeTrust.code" title="Link to this definition">#</a></dt>
+<dd><p>One code, or None for every code of the matched systems.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em> | <em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.appstate.StateCodeTrust.contexts">
+<span class="sig-name descname"><span class="pre">contexts</span></span><a class="headerlink" href="#fracm.appstate.StateCodeTrust.contexts" title="Link to this definition">#</a></dt>
+<dd><p>The contexts the trust applies to (non-empty).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>frozenset</em>[<a class="reference internal" href="#fracm.appstate.TrustContext" title="fracm.appstate.model.TrustContext"><em>TrustContext</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.StateCodeTrust.matches">
+<span class="sig-name descname"><span class="pre">matches</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/model.html#StateCodeTrust.matches"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.StateCodeTrust.matches" title="Link to this definition">#</a></dt>
+<dd><p>Return whether this entry trusts <code class="docutils literal notranslate"><span class="pre">code</span></code> in <code class="docutils literal notranslate"><span class="pre">context</span></code> (data-model.md §3).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>code</strong> (<a class="reference internal" href="#fracm.appstate.StateCode" title="fracm.appstate.model.StateCode"><em>StateCode</em></a>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="#fracm.appstate.TrustContext" title="fracm.appstate.model.TrustContext"><em>TrustContext</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>bool</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.StateCodeTrust.to_json">
+<span class="sig-name descname"><span class="pre">to_json</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/model.html#StateCodeTrust.to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.StateCodeTrust.to_json" title="Link to this definition">#</a></dt>
+<dd><p>Return the stored JSON form (client registry column <code class="docutils literal notranslate"><span class="pre">app_state_trust</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>dict</em>[<em>str</em>, <em>JsonValue</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.StateCodeTrust.from_json">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/model.html#StateCodeTrust.from_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.StateCodeTrust.from_json" title="Link to this definition">#</a></dt>
+<dd><p>Parse the stored JSON form.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – When <code class="docutils literal notranslate"><span class="pre">data</span></code> is not a valid trust entry.</p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>data</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a><em>[</em><em>str</em><em>, </em><em>JsonValue</em><em>]</em>)</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#fracm.appstate.StateCodeTrust" title="fracm.appstate.StateCodeTrust"><em>StateCodeTrust</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.StateCodeTrust.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">system</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">system_origin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">code</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">contexts</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.appstate.StateCodeTrust.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>system</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>system_origin</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>code</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>contexts</strong> (<em>frozenset</em><em>[</em><a class="reference internal" href="#fracm.appstate.TrustContext" title="fracm.appstate.model.TrustContext"><em>TrustContext</em></a><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.appstate.TrustContext">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.appstate.</span></span><span class="sig-name descname"><span class="pre">TrustContext</span></span><a class="reference internal" href="../../../_modules/fracm/appstate/model.html#TrustContext"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.TrustContext" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/enum.html#enum.StrEnum" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></a></p>
+<p>The context of App State access, <strong>experimental</strong> (app-state.html, access control).</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.appstate.TrustContext.PATIENT">
+<span class="sig-name descname"><span class="pre">PATIENT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'patient'</span></span><a class="headerlink" href="#fracm.appstate.TrustContext.PATIENT" title="Link to this definition">#</a></dt>
+<dd><p>State whose subject is the patient in context.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.appstate.TrustContext.USER">
+<span class="sig-name descname"><span class="pre">USER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'user'</span></span><a class="headerlink" href="#fracm.appstate.TrustContext.USER" title="Link to this definition">#</a></dt>
+<dd><p>State whose subject is the app’s user (<code class="docutils literal notranslate"><span class="pre">fhirUser</span></code>).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.appstate.TrustContext.GLOBAL">
+<span class="sig-name descname"><span class="pre">GLOBAL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'global'</span></span><a class="headerlink" href="#fracm.appstate.TrustContext.GLOBAL" title="Link to this definition">#</a></dt>
+<dd><p>State without a subject (administrative apps).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.appstate.TrustContext.__new__">
+<span class="sig-name descname"><span class="pre">__new__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.appstate.TrustContext.__new__" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="fracm.appstate.app_state_router">
+<span class="sig-prename descclassname"><span class="pre">fracm.appstate.</span></span><span class="sig-name descname"><span class="pre">app_state_router</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">service</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/router.html#app_state_router"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.app_state_router" title="Link to this definition">#</a></dt>
+<dd><p>Return the App State router, <strong>experimental</strong> (FR-002, FR-018).</p>
+<p>The routes live under the path of <code class="docutils literal notranslate"><span class="pre">settings.url</span></code> (its own address, the default) or, when
+<code class="docutils literal notranslate"><span class="pre">url</span></code> is None, under each served FHIR base path (<code class="docutils literal notranslate"><span class="pre">{fhir-base}/Basic</span></code>). Mount the router
+on the application root.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>service</strong> (<a class="reference internal" href="#fracm.appstate.AppStateService" title="fracm.appstate.AppStateService"><em>AppStateService</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>APIRouter</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fracm.appstate.effective_trust">
+<span class="sig-prename descclassname"><span class="pre">fracm.appstate.</span></span><span class="sig-name descname"><span class="pre">effective_trust</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/appstate/trust.html#effective_trust"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.appstate.effective_trust" title="Link to this definition">#</a></dt>
+<dd><p>Return the state codes <code class="docutils literal notranslate"><span class="pre">client</span></code> may reach, <strong>experimental</strong> (data-model.md §3).</p>
+<p>The administrator-set <code class="docutils literal notranslate"><span class="pre">app_state_trust</span></code> when non-empty; otherwise every code whose system
+has the app’s verified origin, for <code class="docutils literal notranslate"><span class="pre">patient</span></code> and <code class="docutils literal notranslate"><span class="pre">user</span></code> state, never <code class="docutils literal notranslate"><span class="pre">global</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>client</strong> (<a class="reference internal" href="fracm.clients.html#fracm.clients.Client" title="fracm.clients.Client"><em>Client</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>tuple</em>[<a class="reference internal" href="#fracm.appstate.StateCodeTrust" title="fracm.appstate.StateCodeTrust"><em>StateCodeTrust</em></a>, …]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="fracm.guard.testing.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">fracm.guard.testing</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="fracm.brands.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">fracm.brands</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classes">Classes</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateEvent"><code class="docutils literal notranslate"><span class="pre">AppStateEvent</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateEvent.type"><code class="docutils literal notranslate"><span class="pre">AppStateEvent.type</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateEvent.occurred_at"><code class="docutils literal notranslate"><span class="pre">AppStateEvent.occurred_at</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateEvent.client_id"><code class="docutils literal notranslate"><span class="pre">AppStateEvent.client_id</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateEvent.user"><code class="docutils literal notranslate"><span class="pre">AppStateEvent.user</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateEvent.interaction"><code class="docutils literal notranslate"><span class="pre">AppStateEvent.interaction</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateEvent.code"><code class="docutils literal notranslate"><span class="pre">AppStateEvent.code</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateEvent.subject_type"><code class="docutils literal notranslate"><span class="pre">AppStateEvent.subject_type</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateEvent.context"><code class="docutils literal notranslate"><span class="pre">AppStateEvent.context</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateEvent.reason"><code class="docutils literal notranslate"><span class="pre">AppStateEvent.reason</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateEvent.__init__"><code class="docutils literal notranslate"><span class="pre">AppStateEvent.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateEventListener"><code class="docutils literal notranslate"><span class="pre">AppStateEventListener</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateEventListener.on_event"><code class="docutils literal notranslate"><span class="pre">AppStateEventListener.on_event()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateEventListener.__init__"><code class="docutils literal notranslate"><span class="pre">AppStateEventListener.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateEventType"><code class="docutils literal notranslate"><span class="pre">AppStateEventType</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateEventType.__new__"><code class="docutils literal notranslate"><span class="pre">AppStateEventType.__new__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateRecord"><code class="docutils literal notranslate"><span class="pre">AppStateRecord</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateRecord.id"><code class="docutils literal notranslate"><span class="pre">AppStateRecord.id</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateRecord.version"><code class="docutils literal notranslate"><span class="pre">AppStateRecord.version</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateRecord.code"><code class="docutils literal notranslate"><span class="pre">AppStateRecord.code</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateRecord.subject"><code class="docutils literal notranslate"><span class="pre">AppStateRecord.subject</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateRecord.resource"><code class="docutils literal notranslate"><span class="pre">AppStateRecord.resource</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateRecord.last_updated"><code class="docutils literal notranslate"><span class="pre">AppStateRecord.last_updated</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateRecord.fhir_base"><code class="docutils literal notranslate"><span class="pre">AppStateRecord.fhir_base</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateRecord.__init__"><code class="docutils literal notranslate"><span class="pre">AppStateRecord.__init__()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateRecord.etag"><code class="docutils literal notranslate"><span class="pre">AppStateRecord.etag</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateResult"><code class="docutils literal notranslate"><span class="pre">AppStateResult</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateResult.status"><code class="docutils literal notranslate"><span class="pre">AppStateResult.status</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateResult.body"><code class="docutils literal notranslate"><span class="pre">AppStateResult.body</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateResult.headers"><code class="docutils literal notranslate"><span class="pre">AppStateResult.headers</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateResult.__init__"><code class="docutils literal notranslate"><span class="pre">AppStateResult.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateService"><code class="docutils literal notranslate"><span class="pre">AppStateService</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateService.__init__"><code class="docutils literal notranslate"><span class="pre">AppStateService.__init__()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateService.create"><code class="docutils literal notranslate"><span class="pre">AppStateService.create()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateService.search"><code class="docutils literal notranslate"><span class="pre">AppStateService.search()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateService.update"><code class="docutils literal notranslate"><span class="pre">AppStateService.update()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateService.delete"><code class="docutils literal notranslate"><span class="pre">AppStateService.delete()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateService.cleanup"><code class="docutils literal notranslate"><span class="pre">AppStateService.cleanup()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateStore"><code class="docutils literal notranslate"><span class="pre">AppStateStore</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateStore.create"><code class="docutils literal notranslate"><span class="pre">AppStateStore.create()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateStore.create_within"><code class="docutils literal notranslate"><span class="pre">AppStateStore.create_within()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateStore.search"><code class="docutils literal notranslate"><span class="pre">AppStateStore.search()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateStore.get"><code class="docutils literal notranslate"><span class="pre">AppStateStore.get()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateStore.update"><code class="docutils literal notranslate"><span class="pre">AppStateStore.update()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateStore.delete"><code class="docutils literal notranslate"><span class="pre">AppStateStore.delete()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateStore.count"><code class="docutils literal notranslate"><span class="pre">AppStateStore.count()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateStore.codes"><code class="docutils literal notranslate"><span class="pre">AppStateStore.codes()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateStore.delete_code"><code class="docutils literal notranslate"><span class="pre">AppStateStore.delete_code()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateStore.orphans"><code class="docutils literal notranslate"><span class="pre">AppStateStore.orphans()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateStore.mark_orphan"><code class="docutils literal notranslate"><span class="pre">AppStateStore.mark_orphan()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateStore.clear_orphan"><code class="docutils literal notranslate"><span class="pre">AppStateStore.clear_orphan()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.AppStateStore.__init__"><code class="docutils literal notranslate"><span class="pre">AppStateStore.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.CleanupReport"><code class="docutils literal notranslate"><span class="pre">CleanupReport</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.CleanupReport.marked"><code class="docutils literal notranslate"><span class="pre">CleanupReport.marked</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.CleanupReport.cleared"><code class="docutils literal notranslate"><span class="pre">CleanupReport.cleared</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.CleanupReport.deleted_codes"><code class="docutils literal notranslate"><span class="pre">CleanupReport.deleted_codes</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.CleanupReport.deleted_records"><code class="docutils literal notranslate"><span class="pre">CleanupReport.deleted_records</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.CleanupReport.__init__"><code class="docutils literal notranslate"><span class="pre">CleanupReport.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.InMemoryAppStateStore"><code class="docutils literal notranslate"><span class="pre">InMemoryAppStateStore</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.InMemoryAppStateStore.__init__"><code class="docutils literal notranslate"><span class="pre">InMemoryAppStateStore.__init__()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.InMemoryAppStateStore.create"><code class="docutils literal notranslate"><span class="pre">InMemoryAppStateStore.create()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.InMemoryAppStateStore.create_within"><code class="docutils literal notranslate"><span class="pre">InMemoryAppStateStore.create_within()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.InMemoryAppStateStore.search"><code class="docutils literal notranslate"><span class="pre">InMemoryAppStateStore.search()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.InMemoryAppStateStore.get"><code class="docutils literal notranslate"><span class="pre">InMemoryAppStateStore.get()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.InMemoryAppStateStore.update"><code class="docutils literal notranslate"><span class="pre">InMemoryAppStateStore.update()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.InMemoryAppStateStore.delete"><code class="docutils literal notranslate"><span class="pre">InMemoryAppStateStore.delete()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.InMemoryAppStateStore.count"><code class="docutils literal notranslate"><span class="pre">InMemoryAppStateStore.count()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.InMemoryAppStateStore.codes"><code class="docutils literal notranslate"><span class="pre">InMemoryAppStateStore.codes()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.InMemoryAppStateStore.delete_code"><code class="docutils literal notranslate"><span class="pre">InMemoryAppStateStore.delete_code()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.InMemoryAppStateStore.orphans"><code class="docutils literal notranslate"><span class="pre">InMemoryAppStateStore.orphans()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.InMemoryAppStateStore.mark_orphan"><code class="docutils literal notranslate"><span class="pre">InMemoryAppStateStore.mark_orphan()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.InMemoryAppStateStore.clear_orphan"><code class="docutils literal notranslate"><span class="pre">InMemoryAppStateStore.clear_orphan()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.StateCode"><code class="docutils literal notranslate"><span class="pre">StateCode</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.StateCode.system"><code class="docutils literal notranslate"><span class="pre">StateCode.system</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.StateCode.code"><code class="docutils literal notranslate"><span class="pre">StateCode.code</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.StateCode.parse"><code class="docutils literal notranslate"><span class="pre">StateCode.parse()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.StateCode.__init__"><code class="docutils literal notranslate"><span class="pre">StateCode.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.StateCodeTrust"><code class="docutils literal notranslate"><span class="pre">StateCodeTrust</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.StateCodeTrust.system"><code class="docutils literal notranslate"><span class="pre">StateCodeTrust.system</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.StateCodeTrust.system_origin"><code class="docutils literal notranslate"><span class="pre">StateCodeTrust.system_origin</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.StateCodeTrust.code"><code class="docutils literal notranslate"><span class="pre">StateCodeTrust.code</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.StateCodeTrust.contexts"><code class="docutils literal notranslate"><span class="pre">StateCodeTrust.contexts</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.StateCodeTrust.matches"><code class="docutils literal notranslate"><span class="pre">StateCodeTrust.matches()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.StateCodeTrust.to_json"><code class="docutils literal notranslate"><span class="pre">StateCodeTrust.to_json()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.StateCodeTrust.from_json"><code class="docutils literal notranslate"><span class="pre">StateCodeTrust.from_json()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.StateCodeTrust.__init__"><code class="docutils literal notranslate"><span class="pre">StateCodeTrust.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.TrustContext"><code class="docutils literal notranslate"><span class="pre">TrustContext</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.TrustContext.PATIENT"><code class="docutils literal notranslate"><span class="pre">TrustContext.PATIENT</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.TrustContext.USER"><code class="docutils literal notranslate"><span class="pre">TrustContext.USER</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.TrustContext.GLOBAL"><code class="docutils literal notranslate"><span class="pre">TrustContext.GLOBAL</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.TrustContext.__new__"><code class="docutils literal notranslate"><span class="pre">TrustContext.__new__()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.app_state_router"><code class="docutils literal notranslate"><span class="pre">app_state_router()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.appstate.effective_trust"><code class="docutils literal notranslate"><span class="pre">effective_trust()</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager/edit/main/docs/reference/api/_autosummary/fracm.appstate.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright fhir-resource-access-control-manager contributors, Apache-2.0.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-09.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

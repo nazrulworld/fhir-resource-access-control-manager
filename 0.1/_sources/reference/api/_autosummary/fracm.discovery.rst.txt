@@ -1,0 +1,34 @@
+﻿fracm.discovery
+===============
+
+.. meta::
+   :description: Reference for fracm.discovery: every name it exports, with signatures, types and docstrings.
+
+.. automodule:: fracm.discovery
+   :no-members:
+
+.. currentmodule:: fracm.discovery
+
+
+.. autosummary::
+   :nosignatures:
+
+   WELL_KNOWN_PATH
+   build_smart_configuration
+   discovery_router
+
+
+
+Functions
+---------
+
+
+.. autofunction:: build_smart_configuration
+
+.. autofunction:: discovery_router
+
+Constants and type aliases
+--------------------------
+
+
+.. autodata:: WELL_KNOWN_PATH

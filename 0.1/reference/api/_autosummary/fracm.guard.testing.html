@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Reference for fracm.guard.testing: every name it exports, with signatures, types and docstrings." name="description" />
+
+    <title>fracm.guard.testing &#8212; fracm</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/fracm.css?v=c649f096" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=08e7b316"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/api/_autosummary/fracm.guard.testing';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://nazrul.dk/fhir-resource-access-control-manager/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/fracm-a11y.js?v=71861e05"></script>
+    <link rel="canonical" href="https://nazrul.dk/fhir-resource-access-control-manager/0.1/reference/api/_autosummary/fracm.guard.testing.html" />
+    <link rel="icon" href="../../../_static/logo.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="fracm.appstate" href="fracm.appstate.html" />
+    <link rel="prev" title="fracm.guard" href="fracm.guard.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1" />
+    <meta name="docbuild:last-update" content="2026-12-09"/>
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  
+
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">fracm</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">Python API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="fracm.scopes.html">fracm.scopes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.config.html">fracm.config</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.server.html">fracm.server</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.discovery.html">fracm.discovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.clients.html">fracm.clients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.storage.html">fracm.storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.admin.html">fracm.admin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.registration.html">fracm.registration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.authz.html">fracm.authz</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.tokens.html">fracm.tokens</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.token_endpoint.html">fracm.token_endpoint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.keys.html">fracm.keys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.jose.html">fracm.jose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.introspection.html">fracm.introspection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.revocation.html">fracm.revocation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.resource_servers.html">fracm.resource_servers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.guard.html">fracm.guard</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">fracm.guard.testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.appstate.html">fracm.appstate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.brands.html">fracm.brands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.db.html">fracm.db</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.fhir.html">fracm.fhir</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.ui.html">fracm.ui</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.web.html">fracm.web</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.errors.html">fracm.errors</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../protocols.html">Extension points</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../settings.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../endpoints.html">HTTP endpoints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../errors.html">Errors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command-line tools</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Python API</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">fracm.guard.testing</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-fracm.guard.testing">
+<span id="fracm-guard-testing"></span><h1>fracm.guard.testing<a class="headerlink" href="#module-fracm.guard.testing" title="Link to this heading">#</a></h1>
+<p>The guard conformance kit (FR-022): a reference FHIR server and a scenario runner.</p>
+<p>These are test fixtures for integrators, not production components. To check your own FHIR
+server, wrap it in <a class="reference internal" href="fracm.guard.html#fracm.guard.GuardMiddleware" title="fracm.guard.GuardMiddleware"><code class="xref py py-class docutils literal notranslate"><span class="pre">GuardMiddleware</span></code></a>, implement a <a class="reference internal" href="#fracm.guard.testing.Seeder" title="fracm.guard.testing.Seeder"><code class="xref py py-class docutils literal notranslate"><span class="pre">Seeder</span></code></a> for your
+store and a <a class="reference internal" href="#fracm.guard.testing.TokenSource" title="fracm.guard.testing.TokenSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">TokenSource</span></code></a> for your authorization server, then:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">report</span> <span class="o">=</span> <span class="k">await</span> <span class="n">run_conformance</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="n">seeder</span><span class="o">=...</span><span class="p">,</span> <span class="n">tokens</span><span class="o">=...</span><span class="p">,</span> <span class="n">base_url</span><span class="o">=</span><span class="s2">"https://.../fhir"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">report</span><span class="o">.</span><span class="n">passed</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">failures</span>
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.guard.testing.FIXTURES" title="fracm.guard.testing.FIXTURES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FIXTURES</span></code></a></p></td>
+<td><p>Load these into the FHIR server under test, ids unchanged, before running the kit.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.guard.testing.OTHER_PATIENT" title="fracm.guard.testing.OTHER_PATIENT"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OTHER_PATIENT</span></code></a></p></td>
+<td><p>A second patient whose data must never reach the kit's patient tokens.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.guard.testing.PATIENT" title="fracm.guard.testing.PATIENT"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PATIENT</span></code></a></p></td>
+<td><p>The patient in context of the kit's patient tokens.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.guard.testing.SCENARIOS" title="fracm.guard.testing.SCENARIOS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SCENARIOS</span></code></a></p></td>
+<td><p>Every scenario must hold for a server that enforces the guard's required constraints.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.guard.testing.ConformanceReport" title="fracm.guard.testing.ConformanceReport"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ConformanceReport</span></code></a></p></td>
+<td><p>The result of <a class="reference internal" href="#fracm.guard.testing.run_conformance" title="fracm.guard.testing.run_conformance"><code class="xref py py-func docutils literal notranslate"><span class="pre">run_conformance()</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.guard.testing.ReferenceFhirServer" title="fracm.guard.testing.ReferenceFhirServer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ReferenceFhirServer</span></code></a></p></td>
+<td><p>In-memory FHIR server enforcing patient membership and search constraints.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.guard.testing.Scenario" title="fracm.guard.testing.Scenario"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Scenario</span></code></a></p></td>
+<td><p>One request and what a conforming server may answer.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.guard.testing.ScenarioFailure" title="fracm.guard.testing.ScenarioFailure"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ScenarioFailure</span></code></a></p></td>
+<td><p>A scenario whose answer a conforming server would not give.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.guard.testing.Seeder" title="fracm.guard.testing.Seeder"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Seeder</span></code></a></p></td>
+<td><p>Loads the kit's fixtures into the FHIR server under test, keeping their ids.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.guard.testing.TokenSource" title="fracm.guard.testing.TokenSource"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TokenSource</span></code></a></p></td>
+<td><p>Issues access tokens the guard accepts, for the FHIR base URL under test.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.guard.testing.run_conformance" title="fracm.guard.testing.run_conformance"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run_conformance</span></code></a></p></td>
+<td><p>Seed the fixtures, run every scenario through <code class="docutils literal notranslate"><span class="pre">app</span></code> and report what failed.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.guard.testing.ConformanceReport">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.guard.testing.</span></span><span class="sig-name descname"><span class="pre">ConformanceReport</span></span><a class="reference internal" href="../../../_modules/fracm/guard/testing/runner.html#ConformanceReport"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.guard.testing.ConformanceReport" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>The result of <a class="reference internal" href="#fracm.guard.testing.run_conformance" title="fracm.guard.testing.run_conformance"><code class="xref py py-func docutils literal notranslate"><span class="pre">run_conformance()</span></code></a>.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="fracm.guard.testing.ConformanceReport.passed">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">passed</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#fracm.guard.testing.ConformanceReport.passed" title="Link to this definition">#</a></dt>
+<dd><p>Return whether every scenario held.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.guard.testing.ConformanceReport.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">failures</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scenarios</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.guard.testing.ConformanceReport.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>failures</strong> (<em>tuple</em><em>[</em><a class="reference internal" href="#fracm.guard.testing.ScenarioFailure" title="fracm.guard.testing.runner.ScenarioFailure"><em>ScenarioFailure</em></a><em>, </em><em>...</em><em>]</em>)</p></li>
+<li><p><strong>scenarios</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.guard.testing.ReferenceFhirServer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.guard.testing.</span></span><span class="sig-name descname"><span class="pre">ReferenceFhirServer</span></span><a class="reference internal" href="../../../_modules/fracm/guard/testing/server.html#ReferenceFhirServer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.guard.testing.ReferenceFhirServer" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>In-memory FHIR server enforcing patient membership and search constraints.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>endpoint</strong> – The FHIR base URL it serves.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.guard.testing.ReferenceFhirServer.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">endpoint</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/guard/testing/server.html#ReferenceFhirServer.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.guard.testing.ReferenceFhirServer.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>endpoint</strong> (<a class="reference internal" href="fracm.config.html#fracm.config.GuardEndpoint" title="fracm.config.GuardEndpoint"><em>GuardEndpoint</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.guard.testing.ReferenceFhirServer.seed">
+<span class="sig-name descname"><span class="pre">seed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">resources</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/guard/testing/server.html#ReferenceFhirServer.seed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.guard.testing.ReferenceFhirServer.seed" title="Link to this definition">#</a></dt>
+<dd><p>Store resources as version 1 (each needs <code class="docutils literal notranslate"><span class="pre">resourceType</span></code> and <code class="docutils literal notranslate"><span class="pre">id</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>resources</strong> (<em>Iterable</em><em>[</em><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a><em>[</em><em>str</em><em>, </em><em>JsonValue</em><em>]</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.guard.testing.Scenario">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.guard.testing.</span></span><span class="sig-name descname"><span class="pre">Scenario</span></span><a class="reference internal" href="../../../_modules/fracm/guard/testing/scenarios.html#Scenario"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.guard.testing.Scenario" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>One request and what a conforming server may answer.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.guard.testing.Scenario.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#fracm.guard.testing.Scenario.name" title="Link to this definition">#</a></dt>
+<dd><p>A short, stable identifier.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.guard.testing.Scenario.scope">
+<span class="sig-name descname"><span class="pre">scope</span></span><a class="headerlink" href="#fracm.guard.testing.Scenario.scope" title="Link to this definition">#</a></dt>
+<dd><p>The scopes of the token used.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.guard.testing.Scenario.method">
+<span class="sig-name descname"><span class="pre">method</span></span><a class="headerlink" href="#fracm.guard.testing.Scenario.method" title="Link to this definition">#</a></dt>
+<dd><p>The HTTP method.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.guard.testing.Scenario.path">
+<span class="sig-name descname"><span class="pre">path</span></span><a class="headerlink" href="#fracm.guard.testing.Scenario.path" title="Link to this definition">#</a></dt>
+<dd><p>The path below the FHIR base URL (<code class="docutils literal notranslate"><span class="pre">Observation/kit-o-lab</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.guard.testing.Scenario.params">
+<span class="sig-name descname"><span class="pre">params</span></span><a class="headerlink" href="#fracm.guard.testing.Scenario.params" title="Link to this definition">#</a></dt>
+<dd><p>Query parameters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>tuple</em>[<em>tuple</em>[<em>str</em>, <em>str</em>], …]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.guard.testing.Scenario.body">
+<span class="sig-name descname"><span class="pre">body</span></span><a class="headerlink" href="#fracm.guard.testing.Scenario.body" title="Link to this definition">#</a></dt>
+<dd><p>A JSON body for writes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>bytes</em> | <em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.guard.testing.Scenario.statuses">
+<span class="sig-name descname"><span class="pre">statuses</span></span><a class="headerlink" href="#fracm.guard.testing.Scenario.statuses" title="Link to this definition">#</a></dt>
+<dd><p>The acceptable status codes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>frozenset</em>[<em>int</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.guard.testing.Scenario.ids">
+<span class="sig-name descname"><span class="pre">ids</span></span><a class="headerlink" href="#fracm.guard.testing.Scenario.ids" title="Link to this definition">#</a></dt>
+<dd><p>For 200 search answers, exactly the resource ids that may be returned.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>frozenset</em>[<em>str</em>] | <em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.guard.testing.Scenario.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scope</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">statuses</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">body</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ids</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.guard.testing.Scenario.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>)</p></li>
+<li><p><strong>scope</strong> (<em>str</em>)</p></li>
+<li><p><strong>method</strong> (<em>str</em>)</p></li>
+<li><p><strong>path</strong> (<em>str</em>)</p></li>
+<li><p><strong>statuses</strong> (<em>frozenset</em><em>[</em><em>int</em><em>]</em>)</p></li>
+<li><p><strong>params</strong> (<em>tuple</em><em>[</em><em>tuple</em><em>[</em><em>str</em><em>, </em><em>str</em><em>]</em><em>, </em><em>...</em><em>]</em>)</p></li>
+<li><p><strong>body</strong> (<em>bytes</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>ids</strong> (<em>frozenset</em><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.guard.testing.ScenarioFailure">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.guard.testing.</span></span><span class="sig-name descname"><span class="pre">ScenarioFailure</span></span><a class="reference internal" href="../../../_modules/fracm/guard/testing/runner.html#ScenarioFailure"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.guard.testing.ScenarioFailure" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>A scenario whose answer a conforming server would not give.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.guard.testing.ScenarioFailure.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scenario</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">problem</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.guard.testing.ScenarioFailure.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>scenario</strong> (<em>str</em>)</p></li>
+<li><p><strong>problem</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.guard.testing.Seeder">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.guard.testing.</span></span><span class="sig-name descname"><span class="pre">Seeder</span></span><a class="reference internal" href="../../../_modules/fracm/guard/testing/runner.html#Seeder"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.guard.testing.Seeder" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Protocol" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code></a></p>
+<p>Loads the kit’s fixtures into the FHIR server under test, keeping their ids.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.guard.testing.Seeder.seed">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">seed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">resources</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/guard/testing/runner.html#Seeder.seed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.guard.testing.Seeder.seed" title="Link to this definition">#</a></dt>
+<dd><p>Store <code class="docutils literal notranslate"><span class="pre">resources</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>resources</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a><em>[</em><em>str</em><em>, </em><em>JsonValue</em><em>]</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.guard.testing.Seeder.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.guard.testing.Seeder.__init__" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.guard.testing.TokenSource">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.guard.testing.</span></span><span class="sig-name descname"><span class="pre">TokenSource</span></span><a class="reference internal" href="../../../_modules/fracm/guard/testing/runner.html#TokenSource"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.guard.testing.TokenSource" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Protocol" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code></a></p>
+<p>Issues access tokens the guard accepts, for the FHIR base URL under test.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.guard.testing.TokenSource.token">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">token</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scope</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">patient</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/guard/testing/runner.html#TokenSource.token"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.guard.testing.TokenSource.token" title="Link to this definition">#</a></dt>
+<dd><p>Return a token granting <code class="docutils literal notranslate"><span class="pre">scope</span></code> with <code class="docutils literal notranslate"><span class="pre">patient</span></code> in context.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>scope</strong> (<em>str</em>)</p></li>
+<li><p><strong>patient</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>str</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.guard.testing.TokenSource.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.guard.testing.TokenSource.__init__" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="fracm.guard.testing.run_conformance">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.guard.testing.</span></span><span class="sig-name descname"><span class="pre">run_conformance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">app</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">seeder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tokens</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base_url</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scenarios</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">SCENARIOS</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/guard/testing/runner.html#run_conformance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.guard.testing.run_conformance" title="Link to this definition">#</a></dt>
+<dd><p>Seed the fixtures, run every scenario through <code class="docutils literal notranslate"><span class="pre">app</span></code> and report what failed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>app</strong> (<em>ASGIApp</em>) – The FHIR application wrapped in <a class="reference internal" href="fracm.guard.html#fracm.guard.GuardMiddleware" title="fracm.guard.GuardMiddleware"><code class="xref py py-class docutils literal notranslate"><span class="pre">GuardMiddleware</span></code></a>.</p></li>
+<li><p><strong>seeder</strong> (<a class="reference internal" href="#fracm.guard.testing.Seeder" title="fracm.guard.testing.Seeder"><em>Seeder</em></a>) – Loads <code class="xref py py-data docutils literal notranslate"><span class="pre">FIXTURES</span></code> into the server.</p></li>
+<li><p><strong>tokens</strong> (<a class="reference internal" href="#fracm.guard.testing.TokenSource" title="fracm.guard.testing.TokenSource"><em>TokenSource</em></a>) – Issues tokens for <code class="docutils literal notranslate"><span class="pre">base_url</span></code>.</p></li>
+<li><p><strong>base_url</strong> (<em>str</em>) – The guarded FHIR base URL.</p></li>
+<li><p><strong>scenarios</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><a class="reference internal" href="#fracm.guard.testing.Scenario" title="fracm.guard.testing.Scenario"><em>Scenario</em></a><em>]</em>) – The scenarios to run (default: all).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fracm.guard.testing.ConformanceReport" title="fracm.guard.testing.ConformanceReport"><em>ConformanceReport</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="constants-and-type-aliases">
+<h2>Constants and type aliases<a class="headerlink" href="#constants-and-type-aliases" title="Link to this heading">#</a></h2>
+<dl class="py data">
+<dt class="sig sig-object py" id="fracm.guard.testing.FIXTURES">
+<span class="sig-prename descclassname"><span class="pre">fracm.guard.testing.</span></span><span class="sig-name descname"><span class="pre">FIXTURES</span></span><a class="headerlink" href="#fracm.guard.testing.FIXTURES" title="Link to this definition">#</a></dt>
+<dd><p>Load these into the FHIR server under test, ids unchanged, before running the kit.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="fracm.guard.testing.OTHER_PATIENT">
+<span class="sig-prename descclassname"><span class="pre">fracm.guard.testing.</span></span><span class="sig-name descname"><span class="pre">OTHER_PATIENT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'kit-p2'</span></span><a class="headerlink" href="#fracm.guard.testing.OTHER_PATIENT" title="Link to this definition">#</a></dt>
+<dd><p>A second patient whose data must never reach the kit’s patient tokens.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="fracm.guard.testing.PATIENT">
+<span class="sig-prename descclassname"><span class="pre">fracm.guard.testing.</span></span><span class="sig-name descname"><span class="pre">PATIENT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'kit-p1'</span></span><a class="headerlink" href="#fracm.guard.testing.PATIENT" title="Link to this definition">#</a></dt>
+<dd><p>The patient in context of the kit’s patient tokens.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="fracm.guard.testing.SCENARIOS">
+<span class="sig-prename descclassname"><span class="pre">fracm.guard.testing.</span></span><span class="sig-name descname"><span class="pre">SCENARIOS</span></span><a class="headerlink" href="#fracm.guard.testing.SCENARIOS" title="Link to this definition">#</a></dt>
+<dd><p>Every scenario must hold for a server that enforces the guard’s required constraints.</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="fracm.guard.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">fracm.guard</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="fracm.appstate.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">fracm.appstate</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classes">Classes</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.guard.testing.ConformanceReport"><code class="docutils literal notranslate"><span class="pre">ConformanceReport</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.guard.testing.ConformanceReport.passed"><code class="docutils literal notranslate"><span class="pre">ConformanceReport.passed</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.guard.testing.ConformanceReport.__init__"><code class="docutils literal notranslate"><span class="pre">ConformanceReport.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.guard.testing.ReferenceFhirServer"><code class="docutils literal notranslate"><span class="pre">ReferenceFhirServer</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.guard.testing.ReferenceFhirServer.__init__"><code class="docutils literal notranslate"><span class="pre">ReferenceFhirServer.__init__()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.guard.testing.ReferenceFhirServer.seed"><code class="docutils literal notranslate"><span class="pre">ReferenceFhirServer.seed()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.guard.testing.Scenario"><code class="docutils literal notranslate"><span class="pre">Scenario</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.guard.testing.Scenario.name"><code class="docutils literal notranslate"><span class="pre">Scenario.name</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.guard.testing.Scenario.scope"><code class="docutils literal notranslate"><span class="pre">Scenario.scope</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.guard.testing.Scenario.method"><code class="docutils literal notranslate"><span class="pre">Scenario.method</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.guard.testing.Scenario.path"><code class="docutils literal notranslate"><span class="pre">Scenario.path</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.guard.testing.Scenario.params"><code class="docutils literal notranslate"><span class="pre">Scenario.params</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.guard.testing.Scenario.body"><code class="docutils literal notranslate"><span class="pre">Scenario.body</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.guard.testing.Scenario.statuses"><code class="docutils literal notranslate"><span class="pre">Scenario.statuses</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.guard.testing.Scenario.ids"><code class="docutils literal notranslate"><span class="pre">Scenario.ids</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.guard.testing.Scenario.__init__"><code class="docutils literal notranslate"><span class="pre">Scenario.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.guard.testing.ScenarioFailure"><code class="docutils literal notranslate"><span class="pre">ScenarioFailure</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.guard.testing.ScenarioFailure.__init__"><code class="docutils literal notranslate"><span class="pre">ScenarioFailure.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.guard.testing.Seeder"><code class="docutils literal notranslate"><span class="pre">Seeder</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.guard.testing.Seeder.seed"><code class="docutils literal notranslate"><span class="pre">Seeder.seed()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.guard.testing.Seeder.__init__"><code class="docutils literal notranslate"><span class="pre">Seeder.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.guard.testing.TokenSource"><code class="docutils literal notranslate"><span class="pre">TokenSource</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.guard.testing.TokenSource.token"><code class="docutils literal notranslate"><span class="pre">TokenSource.token()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.guard.testing.TokenSource.__init__"><code class="docutils literal notranslate"><span class="pre">TokenSource.__init__()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.guard.testing.run_conformance"><code class="docutils literal notranslate"><span class="pre">run_conformance()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#constants-and-type-aliases">Constants and type aliases</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.guard.testing.FIXTURES"><code class="docutils literal notranslate"><span class="pre">FIXTURES</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.guard.testing.OTHER_PATIENT"><code class="docutils literal notranslate"><span class="pre">OTHER_PATIENT</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.guard.testing.PATIENT"><code class="docutils literal notranslate"><span class="pre">PATIENT</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.guard.testing.SCENARIOS"><code class="docutils literal notranslate"><span class="pre">SCENARIOS</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager/edit/main/docs/reference/api/_autosummary/fracm.guard.testing.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright fhir-resource-access-control-manager contributors, Apache-2.0.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-09.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

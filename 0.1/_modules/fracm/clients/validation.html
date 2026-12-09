@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>fracm.clients.validation &#8212; fracm</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/fracm.css?v=c649f096" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=08e7b316"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/fracm/clients/validation';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://nazrul.dk/fhir-resource-access-control-manager/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/fracm-a11y.js?v=71861e05"></script>
+    <link rel="canonical" href="https://nazrul.dk/fhir-resource-access-control-manager/0.1/_modules/fracm/clients/validation.html" />
+    <link rel="icon" href="../../../_static/logo.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1" />
+    <meta name="docbuild:last-update" content="2026-12-09"/>
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  
+
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">fracm</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">fracm.clients.validation</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for fracm.clients.validation</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Validation of client registrations (FR-012, spec Edge Cases, data-model.md §2).</span>
+
+<span class="sd">:func:`validate_client` collects **every** issue and raises one :class:`ClientValidationError`.</span>
+<span class="sd">The administrative API and dynamic registration both use it.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">ipaddress</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">StrEnum</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Final</span><span class="p">,</span> <span class="n">cast</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">urllib.parse</span><span class="w"> </span><span class="kn">import</span> <span class="n">urlsplit</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.clients.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span><span class="p">,</span> <span class="n">ClientDraft</span><span class="p">,</span> <span class="n">ClientStatus</span><span class="p">,</span> <span class="n">RegistrationOrigin</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.clients.secrets</span><span class="w"> </span><span class="kn">import</span> <span class="n">generate_client_id</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">normalize_base_url</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">FracmError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.fhir</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_resource_type</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.jose</span><span class="w"> </span><span class="kn">import</span> <span class="n">JwksValidationError</span><span class="p">,</span> <span class="n">check_jwks_uri</span><span class="p">,</span> <span class="n">validate_public_jwks</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.oauth</span><span class="w"> </span><span class="kn">import</span> <span class="n">AUTH_METHODS_BY_TYPE</span><span class="p">,</span> <span class="n">ClientType</span><span class="p">,</span> <span class="n">GrantType</span><span class="p">,</span> <span class="n">TokenEndpointAuthMethod</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.scopes</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ParseOptions</span><span class="p">,</span>
+    <span class="n">ResourceScope</span><span class="p">,</span>
+    <span class="n">ScopeContext</span><span class="p">,</span>
+    <span class="n">ScopeSet</span><span class="p">,</span>
+    <span class="n">canonicalize</span><span class="p">,</span>
+    <span class="n">parse_scopes</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthorizationServerSettings</span><span class="p">,</span> <span class="n">FhirEndpointSettings</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"MAX_CONTACTS"</span><span class="p">,</span>
+    <span class="s2">"MAX_NAME_LENGTH"</span><span class="p">,</span>
+    <span class="s2">"REDIRECT_CODES"</span><span class="p">,</span>
+    <span class="s2">"ClientValidationCode"</span><span class="p">,</span>
+    <span class="s2">"ClientValidationError"</span><span class="p">,</span>
+    <span class="s2">"ClientValidationIssue"</span><span class="p">,</span>
+    <span class="s2">"redirect_uri_problem"</span><span class="p">,</span>
+    <span class="s2">"validate_client"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="n">MAX_NAME_LENGTH</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="mi">200</span>
+<span class="n">MAX_CONTACTS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="n">CLIENT_ID_PATTERN</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[A-Za-z0-9._~-]{1,255}"</span><span class="p">)</span>
+<span class="n">URI_METADATA</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"logo_uri"</span><span class="p">,</span> <span class="s2">"client_uri"</span><span class="p">,</span> <span class="s2">"policy_uri"</span><span class="p">,</span> <span class="s2">"tos_uri"</span><span class="p">)</span>
+<span class="n">_LOOPBACK_NAMES</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">"localhost"</span><span class="p">})</span>
+<span class="n">_DEFAULT_AUTH</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="n">ClientType</span><span class="o">.</span><span class="n">PUBLIC</span><span class="p">:</span> <span class="n">TokenEndpointAuthMethod</span><span class="o">.</span><span class="n">NONE</span><span class="p">,</span>
+    <span class="n">ClientType</span><span class="o">.</span><span class="n">CONFIDENTIAL_SYMMETRIC</span><span class="p">:</span> <span class="n">TokenEndpointAuthMethod</span><span class="o">.</span><span class="n">CLIENT_SECRET_BASIC</span><span class="p">,</span>
+    <span class="n">ClientType</span><span class="o">.</span><span class="n">CONFIDENTIAL_ASYMMETRIC</span><span class="p">:</span> <span class="n">TokenEndpointAuthMethod</span><span class="o">.</span><span class="n">PRIVATE_KEY_JWT</span><span class="p">,</span>
+<span class="p">}</span>
+
+
+<div class="viewcode-block" id="ClientValidationCode">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.clients.html#fracm.clients.ClientValidationCode">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ClientValidationCode</span><span class="p">(</span><span class="n">StrEnum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Stable, machine-readable reasons for rejecting a client (public contract)."""</span>
+
+    <span class="n">INVALID_REDIRECT_URI</span> <span class="o">=</span> <span class="s2">"invalid-redirect-uri"</span>
+    <span class="n">REDIRECT_URI_FRAGMENT</span> <span class="o">=</span> <span class="s2">"redirect-uri-fragment"</span>
+    <span class="n">REDIRECT_URI_INSECURE</span> <span class="o">=</span> <span class="s2">"redirect-uri-insecure"</span>
+    <span class="n">REDIRECT_URI_WILDCARD</span> <span class="o">=</span> <span class="s2">"redirect-uri-wildcard"</span>
+    <span class="n">MISSING_REDIRECT_URI</span> <span class="o">=</span> <span class="s2">"missing-redirect-uri"</span>
+    <span class="n">INVALID_GRANT_TYPE</span> <span class="o">=</span> <span class="s2">"invalid-grant-type"</span>
+    <span class="n">GRANT_TYPE_COMBINATION</span> <span class="o">=</span> <span class="s2">"grant-type-combination"</span>
+    <span class="n">AUTH_METHOD_MISMATCH</span> <span class="o">=</span> <span class="s2">"auth-method-mismatch"</span>
+    <span class="n">AUTH_METHOD_NOT_SUPPORTED</span> <span class="o">=</span> <span class="s2">"auth-method-not-supported"</span>
+    <span class="n">BACKEND_REQUIRES_ASYMMETRIC</span> <span class="o">=</span> <span class="s2">"backend-requires-asymmetric"</span>
+    <span class="n">BACKEND_SCOPE_NOT_SYSTEM</span> <span class="o">=</span> <span class="s2">"backend-scope-not-system"</span>
+    <span class="n">JWKS_AND_JWKS_URI</span> <span class="o">=</span> <span class="s2">"jwks-and-jwks-uri"</span>
+    <span class="n">MISSING_KEYS</span> <span class="o">=</span> <span class="s2">"missing-keys"</span>
+    <span class="n">KEYS_NOT_ALLOWED</span> <span class="o">=</span> <span class="s2">"keys-not-allowed"</span>
+    <span class="n">INVALID_JWKS</span> <span class="o">=</span> <span class="s2">"invalid-jwks"</span>
+    <span class="n">PRIVATE_KEY_MATERIAL</span> <span class="o">=</span> <span class="s2">"private-key-material"</span>
+    <span class="n">WEAK_KEY</span> <span class="o">=</span> <span class="s2">"weak-key"</span>
+    <span class="n">UNSUPPORTED_KEY_TYPE</span> <span class="o">=</span> <span class="s2">"unsupported-key-type"</span>
+    <span class="n">DUPLICATE_KID</span> <span class="o">=</span> <span class="s2">"duplicate-kid"</span>
+    <span class="n">MISSING_KID</span> <span class="o">=</span> <span class="s2">"missing-kid"</span>
+    <span class="n">NO_USABLE_KEY</span> <span class="o">=</span> <span class="s2">"no-usable-key"</span>
+    <span class="n">UNSAFE_JWKS_URI</span> <span class="o">=</span> <span class="s2">"unsafe-jwks-uri"</span>
+    <span class="n">INVALID_SIGNING_ALG</span> <span class="o">=</span> <span class="s2">"invalid-signing-alg"</span>
+    <span class="n">INVALID_SCOPE</span> <span class="o">=</span> <span class="s2">"invalid-scope"</span>
+    <span class="n">INVALID_AUDIENCE</span> <span class="o">=</span> <span class="s2">"invalid-audience"</span>
+    <span class="n">INVALID_LAUNCH_URI</span> <span class="o">=</span> <span class="s2">"invalid-launch-uri"</span>
+    <span class="n">INVALID_METADATA_URI</span> <span class="o">=</span> <span class="s2">"invalid-metadata-uri"</span>
+    <span class="n">INVALID_CLIENT_ID</span> <span class="o">=</span> <span class="s2">"invalid-client-id"</span>
+    <span class="n">DUPLICATE_CLIENT_ID</span> <span class="o">=</span> <span class="s2">"duplicate-client-id"</span>
+    <span class="n">CLIENT_TYPE_IMMUTABLE</span> <span class="o">=</span> <span class="s2">"client-type-immutable"</span>
+    <span class="n">FIELD_TOO_LONG</span> <span class="o">=</span> <span class="s2">"field-too-long"</span>
+    <span class="n">INVALID_FIELD</span> <span class="o">=</span> <span class="s2">"invalid-field"</span>
+    <span class="n">MISSING_REQUIRED_FIELD</span> <span class="o">=</span> <span class="s2">"missing-required-field"</span></div>
+
+
+
+<span class="n">REDIRECT_CODES</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="n">ClientValidationCode</span><span class="o">.</span><span class="n">INVALID_REDIRECT_URI</span><span class="p">,</span>
+        <span class="n">ClientValidationCode</span><span class="o">.</span><span class="n">REDIRECT_URI_FRAGMENT</span><span class="p">,</span>
+        <span class="n">ClientValidationCode</span><span class="o">.</span><span class="n">REDIRECT_URI_INSECURE</span><span class="p">,</span>
+        <span class="n">ClientValidationCode</span><span class="o">.</span><span class="n">REDIRECT_URI_WILDCARD</span><span class="p">,</span>
+        <span class="n">ClientValidationCode</span><span class="o">.</span><span class="n">MISSING_REDIRECT_URI</span><span class="p">,</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+<span class="sd">"""Codes that RFC 7591 reports as ``invalid_redirect_uri``."""</span>
+
+
+<div class="viewcode-block" id="ClientValidationIssue">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.clients.html#fracm.clients.ClientValidationIssue">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">slots</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ClientValidationIssue</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""One problem with a client registration."""</span>
+
+    <span class="n">field</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">code</span><span class="p">:</span> <span class="n">ClientValidationCode</span>
+    <span class="n">message</span><span class="p">:</span> <span class="nb">str</span></div>
+
+
+
+<div class="viewcode-block" id="ClientValidationError">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.clients.html#fracm.clients.ClientValidationError">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ClientValidationError</span><span class="p">(</span><span class="n">FracmError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A client registration was rejected. ``issues`` lists every problem found."""</span>
+
+<div class="viewcode-block" id="ClientValidationError.__init__">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.clients.html#fracm.clients.ClientValidationError.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">issues</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">ClientValidationIssue</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="s2">"; "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">i</span><span class="o">.</span><span class="n">field</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">i</span><span class="o">.</span><span class="n">code</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">issues</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">issues</span> <span class="o">=</span> <span class="n">issues</span></div>
+</div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_is_loopback</span><span class="p">(</span><span class="n">host</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">host</span> <span class="ow">in</span> <span class="n">_LOOPBACK_NAMES</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">ipaddress</span><span class="o">.</span><span class="n">ip_address</span><span class="p">(</span><span class="n">host</span><span class="p">)</span><span class="o">.</span><span class="n">is_loopback</span>
+    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+
+
+<div class="viewcode-block" id="redirect_uri_problem">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.clients.html#fracm.clients.redirect_uri_problem">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">redirect_uri_problem</span><span class="p">(</span><span class="n">uri</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ClientValidationCode</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return why ``uri`` is not an acceptable redirect URI, or None if it is acceptable.</span>
+
+<span class="sd">    Accepted forms are ``https`` URLs, ``http`` loopback URLs (native and development apps),</span>
+<span class="sd">    and reverse-domain private-use schemes for native apps (RFC 8252 §7).</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="s2">"*"</span> <span class="ow">in</span> <span class="n">uri</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">ClientValidationCode</span><span class="o">.</span><span class="n">REDIRECT_URI_WILDCARD</span>
+    <span class="n">parts</span> <span class="o">=</span> <span class="n">urlsplit</span><span class="p">(</span><span class="n">uri</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">parts</span><span class="o">.</span><span class="n">scheme</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">ClientValidationCode</span><span class="o">.</span><span class="n">INVALID_REDIRECT_URI</span>
+    <span class="k">if</span> <span class="n">parts</span><span class="o">.</span><span class="n">fragment</span> <span class="ow">or</span> <span class="n">uri</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"#"</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">ClientValidationCode</span><span class="o">.</span><span class="n">REDIRECT_URI_FRAGMENT</span>
+    <span class="n">scheme</span> <span class="o">=</span> <span class="n">parts</span><span class="o">.</span><span class="n">scheme</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">scheme</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"http"</span><span class="p">,</span> <span class="s2">"https"</span><span class="p">}:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">parts</span><span class="o">.</span><span class="n">netloc</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">ClientValidationCode</span><span class="o">.</span><span class="n">INVALID_REDIRECT_URI</span>
+        <span class="k">if</span> <span class="n">scheme</span> <span class="o">==</span> <span class="s2">"http"</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">_is_loopback</span><span class="p">(</span><span class="n">parts</span><span class="o">.</span><span class="n">hostname</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">ClientValidationCode</span><span class="o">.</span><span class="n">REDIRECT_URI_INSECURE</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="s2">"."</span> <span class="ow">in</span> <span class="n">scheme</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">ClientValidationCode</span><span class="o">.</span><span class="n">INVALID_REDIRECT_URI</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_https_or_loopback</span><span class="p">(</span><span class="n">uri</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="n">parts</span> <span class="o">=</span> <span class="n">urlsplit</span><span class="p">(</span><span class="n">uri</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">parts</span><span class="o">.</span><span class="n">scheme</span> <span class="o">==</span> <span class="s2">"https"</span> <span class="ow">and</span> <span class="n">parts</span><span class="o">.</span><span class="n">netloc</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">return</span> <span class="n">parts</span><span class="o">.</span><span class="n">scheme</span> <span class="o">==</span> <span class="s2">"http"</span> <span class="ow">and</span> <span class="n">_is_loopback</span><span class="p">(</span><span class="n">parts</span><span class="o">.</span><span class="n">hostname</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_Collector</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">issues</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ClientValidationIssue</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">field</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">code</span><span class="p">:</span> <span class="n">ClientValidationCode</span><span class="p">,</span> <span class="n">message</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">issues</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ClientValidationIssue</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">code</span><span class="p">,</span> <span class="n">message</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_grant_types</span><span class="p">(</span><span class="n">draft</span><span class="p">:</span> <span class="n">ClientDraft</span><span class="p">,</span> <span class="n">out</span><span class="p">:</span> <span class="n">_Collector</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">frozenset</span><span class="p">[</span><span class="n">GrantType</span><span class="p">]:</span>
+    <span class="n">grants</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="n">GrantType</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">draft</span><span class="o">.</span><span class="n">grant_types</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">grants</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">GrantType</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
+        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+            <span class="n">out</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"grant_types"</span><span class="p">,</span> <span class="n">ClientValidationCode</span><span class="o">.</span><span class="n">INVALID_GRANT_TYPE</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"unknown </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">draft</span><span class="o">.</span><span class="n">grant_types</span><span class="p">:</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"grant_types"</span><span class="p">,</span> <span class="n">ClientValidationCode</span><span class="o">.</span><span class="n">GRANT_TYPE_COMBINATION</span><span class="p">,</span> <span class="s2">"no grant types"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">GrantType</span><span class="o">.</span><span class="n">REFRESH_TOKEN</span> <span class="ow">in</span> <span class="n">grants</span> <span class="ow">and</span> <span class="n">GrantType</span><span class="o">.</span><span class="n">AUTHORIZATION_CODE</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">grants</span><span class="p">:</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+            <span class="s2">"grant_types"</span><span class="p">,</span>
+            <span class="n">ClientValidationCode</span><span class="o">.</span><span class="n">GRANT_TYPE_COMBINATION</span><span class="p">,</span>
+            <span class="s2">"refresh_token requires authorization_code"</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="p">(</span>
+        <span class="n">GrantType</span><span class="o">.</span><span class="n">CLIENT_CREDENTIALS</span> <span class="ow">in</span> <span class="n">grants</span>
+        <span class="ow">and</span> <span class="n">draft</span><span class="o">.</span><span class="n">client_type</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">ClientType</span><span class="o">.</span><span class="n">CONFIDENTIAL_ASYMMETRIC</span>
+    <span class="p">):</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+            <span class="s2">"grant_types"</span><span class="p">,</span>
+            <span class="n">ClientValidationCode</span><span class="o">.</span><span class="n">BACKEND_REQUIRES_ASYMMETRIC</span><span class="p">,</span>
+            <span class="s2">"client_credentials requires an asymmetric (private_key_jwt) client"</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">GrantType</span><span class="o">.</span><span class="n">AUTHORIZATION_CODE</span> <span class="ow">in</span> <span class="n">grants</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">draft</span><span class="o">.</span><span class="n">redirect_uris</span><span class="p">:</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+            <span class="s2">"redirect_uris"</span><span class="p">,</span>
+            <span class="n">ClientValidationCode</span><span class="o">.</span><span class="n">MISSING_REDIRECT_URI</span><span class="p">,</span>
+            <span class="s2">"authorization_code requires at least one redirect URI"</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">grants</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_redirects_and_uris</span><span class="p">(</span><span class="n">draft</span><span class="p">:</span> <span class="n">ClientDraft</span><span class="p">,</span> <span class="n">out</span><span class="p">:</span> <span class="n">_Collector</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">uri</span> <span class="ow">in</span> <span class="n">draft</span><span class="o">.</span><span class="n">redirect_uris</span><span class="p">:</span>
+        <span class="n">problem</span> <span class="o">=</span> <span class="n">redirect_uri_problem</span><span class="p">(</span><span class="n">uri</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">problem</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">out</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"redirect_uris"</span><span class="p">,</span> <span class="n">problem</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"unacceptable redirect URI </span><span class="si">{</span><span class="n">uri</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">draft</span><span class="o">.</span><span class="n">launch_uri</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">_https_or_loopback</span><span class="p">(</span><span class="n">draft</span><span class="o">.</span><span class="n">launch_uri</span><span class="p">):</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"launch_uri"</span><span class="p">,</span> <span class="n">ClientValidationCode</span><span class="o">.</span><span class="n">INVALID_LAUNCH_URI</span><span class="p">,</span> <span class="s2">"launch_uri must be https"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">draft</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">key</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"#"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">in</span> <span class="n">URI_METADATA</span> <span class="ow">and</span> <span class="ow">not</span> <span class="p">(</span>
+            <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">_https_or_loopback</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+        <span class="p">):</span>
+            <span class="n">out</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">ClientValidationCode</span><span class="o">.</span><span class="n">INVALID_METADATA_URI</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2"> must be an https URL"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_names_and_contacts</span><span class="p">(</span><span class="n">draft</span><span class="p">:</span> <span class="n">ClientDraft</span><span class="p">,</span> <span class="n">out</span><span class="p">:</span> <span class="n">_Collector</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">names</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"client_name"</span><span class="p">:</span> <span class="n">draft</span><span class="o">.</span><span class="n">client_name</span><span class="p">}</span>
+    <span class="n">names</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">draft</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"client_name#"</span><span class="p">)})</span>
+    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">names</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+            <span class="n">out</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">ClientValidationCode</span><span class="o">.</span><span class="n">INVALID_FIELD</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2"> must be a string"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">MAX_NAME_LENGTH</span><span class="p">:</span>
+            <span class="n">out</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">ClientValidationCode</span><span class="o">.</span><span class="n">FIELD_TOO_LONG</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2"> exceeds </span><span class="si">{</span><span class="n">MAX_NAME_LENGTH</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">contacts</span> <span class="o">=</span> <span class="n">draft</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"contacts"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">contacts</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">contacts</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span>
+            <span class="nb">isinstance</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"list[object]"</span><span class="p">,</span> <span class="n">contacts</span><span class="p">)</span>
+        <span class="p">):</span>
+            <span class="n">out</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"contacts"</span><span class="p">,</span> <span class="n">ClientValidationCode</span><span class="o">.</span><span class="n">INVALID_FIELD</span><span class="p">,</span> <span class="s2">"contacts must be strings"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">contacts</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">MAX_CONTACTS</span><span class="p">:</span>
+            <span class="n">out</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"contacts"</span><span class="p">,</span> <span class="n">ClientValidationCode</span><span class="o">.</span><span class="n">FIELD_TOO_LONG</span><span class="p">,</span> <span class="s2">"at most 10 contacts"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_auth_method</span><span class="p">(</span>
+    <span class="n">draft</span><span class="p">:</span> <span class="n">ClientDraft</span><span class="p">,</span>
+    <span class="n">endpoints</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FhirEndpointSettings</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+    <span class="n">settings</span><span class="p">:</span> <span class="n">AuthorizationServerSettings</span><span class="p">,</span>
+    <span class="n">out</span><span class="p">:</span> <span class="n">_Collector</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TokenEndpointAuthMethod</span><span class="p">:</span>
+    <span class="n">method</span> <span class="o">=</span> <span class="n">draft</span><span class="o">.</span><span class="n">token_endpoint_auth_method</span> <span class="ow">or</span> <span class="n">_DEFAULT_AUTH</span><span class="p">[</span><span class="n">draft</span><span class="o">.</span><span class="n">client_type</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">method</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">AUTH_METHODS_BY_TYPE</span><span class="p">[</span><span class="n">draft</span><span class="o">.</span><span class="n">client_type</span><span class="p">]:</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+            <span class="s2">"token_endpoint_auth_method"</span><span class="p">,</span>
+            <span class="n">ClientValidationCode</span><span class="o">.</span><span class="n">AUTH_METHOD_MISMATCH</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">method</span><span class="si">}</span><span class="s2"> is not allowed for a </span><span class="si">{</span><span class="n">draft</span><span class="o">.</span><span class="n">client_type</span><span class="si">}</span><span class="s2"> client"</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">method</span>
+    <span class="k">for</span> <span class="n">endpoint</span> <span class="ow">in</span> <span class="n">endpoints</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">method</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">settings</span><span class="o">.</span><span class="n">token_endpoint_auth_methods_supported</span><span class="p">(</span><span class="n">endpoint</span><span class="p">):</span>
+            <span class="n">out</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+                <span class="s2">"token_endpoint_auth_method"</span><span class="p">,</span>
+                <span class="n">ClientValidationCode</span><span class="o">.</span><span class="n">AUTH_METHOD_NOT_SUPPORTED</span><span class="p">,</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">method</span><span class="si">}</span><span class="s2"> is not advertised for </span><span class="si">{</span><span class="n">endpoint</span><span class="o">.</span><span class="n">base_url</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="p">)</span>
+    <span class="k">return</span> <span class="n">method</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_keys</span><span class="p">(</span><span class="n">draft</span><span class="p">:</span> <span class="n">ClientDraft</span><span class="p">,</span> <span class="n">settings</span><span class="p">:</span> <span class="n">AuthorizationServerSettings</span><span class="p">,</span> <span class="n">out</span><span class="p">:</span> <span class="n">_Collector</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">has_inline</span><span class="p">,</span> <span class="n">has_uri</span> <span class="o">=</span> <span class="n">draft</span><span class="o">.</span><span class="n">jwks</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span> <span class="n">draft</span><span class="o">.</span><span class="n">jwks_uri</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">draft</span><span class="o">.</span><span class="n">client_type</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">ClientType</span><span class="o">.</span><span class="n">CONFIDENTIAL_ASYMMETRIC</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">has_inline</span> <span class="ow">or</span> <span class="n">has_uri</span><span class="p">:</span>
+            <span class="n">out</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+                <span class="s2">"jwks"</span><span class="p">,</span> <span class="n">ClientValidationCode</span><span class="o">.</span><span class="n">KEYS_NOT_ALLOWED</span><span class="p">,</span> <span class="s2">"only asymmetric clients have keys"</span>
+            <span class="p">)</span>
+        <span class="k">return</span>
+    <span class="n">algs</span> <span class="o">=</span> <span class="n">settings</span><span class="o">.</span><span class="n">token_endpoint_auth_signing_alg_values_supported</span>
+    <span class="k">if</span> <span class="n">draft</span><span class="o">.</span><span class="n">token_endpoint_auth_signing_alg</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">draft</span><span class="o">.</span><span class="n">token_endpoint_auth_signing_alg</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">algs</span><span class="p">:</span>
+            <span class="n">out</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+                <span class="s2">"token_endpoint_auth_signing_alg"</span><span class="p">,</span>
+                <span class="n">ClientValidationCode</span><span class="o">.</span><span class="n">INVALID_SIGNING_ALG</span><span class="p">,</span>
+                <span class="s2">"the algorithm is not advertised by the server"</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">return</span>
+        <span class="n">algs</span> <span class="o">=</span> <span class="p">(</span><span class="n">draft</span><span class="o">.</span><span class="n">token_endpoint_auth_signing_alg</span><span class="p">,)</span>
+    <span class="k">if</span> <span class="n">has_inline</span> <span class="ow">and</span> <span class="n">has_uri</span><span class="p">:</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"jwks"</span><span class="p">,</span> <span class="n">ClientValidationCode</span><span class="o">.</span><span class="n">JWKS_AND_JWKS_URI</span><span class="p">,</span> <span class="s2">"send jwks or jwks_uri, not both"</span><span class="p">)</span>
+        <span class="k">return</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">draft</span><span class="o">.</span><span class="n">jwks_uri</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">check_jwks_uri</span><span class="p">(</span>
+                <span class="n">draft</span><span class="o">.</span><span class="n">jwks_uri</span><span class="p">,</span>
+                <span class="n">allow_private_networks</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">jwks_fetch</span><span class="o">.</span><span class="n">allow_private_networks</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">elif</span> <span class="n">draft</span><span class="o">.</span><span class="n">jwks</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">validate_public_jwks</span><span class="p">(</span><span class="n">draft</span><span class="o">.</span><span class="n">jwks</span><span class="p">,</span> <span class="n">allowed_algs</span><span class="o">=</span><span class="n">algs</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">out</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"jwks"</span><span class="p">,</span> <span class="n">ClientValidationCode</span><span class="o">.</span><span class="n">MISSING_KEYS</span><span class="p">,</span> <span class="s2">"jwks or jwks_uri is required"</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">JwksValidationError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="n">field</span> <span class="o">=</span> <span class="s2">"jwks_uri"</span> <span class="k">if</span> <span class="n">draft</span><span class="o">.</span><span class="n">jwks_uri</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">"jwks"</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">ClientValidationCode</span><span class="p">(</span><span class="n">exc</span><span class="o">.</span><span class="n">code</span><span class="p">),</span> <span class="n">exc</span><span class="o">.</span><span class="n">message</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_audiences</span><span class="p">(</span>
+    <span class="n">draft</span><span class="p">:</span> <span class="n">ClientDraft</span><span class="p">,</span> <span class="n">settings</span><span class="p">:</span> <span class="n">AuthorizationServerSettings</span><span class="p">,</span> <span class="n">out</span><span class="p">:</span> <span class="n">_Collector</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FhirEndpointSettings</span><span class="p">,</span> <span class="o">...</span><span class="p">]]:</span>
+    <span class="n">audiences</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">normalize_base_url</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">draft</span><span class="o">.</span><span class="n">allowed_audiences</span><span class="p">)</span>
+    <span class="n">endpoints</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">FhirEndpointSettings</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">audience</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">audiences</span><span class="p">):</span>
+        <span class="n">endpoint</span> <span class="o">=</span> <span class="n">settings</span><span class="o">.</span><span class="n">endpoint_for</span><span class="p">(</span><span class="n">audience</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">endpoint</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">out</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+                <span class="s2">"allowed_audiences"</span><span class="p">,</span>
+                <span class="n">ClientValidationCode</span><span class="o">.</span><span class="n">INVALID_AUDIENCE</span><span class="p">,</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">audience</span><span class="si">!r}</span><span class="s2"> is not a configured FHIR base URL"</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">endpoints</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">endpoint</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">audiences</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">endpoints</span><span class="p">)</span> <span class="k">if</span> <span class="n">audiences</span> <span class="k">else</span> <span class="n">settings</span><span class="o">.</span><span class="n">endpoints</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_scopes</span><span class="p">(</span>
+    <span class="n">draft</span><span class="p">:</span> <span class="n">ClientDraft</span><span class="p">,</span>
+    <span class="n">grants</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="n">GrantType</span><span class="p">],</span>
+    <span class="n">endpoints</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FhirEndpointSettings</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+    <span class="n">settings</span><span class="p">:</span> <span class="n">AuthorizationServerSettings</span><span class="p">,</span>
+    <span class="n">out</span><span class="p">:</span> <span class="n">_Collector</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ScopeSet</span><span class="p">:</span>
+    <span class="n">parsed</span> <span class="o">=</span> <span class="n">parse_scopes</span><span class="p">(</span><span class="n">draft</span><span class="o">.</span><span class="n">scope</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">ParseOptions</span><span class="p">(</span><span class="n">validate_resource_types</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">issue</span> <span class="ow">in</span> <span class="n">parsed</span><span class="o">.</span><span class="n">errors</span><span class="p">:</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"scope"</span><span class="p">,</span> <span class="n">ClientValidationCode</span><span class="o">.</span><span class="n">INVALID_SCOPE</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">issue</span><span class="o">.</span><span class="n">token</span><span class="si">!r}</span><span class="s2">: </span><span class="si">{</span><span class="n">issue</span><span class="o">.</span><span class="n">code</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">versions</span> <span class="o">=</span> <span class="p">{</span><span class="n">e</span><span class="o">.</span><span class="n">fhir_version</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">endpoints</span><span class="p">}</span>
+    <span class="k">for</span> <span class="n">scope</span> <span class="ow">in</span> <span class="n">parsed</span><span class="o">.</span><span class="n">resource_scopes</span><span class="p">():</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">scope</span><span class="o">.</span><span class="n">is_wildcard</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span>
+            <span class="n">is_resource_type</span><span class="p">(</span><span class="n">scope</span><span class="o">.</span><span class="n">resource_type</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">versions</span>
+        <span class="p">):</span>
+            <span class="n">out</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+                <span class="s2">"scope"</span><span class="p">,</span>
+                <span class="n">ClientValidationCode</span><span class="o">.</span><span class="n">INVALID_SCOPE</span><span class="p">,</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">scope</span><span class="o">.</span><span class="n">raw</span><span class="si">!r}</span><span class="s2">: unknown resource type for the client's FHIR endpoints"</span><span class="p">,</span>
+            <span class="p">)</span>
+    <span class="k">if</span> <span class="n">GrantType</span><span class="o">.</span><span class="n">CLIENT_CREDENTIALS</span> <span class="ow">in</span> <span class="n">grants</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">settings</span><span class="o">.</span><span class="n">allow_non_system_scopes_for_backend</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">scope</span> <span class="ow">in</span> <span class="n">parsed</span><span class="o">.</span><span class="n">resource_scopes</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">scope</span><span class="o">.</span><span class="n">context</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">ScopeContext</span><span class="o">.</span><span class="n">SYSTEM</span><span class="p">:</span>
+                <span class="n">out</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+                    <span class="s2">"scope"</span><span class="p">,</span>
+                    <span class="n">ClientValidationCode</span><span class="o">.</span><span class="n">BACKEND_SCOPE_NOT_SYSTEM</span><span class="p">,</span>
+                    <span class="sa">f</span><span class="s2">"backend services may only hold system/ scopes, not </span><span class="si">{</span><span class="n">scope</span><span class="o">.</span><span class="n">raw</span><span class="si">!r}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="p">)</span>
+    <span class="n">valid</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span>
+        <span class="n">s</span>
+        <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">parsed</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">ResourceScope</span><span class="p">)</span>
+        <span class="ow">or</span> <span class="n">s</span><span class="o">.</span><span class="n">is_wildcard</span>
+        <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span><span class="n">is_resource_type</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">resource_type</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">versions</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">canonicalize</span><span class="p">(</span><span class="n">ScopeSet</span><span class="p">(</span><span class="n">valid</span><span class="p">))</span>
+
+
+<div class="viewcode-block" id="validate_client">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.clients.html#fracm.clients.validate_client">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">validate_client</span><span class="p">(</span>
+    <span class="n">draft</span><span class="p">:</span> <span class="n">ClientDraft</span><span class="p">,</span>
+    <span class="n">settings</span><span class="p">:</span> <span class="n">AuthorizationServerSettings</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">now</span><span class="p">:</span> <span class="n">datetime</span><span class="p">,</span>
+    <span class="n">origin</span><span class="p">:</span> <span class="n">RegistrationOrigin</span> <span class="o">=</span> <span class="n">RegistrationOrigin</span><span class="o">.</span><span class="n">ADMINISTRATIVE</span><span class="p">,</span>
+    <span class="n">created_at</span><span class="p">:</span> <span class="n">datetime</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">version</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="n">secret_expires_at</span><span class="p">:</span> <span class="n">datetime</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Client</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Validate ``draft`` against SMART and OAuth rules and return the normalised client.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        draft: The requested registration.</span>
+<span class="sd">        settings: The server settings (advertised methods, algorithms, endpoints).</span>
+<span class="sd">        now: The current time, used for ``updated_at`` and as the default ``created_at``.</span>
+<span class="sd">        origin: How the client is being registered.</span>
+<span class="sd">        created_at: The original creation time, when replacing an existing client.</span>
+<span class="sd">        version: The version to give the validated client.</span>
+<span class="sd">        secret_expires_at: The expiry of the client's current secret, if any.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The validated client. Allowed scopes are canonical (feature 001), audiences are</span>
+<span class="sd">        normalised, and a ``client_id`` is generated when none was supplied.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ClientValidationError: Listing every problem found.</span>
+<span class="sd">    """</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">_Collector</span><span class="p">()</span>
+    <span class="n">client_id</span> <span class="o">=</span> <span class="n">draft</span><span class="o">.</span><span class="n">client_id</span> <span class="k">if</span> <span class="n">draft</span><span class="o">.</span><span class="n">client_id</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">generate_client_id</span><span class="p">()</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">CLIENT_ID_PATTERN</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="n">client_id</span><span class="p">):</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"client_id"</span><span class="p">,</span> <span class="n">ClientValidationCode</span><span class="o">.</span><span class="n">INVALID_CLIENT_ID</span><span class="p">,</span> <span class="s2">"use [A-Za-z0-9._~-]{1,255}"</span><span class="p">)</span>
+    <span class="n">grants</span> <span class="o">=</span> <span class="n">_grant_types</span><span class="p">(</span><span class="n">draft</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
+    <span class="n">_redirects_and_uris</span><span class="p">(</span><span class="n">draft</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
+    <span class="n">_names_and_contacts</span><span class="p">(</span><span class="n">draft</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
+    <span class="n">audiences</span><span class="p">,</span> <span class="n">endpoints</span> <span class="o">=</span> <span class="n">_audiences</span><span class="p">(</span><span class="n">draft</span><span class="p">,</span> <span class="n">settings</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
+    <span class="n">method</span> <span class="o">=</span> <span class="n">_auth_method</span><span class="p">(</span><span class="n">draft</span><span class="p">,</span> <span class="n">endpoints</span><span class="p">,</span> <span class="n">settings</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
+    <span class="n">_keys</span><span class="p">(</span><span class="n">draft</span><span class="p">,</span> <span class="n">settings</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
+    <span class="n">scopes</span> <span class="o">=</span> <span class="n">_scopes</span><span class="p">(</span><span class="n">draft</span><span class="p">,</span> <span class="n">grants</span><span class="p">,</span> <span class="n">endpoints</span><span class="p">,</span> <span class="n">settings</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">out</span><span class="o">.</span><span class="n">issues</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ClientValidationError</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">out</span><span class="o">.</span><span class="n">issues</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">Client</span><span class="p">(</span>
+        <span class="n">client_id</span><span class="o">=</span><span class="n">client_id</span><span class="p">,</span>
+        <span class="n">client_type</span><span class="o">=</span><span class="n">draft</span><span class="o">.</span><span class="n">client_type</span><span class="p">,</span>
+        <span class="n">token_endpoint_auth_method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span>
+        <span class="n">grant_types</span><span class="o">=</span><span class="n">grants</span><span class="p">,</span>
+        <span class="n">redirect_uris</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">draft</span><span class="o">.</span><span class="n">redirect_uris</span><span class="p">),</span>
+        <span class="n">launch_uri</span><span class="o">=</span><span class="n">draft</span><span class="o">.</span><span class="n">launch_uri</span><span class="p">,</span>
+        <span class="n">allowed_scopes</span><span class="o">=</span><span class="n">scopes</span><span class="p">,</span>
+        <span class="n">allowed_audiences</span><span class="o">=</span><span class="n">audiences</span><span class="p">,</span>
+        <span class="n">jwks_uri</span><span class="o">=</span><span class="n">draft</span><span class="o">.</span><span class="n">jwks_uri</span><span class="p">,</span>
+        <span class="n">jwks</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">draft</span><span class="o">.</span><span class="n">jwks</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">draft</span><span class="o">.</span><span class="n">jwks</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">token_endpoint_auth_signing_alg</span><span class="o">=</span><span class="n">draft</span><span class="o">.</span><span class="n">token_endpoint_auth_signing_alg</span><span class="p">,</span>
+        <span class="n">client_name</span><span class="o">=</span><span class="n">draft</span><span class="o">.</span><span class="n">client_name</span><span class="p">,</span>
+        <span class="n">pre_authorized</span><span class="o">=</span><span class="n">draft</span><span class="o">.</span><span class="n">pre_authorized</span><span class="p">,</span>
+        <span class="n">app_state_trust</span><span class="o">=</span><span class="n">draft</span><span class="o">.</span><span class="n">app_state_trust</span><span class="p">,</span>
+        <span class="n">metadata</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">draft</span><span class="o">.</span><span class="n">metadata</span><span class="p">),</span>
+        <span class="n">status</span><span class="o">=</span><span class="n">ClientStatus</span><span class="p">(</span><span class="n">draft</span><span class="o">.</span><span class="n">status</span><span class="p">),</span>
+        <span class="n">origin</span><span class="o">=</span><span class="n">origin</span><span class="p">,</span>
+        <span class="n">created_at</span><span class="o">=</span><span class="n">created_at</span> <span class="ow">or</span> <span class="n">now</span><span class="p">,</span>
+        <span class="n">updated_at</span><span class="o">=</span><span class="n">now</span><span class="p">,</span>
+        <span class="n">version</span><span class="o">=</span><span class="n">version</span><span class="p">,</span>
+        <span class="n">secret_expires_at</span><span class="o">=</span><span class="n">secret_expires_at</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright fhir-resource-access-control-manager contributors, Apache-2.0.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-09.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

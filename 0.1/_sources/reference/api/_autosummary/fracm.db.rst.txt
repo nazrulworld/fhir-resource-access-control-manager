@@ -1,0 +1,89 @@
+﻿fracm.db
+========
+
+.. meta::
+   :description: Reference for fracm.db: every name it exports, with signatures, types and docstrings.
+
+.. automodule:: fracm.db
+   :no-members:
+
+.. currentmodule:: fracm.db
+
+
+.. autosummary::
+   :nosignatures:
+
+   MigrationDriftError
+   SqlAppStateStore
+   SqlBrandStore
+   SqlClientRepository
+   SqlInitialAccessTokenRepository
+   SqlRegistrationTokenRepository
+   SqlUnitOfWork
+   alembic_config
+   check
+   create_engine
+   downgrade
+   metadata
+   session_provider
+   upgrade
+
+
+
+Classes
+-------
+
+
+.. autoclass:: SqlAppStateStore
+   :members:
+   :show-inheritance:
+
+.. autoclass:: SqlBrandStore
+   :members:
+   :show-inheritance:
+
+.. autoclass:: SqlClientRepository
+   :members:
+   :show-inheritance:
+
+.. autoclass:: SqlInitialAccessTokenRepository
+   :members:
+   :show-inheritance:
+
+.. autoclass:: SqlRegistrationTokenRepository
+   :members:
+   :show-inheritance:
+
+.. autoclass:: SqlUnitOfWork
+   :members:
+   :show-inheritance:
+
+Exceptions
+----------
+
+
+.. autoexception:: MigrationDriftError
+   :members:
+   :show-inheritance:
+
+Functions
+---------
+
+
+.. autofunction:: alembic_config
+
+.. autofunction:: check
+
+.. autofunction:: create_engine
+
+.. autofunction:: downgrade
+
+.. autofunction:: session_provider
+
+.. autofunction:: upgrade
+
+Constants and type aliases
+--------------------------
+
+
+.. autodata:: metadata

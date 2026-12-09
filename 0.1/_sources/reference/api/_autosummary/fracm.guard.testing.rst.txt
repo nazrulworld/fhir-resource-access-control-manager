@@ -1,0 +1,76 @@
+﻿fracm.guard.testing
+===================
+
+.. meta::
+   :description: Reference for fracm.guard.testing: every name it exports, with signatures, types and docstrings.
+
+.. automodule:: fracm.guard.testing
+   :no-members:
+
+.. currentmodule:: fracm.guard.testing
+
+
+.. autosummary::
+   :nosignatures:
+
+   FIXTURES
+   OTHER_PATIENT
+   PATIENT
+   SCENARIOS
+   ConformanceReport
+   ReferenceFhirServer
+   Scenario
+   ScenarioFailure
+   Seeder
+   TokenSource
+   run_conformance
+
+
+
+Classes
+-------
+
+
+.. autoclass:: ConformanceReport
+   :members:
+   :show-inheritance:
+
+.. autoclass:: ReferenceFhirServer
+   :members:
+   :show-inheritance:
+
+.. autoclass:: Scenario
+   :members:
+   :show-inheritance:
+
+.. autoclass:: ScenarioFailure
+   :members:
+   :show-inheritance:
+
+.. autoclass:: Seeder
+   :members:
+   :show-inheritance:
+
+.. autoclass:: TokenSource
+   :members:
+   :show-inheritance:
+
+Functions
+---------
+
+
+.. autofunction:: run_conformance
+
+Constants and type aliases
+--------------------------
+
+
+.. autodata:: FIXTURES
+   :no-value:
+
+.. autodata:: OTHER_PATIENT
+
+.. autodata:: PATIENT
+
+.. autodata:: SCENARIOS
+   :no-value:

@@ -1,0 +1,92 @@
+﻿fracm.storage
+=============
+
+.. meta::
+   :description: Reference for fracm.storage: every name it exports, with signatures, types and docstrings.
+
+.. automodule:: fracm.storage
+   :no-members:
+
+.. currentmodule:: fracm.storage
+
+
+.. autosummary::
+   :nosignatures:
+
+   ClientConflictError
+   ClientEventListener
+   ClientRepository
+   Clock
+   DuplicateClientError
+   InMemorySessionProvider
+   InMemoryStore
+   InitialAccessToken
+   InitialAccessTokenRepository
+   RegistrationTokenRepository
+   SessionProvider
+   SystemClock
+   UnitOfWork
+
+
+
+Classes
+-------
+
+
+.. autoclass:: ClientEventListener
+   :members:
+   :show-inheritance:
+
+.. autoclass:: ClientRepository
+   :members:
+   :show-inheritance:
+
+.. autoclass:: Clock
+   :members:
+   :show-inheritance:
+
+.. autoclass:: InMemorySessionProvider
+   :members:
+   :show-inheritance:
+
+.. autoclass:: InMemoryStore
+   :members:
+   :show-inheritance:
+
+.. autoclass:: InitialAccessToken
+   :members:
+   :show-inheritance:
+
+.. autoclass:: InitialAccessTokenRepository
+   :members:
+   :show-inheritance:
+
+.. autoclass:: RegistrationTokenRepository
+   :members:
+   :show-inheritance:
+
+.. autoclass:: SystemClock
+   :members:
+   :show-inheritance:
+
+.. autoclass:: UnitOfWork
+   :members:
+   :show-inheritance:
+
+Exceptions
+----------
+
+
+.. autoexception:: ClientConflictError
+   :members:
+   :show-inheritance:
+
+.. autoexception:: DuplicateClientError
+   :members:
+   :show-inheritance:
+
+Constants and type aliases
+--------------------------
+
+
+.. autodata:: SessionProvider

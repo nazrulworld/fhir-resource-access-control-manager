@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Reference for fracm.resource_servers: every name it exports, with signatures, types and docstrings." name="description" />
+
+    <title>fracm.resource_servers &#8212; fracm</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/fracm.css?v=c649f096" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=08e7b316"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/api/_autosummary/fracm.resource_servers';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://nazrul.dk/fhir-resource-access-control-manager/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/fracm-a11y.js?v=71861e05"></script>
+    <link rel="canonical" href="https://nazrul.dk/fhir-resource-access-control-manager/0.1/reference/api/_autosummary/fracm.resource_servers.html" />
+    <link rel="icon" href="../../../_static/logo.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="fracm.guard" href="fracm.guard.html" />
+    <link rel="prev" title="fracm.revocation" href="fracm.revocation.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1" />
+    <meta name="docbuild:last-update" content="2026-12-09"/>
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  
+
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">fracm</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">Python API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="fracm.scopes.html">fracm.scopes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.config.html">fracm.config</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.server.html">fracm.server</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.discovery.html">fracm.discovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.clients.html">fracm.clients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.storage.html">fracm.storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.admin.html">fracm.admin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.registration.html">fracm.registration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.authz.html">fracm.authz</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.tokens.html">fracm.tokens</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.token_endpoint.html">fracm.token_endpoint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.keys.html">fracm.keys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.jose.html">fracm.jose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.introspection.html">fracm.introspection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.revocation.html">fracm.revocation</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">fracm.resource_servers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.guard.html">fracm.guard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.guard.testing.html">fracm.guard.testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.appstate.html">fracm.appstate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.brands.html">fracm.brands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.db.html">fracm.db</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.fhir.html">fracm.fhir</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.ui.html">fracm.ui</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.web.html">fracm.web</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.errors.html">fracm.errors</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../protocols.html">Extension points</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../settings.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../endpoints.html">HTTP endpoints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../errors.html">Errors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command-line tools</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Python API</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">fracm.resource_servers</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-fracm.resource_servers">
+<span id="fracm-resource-servers"></span><h1>fracm.resource_servers<a class="headerlink" href="#module-fracm.resource_servers" title="Link to this heading">#</a></h1>
+<p>Resource servers: registered parties allowed to call the introspection endpoint (FR-008).</p>
+<p>Each resource server is bound to the configured FHIR base URLs it serves and learns about
+tokens for those audiences only (FR-008a). It authenticates with an opaque credential that
+fracm issues; only the credential’s SHA-256 digest is stored.</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.resource_servers.CREDENTIAL_PREFIX" title="fracm.resource_servers.CREDENTIAL_PREFIX"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CREDENTIAL_PREFIX</span></code></a></p></td>
+<td><p>Lets secret scanners recognise leaked credentials.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.resource_servers.DEFAULT_GRACE" title="fracm.resource_servers.DEFAULT_GRACE"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DEFAULT_GRACE</span></code></a></p></td>
+<td><p>How long the previous credential keeps working after a rotation, by default.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.resource_servers.MAX_GRACE" title="fracm.resource_servers.MAX_GRACE"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MAX_GRACE</span></code></a></p></td>
+<td><p>The longest grace period an administrator may choose for a credential rotation.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.resource_servers.IssuedCredential" title="fracm.resource_servers.IssuedCredential"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IssuedCredential</span></code></a></p></td>
+<td><p>A resource server and its new credential.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.resource_servers.ResourceServer" title="fracm.resource_servers.ResourceServer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ResourceServer</span></code></a></p></td>
+<td><p>A registered resource server.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.resource_servers.ResourceServerAuthenticationError" title="fracm.resource_servers.ResourceServerAuthenticationError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ResourceServerAuthenticationError</span></code></a></p></td>
+<td><p>The caller is not an active resource server with a valid credential.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.resource_servers.ResourceServerAuthenticator" title="fracm.resource_servers.ResourceServerAuthenticator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ResourceServerAuthenticator</span></code></a></p></td>
+<td><p>Authenticates callers of the introspection endpoint (RFC 7662 §2.1).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.resource_servers.ResourceServerConflict" title="fracm.resource_servers.ResourceServerConflict"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ResourceServerConflict</span></code></a></p></td>
+<td><p>The resource server changed since it was read (optimistic concurrency).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.resource_servers.ResourceServerDraft" title="fracm.resource_servers.ResourceServerDraft"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ResourceServerDraft</span></code></a></p></td>
+<td><p>Input for registering a resource server.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.resource_servers.ResourceServerNotFound" title="fracm.resource_servers.ResourceServerNotFound"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ResourceServerNotFound</span></code></a></p></td>
+<td><p>No resource server has this id.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.resource_servers.ResourceServerService" title="fracm.resource_servers.ResourceServerService"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ResourceServerService</span></code></a></p></td>
+<td><p>The resource-server registry; a <a class="reference internal" href="#fracm.resource_servers.ResourceServerAuthenticator" title="fracm.resource_servers.ResourceServerAuthenticator"><code class="xref py py-class docutils literal notranslate"><span class="pre">ResourceServerAuthenticator</span></code></a> (framework-free).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.resource_servers.ResourceServerStatus" title="fracm.resource_servers.ResourceServerStatus"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ResourceServerStatus</span></code></a></p></td>
+<td><p>Whether a resource server may introspect.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.resource_servers.ResourceServerValidationCode" title="fracm.resource_servers.ResourceServerValidationCode"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ResourceServerValidationCode</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.resource_servers.ResourceServerValidationError" title="fracm.resource_servers.ResourceServerValidationError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ResourceServerValidationError</span></code></a></p></td>
+<td><p>A registration or update is invalid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.resource_servers.parse_authorization" title="fracm.resource_servers.parse_authorization"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parse_authorization</span></code></a></p></td>
+<td><p>Read <code class="docutils literal notranslate"><span class="pre">Basic</span> <span class="pre">base64(id:credential)</span></code> or <code class="docutils literal notranslate"><span class="pre">Bearer</span> <span class="pre">credential</span></code> (RFC 7662 §2.1).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.resource_servers.IssuedCredential">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.resource_servers.</span></span><span class="sig-name descname"><span class="pre">IssuedCredential</span></span><a class="reference internal" href="../../../_modules/fracm/resource_servers/model.html#IssuedCredential"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.resource_servers.IssuedCredential" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>A resource server and its new credential. The credential is shown only this once.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.resource_servers.IssuedCredential.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">resource_server</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">credential</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.resource_servers.IssuedCredential.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>resource_server</strong> (<a class="reference internal" href="#fracm.resource_servers.ResourceServer" title="fracm.resource_servers.model.ResourceServer"><em>ResourceServer</em></a>)</p></li>
+<li><p><strong>credential</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.resource_servers.</span></span><span class="sig-name descname"><span class="pre">ResourceServer</span></span><a class="reference internal" href="../../../_modules/fracm/resource_servers/model.html#ResourceServer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.resource_servers.ResourceServer" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>A registered resource server. It never contains a credential or its digest.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServer.id">
+<span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#fracm.resource_servers.ResourceServer.id" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">rs_</span></code> followed by 22 URL-safe characters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServer.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#fracm.resource_servers.ResourceServer.name" title="Link to this definition">#</a></dt>
+<dd><p>The display name.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServer.fhir_base_urls">
+<span class="sig-name descname"><span class="pre">fhir_base_urls</span></span><a class="headerlink" href="#fracm.resource_servers.ResourceServer.fhir_base_urls" title="Link to this definition">#</a></dt>
+<dd><p>The FHIR base URLs it serves (normalised).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>frozenset</em>[<em>str</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServer.status">
+<span class="sig-name descname"><span class="pre">status</span></span><a class="headerlink" href="#fracm.resource_servers.ResourceServer.status" title="Link to this definition">#</a></dt>
+<dd><p>Active or disabled.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#fracm.resource_servers.ResourceServerStatus" title="fracm.resource_servers.ResourceServerStatus"><em>ResourceServerStatus</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServer.created_at">
+<span class="sig-name descname"><span class="pre">created_at</span></span><a class="headerlink" href="#fracm.resource_servers.ResourceServer.created_at" title="Link to this definition">#</a></dt>
+<dd><p>Registration time (UTC).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServer.updated_at">
+<span class="sig-name descname"><span class="pre">updated_at</span></span><a class="headerlink" href="#fracm.resource_servers.ResourceServer.updated_at" title="Link to this definition">#</a></dt>
+<dd><p>Time of the last change (UTC).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServer.version">
+<span class="sig-name descname"><span class="pre">version</span></span><a class="headerlink" href="#fracm.resource_servers.ResourceServer.version" title="Link to this definition">#</a></dt>
+<dd><p>Optimistic-concurrency version, incremented on every change.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>int</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServer.previous_valid_until">
+<span class="sig-name descname"><span class="pre">previous_valid_until</span></span><a class="headerlink" href="#fracm.resource_servers.ResourceServer.previous_valid_until" title="Link to this definition">#</a></dt>
+<dd><p>Until when the credential replaced by the last rotation is still
+accepted, if any.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a> | <em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServer.from_record">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_record</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">record</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/resource_servers/model.html#ResourceServer.from_record"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.resource_servers.ResourceServer.from_record" title="Link to this definition">#</a></dt>
+<dd><p>Build the public view of a stored record.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>record</strong> (<em>ResourceServerRecord</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fracm.resource_servers.ResourceServer" title="fracm.resource_servers.ResourceServer"><em>ResourceServer</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServer.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fhir_base_urls</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">created_at</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">updated_at</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">version</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">previous_valid_until</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.resource_servers.ResourceServer.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>id</strong> (<em>str</em>)</p></li>
+<li><p><strong>name</strong> (<em>str</em>)</p></li>
+<li><p><strong>fhir_base_urls</strong> (<em>frozenset</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>status</strong> (<a class="reference internal" href="#fracm.resource_servers.ResourceServerStatus" title="fracm.resource_servers.ResourceServerStatus"><em>ResourceServerStatus</em></a>)</p></li>
+<li><p><strong>created_at</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a>)</p></li>
+<li><p><strong>updated_at</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a>)</p></li>
+<li><p><strong>version</strong> (<em>int</em>)</p></li>
+<li><p><strong>previous_valid_until</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServerAuthenticator">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.resource_servers.</span></span><span class="sig-name descname"><span class="pre">ResourceServerAuthenticator</span></span><a class="reference internal" href="../../../_modules/fracm/resource_servers/service.html#ResourceServerAuthenticator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.resource_servers.ResourceServerAuthenticator" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Protocol" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code></a></p>
+<p>Authenticates callers of the introspection endpoint (RFC 7662 §2.1).</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServerAuthenticator.authenticate">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">authenticate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">authorization</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/resource_servers/service.html#ResourceServerAuthenticator.authenticate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.resource_servers.ResourceServerAuthenticator.authenticate" title="Link to this definition">#</a></dt>
+<dd><p>Return the active resource server named by the <code class="docutils literal notranslate"><span class="pre">Authorization</span></code> header.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#fracm.resource_servers.ResourceServerAuthenticationError" title="fracm.resource_servers.ResourceServerAuthenticationError"><strong>ResourceServerAuthenticationError</strong></a> – For any failure, without saying why.</p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>authorization</strong> (<em>str</em><em> | </em><em>None</em>)</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#fracm.resource_servers.ResourceServer" title="fracm.resource_servers.model.ResourceServer"><em>ResourceServer</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServerAuthenticator.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.resource_servers.ResourceServerAuthenticator.__init__" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServerDraft">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.resource_servers.</span></span><span class="sig-name descname"><span class="pre">ResourceServerDraft</span></span><a class="reference internal" href="../../../_modules/fracm/resource_servers/model.html#ResourceServerDraft"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.resource_servers.ResourceServerDraft" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Input for registering a resource server.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServerDraft.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#fracm.resource_servers.ResourceServerDraft.name" title="Link to this definition">#</a></dt>
+<dd><p>A display name, 1-200 characters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServerDraft.fhir_base_urls">
+<span class="sig-name descname"><span class="pre">fhir_base_urls</span></span><a class="headerlink" href="#fracm.resource_servers.ResourceServerDraft.fhir_base_urls" title="Link to this definition">#</a></dt>
+<dd><p>The configured FHIR base URLs it serves. It learns about tokens for
+these audiences only (FR-008a).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>frozenset</em>[<em>str</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServerDraft.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fhir_base_urls</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.resource_servers.ResourceServerDraft.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>)</p></li>
+<li><p><strong>fhir_base_urls</strong> (<em>frozenset</em><em>[</em><em>str</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServerService">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.resource_servers.</span></span><span class="sig-name descname"><span class="pre">ResourceServerService</span></span><a class="reference internal" href="../../../_modules/fracm/resource_servers/service.html#ResourceServerService"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.resource_servers.ResourceServerService" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>The resource-server registry; a <a class="reference internal" href="#fracm.resource_servers.ResourceServerAuthenticator" title="fracm.resource_servers.ResourceServerAuthenticator"><code class="xref py py-class docutils literal notranslate"><span class="pre">ResourceServerAuthenticator</span></code></a> (framework-free).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>settings</strong> – The server settings; resource servers may serve only configured endpoints.</p></li>
+<li><p><strong>sessions</strong> – The storage.</p></li>
+<li><p><strong>clock</strong> – The time source.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServerService.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">settings</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sessions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clock</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/resource_servers/service.html#ResourceServerService.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.resource_servers.ResourceServerService.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>settings</strong> (<a class="reference internal" href="fracm.config.html#fracm.config.AuthorizationServerSettings" title="fracm.config.AuthorizationServerSettings"><em>AuthorizationServerSettings</em></a>)</p></li>
+<li><p><strong>sessions</strong> (<a class="reference internal" href="fracm.clients.html#fracm.clients.SessionProvider" title="fracm.clients.SessionProvider"><em>SessionProvider</em></a>)</p></li>
+<li><p><strong>clock</strong> (<a class="reference internal" href="fracm.storage.html#fracm.storage.Clock" title="fracm.storage.Clock"><em>Clock</em></a><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServerService.register">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">register</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">draft</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/resource_servers/service.html#ResourceServerService.register"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.resource_servers.ResourceServerService.register" title="Link to this definition">#</a></dt>
+<dd><p>Register a resource server and return its first credential (shown once).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#fracm.resource_servers.ResourceServerValidationError" title="fracm.resource_servers.ResourceServerValidationError"><strong>ResourceServerValidationError</strong></a> – If the name or the URLs are invalid.</p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>draft</strong> (<a class="reference internal" href="#fracm.resource_servers.ResourceServerDraft" title="fracm.resource_servers.model.ResourceServerDraft"><em>ResourceServerDraft</em></a>)</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#fracm.resource_servers.IssuedCredential" title="fracm.resource_servers.model.IssuedCredential"><em>IssuedCredential</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServerService.get">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rs_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/resource_servers/service.html#ResourceServerService.get"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.resource_servers.ResourceServerService.get" title="Link to this definition">#</a></dt>
+<dd><p>Return a resource server. Raises <a class="reference internal" href="#fracm.resource_servers.ResourceServerNotFound" title="fracm.resource_servers.ResourceServerNotFound"><code class="xref py py-class docutils literal notranslate"><span class="pre">ResourceServerNotFound</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>rs_id</strong> (<em>str</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fracm.resource_servers.ResourceServer" title="fracm.resource_servers.model.ResourceServer"><em>ResourceServer</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServerService.list">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">list</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/resource_servers/service.html#ResourceServerService.list"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.resource_servers.ResourceServerService.list" title="Link to this definition">#</a></dt>
+<dd><p>Return every resource server, oldest first.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>list</em>[<a class="reference internal" href="#fracm.resource_servers.ResourceServer" title="fracm.resource_servers.model.ResourceServer"><em>ResourceServer</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServerService.update">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rs_id</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fhir_base_urls</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expected_version</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/resource_servers/service.html#ResourceServerService.update"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.resource_servers.ResourceServerService.update" title="Link to this definition">#</a></dt>
+<dd><p>Change the name or the FHIR base URLs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference internal" href="#fracm.resource_servers.ResourceServerNotFound" title="fracm.resource_servers.ResourceServerNotFound"><strong>ResourceServerNotFound</strong></a> – If it does not exist.</p></li>
+<li><p><a class="reference internal" href="#fracm.resource_servers.ResourceServerConflict" title="fracm.resource_servers.ResourceServerConflict"><strong>ResourceServerConflict</strong></a> – If it is not at <code class="docutils literal notranslate"><span class="pre">expected_version</span></code>.</p></li>
+<li><p><a class="reference internal" href="#fracm.resource_servers.ResourceServerValidationError" title="fracm.resource_servers.ResourceServerValidationError"><strong>ResourceServerValidationError</strong></a> – If a new value is invalid.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>rs_id</strong> (<em>str</em>)</p></li>
+<li><p><strong>name</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>fhir_base_urls</strong> (<em>frozenset</em><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>expected_version</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#fracm.resource_servers.ResourceServer" title="fracm.resource_servers.model.ResourceServer"><em>ResourceServer</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServerService.rotate_credential">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">rotate_credential</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rs_id</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">grace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">DEFAULT_GRACE</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/resource_servers/service.html#ResourceServerService.rotate_credential"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.resource_servers.ResourceServerService.rotate_credential" title="Link to this definition">#</a></dt>
+<dd><p>Issue a new credential. The current one keeps working for <code class="docutils literal notranslate"><span class="pre">grace</span></code>.</p>
+<p>A credential replaced earlier stops working at once.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference internal" href="#fracm.resource_servers.ResourceServerNotFound" title="fracm.resource_servers.ResourceServerNotFound"><strong>ResourceServerNotFound</strong></a> – If it does not exist.</p></li>
+<li><p><a class="reference internal" href="#fracm.resource_servers.ResourceServerValidationError" title="fracm.resource_servers.ResourceServerValidationError"><strong>ResourceServerValidationError</strong></a> – <code class="docutils literal notranslate"><span class="pre">invalid-grace</span></code> outside 0 to 30 days.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>rs_id</strong> (<em>str</em>)</p></li>
+<li><p><strong>grace</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.timedelta" title="(in Python v3.15)"><em>timedelta</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#fracm.resource_servers.IssuedCredential" title="fracm.resource_servers.model.IssuedCredential"><em>IssuedCredential</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServerService.set_status">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">set_status</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rs_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/resource_servers/service.html#ResourceServerService.set_status"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.resource_servers.ResourceServerService.set_status" title="Link to this definition">#</a></dt>
+<dd><p>Enable or disable a resource server. Raises <a class="reference internal" href="#fracm.resource_servers.ResourceServerNotFound" title="fracm.resource_servers.ResourceServerNotFound"><code class="xref py py-class docutils literal notranslate"><span class="pre">ResourceServerNotFound</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rs_id</strong> (<em>str</em>)</p></li>
+<li><p><strong>status</strong> (<a class="reference internal" href="#fracm.resource_servers.ResourceServerStatus" title="fracm.resource_servers.model.ResourceServerStatus"><em>ResourceServerStatus</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fracm.resource_servers.ResourceServer" title="fracm.resource_servers.model.ResourceServer"><em>ResourceServer</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServerService.delete">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">delete</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rs_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/resource_servers/service.html#ResourceServerService.delete"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.resource_servers.ResourceServerService.delete" title="Link to this definition">#</a></dt>
+<dd><p>Delete a resource server; its credentials stop working at once.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>rs_id</strong> (<em>str</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServerService.authenticate">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">authenticate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">authorization</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/resource_servers/service.html#ResourceServerService.authenticate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.resource_servers.ResourceServerService.authenticate" title="Link to this definition">#</a></dt>
+<dd><p>Authenticate a caller of the introspection endpoint (RFC 7662 §2.1).</p>
+<p>Accepts <code class="docutils literal notranslate"><span class="pre">Basic</span> <span class="pre">base64(id:credential)</span></code> and <code class="docutils literal notranslate"><span class="pre">Bearer</span> <span class="pre">credential</span></code>. The previous
+credential is accepted only during its rotation grace.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#fracm.resource_servers.ResourceServerAuthenticationError" title="fracm.resource_servers.ResourceServerAuthenticationError"><strong>ResourceServerAuthenticationError</strong></a> – For any failure, without saying why.</p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>authorization</strong> (<em>str</em><em> | </em><em>None</em>)</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#fracm.resource_servers.ResourceServer" title="fracm.resource_servers.model.ResourceServer"><em>ResourceServer</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServerStatus">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.resource_servers.</span></span><span class="sig-name descname"><span class="pre">ResourceServerStatus</span></span><a class="reference internal" href="../../../_modules/fracm/resource_servers/model.html#ResourceServerStatus"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.resource_servers.ResourceServerStatus" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/enum.html#enum.StrEnum" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></a></p>
+<p>Whether a resource server may introspect.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServerStatus.__new__">
+<span class="sig-name descname"><span class="pre">__new__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.resource_servers.ResourceServerStatus.__new__" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="exceptions">
+<h2>Exceptions<a class="headerlink" href="#exceptions" title="Link to this heading">#</a></h2>
+<dl class="py exception">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServerAuthenticationError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.resource_servers.</span></span><span class="sig-name descname"><span class="pre">ResourceServerAuthenticationError</span></span><a class="reference internal" href="../../../_modules/fracm/resource_servers/errors.html#ResourceServerAuthenticationError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.resource_servers.ResourceServerAuthenticationError" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="fracm.errors.html#fracm.errors.FracmError" title="fracm.errors.FracmError"><code class="xref py py-class docutils literal notranslate"><span class="pre">FracmError</span></code></a></p>
+<p>The caller is not an active resource server with a valid credential.</p>
+<p>The message never says why, so callers cannot probe credentials (RFC 7662 §4).</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServerAuthenticationError.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/resource_servers/errors.html#ResourceServerAuthenticationError.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.resource_servers.ResourceServerAuthenticationError.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServerConflict">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.resource_servers.</span></span><span class="sig-name descname"><span class="pre">ResourceServerConflict</span></span><a class="reference internal" href="../../../_modules/fracm/resource_servers/errors.html#ResourceServerConflict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.resource_servers.ResourceServerConflict" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="fracm.errors.html#fracm.errors.FracmError" title="fracm.errors.FracmError"><code class="xref py py-class docutils literal notranslate"><span class="pre">FracmError</span></code></a></p>
+<p>The resource server changed since it was read (optimistic concurrency).</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServerConflict.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rs_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/resource_servers/errors.html#ResourceServerConflict.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.resource_servers.ResourceServerConflict.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>rs_id</strong> (<em>str</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServerNotFound">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.resource_servers.</span></span><span class="sig-name descname"><span class="pre">ResourceServerNotFound</span></span><a class="reference internal" href="../../../_modules/fracm/resource_servers/errors.html#ResourceServerNotFound"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.resource_servers.ResourceServerNotFound" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="fracm.errors.html#fracm.errors.FracmError" title="fracm.errors.FracmError"><code class="xref py py-class docutils literal notranslate"><span class="pre">FracmError</span></code></a></p>
+<p>No resource server has this id.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServerNotFound.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rs_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/resource_servers/errors.html#ResourceServerNotFound.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.resource_servers.ResourceServerNotFound.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>rs_id</strong> (<em>str</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServerValidationError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.resource_servers.</span></span><span class="sig-name descname"><span class="pre">ResourceServerValidationError</span></span><a class="reference internal" href="../../../_modules/fracm/resource_servers/errors.html#ResourceServerValidationError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.resource_servers.ResourceServerValidationError" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="fracm.errors.html#fracm.errors.FracmError" title="fracm.errors.FracmError"><code class="xref py py-class docutils literal notranslate"><span class="pre">FracmError</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></p>
+<p>A registration or update is invalid.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServerValidationError.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/resource_servers/errors.html#ResourceServerValidationError.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.resource_servers.ResourceServerValidationError.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>code</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><em>Literal</em></a><em>[</em><em>'invalid-name'</em><em>, </em><em>'empty-fhir-base-urls'</em><em>, </em><em>'unknown-fhir-base-url'</em><em>, </em><em>'invalid-grace'</em><em>]</em>)</p></li>
+<li><p><strong>message</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="fracm.resource_servers.parse_authorization">
+<span class="sig-prename descclassname"><span class="pre">fracm.resource_servers.</span></span><span class="sig-name descname"><span class="pre">parse_authorization</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">header</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/resource_servers/credentials.html#parse_authorization"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.resource_servers.parse_authorization" title="Link to this definition">#</a></dt>
+<dd><p>Read <code class="docutils literal notranslate"><span class="pre">Basic</span> <span class="pre">base64(id:credential)</span></code> or <code class="docutils literal notranslate"><span class="pre">Bearer</span> <span class="pre">credential</span></code> (RFC 7662 §2.1).</p>
+<p>Basic credentials are form-encoded before base64, as for clients (RFC 6749 §2.3.1).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None when the header is missing, uses another scheme, or is malformed.</p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>header</strong> (<em>str</em><em> | </em><em>None</em>)</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>tuple</em>[<em>str</em> | <em>None</em>, <em>str</em>] | <em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="constants-and-type-aliases">
+<h2>Constants and type aliases<a class="headerlink" href="#constants-and-type-aliases" title="Link to this heading">#</a></h2>
+<dl class="py data">
+<dt class="sig sig-object py" id="fracm.resource_servers.CREDENTIAL_PREFIX">
+<span class="sig-prename descclassname"><span class="pre">fracm.resource_servers.</span></span><span class="sig-name descname"><span class="pre">CREDENTIAL_PREFIX</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'frs_'</span></span><a class="headerlink" href="#fracm.resource_servers.CREDENTIAL_PREFIX" title="Link to this definition">#</a></dt>
+<dd><p>Lets secret scanners recognise leaked credentials.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="fracm.resource_servers.DEFAULT_GRACE">
+<span class="sig-prename descclassname"><span class="pre">fracm.resource_servers.</span></span><span class="sig-name descname"><span class="pre">DEFAULT_GRACE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">datetime.timedelta(days=1)</span></span><a class="headerlink" href="#fracm.resource_servers.DEFAULT_GRACE" title="Link to this definition">#</a></dt>
+<dd><p>How long the previous credential keeps working after a rotation, by default.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="fracm.resource_servers.MAX_GRACE">
+<span class="sig-prename descclassname"><span class="pre">fracm.resource_servers.</span></span><span class="sig-name descname"><span class="pre">MAX_GRACE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">datetime.timedelta(days=30)</span></span><a class="headerlink" href="#fracm.resource_servers.MAX_GRACE" title="Link to this definition">#</a></dt>
+<dd><p>The longest grace period an administrator may choose for a credential rotation.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="fracm.resource_servers.ResourceServerValidationCode">
+<span class="sig-prename descclassname"><span class="pre">fracm.resource_servers.</span></span><span class="sig-name descname"><span class="pre">ResourceServerValidationCode</span></span><a class="headerlink" href="#fracm.resource_servers.ResourceServerValidationCode" title="Link to this definition">#</a></dt>
+<dd><p>alias of <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a>[‘invalid-name’, ‘empty-fhir-base-urls’, ‘unknown-fhir-base-url’, ‘invalid-grace’]</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="fracm.revocation.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">fracm.revocation</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="fracm.guard.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">fracm.guard</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classes">Classes</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.IssuedCredential"><code class="docutils literal notranslate"><span class="pre">IssuedCredential</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.IssuedCredential.__init__"><code class="docutils literal notranslate"><span class="pre">IssuedCredential.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServer"><code class="docutils literal notranslate"><span class="pre">ResourceServer</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServer.id"><code class="docutils literal notranslate"><span class="pre">ResourceServer.id</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServer.name"><code class="docutils literal notranslate"><span class="pre">ResourceServer.name</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServer.fhir_base_urls"><code class="docutils literal notranslate"><span class="pre">ResourceServer.fhir_base_urls</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServer.status"><code class="docutils literal notranslate"><span class="pre">ResourceServer.status</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServer.created_at"><code class="docutils literal notranslate"><span class="pre">ResourceServer.created_at</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServer.updated_at"><code class="docutils literal notranslate"><span class="pre">ResourceServer.updated_at</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServer.version"><code class="docutils literal notranslate"><span class="pre">ResourceServer.version</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServer.previous_valid_until"><code class="docutils literal notranslate"><span class="pre">ResourceServer.previous_valid_until</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServer.from_record"><code class="docutils literal notranslate"><span class="pre">ResourceServer.from_record()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServer.__init__"><code class="docutils literal notranslate"><span class="pre">ResourceServer.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServerAuthenticator"><code class="docutils literal notranslate"><span class="pre">ResourceServerAuthenticator</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServerAuthenticator.authenticate"><code class="docutils literal notranslate"><span class="pre">ResourceServerAuthenticator.authenticate()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServerAuthenticator.__init__"><code class="docutils literal notranslate"><span class="pre">ResourceServerAuthenticator.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServerDraft"><code class="docutils literal notranslate"><span class="pre">ResourceServerDraft</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServerDraft.name"><code class="docutils literal notranslate"><span class="pre">ResourceServerDraft.name</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServerDraft.fhir_base_urls"><code class="docutils literal notranslate"><span class="pre">ResourceServerDraft.fhir_base_urls</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServerDraft.__init__"><code class="docutils literal notranslate"><span class="pre">ResourceServerDraft.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServerService"><code class="docutils literal notranslate"><span class="pre">ResourceServerService</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServerService.__init__"><code class="docutils literal notranslate"><span class="pre">ResourceServerService.__init__()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServerService.register"><code class="docutils literal notranslate"><span class="pre">ResourceServerService.register()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServerService.get"><code class="docutils literal notranslate"><span class="pre">ResourceServerService.get()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServerService.list"><code class="docutils literal notranslate"><span class="pre">ResourceServerService.list()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServerService.update"><code class="docutils literal notranslate"><span class="pre">ResourceServerService.update()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServerService.rotate_credential"><code class="docutils literal notranslate"><span class="pre">ResourceServerService.rotate_credential()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServerService.set_status"><code class="docutils literal notranslate"><span class="pre">ResourceServerService.set_status()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServerService.delete"><code class="docutils literal notranslate"><span class="pre">ResourceServerService.delete()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServerService.authenticate"><code class="docutils literal notranslate"><span class="pre">ResourceServerService.authenticate()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServerStatus"><code class="docutils literal notranslate"><span class="pre">ResourceServerStatus</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServerStatus.__new__"><code class="docutils literal notranslate"><span class="pre">ResourceServerStatus.__new__()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exceptions">Exceptions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServerAuthenticationError"><code class="docutils literal notranslate"><span class="pre">ResourceServerAuthenticationError</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServerAuthenticationError.__init__"><code class="docutils literal notranslate"><span class="pre">ResourceServerAuthenticationError.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServerConflict"><code class="docutils literal notranslate"><span class="pre">ResourceServerConflict</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServerConflict.__init__"><code class="docutils literal notranslate"><span class="pre">ResourceServerConflict.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServerNotFound"><code class="docutils literal notranslate"><span class="pre">ResourceServerNotFound</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServerNotFound.__init__"><code class="docutils literal notranslate"><span class="pre">ResourceServerNotFound.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServerValidationError"><code class="docutils literal notranslate"><span class="pre">ResourceServerValidationError</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServerValidationError.__init__"><code class="docutils literal notranslate"><span class="pre">ResourceServerValidationError.__init__()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.parse_authorization"><code class="docutils literal notranslate"><span class="pre">parse_authorization()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#constants-and-type-aliases">Constants and type aliases</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.CREDENTIAL_PREFIX"><code class="docutils literal notranslate"><span class="pre">CREDENTIAL_PREFIX</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.DEFAULT_GRACE"><code class="docutils literal notranslate"><span class="pre">DEFAULT_GRACE</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.MAX_GRACE"><code class="docutils literal notranslate"><span class="pre">MAX_GRACE</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.resource_servers.ResourceServerValidationCode"><code class="docutils literal notranslate"><span class="pre">ResourceServerValidationCode</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager/edit/main/docs/reference/api/_autosummary/fracm.resource_servers.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright fhir-resource-access-control-manager contributors, Apache-2.0.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-09.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

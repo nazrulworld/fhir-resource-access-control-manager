@@ -1,0 +1,41 @@
+﻿fracm.introspection
+===================
+
+.. meta::
+   :description: Reference for fracm.introspection: every name it exports, with signatures, types and docstrings.
+
+.. automodule:: fracm.introspection
+   :no-members:
+
+.. currentmodule:: fracm.introspection
+
+
+.. autosummary::
+   :nosignatures:
+
+   INACTIVE
+   INACTIVE_BODY
+   IntrospectionResult
+   IntrospectionService
+
+
+
+Classes
+-------
+
+
+.. autoclass:: IntrospectionResult
+   :members:
+   :show-inheritance:
+
+.. autoclass:: IntrospectionService
+   :members:
+   :show-inheritance:
+
+Constants and type aliases
+--------------------------
+
+
+.. autodata:: INACTIVE
+
+.. autodata:: INACTIVE_BODY

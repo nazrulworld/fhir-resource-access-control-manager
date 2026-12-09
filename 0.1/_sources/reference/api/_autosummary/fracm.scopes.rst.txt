@@ -1,0 +1,212 @@
+﻿fracm.scopes
+============
+
+.. meta::
+   :description: Reference for fracm.scopes: every name it exports, with signatures, types and docstrings.
+
+.. automodule:: fracm.scopes
+   :no-members:
+
+.. currentmodule:: fracm.scopes
+
+
+.. autosummary::
+   :nosignatures:
+
+   AccessDecision
+   AccessOutcome
+   Consent
+   Constraint
+   CustomScope
+   Drop
+   IdentityScope
+   IdentityScopeName
+   Interaction
+   InvalidScopeError
+   IssueSeverity
+   LaunchRequirements
+   LaunchScope
+   NegotiationOptions
+   NegotiationPolicy
+   NegotiationResult
+   ParseOptions
+   Permission
+   ReasonCode
+   RefreshScope
+   RefreshScopeName
+   ResourceScope
+   Scope
+   ScopeContext
+   ScopeError
+   ScopeIssue
+   ScopeKind
+   ScopeNotSubsetError
+   ScopeSet
+   ScopeSyntax
+   ScopeSyntaxError
+   UnrecognizedScope
+   canonicalize
+   check_access
+   check_refresh_scope
+   negotiate
+   parse_scope
+   parse_scopes
+   render_scopes
+
+
+
+Classes
+-------
+
+
+.. autoclass:: AccessDecision
+   :members:
+   :show-inheritance:
+
+.. autoclass:: AccessOutcome
+   :members:
+   :show-inheritance:
+
+.. autoclass:: Constraint
+   :members:
+   :show-inheritance:
+
+.. autoclass:: CustomScope
+   :members:
+   :show-inheritance:
+
+.. autoclass:: Drop
+   :members:
+   :show-inheritance:
+
+.. autoclass:: IdentityScope
+   :members:
+   :show-inheritance:
+
+.. autoclass:: IdentityScopeName
+   :members:
+   :show-inheritance:
+
+.. autoclass:: Interaction
+   :members:
+   :show-inheritance:
+
+.. autoclass:: IssueSeverity
+   :members:
+   :show-inheritance:
+
+.. autoclass:: LaunchRequirements
+   :members:
+   :show-inheritance:
+
+.. autoclass:: LaunchScope
+   :members:
+   :show-inheritance:
+
+.. autoclass:: NegotiationOptions
+   :members:
+   :show-inheritance:
+
+.. autoclass:: NegotiationPolicy
+   :members:
+   :show-inheritance:
+
+.. autoclass:: NegotiationResult
+   :members:
+   :show-inheritance:
+
+.. autoclass:: ParseOptions
+   :members:
+   :show-inheritance:
+
+.. autoclass:: Permission
+   :members:
+   :show-inheritance:
+
+.. autoclass:: ReasonCode
+   :members:
+   :show-inheritance:
+
+.. autoclass:: RefreshScope
+   :members:
+   :show-inheritance:
+
+.. autoclass:: RefreshScopeName
+   :members:
+   :show-inheritance:
+
+.. autoclass:: ResourceScope
+   :members:
+   :show-inheritance:
+
+.. autoclass:: ScopeContext
+   :members:
+   :show-inheritance:
+
+.. autoclass:: ScopeIssue
+   :members:
+   :show-inheritance:
+
+.. autoclass:: ScopeKind
+   :members:
+   :show-inheritance:
+
+.. autoclass:: ScopeSet
+   :members:
+   :show-inheritance:
+
+.. autoclass:: ScopeSyntax
+   :members:
+   :show-inheritance:
+
+.. autoclass:: UnrecognizedScope
+   :members:
+   :show-inheritance:
+
+Exceptions
+----------
+
+
+.. autoexception:: InvalidScopeError
+   :members:
+   :show-inheritance:
+
+.. autoexception:: ScopeError
+   :members:
+   :show-inheritance:
+
+.. autoexception:: ScopeNotSubsetError
+   :members:
+   :show-inheritance:
+
+.. autoexception:: ScopeSyntaxError
+   :members:
+   :show-inheritance:
+
+Functions
+---------
+
+
+.. autofunction:: canonicalize
+
+.. autofunction:: check_access
+
+.. autofunction:: check_refresh_scope
+
+.. autofunction:: negotiate
+
+.. autofunction:: parse_scope
+
+.. autofunction:: parse_scopes
+
+.. autofunction:: render_scopes
+
+Constants and type aliases
+--------------------------
+
+
+.. autodata:: Consent
+   :no-value:
+
+.. autodata:: Scope
+   :no-value:

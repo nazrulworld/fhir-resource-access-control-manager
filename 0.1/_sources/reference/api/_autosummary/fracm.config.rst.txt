@@ -1,0 +1,161 @@
+﻿fracm.config
+============
+
+.. meta::
+   :description: Reference for fracm.config: every name it exports, with signatures, types and docstrings.
+
+.. automodule:: fracm.config
+   :no-members:
+
+.. currentmodule:: fracm.config
+
+
+.. autosummary::
+   :nosignatures:
+
+   APP_STATE_SUBJECT_TYPES
+   CLIENT_CAPABILITIES
+   EXPERIMENTAL_CAPABILITIES
+   LAUNCH_CAPABILITIES
+   OPEN_PROFILE
+   SIGNING_ALGORITHMS
+   STANDARD_DISCOVERY_FIELDS
+   AppStateSettings
+   AssociatedEndpoint
+   AuthorizationServerSettings
+   BrandSeed
+   BrandSettings
+   Capability
+   ConfigurationError
+   FhirEndpointSettings
+   GuardEndpoint
+   GuardSettings
+   GuardValidation
+   JwksFetchSettings
+   KeySettings
+   PolicyProfile
+   RegistrationSettings
+   SessionSettings
+   TokenSettings
+   TrustedIssuer
+   UiSettings
+   is_absolute_uri
+   normalize_base_url
+   parse_capability
+
+
+
+Classes
+-------
+
+
+.. autoclass:: AppStateSettings
+   :members:
+   :show-inheritance:
+
+.. autoclass:: AssociatedEndpoint
+   :members:
+   :show-inheritance:
+
+.. autoclass:: AuthorizationServerSettings
+   :members:
+   :show-inheritance:
+
+.. autoclass:: BrandSeed
+   :members:
+   :show-inheritance:
+
+.. autoclass:: BrandSettings
+   :members:
+   :show-inheritance:
+
+.. autoclass:: Capability
+   :members:
+   :show-inheritance:
+
+.. autoclass:: FhirEndpointSettings
+   :members:
+   :show-inheritance:
+
+.. autoclass:: GuardEndpoint
+   :members:
+   :show-inheritance:
+
+.. autoclass:: GuardSettings
+   :members:
+   :show-inheritance:
+
+.. autoclass:: JwksFetchSettings
+   :members:
+   :show-inheritance:
+
+.. autoclass:: KeySettings
+   :members:
+   :show-inheritance:
+
+.. autoclass:: PolicyProfile
+   :members:
+   :show-inheritance:
+
+.. autoclass:: RegistrationSettings
+   :members:
+   :show-inheritance:
+
+.. autoclass:: SessionSettings
+   :members:
+   :show-inheritance:
+
+.. autoclass:: TokenSettings
+   :members:
+   :show-inheritance:
+
+.. autoclass:: TrustedIssuer
+   :members:
+   :show-inheritance:
+
+.. autoclass:: UiSettings
+   :members:
+   :show-inheritance:
+
+Exceptions
+----------
+
+
+.. autoexception:: ConfigurationError
+   :members:
+   :show-inheritance:
+
+Functions
+---------
+
+
+.. autofunction:: is_absolute_uri
+
+.. autofunction:: normalize_base_url
+
+.. autofunction:: parse_capability
+
+Constants and type aliases
+--------------------------
+
+
+.. autodata:: APP_STATE_SUBJECT_TYPES
+
+.. autodata:: CLIENT_CAPABILITIES
+   :no-value:
+
+.. autodata:: EXPERIMENTAL_CAPABILITIES
+   :no-value:
+
+.. autodata:: LAUNCH_CAPABILITIES
+   :no-value:
+
+.. autodata:: OPEN_PROFILE
+   :no-value:
+
+.. autodata:: SIGNING_ALGORITHMS
+
+.. autodata:: STANDARD_DISCOVERY_FIELDS
+   :no-value:
+
+.. autodata:: GuardValidation

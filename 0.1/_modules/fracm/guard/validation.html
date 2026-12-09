@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>fracm.guard.validation &#8212; fracm</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/fracm.css?v=c649f096" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=08e7b316"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/fracm/guard/validation';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://nazrul.dk/fhir-resource-access-control-manager/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/fracm-a11y.js?v=71861e05"></script>
+    <link rel="canonical" href="https://nazrul.dk/fhir-resource-access-control-manager/0.1/_modules/fracm/guard/validation.html" />
+    <link rel="icon" href="../../../_static/logo.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1" />
+    <meta name="docbuild:last-update" content="2026-12-09"/>
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  
+
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">fracm</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">fracm.guard.validation</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for fracm.guard.validation</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Validating bearer tokens for the guard (FR-001 to FR-006; research R4)."""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span><span class="p">,</span> <span class="n">replace</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">UTC</span><span class="p">,</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timedelta</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Final</span><span class="p">,</span> <span class="n">Protocol</span><span class="p">,</span> <span class="n">cast</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">httpx</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">joserfc</span><span class="w"> </span><span class="kn">import</span> <span class="n">jws</span><span class="p">,</span> <span class="n">jwt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">joserfc.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">JoseError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">joserfc.jwk</span><span class="w"> </span><span class="kn">import</span> <span class="n">KeySet</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">ValidationError</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConfigurationError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.context</span><span class="w"> </span><span class="kn">import</span> <span class="n">LaunchContext</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">FracmError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.jose</span><span class="w"> </span><span class="kn">import</span> <span class="n">JwksFetcher</span><span class="p">,</span> <span class="n">KeysUnavailable</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.scopes</span><span class="w"> </span><span class="kn">import</span> <span class="n">IdentityScopeName</span><span class="p">,</span> <span class="n">parse_scopes</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.storage.ports</span><span class="w"> </span><span class="kn">import</span> <span class="n">SystemClock</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.tokens.inspection</span><span class="w"> </span><span class="kn">import</span> <span class="n">InspectedAccessToken</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.tokens.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">STORED_SCOPES</span><span class="p">,</span> <span class="n">GrantContext</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Collection</span><span class="p">,</span> <span class="n">Mapping</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">GuardSettings</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.keys</span><span class="w"> </span><span class="kn">import</span> <span class="n">KeyProvider</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.scopes</span><span class="w"> </span><span class="kn">import</span> <span class="n">ScopeSet</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.storage.ports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Clock</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.tokens</span><span class="w"> </span><span class="kn">import</span> <span class="n">TokenInspector</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"AuthorizationServerUnavailable"</span><span class="p">,</span>
+    <span class="s2">"InProcessValidator"</span><span class="p">,</span>
+    <span class="s2">"IntrospectionValidator"</span><span class="p">,</span>
+    <span class="s2">"LocalJwtValidator"</span><span class="p">,</span>
+    <span class="s2">"TokenRejected"</span><span class="p">,</span>
+    <span class="s2">"TokenValidator"</span><span class="p">,</span>
+    <span class="s2">"ValidatedToken"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="n">_ACCESS_TOKEN_TYPE</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="s2">"at+jwt"</span>
+<span class="n">_LAUNCH_FIELDS</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"patient"</span><span class="p">,</span>
+    <span class="s2">"encounter"</span><span class="p">,</span>
+    <span class="s2">"fhirContext"</span><span class="p">,</span>
+    <span class="s2">"need_patient_banner"</span><span class="p">,</span>
+    <span class="s2">"smart_style_url"</span><span class="p">,</span>
+    <span class="s2">"intent"</span><span class="p">,</span>
+    <span class="s2">"tenant"</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<div class="viewcode-block" id="TokenRejected">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.guard.html#fracm.guard.TokenRejected">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">TokenRejected</span><span class="p">(</span><span class="n">FracmError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The token is not valid for the requested FHIR server (answered with 401).</span>
+
+<span class="sd">    The message never contains the token and is never sent to the client.</span>
+<span class="sd">    """</span></div>
+
+
+
+<div class="viewcode-block" id="AuthorizationServerUnavailable">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.guard.html#fracm.guard.AuthorizationServerUnavailable">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">AuthorizationServerUnavailable</span><span class="p">(</span><span class="n">FracmError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The authorization server or its keys could not be reached (answered with 503)."""</span></div>
+
+
+
+<div class="viewcode-block" id="ValidatedToken">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.guard.html#fracm.guard.ValidatedToken">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">slots</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ValidatedToken</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A valid token, as the guard needs it (data-model.md §3).</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        client_id: The client the token was issued to.</span>
+<span class="sd">        scopes: The granted scopes.</span>
+<span class="sd">        subject: The ``sub`` claim (the user, or the client for backend services).</span>
+<span class="sd">        audience: The FHIR base URL the token was issued for.</span>
+<span class="sd">        expires_at: When the token expires.</span>
+<span class="sd">        fhir_user: The user's FHIR resource, when ``fhirUser`` was granted.</span>
+<span class="sd">        launch: The launch context (``fhirContext`` is empty with local JWT validation).</span>
+<span class="sd">    """</span>
+
+    <span class="n">client_id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">scopes</span><span class="p">:</span> <span class="n">ScopeSet</span>
+    <span class="n">subject</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">audience</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">expires_at</span><span class="p">:</span> <span class="n">datetime</span>
+    <span class="n">fhir_user</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">launch</span><span class="p">:</span> <span class="n">LaunchContext</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="n">LaunchContext</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="TokenValidator">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.guard.html#fracm.guard.TokenValidator">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">TokenValidator</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Checks a bearer token for one FHIR base URL, or for one of several."""</span>
+
+<div class="viewcode-block" id="TokenValidator.validate">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.guard.html#fracm.guard.TokenValidator.validate">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">validate</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">token</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">audience</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">audiences</span><span class="p">:</span> <span class="n">Collection</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ValidatedToken</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the token's grant.</span>
+
+<span class="sd">        Pass exactly one of ``audience`` and ``audiences``. With ``audiences`` the token must</span>
+<span class="sd">        be issued for one of them (feature 006 research R3); the matched one is returned in</span>
+<span class="sd">        :attr:`ValidatedToken.audience`.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: When both or neither of ``audience`` and ``audiences`` are given.</span>
+<span class="sd">            TokenRejected: When the token is not valid for ``audience`` / any of ``audiences``.</span>
+<span class="sd">            AuthorizationServerUnavailable: When validation needs the authorization server and</span>
+<span class="sd">                it cannot be reached (fail closed, FR-006).</span>
+<span class="sd">        """</span>
+        <span class="o">...</span></div>
+</div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_wanted_audiences</span><span class="p">(</span><span class="n">audience</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">audiences</span><span class="p">:</span> <span class="n">Collection</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Return the accepted audiences of a ``validate`` call.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: When both or neither of ``audience`` and ``audiences`` are given.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">audience</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="ow">not</span> <span class="n">audiences</span><span class="p">):</span>
+        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"pass exactly one of audience and audiences"</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">audience</span><span class="p">,)</span> <span class="k">if</span> <span class="n">audience</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">audiences</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_matched</span><span class="p">(</span><span class="n">wanted</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">issued</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return the first wanted audience the token was issued for."""</span>
+    <span class="k">for</span> <span class="n">candidate</span> <span class="ow">in</span> <span class="n">wanted</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">candidate</span> <span class="ow">in</span> <span class="n">issued</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">candidate</span>
+    <span class="n">msg</span> <span class="o">=</span> <span class="s2">"the token was issued for another FHIR server"</span>
+    <span class="k">raise</span> <span class="n">TokenRejected</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_parse_scopes</span><span class="p">(</span><span class="n">scope</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ScopeSet</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">parse_scopes</span><span class="p">(</span><span class="n">scope</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="n">STORED_SCOPES</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_audiences</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">value</span><span class="p">,)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">a</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"list[object]"</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="nb">str</span><span class="p">))</span>
+    <span class="k">return</span> <span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_fhir_user</span><span class="p">(</span><span class="n">scopes</span><span class="p">:</span> <span class="n">ScopeSet</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``fhirUser`` is part of the grant only when the scope was granted."""</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">scopes</span><span class="o">.</span><span class="n">has_identity</span><span class="p">(</span><span class="n">IdentityScopeName</span><span class="o">.</span><span class="n">FHIR_USER</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">value</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+
+<div class="viewcode-block" id="InProcessValidator">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.guard.html#fracm.guard.InProcessValidator">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">InProcessValidator</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Validates against the token records of an authorization server in the same process.</span>
+
+<span class="sd">    Uses feature 004's :class:`~fracm.tokens.TokenInspector`: signature with a published key,</span>
+<span class="sd">    issuer, stored record, client status, expiry and revocation, all checked on every request</span>
+<span class="sd">    (revocation is immediate).</span>
+<span class="sd">    """</span>
+
+<div class="viewcode-block" id="InProcessValidator.__init__">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.guard.html#fracm.guard.InProcessValidator.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inspector</span><span class="p">:</span> <span class="n">TokenInspector</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">clock</span><span class="p">:</span> <span class="n">Clock</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_inspector</span> <span class="o">=</span> <span class="n">inspector</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_clock</span> <span class="o">=</span> <span class="n">clock</span> <span class="ow">or</span> <span class="n">inspector</span><span class="o">.</span><span class="n">clock</span></div>
+
+
+<div class="viewcode-block" id="InProcessValidator.validate">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.guard.html#fracm.guard.InProcessValidator.validate">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">validate</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">token</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">audience</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">audiences</span><span class="p">:</span> <span class="n">Collection</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ValidatedToken</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the grant of an active access token issued for an accepted audience."""</span>
+        <span class="n">wanted</span> <span class="o">=</span> <span class="n">_wanted_audiences</span><span class="p">(</span><span class="n">audience</span><span class="p">,</span> <span class="n">audiences</span><span class="p">)</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_inspector</span><span class="o">.</span><span class="n">inspect</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">found</span><span class="p">,</span> <span class="n">InspectedAccessToken</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">found</span><span class="o">.</span><span class="n">is_active</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_clock</span><span class="o">.</span><span class="n">now</span><span class="p">()):</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">"the token is unknown, expired, revoked or not an access token"</span>
+            <span class="k">raise</span> <span class="n">TokenRejected</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="n">record</span> <span class="o">=</span> <span class="n">found</span><span class="o">.</span><span class="n">record</span>
+        <span class="n">_matched</span><span class="p">(</span><span class="n">wanted</span><span class="p">,</span> <span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">aud</span><span class="p">,))</span>
+        <span class="n">scopes</span> <span class="o">=</span> <span class="n">_parse_scopes</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">scopes</span><span class="p">)</span>
+        <span class="n">context</span> <span class="o">=</span> <span class="n">GrantContext</span><span class="o">.</span><span class="n">from_json</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">context</span><span class="p">)</span>
+        <span class="n">subject</span> <span class="o">=</span> <span class="n">found</span><span class="o">.</span><span class="n">claims</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"sub"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">ValidatedToken</span><span class="p">(</span>
+            <span class="n">client_id</span><span class="o">=</span><span class="n">record</span><span class="o">.</span><span class="n">client_id</span><span class="p">,</span>
+            <span class="n">scopes</span><span class="o">=</span><span class="n">scopes</span><span class="p">,</span>
+            <span class="n">subject</span><span class="o">=</span><span class="n">subject</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">subject</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="n">record</span><span class="o">.</span><span class="n">client_id</span><span class="p">,</span>
+            <span class="n">audience</span><span class="o">=</span><span class="n">record</span><span class="o">.</span><span class="n">aud</span><span class="p">,</span>
+            <span class="n">expires_at</span><span class="o">=</span><span class="n">record</span><span class="o">.</span><span class="n">expires_at</span><span class="p">,</span>
+            <span class="n">fhir_user</span><span class="o">=</span><span class="n">_fhir_user</span><span class="p">(</span><span class="n">scopes</span><span class="p">,</span> <span class="n">context</span><span class="o">.</span><span class="n">fhir_user</span><span class="p">),</span>
+            <span class="n">launch</span><span class="o">=</span><span class="n">context</span><span class="o">.</span><span class="n">launch</span><span class="p">,</span>
+        <span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="IntrospectionValidator">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.guard.html#fracm.guard.IntrospectionValidator">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">IntrospectionValidator</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Validates by RFC 7662 introspection at a remote authorization server (research R4).</span>
+
+<span class="sd">    Answers are not cached unless ``introspection_cache_seconds`` is set (at most 60 s). A cached</span>
+<span class="sd">    answer never outlives the token's ``exp``, and inactive answers are never cached.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        settings: Guard settings with ``introspection_endpoint`` and</span>
+<span class="sd">            ``resource_server_credential`` (feature 004 resource-server credential).</span>
+<span class="sd">        transport: An httpx transport (tests).</span>
+<span class="sd">        clock: The time source.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ConfigurationError: When the introspection settings are missing.</span>
+<span class="sd">    """</span>
+
+    <span class="n">max_cache_entries</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10_000</span>
+<span class="w">    </span><span class="sd">"""Upper bound of cached answers; when reached, expired entries go first, then all."""</span>
+
+<div class="viewcode-block" id="IntrospectionValidator.__init__">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.guard.html#fracm.guard.IntrospectionValidator.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">settings</span><span class="p">:</span> <span class="n">GuardSettings</span><span class="p">,</span>
+        <span class="n">transport</span><span class="p">:</span> <span class="n">httpx</span><span class="o">.</span><span class="n">AsyncBaseTransport</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">clock</span><span class="p">:</span> <span class="n">Clock</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">settings</span><span class="o">.</span><span class="n">introspection_endpoint</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">settings</span><span class="o">.</span><span class="n">resource_server_credential</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="s2">"IntrospectionValidator requires introspection_endpoint and "</span>
+                <span class="s2">"resource_server_credential"</span>
+            <span class="p">)</span>
+            <span class="k">raise</span> <span class="n">ConfigurationError</span><span class="p">((</span><span class="n">msg</span><span class="p">,))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_endpoint</span> <span class="o">=</span> <span class="n">settings</span><span class="o">.</span><span class="n">introspection_endpoint</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_credential</span> <span class="o">=</span> <span class="n">settings</span><span class="o">.</span><span class="n">resource_server_credential</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_window</span> <span class="o">=</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">introspection_cache_seconds</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_client</span> <span class="o">=</span> <span class="n">httpx</span><span class="o">.</span><span class="n">AsyncClient</span><span class="p">(</span>
+            <span class="n">transport</span><span class="o">=</span><span class="n">transport</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">timeout_seconds</span><span class="p">,</span> <span class="n">follow_redirects</span><span class="o">=</span><span class="kc">False</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_clock</span> <span class="o">=</span> <span class="n">clock</span> <span class="ow">or</span> <span class="n">SystemClock</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_cache</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">bytes</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">datetime</span><span class="p">,</span> <span class="n">ValidatedToken</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{}</span></div>
+
+
+<div class="viewcode-block" id="IntrospectionValidator.validate">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.guard.html#fracm.guard.IntrospectionValidator.validate">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">validate</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">token</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">audience</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">audiences</span><span class="p">:</span> <span class="n">Collection</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ValidatedToken</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the grant of an active token issued for an accepted audience (one call)."""</span>
+        <span class="n">wanted</span> <span class="o">=</span> <span class="n">_wanted_audiences</span><span class="p">(</span><span class="n">audience</span><span class="p">,</span> <span class="n">audiences</span><span class="p">)</span>
+        <span class="n">now</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_clock</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">token</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span><span class="o">.</span><span class="n">digest</span><span class="p">()</span>
+        <span class="n">cached</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cache</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">cached</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">cached</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">now</span><span class="p">:</span>
+            <span class="n">_</span><span class="p">,</span> <span class="n">found</span><span class="p">,</span> <span class="n">issued</span> <span class="o">=</span> <span class="n">cached</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">found</span><span class="p">,</span> <span class="n">issued</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_introspect</span><span class="p">(</span><span class="n">token</span><span class="p">,</span> <span class="n">now</span><span class="o">=</span><span class="n">now</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_window</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_remember</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">found</span><span class="p">,</span> <span class="n">issued</span><span class="p">,</span> <span class="n">now</span><span class="p">)</span>
+        <span class="n">audience</span> <span class="o">=</span> <span class="n">_matched</span><span class="p">(</span><span class="n">wanted</span><span class="p">,</span> <span class="n">issued</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">found</span> <span class="k">if</span> <span class="n">found</span><span class="o">.</span><span class="n">audience</span> <span class="o">==</span> <span class="n">audience</span> <span class="k">else</span> <span class="n">replace</span><span class="p">(</span><span class="n">found</span><span class="p">,</span> <span class="n">audience</span><span class="o">=</span><span class="n">audience</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_remember</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">found</span><span class="p">:</span> <span class="n">ValidatedToken</span><span class="p">,</span> <span class="n">issued</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">now</span><span class="p">:</span> <span class="n">datetime</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_cache</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_cache_entries</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_cache</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cache</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">now</span><span class="p">}</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_cache</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_cache_entries</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_cache</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_cache</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">now</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">_window</span><span class="p">,</span> <span class="n">found</span><span class="o">.</span><span class="n">expires_at</span><span class="p">),</span> <span class="n">found</span><span class="p">,</span> <span class="n">issued</span><span class="p">)</span>
+
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_introspect</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">token</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">now</span><span class="p">:</span> <span class="n">datetime</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">ValidatedToken</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">"""Return the grant (audience: the first issued one) and every issued audience."""</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_client</span><span class="o">.</span><span class="n">post</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_endpoint</span><span class="p">,</span>
+                <span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">"token"</span><span class="p">:</span> <span class="n">token</span><span class="p">},</span>
+                <span class="n">headers</span><span class="o">=</span><span class="p">{</span><span class="s2">"Authorization"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Bearer </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_credential</span><span class="o">.</span><span class="n">get_secret_value</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">},</span>
+            <span class="p">)</span>
+            <span class="n">body</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span> <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">200</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="k">except</span> <span class="p">(</span><span class="n">httpx</span><span class="o">.</span><span class="n">HTTPError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
+            <span class="n">body</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">body</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">"the introspection endpoint did not answer"</span>
+            <span class="k">raise</span> <span class="n">AuthorizationServerUnavailable</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="n">answer</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"dict[str, object]"</span><span class="p">,</span> <span class="n">body</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">answer</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"active"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">"the authorization server reports the token inactive"</span>
+            <span class="k">raise</span> <span class="n">TokenRejected</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_grant</span><span class="p">(</span><span class="n">answer</span><span class="p">,</span> <span class="n">now</span><span class="o">=</span><span class="n">now</span><span class="p">)</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_grant</span><span class="p">(</span>
+        <span class="n">answer</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="n">now</span><span class="p">:</span> <span class="n">datetime</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">ValidatedToken</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]:</span>
+        <span class="n">client_id</span><span class="p">,</span> <span class="n">scope</span><span class="p">,</span> <span class="n">exp</span> <span class="o">=</span> <span class="n">answer</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"client_id"</span><span class="p">),</span> <span class="n">answer</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"scope"</span><span class="p">),</span> <span class="n">answer</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"exp"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">client_id</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">scope</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">exp</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">"the introspection answer lacks client_id, scope or exp"</span>
+            <span class="k">raise</span> <span class="n">AuthorizationServerUnavailable</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="n">expires_at</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">fromtimestamp</span><span class="p">(</span><span class="n">exp</span><span class="p">,</span> <span class="n">UTC</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">expires_at</span> <span class="o">&lt;=</span> <span class="n">now</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">"the token has expired"</span>
+            <span class="k">raise</span> <span class="n">TokenRejected</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="n">issued</span> <span class="o">=</span> <span class="n">_audiences</span><span class="p">(</span><span class="n">answer</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"aud"</span><span class="p">))</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">issued</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">"the token was issued for another FHIR server"</span>
+            <span class="k">raise</span> <span class="n">TokenRejected</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">launch</span> <span class="o">=</span> <span class="n">LaunchContext</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span>
+                <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">answer</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">_LAUNCH_FIELDS</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">answer</span><span class="p">}</span>
+            <span class="p">)</span>
+        <span class="k">except</span> <span class="n">ValidationError</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">"the introspection answer has an invalid launch context"</span>
+            <span class="k">raise</span> <span class="n">AuthorizationServerUnavailable</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+        <span class="n">scopes</span> <span class="o">=</span> <span class="n">_parse_scopes</span><span class="p">(</span><span class="n">scope</span><span class="p">)</span>
+        <span class="n">subject</span> <span class="o">=</span> <span class="n">answer</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"sub"</span><span class="p">)</span>
+        <span class="n">grant</span> <span class="o">=</span> <span class="n">ValidatedToken</span><span class="p">(</span>
+            <span class="n">client_id</span><span class="o">=</span><span class="n">client_id</span><span class="p">,</span>
+            <span class="n">scopes</span><span class="o">=</span><span class="n">scopes</span><span class="p">,</span>
+            <span class="n">subject</span><span class="o">=</span><span class="n">subject</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">subject</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="n">client_id</span><span class="p">,</span>
+            <span class="n">audience</span><span class="o">=</span><span class="n">issued</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+            <span class="n">expires_at</span><span class="o">=</span><span class="n">expires_at</span><span class="p">,</span>
+            <span class="n">fhir_user</span><span class="o">=</span><span class="n">_fhir_user</span><span class="p">(</span><span class="n">scopes</span><span class="p">,</span> <span class="n">answer</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fhirUser"</span><span class="p">)),</span>
+            <span class="n">launch</span><span class="o">=</span><span class="n">launch</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">grant</span><span class="p">,</span> <span class="n">issued</span></div>
+
+
+
+<div class="viewcode-block" id="LocalJwtValidator">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.guard.html#fracm.guard.LocalJwtValidator">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">LocalJwtValidator</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Validates fracm's RS256 JWT access tokens locally, without the authorization server.</span>
+
+<span class="sd">    Revocation is not seen until the token expires; choose this only when that is acceptable.</span>
+<span class="sd">    ``fhirContext`` is not in the token (feature 003), so ``launch.fhir_context`` is empty.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        settings: Guard settings (``issuer``, ``leeway_seconds``, and ``jwks_uri`` unless</span>
+<span class="sd">            ``keys`` is given).</span>
+<span class="sd">        keys: The authorization server's key provider, when it runs in the same process.</span>
+<span class="sd">        fetcher: Fetches ``jwks_uri`` (one refetch per unknown ``kid``, rate-limited).</span>
+<span class="sd">        clock: The time source.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ConfigurationError: Without ``keys`` and without ``jwks_uri``.</span>
+<span class="sd">    """</span>
+
+<div class="viewcode-block" id="LocalJwtValidator.__init__">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.guard.html#fracm.guard.LocalJwtValidator.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">settings</span><span class="p">:</span> <span class="n">GuardSettings</span><span class="p">,</span>
+        <span class="n">keys</span><span class="p">:</span> <span class="n">KeyProvider</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">fetcher</span><span class="p">:</span> <span class="n">JwksFetcher</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">clock</span><span class="p">:</span> <span class="n">Clock</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">keys</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">settings</span><span class="o">.</span><span class="n">jwks_uri</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">"LocalJwtValidator requires a key provider or GuardSettings.jwks_uri"</span>
+            <span class="k">raise</span> <span class="n">ConfigurationError</span><span class="p">((</span><span class="n">msg</span><span class="p">,))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_issuer</span> <span class="o">=</span> <span class="n">settings</span><span class="o">.</span><span class="n">issuer</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_jwks_uri</span> <span class="o">=</span> <span class="n">settings</span><span class="o">.</span><span class="n">jwks_uri</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_keys</span> <span class="o">=</span> <span class="n">keys</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_fetcher</span> <span class="o">=</span> <span class="n">fetcher</span> <span class="ow">or</span> <span class="n">JwksFetcher</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_leeway</span> <span class="o">=</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">leeway_seconds</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_clock</span> <span class="o">=</span> <span class="n">clock</span> <span class="ow">or</span> <span class="n">SystemClock</span><span class="p">()</span></div>
+
+
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_key_set</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kid</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">KeySet</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_keys</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">published</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_keys</span><span class="o">.</span><span class="n">public_keys</span><span class="p">()</span>
+            <span class="k">return</span> <span class="n">KeySet</span><span class="o">.</span><span class="n">import_key_set</span><span class="p">(</span><span class="n">cast</span><span class="p">(</span><span class="s2">"dict[str, object]"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"keys"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">published</span><span class="p">)}))</span>  <span class="c1"># type: ignore[arg-type]</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">_jwks_uri</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>  <span class="c1"># noqa: S101 - guaranteed by __init__</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">keys</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fetcher</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_jwks_uri</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">k</span><span class="o">.</span><span class="n">kid</span> <span class="o">==</span> <span class="n">kid</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="o">.</span><span class="n">keys</span><span class="p">):</span>
+                <span class="n">keys</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fetcher</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_jwks_uri</span><span class="p">,</span> <span class="n">refresh_for_kid</span><span class="o">=</span><span class="n">kid</span><span class="p">)</span>
+        <span class="k">except</span> <span class="n">KeysUnavailable</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">"the authorization server's keys cannot be fetched"</span>
+            <span class="k">raise</span> <span class="n">AuthorizationServerUnavailable</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+        <span class="k">return</span> <span class="n">keys</span>
+
+<div class="viewcode-block" id="LocalJwtValidator.validate">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.guard.html#fracm.guard.LocalJwtValidator.validate">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">validate</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">token</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">audience</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">audiences</span><span class="p">:</span> <span class="n">Collection</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ValidatedToken</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the grant of a valid, unexpired token issued for an accepted audience."""</span>
+        <span class="n">wanted</span> <span class="o">=</span> <span class="n">_wanted_audiences</span><span class="p">(</span><span class="n">audience</span><span class="p">,</span> <span class="n">audiences</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">header</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">jws</span><span class="o">.</span><span class="n">extract_compact</span><span class="p">(</span><span class="n">token</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"ascii"</span><span class="p">))</span><span class="o">.</span><span class="n">headers</span><span class="p">())</span>
+        <span class="k">except</span> <span class="p">(</span><span class="n">JoseError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">,</span> <span class="ne">UnicodeError</span><span class="p">):</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">"the token is not a JWT"</span>
+            <span class="k">raise</span> <span class="n">TokenRejected</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+        <span class="n">kid</span> <span class="o">=</span> <span class="n">header</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"kid"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">header</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"typ"</span><span class="p">,</span> <span class="s2">""</span><span class="p">))</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">!=</span> <span class="n">_ACCESS_TOKEN_TYPE</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">kid</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">"the token is not an access token"</span>
+            <span class="k">raise</span> <span class="n">TokenRejected</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="n">key_set</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_key_set</span><span class="p">(</span><span class="n">kid</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">k</span><span class="o">.</span><span class="n">kid</span> <span class="o">==</span> <span class="n">kid</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">key_set</span><span class="o">.</span><span class="n">keys</span><span class="p">):</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">"the token is signed with an unknown key"</span>
+            <span class="k">raise</span> <span class="n">TokenRejected</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">claims</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">jwt</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">token</span><span class="p">,</span> <span class="n">key_set</span><span class="p">,</span> <span class="n">algorithms</span><span class="o">=</span><span class="p">[</span><span class="s2">"RS256"</span><span class="p">])</span><span class="o">.</span><span class="n">claims</span><span class="p">)</span>
+        <span class="k">except</span> <span class="p">(</span><span class="n">JoseError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">JSONDecodeError</span><span class="p">):</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">"the token signature is invalid"</span>
+            <span class="k">raise</span> <span class="n">TokenRejected</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_grant</span><span class="p">(</span><span class="n">claims</span><span class="p">,</span> <span class="n">wanted</span><span class="o">=</span><span class="n">wanted</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_grant</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">claims</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="n">wanted</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">ValidatedToken</span><span class="p">:</span>
+        <span class="n">client_id</span><span class="p">,</span> <span class="n">scope</span><span class="p">,</span> <span class="n">exp</span> <span class="o">=</span> <span class="n">claims</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"client_id"</span><span class="p">),</span> <span class="n">claims</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"scope"</span><span class="p">),</span> <span class="n">claims</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"exp"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="n">claims</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"iss"</span><span class="p">)</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_issuer</span>
+            <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">client_id</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span>
+            <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">scope</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span>
+            <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">exp</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span>
+        <span class="p">):</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">"the token lacks required claims or has another issuer"</span>
+            <span class="k">raise</span> <span class="n">TokenRejected</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="n">expires_at</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">fromtimestamp</span><span class="p">(</span><span class="n">exp</span><span class="p">,</span> <span class="n">UTC</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">expires_at</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">_leeway</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_clock</span><span class="o">.</span><span class="n">now</span><span class="p">():</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">"the token has expired"</span>
+            <span class="k">raise</span> <span class="n">TokenRejected</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+        <span class="n">audience</span> <span class="o">=</span> <span class="n">_matched</span><span class="p">(</span><span class="n">wanted</span><span class="p">,</span> <span class="n">_audiences</span><span class="p">(</span><span class="n">claims</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"aud"</span><span class="p">)))</span>
+        <span class="n">scopes</span> <span class="o">=</span> <span class="n">_parse_scopes</span><span class="p">(</span><span class="n">scope</span><span class="p">)</span>
+        <span class="n">patient</span><span class="p">,</span> <span class="n">encounter</span><span class="p">,</span> <span class="n">subject</span> <span class="o">=</span> <span class="p">(</span><span class="n">claims</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"patient"</span><span class="p">,</span> <span class="s2">"encounter"</span><span class="p">,</span> <span class="s2">"sub"</span><span class="p">))</span>
+        <span class="n">launch</span> <span class="o">=</span> <span class="n">LaunchContext</span><span class="p">(</span>
+            <span class="n">patient</span><span class="o">=</span><span class="n">patient</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">patient</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">encounter</span><span class="o">=</span><span class="n">encounter</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">encounter</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">ValidatedToken</span><span class="p">(</span>
+            <span class="n">client_id</span><span class="o">=</span><span class="n">client_id</span><span class="p">,</span>
+            <span class="n">scopes</span><span class="o">=</span><span class="n">scopes</span><span class="p">,</span>
+            <span class="n">subject</span><span class="o">=</span><span class="n">subject</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">subject</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="n">client_id</span><span class="p">,</span>
+            <span class="n">audience</span><span class="o">=</span><span class="n">audience</span><span class="p">,</span>
+            <span class="n">expires_at</span><span class="o">=</span><span class="n">expires_at</span><span class="p">,</span>
+            <span class="n">fhir_user</span><span class="o">=</span><span class="n">_fhir_user</span><span class="p">(</span><span class="n">scopes</span><span class="p">,</span> <span class="n">claims</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fhirUser"</span><span class="p">)),</span>
+            <span class="n">launch</span><span class="o">=</span><span class="n">launch</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright fhir-resource-access-control-manager contributors, Apache-2.0.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-09.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

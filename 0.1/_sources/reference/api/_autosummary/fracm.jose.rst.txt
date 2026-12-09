@@ -1,0 +1,106 @@
+﻿fracm.jose
+==========
+
+.. meta::
+   :description: Reference for fracm.jose: every name it exports, with signatures, types and docstrings.
+
+.. automodule:: fracm.jose
+   :no-members:
+
+.. currentmodule:: fracm.jose
+
+
+.. autosummary::
+   :nosignatures:
+
+   REGISTERED_CLAIMS
+   CachedKeySet
+   InMemoryKeySetCache
+   JwksFetcher
+   JwksValidationError
+   KeySetCache
+   KeySetProvider
+   KeysUnavailable
+   SafeNetworkBackend
+   SafeTransport
+   SoftwareStatementError
+   UnsafeDestinationError
+   check_jwks_uri
+   key_fits_algorithm
+   lifetime_from_headers
+   validate_public_jwks
+   verify_software_statement
+
+
+
+Classes
+-------
+
+
+.. autoclass:: CachedKeySet
+   :members:
+   :show-inheritance:
+
+.. autoclass:: InMemoryKeySetCache
+   :members:
+   :show-inheritance:
+
+.. autoclass:: JwksFetcher
+   :members:
+   :show-inheritance:
+
+.. autoclass:: KeySetCache
+   :members:
+   :show-inheritance:
+
+.. autoclass:: KeySetProvider
+   :members:
+   :show-inheritance:
+
+.. autoclass:: SafeNetworkBackend
+   :members:
+   :show-inheritance:
+
+.. autoclass:: SafeTransport
+   :members:
+   :show-inheritance:
+
+Exceptions
+----------
+
+
+.. autoexception:: JwksValidationError
+   :members:
+   :show-inheritance:
+
+.. autoexception:: KeysUnavailable
+   :members:
+   :show-inheritance:
+
+.. autoexception:: SoftwareStatementError
+   :members:
+   :show-inheritance:
+
+.. autoexception:: UnsafeDestinationError
+   :members:
+   :show-inheritance:
+
+Functions
+---------
+
+
+.. autofunction:: check_jwks_uri
+
+.. autofunction:: key_fits_algorithm
+
+.. autofunction:: lifetime_from_headers
+
+.. autofunction:: validate_public_jwks
+
+.. autofunction:: verify_software_statement
+
+Constants and type aliases
+--------------------------
+
+
+.. autodata:: REGISTERED_CLAIMS

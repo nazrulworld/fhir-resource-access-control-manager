@@ -1,0 +1,2169 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Reference for fracm.clients: every name it exports, with signatures, types and docstrings." name="description" />
+
+    <title>fracm.clients &#8212; fracm</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/fracm.css?v=c649f096" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=08e7b316"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/api/_autosummary/fracm.clients';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://nazrul.dk/fhir-resource-access-control-manager/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/fracm-a11y.js?v=71861e05"></script>
+    <link rel="canonical" href="https://nazrul.dk/fhir-resource-access-control-manager/0.1/reference/api/_autosummary/fracm.clients.html" />
+    <link rel="icon" href="../../../_static/logo.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="fracm.storage" href="fracm.storage.html" />
+    <link rel="prev" title="fracm.discovery" href="fracm.discovery.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1" />
+    <meta name="docbuild:last-update" content="2026-12-09"/>
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  
+
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">fracm</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">Python API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="fracm.scopes.html">fracm.scopes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.config.html">fracm.config</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.server.html">fracm.server</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.discovery.html">fracm.discovery</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">fracm.clients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.storage.html">fracm.storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.admin.html">fracm.admin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.registration.html">fracm.registration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.authz.html">fracm.authz</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.tokens.html">fracm.tokens</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.token_endpoint.html">fracm.token_endpoint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.keys.html">fracm.keys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.jose.html">fracm.jose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.introspection.html">fracm.introspection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.revocation.html">fracm.revocation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.resource_servers.html">fracm.resource_servers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.guard.html">fracm.guard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.guard.testing.html">fracm.guard.testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.appstate.html">fracm.appstate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.brands.html">fracm.brands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.db.html">fracm.db</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.fhir.html">fracm.fhir</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.ui.html">fracm.ui</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.web.html">fracm.web</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.errors.html">fracm.errors</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../protocols.html">Extension points</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../settings.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../endpoints.html">HTTP endpoints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../errors.html">Errors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command-line tools</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Python API</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">fracm.clients</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-fracm.clients">
+<span id="fracm-clients"></span><h1>fracm.clients<a class="headerlink" href="#module-fracm.clients" title="Link to this heading">#</a></h1>
+<p>The SMART client registry: domain model, validation, storage ports and service.</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.clients.REDIRECT_CODES" title="fracm.clients.REDIRECT_CODES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">REDIRECT_CODES</span></code></a></p></td>
+<td><p>Codes that RFC 7591 reports as <code class="docutils literal notranslate"><span class="pre">invalid_redirect_uri</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.clients.SERVER_MANAGED_FIELDS" title="fracm.clients.SERVER_MANAGED_FIELDS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SERVER_MANAGED_FIELDS</span></code></a></p></td>
+<td><p>Fields a caller may never set.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.clients.Argon2idHasher" title="fracm.clients.Argon2idHasher"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Argon2idHasher</span></code></a></p></td>
+<td><p>Argon2id hasher.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.clients.Client" title="fracm.clients.Client"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Client</span></code></a></p></td>
+<td><p>A registered client (FR-011).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.clients.ClientDraft" title="fracm.clients.ClientDraft"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ClientDraft</span></code></a></p></td>
+<td><p>Input for creating or replacing a client, before validation.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.clients.ClientEvent" title="fracm.clients.ClientEvent"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ClientEvent</span></code></a></p></td>
+<td><p>A client lifecycle notification (FR-020).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.clients.ClientEventType" title="fracm.clients.ClientEventType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ClientEventType</span></code></a></p></td>
+<td><p>Kinds of client lifecycle events (FR-020).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.clients.ClientNotFound" title="fracm.clients.ClientNotFound"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ClientNotFound</span></code></a></p></td>
+<td><p>No client with this identifier exists (administrative lookups).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.clients.ClientService" title="fracm.clients.ClientService"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ClientService</span></code></a></p></td>
+<td><p>Create, read, update and delete clients, and verify their secrets.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.clients.ClientStatus" title="fracm.clients.ClientStatus"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ClientStatus</span></code></a></p></td>
+<td><p>Lifecycle state of a client.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.clients.ClientType" title="fracm.clients.ClientType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ClientType</span></code></a></p></td>
+<td><p>SMART client types (the <code class="docutils literal notranslate"><span class="pre">client-*.html</span></code> pages of the IG).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.clients.ClientUnavailable" title="fracm.clients.ClientUnavailable"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ClientUnavailable</span></code></a></p></td>
+<td><p>The client cannot be used (FR-018).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.clients.ClientValidationCode" title="fracm.clients.ClientValidationCode"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ClientValidationCode</span></code></a></p></td>
+<td><p>Stable, machine-readable reasons for rejecting a client (public contract).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.clients.ClientValidationError" title="fracm.clients.ClientValidationError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ClientValidationError</span></code></a></p></td>
+<td><p>A client registration was rejected.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.clients.ClientValidationIssue" title="fracm.clients.ClientValidationIssue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ClientValidationIssue</span></code></a></p></td>
+<td><p>One problem with a client registration.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.clients.GrantType" title="fracm.clients.GrantType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GrantType</span></code></a></p></td>
+<td><p>OAuth grant types that SMART uses.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.clients.InvalidCursorError" title="fracm.clients.InvalidCursorError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">InvalidCursorError</span></code></a></p></td>
+<td><p>A pagination cursor could not be decoded.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.clients.IssuedSecret" title="fracm.clients.IssuedSecret"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IssuedSecret</span></code></a></p></td>
+<td><p>A newly issued client secret.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.clients.ListenerErrorHandler" title="fracm.clients.ListenerErrorHandler"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ListenerErrorHandler</span></code></a></p></td>
+<td><p>Called when a lifecycle listener raises.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.clients.Page" title="fracm.clients.Page"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Page</span></code></a></p></td>
+<td><p>One page of a keyset-paginated listing.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.clients.RegistrationOrigin" title="fracm.clients.RegistrationOrigin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RegistrationOrigin</span></code></a></p></td>
+<td><p>How a client was registered.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.clients.Secret" title="fracm.clients.Secret"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Secret</span></code></a></p></td>
+<td><p>A credential value whose <code class="docutils literal notranslate"><span class="pre">str</span></code> and <code class="docutils literal notranslate"><span class="pre">repr</span></code> are masked (SC-008).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.clients.SecretHasher" title="fracm.clients.SecretHasher"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SecretHasher</span></code></a></p></td>
+<td><p>Hashes and verifies client secrets.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.clients.SecretState" title="fracm.clients.SecretState"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SecretState</span></code></a></p></td>
+<td><p>The stored verifiers of a symmetric client's secret (FR-014).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.clients.SessionProvider" title="fracm.clients.SessionProvider"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SessionProvider</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.clients.TokenEndpointAuthMethod" title="fracm.clients.TokenEndpointAuthMethod"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TokenEndpointAuthMethod</span></code></a></p></td>
+<td><p>Token endpoint client authentication methods (RFC 7591 §2, RFC 7523).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.clients.apply_merge_patch" title="fracm.clients.apply_merge_patch"><code class="xref py py-obj docutils literal notranslate"><span class="pre">apply_merge_patch</span></code></a></p></td>
+<td><p>Apply a JSON Merge Patch (RFC 7396) to <code class="docutils literal notranslate"><span class="pre">target</span></code> and return the result.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.clients.client_to_metadata" title="fracm.clients.client_to_metadata"><code class="xref py py-obj docutils literal notranslate"><span class="pre">client_to_metadata</span></code></a></p></td>
+<td><p>Return the client as RFC 7591 metadata.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.clients.draft_from_metadata" title="fracm.clients.draft_from_metadata"><code class="xref py py-obj docutils literal notranslate"><span class="pre">draft_from_metadata</span></code></a></p></td>
+<td><p>Build a <a class="reference internal" href="#fracm.clients.ClientDraft" title="fracm.clients.ClientDraft"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClientDraft</span></code></a> from RFC 7591 metadata (plus fracm's admin fields).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.clients.generate_client_id" title="fracm.clients.generate_client_id"><code class="xref py py-obj docutils literal notranslate"><span class="pre">generate_client_id</span></code></a></p></td>
+<td><p>Return an unguessable, URL-safe client identifier with 128 bits of entropy.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.clients.generate_secret" title="fracm.clients.generate_secret"><code class="xref py py-obj docutils literal notranslate"><span class="pre">generate_secret</span></code></a></p></td>
+<td><p>Return a URL-safe random secret with 256 bits of entropy (43 characters).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.clients.redirect_uri_problem" title="fracm.clients.redirect_uri_problem"><code class="xref py py-obj docutils literal notranslate"><span class="pre">redirect_uri_problem</span></code></a></p></td>
+<td><p>Return why <code class="docutils literal notranslate"><span class="pre">uri</span></code> is not an acceptable redirect URI, or None if it is acceptable.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.clients.token_digest" title="fracm.clients.token_digest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">token_digest</span></code></a></p></td>
+<td><p>Return the SHA-256 digest used to store and look up a bearer token.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.clients.validate_client" title="fracm.clients.validate_client"><code class="xref py py-obj docutils literal notranslate"><span class="pre">validate_client</span></code></a></p></td>
+<td><p>Validate <code class="docutils literal notranslate"><span class="pre">draft</span></code> against SMART and OAuth rules and return the normalised client.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.clients.Argon2idHasher">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.clients.</span></span><span class="sig-name descname"><span class="pre">Argon2idHasher</span></span><a class="reference internal" href="../../../_modules/fracm/clients/secrets.html#Argon2idHasher"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.Argon2idHasher" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Argon2id hasher. The defaults follow the OWASP 2025 recommendation (19 MiB, t=2, p=1).</p>
+<p>Hashing takes about 20 ms. Call it from a worker thread in async code.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.Argon2idHasher.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">memory_cost</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">19456</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iterations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lanes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/clients/secrets.html#Argon2idHasher.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.Argon2idHasher.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>memory_cost</strong> (<em>int</em>)</p></li>
+<li><p><strong>iterations</strong> (<em>int</em>)</p></li>
+<li><p><strong>lanes</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.Argon2idHasher.hash">
+<span class="sig-name descname"><span class="pre">hash</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">secret</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/clients/secrets.html#Argon2idHasher.hash"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.Argon2idHasher.hash" title="Link to this definition">#</a></dt>
+<dd><p>Return an Argon2id PHC string for <code class="docutils literal notranslate"><span class="pre">secret</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>secret</strong> (<em>str</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>str</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.Argon2idHasher.verify">
+<span class="sig-name descname"><span class="pre">verify</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">secret</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verifier</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/clients/secrets.html#Argon2idHasher.verify"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.Argon2idHasher.verify" title="Link to this definition">#</a></dt>
+<dd><p>Return whether <code class="docutils literal notranslate"><span class="pre">secret</span></code> matches the PHC string <code class="docutils literal notranslate"><span class="pre">verifier</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>secret</strong> (<em>str</em>)</p></li>
+<li><p><strong>verifier</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>bool</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.Argon2idHasher.needs_rehash">
+<span class="sig-name descname"><span class="pre">needs_rehash</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">verifier</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/clients/secrets.html#Argon2idHasher.needs_rehash"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.Argon2idHasher.needs_rehash" title="Link to this definition">#</a></dt>
+<dd><p>Return whether <code class="docutils literal notranslate"><span class="pre">verifier</span></code> uses parameters other than this hasher’s.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>verifier</strong> (<em>str</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>bool</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.clients.Client">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.clients.</span></span><span class="sig-name descname"><span class="pre">Client</span></span><a class="reference internal" href="../../../_modules/fracm/clients/model.html#Client"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.Client" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>A registered client (FR-011). It never contains secret values or private keys.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.clients.Client.client_id">
+<span class="sig-name descname"><span class="pre">client_id</span></span><a class="headerlink" href="#fracm.clients.Client.client_id" title="Link to this definition">#</a></dt>
+<dd><p>The unique identifier.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.clients.Client.client_type">
+<span class="sig-name descname"><span class="pre">client_type</span></span><a class="headerlink" href="#fracm.clients.Client.client_type" title="Link to this definition">#</a></dt>
+<dd><p>Public, confidential-symmetric or confidential-asymmetric.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#fracm.clients.ClientType" title="fracm.clients.ClientType"><em>ClientType</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.clients.Client.token_endpoint_auth_method">
+<span class="sig-name descname"><span class="pre">token_endpoint_auth_method</span></span><a class="headerlink" href="#fracm.clients.Client.token_endpoint_auth_method" title="Link to this definition">#</a></dt>
+<dd><p>How the client authenticates at the token endpoint.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#fracm.clients.TokenEndpointAuthMethod" title="fracm.clients.TokenEndpointAuthMethod"><em>TokenEndpointAuthMethod</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.clients.Client.grant_types">
+<span class="sig-name descname"><span class="pre">grant_types</span></span><a class="headerlink" href="#fracm.clients.Client.grant_types" title="Link to this definition">#</a></dt>
+<dd><p>The grant types the client may use.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>frozenset</em>[<a class="reference internal" href="#fracm.clients.GrantType" title="fracm.clients.GrantType"><em>GrantType</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.clients.Client.redirect_uris">
+<span class="sig-name descname"><span class="pre">redirect_uris</span></span><a class="headerlink" href="#fracm.clients.Client.redirect_uris" title="Link to this definition">#</a></dt>
+<dd><p>The registered redirect URIs, in order. Compared by exact match.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>tuple</em>[<em>str</em>, …]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.clients.Client.launch_uri">
+<span class="sig-name descname"><span class="pre">launch_uri</span></span><a class="headerlink" href="#fracm.clients.Client.launch_uri" title="Link to this definition">#</a></dt>
+<dd><p>The app’s EHR launch URL, if any.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em> | <em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.clients.Client.allowed_scopes">
+<span class="sig-name descname"><span class="pre">allowed_scopes</span></span><a class="headerlink" href="#fracm.clients.Client.allowed_scopes" title="Link to this definition">#</a></dt>
+<dd><p>The scopes the client may be granted, in canonical form. Use this as
+the <code class="docutils literal notranslate"><span class="pre">allowed</span></code> argument of <a class="reference internal" href="fracm.scopes.html#fracm.scopes.negotiate" title="fracm.scopes.negotiate"><code class="xref py py-func docutils literal notranslate"><span class="pre">fracm.scopes.negotiate()</span></code></a> (FR-019).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="fracm.scopes.html#fracm.scopes.ScopeSet" title="fracm.scopes.ScopeSet"><em>ScopeSet</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.clients.Client.allowed_audiences">
+<span class="sig-name descname"><span class="pre">allowed_audiences</span></span><a class="headerlink" href="#fracm.clients.Client.allowed_audiences" title="Link to this definition">#</a></dt>
+<dd><p>The FHIR base URLs the client may obtain access for. Empty means
+every configured endpoint (FR-034).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>frozenset</em>[<em>str</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.clients.Client.jwks_uri">
+<span class="sig-name descname"><span class="pre">jwks_uri</span></span><a class="headerlink" href="#fracm.clients.Client.jwks_uri" title="Link to this definition">#</a></dt>
+<dd><p>The JWK Set URL (asymmetric clients).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em> | <em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.clients.Client.jwks">
+<span class="sig-name descname"><span class="pre">jwks</span></span><a class="headerlink" href="#fracm.clients.Client.jwks" title="Link to this definition">#</a></dt>
+<dd><p>The inline public JWK Set (asymmetric clients).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a>[<em>str</em>, <em>JsonValue</em>] | <em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.clients.Client.token_endpoint_auth_signing_alg">
+<span class="sig-name descname"><span class="pre">token_endpoint_auth_signing_alg</span></span><a class="headerlink" href="#fracm.clients.Client.token_endpoint_auth_signing_alg" title="Link to this definition">#</a></dt>
+<dd><p>An optional restriction on the signing algorithm.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em> | <em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.clients.Client.client_name">
+<span class="sig-name descname"><span class="pre">client_name</span></span><a class="headerlink" href="#fracm.clients.Client.client_name" title="Link to this definition">#</a></dt>
+<dd><p>The display name.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em> | <em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.clients.Client.metadata">
+<span class="sig-name descname"><span class="pre">metadata</span></span><a class="headerlink" href="#fracm.clients.Client.metadata" title="Link to this definition">#</a></dt>
+<dd><p>Other RFC 7591 metadata: localised names, URIs, contacts, software id and
+version, and unknown fields that are echoed back.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a>[<em>str</em>, <em>JsonValue</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.clients.Client.status">
+<span class="sig-name descname"><span class="pre">status</span></span><a class="headerlink" href="#fracm.clients.Client.status" title="Link to this definition">#</a></dt>
+<dd><p>Active or disabled.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#fracm.clients.ClientStatus" title="fracm.clients.ClientStatus"><em>ClientStatus</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.clients.Client.origin">
+<span class="sig-name descname"><span class="pre">origin</span></span><a class="headerlink" href="#fracm.clients.Client.origin" title="Link to this definition">#</a></dt>
+<dd><p>Administrative or dynamic registration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#fracm.clients.RegistrationOrigin" title="fracm.clients.RegistrationOrigin"><em>RegistrationOrigin</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.clients.Client.created_at">
+<span class="sig-name descname"><span class="pre">created_at</span></span><a class="headerlink" href="#fracm.clients.Client.created_at" title="Link to this definition">#</a></dt>
+<dd><p>Creation time (UTC).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.clients.Client.updated_at">
+<span class="sig-name descname"><span class="pre">updated_at</span></span><a class="headerlink" href="#fracm.clients.Client.updated_at" title="Link to this definition">#</a></dt>
+<dd><p>Time of the last change (UTC).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.clients.Client.version">
+<span class="sig-name descname"><span class="pre">version</span></span><a class="headerlink" href="#fracm.clients.Client.version" title="Link to this definition">#</a></dt>
+<dd><p>The optimistic-concurrency version, incremented on every change.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>int</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.clients.Client.secret_expires_at">
+<span class="sig-name descname"><span class="pre">secret_expires_at</span></span><a class="headerlink" href="#fracm.clients.Client.secret_expires_at" title="Link to this definition">#</a></dt>
+<dd><p>When the current secret expires, for symmetric clients.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a> | <em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.clients.Client.pre_authorized">
+<span class="sig-name descname"><span class="pre">pre_authorized</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#fracm.clients.Client.pre_authorized" title="Link to this definition">#</a></dt>
+<dd><p>Approve this client’s requests without asking for consent (set by an administrator).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.clients.Client.app_state_trust">
+<span class="sig-name descname"><span class="pre">app_state_trust</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="fracm.appstate.html#fracm.appstate.StateCodeTrust" title="fracm.appstate.StateCodeTrust"><span class="pre">StateCodeTrust</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fracm.clients.Client.app_state_trust" title="Link to this definition">#</a></dt>
+<dd><p>The App State codes this client may reach, set by an administrator (experimental,
+feature 006 FR-012). Empty means the origin default of
+<a class="reference internal" href="fracm.appstate.html#fracm.appstate.effective_trust" title="fracm.appstate.effective_trust"><code class="xref py py-func docutils literal notranslate"><span class="pre">fracm.appstate.effective_trust()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="fracm.clients.Client.is_backend_service">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_backend_service</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#fracm.clients.Client.is_backend_service" title="Link to this definition">#</a></dt>
+<dd><p>Return True if the client may use the <code class="docutils literal notranslate"><span class="pre">client_credentials</span></code> grant.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.Client.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">client_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">token_endpoint_auth_method</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grant_types</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">redirect_uris</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">launch_uri</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allowed_scopes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allowed_audiences</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">jwks_uri</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">jwks</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">token_endpoint_auth_signing_alg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">client_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metadata</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">origin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">created_at</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">updated_at</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">version</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">secret_expires_at</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pre_authorized</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">app_state_trust</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.clients.Client.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>client_id</strong> (<em>str</em>)</p></li>
+<li><p><strong>client_type</strong> (<a class="reference internal" href="#fracm.clients.ClientType" title="fracm.clients.ClientType"><em>ClientType</em></a>)</p></li>
+<li><p><strong>token_endpoint_auth_method</strong> (<a class="reference internal" href="#fracm.clients.TokenEndpointAuthMethod" title="fracm.clients.TokenEndpointAuthMethod"><em>TokenEndpointAuthMethod</em></a>)</p></li>
+<li><p><strong>grant_types</strong> (<em>frozenset</em><em>[</em><a class="reference internal" href="#fracm.clients.GrantType" title="fracm.clients.GrantType"><em>GrantType</em></a><em>]</em>)</p></li>
+<li><p><strong>redirect_uris</strong> (<em>tuple</em><em>[</em><em>str</em><em>, </em><em>...</em><em>]</em>)</p></li>
+<li><p><strong>launch_uri</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>allowed_scopes</strong> (<a class="reference internal" href="fracm.scopes.html#fracm.scopes.ScopeSet" title="fracm.scopes.ScopeSet"><em>ScopeSet</em></a>)</p></li>
+<li><p><strong>allowed_audiences</strong> (<em>frozenset</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>jwks_uri</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>jwks</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a><em>[</em><em>str</em><em>, </em><em>JsonValue</em><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>token_endpoint_auth_signing_alg</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>client_name</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>metadata</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a><em>[</em><em>str</em><em>, </em><em>JsonValue</em><em>]</em>)</p></li>
+<li><p><strong>status</strong> (<a class="reference internal" href="#fracm.clients.ClientStatus" title="fracm.clients.ClientStatus"><em>ClientStatus</em></a>)</p></li>
+<li><p><strong>origin</strong> (<a class="reference internal" href="#fracm.clients.RegistrationOrigin" title="fracm.clients.RegistrationOrigin"><em>RegistrationOrigin</em></a>)</p></li>
+<li><p><strong>created_at</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a>)</p></li>
+<li><p><strong>updated_at</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a>)</p></li>
+<li><p><strong>version</strong> (<em>int</em>)</p></li>
+<li><p><strong>secret_expires_at</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>pre_authorized</strong> (<em>bool</em>)</p></li>
+<li><p><strong>app_state_trust</strong> (<em>tuple</em><em>[</em><a class="reference internal" href="fracm.appstate.html#fracm.appstate.StateCodeTrust" title="fracm.appstate.StateCodeTrust"><em>StateCodeTrust</em></a><em>, </em><em>...</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.clients.ClientDraft">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.clients.</span></span><span class="sig-name descname"><span class="pre">ClientDraft</span></span><a class="reference internal" href="../../../_modules/fracm/clients/model.html#ClientDraft"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.ClientDraft" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Input for creating or replacing a client, before validation.</p>
+<p>Field names follow RFC 7591 where one exists (contracts/client-metadata.md).</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.ClientDraft.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">token_endpoint_auth_method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grant_types</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(GrantType.AUTHORIZATION_CODE</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">redirect_uris</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">launch_uri</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scope</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allowed_audiences</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">jwks_uri</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">jwks</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">token_endpoint_auth_signing_alg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">client_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metadata</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">client_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">ClientStatus.ACTIVE</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pre_authorized</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">app_state_trust</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.clients.ClientDraft.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>client_type</strong> (<a class="reference internal" href="#fracm.clients.ClientType" title="fracm.clients.ClientType"><em>ClientType</em></a>)</p></li>
+<li><p><strong>token_endpoint_auth_method</strong> (<a class="reference internal" href="#fracm.clients.TokenEndpointAuthMethod" title="fracm.clients.TokenEndpointAuthMethod"><em>TokenEndpointAuthMethod</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>grant_types</strong> (<em>tuple</em><em>[</em><em>str</em><em>, </em><em>...</em><em>]</em>)</p></li>
+<li><p><strong>redirect_uris</strong> (<em>tuple</em><em>[</em><em>str</em><em>, </em><em>...</em><em>]</em>)</p></li>
+<li><p><strong>launch_uri</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>scope</strong> (<em>str</em>)</p></li>
+<li><p><strong>allowed_audiences</strong> (<em>tuple</em><em>[</em><em>str</em><em>, </em><em>...</em><em>]</em>)</p></li>
+<li><p><strong>jwks_uri</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>jwks</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a><em>[</em><em>str</em><em>, </em><em>JsonValue</em><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>token_endpoint_auth_signing_alg</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>client_name</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>metadata</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a><em>[</em><em>str</em><em>, </em><em>JsonValue</em><em>]</em>)</p></li>
+<li><p><strong>client_id</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>status</strong> (<a class="reference internal" href="#fracm.clients.ClientStatus" title="fracm.clients.ClientStatus"><em>ClientStatus</em></a>)</p></li>
+<li><p><strong>pre_authorized</strong> (<em>bool</em>)</p></li>
+<li><p><strong>app_state_trust</strong> (<em>tuple</em><em>[</em><a class="reference internal" href="fracm.appstate.html#fracm.appstate.StateCodeTrust" title="fracm.appstate.StateCodeTrust"><em>StateCodeTrust</em></a><em>, </em><em>...</em><em>]</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.clients.ClientEvent">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.clients.</span></span><span class="sig-name descname"><span class="pre">ClientEvent</span></span><a class="reference internal" href="../../../_modules/fracm/clients/model.html#ClientEvent"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.ClientEvent" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>A client lifecycle notification (FR-020). It never carries secrets.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.ClientEvent.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">client_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">actor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">changed_fields</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">occurred_at</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">origin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">RegistrationOrigin.ADMINISTRATIVE</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.clients.ClientEvent.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>type</strong> (<a class="reference internal" href="#fracm.clients.ClientEventType" title="fracm.clients.ClientEventType"><em>ClientEventType</em></a>)</p></li>
+<li><p><strong>client_id</strong> (<em>str</em>)</p></li>
+<li><p><strong>actor</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>changed_fields</strong> (<em>frozenset</em><em>[</em><em>str</em><em>]</em>)</p></li>
+<li><p><strong>occurred_at</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a>)</p></li>
+<li><p><strong>origin</strong> (<a class="reference internal" href="#fracm.clients.RegistrationOrigin" title="fracm.clients.RegistrationOrigin"><em>RegistrationOrigin</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.clients.ClientEventType">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.clients.</span></span><span class="sig-name descname"><span class="pre">ClientEventType</span></span><a class="reference internal" href="../../../_modules/fracm/clients/model.html#ClientEventType"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.ClientEventType" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/enum.html#enum.StrEnum" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></a></p>
+<p>Kinds of client lifecycle events (FR-020).</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.ClientEventType.__new__">
+<span class="sig-name descname"><span class="pre">__new__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.clients.ClientEventType.__new__" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.clients.ClientService">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.clients.</span></span><span class="sig-name descname"><span class="pre">ClientService</span></span><a class="reference internal" href="../../../_modules/fracm/clients/service.html#ClientService"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.ClientService" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Create, read, update and delete clients, and verify their secrets.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>settings</strong> – The validated server settings.</p></li>
+<li><p><strong>sessions</strong> – Opens units of work (<a class="reference internal" href="fracm.db.html#fracm.db.session_provider" title="fracm.db.session_provider"><code class="xref py py-func docutils literal notranslate"><span class="pre">fracm.db.session_provider()</span></code></a> or
+<a class="reference internal" href="fracm.storage.html#fracm.storage.InMemorySessionProvider" title="fracm.storage.InMemorySessionProvider"><code class="xref py py-class docutils literal notranslate"><span class="pre">InMemorySessionProvider</span></code></a>).</p></li>
+<li><p><strong>events</strong> – Listeners notified after each committed change.</p></li>
+<li><p><strong>hasher</strong> – The secret hasher. Defaults to <a class="reference internal" href="#fracm.clients.Argon2idHasher" title="fracm.clients.Argon2idHasher"><code class="xref py py-class docutils literal notranslate"><span class="pre">Argon2idHasher</span></code></a>.</p></li>
+<li><p><strong>clock</strong> – The time source. Defaults to the system clock.</p></li>
+<li><p><strong>on_listener_error</strong> – Called when a listener raises. The default logs a warning.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.ClientService.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">settings</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sessions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">events</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hasher</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clock</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">on_listener_error</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/clients/service.html#ClientService.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.ClientService.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>settings</strong> (<a class="reference internal" href="fracm.config.html#fracm.config.AuthorizationServerSettings" title="fracm.config.AuthorizationServerSettings"><em>AuthorizationServerSettings</em></a>)</p></li>
+<li><p><strong>sessions</strong> (<a class="reference internal" href="#fracm.clients.SessionProvider" title="fracm.clients.SessionProvider"><em>SessionProvider</em></a>)</p></li>
+<li><p><strong>events</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><a class="reference internal" href="fracm.storage.html#fracm.storage.ClientEventListener" title="fracm.storage.ClientEventListener"><em>ClientEventListener</em></a><em>]</em>)</p></li>
+<li><p><strong>hasher</strong> (<a class="reference internal" href="#fracm.clients.SecretHasher" title="fracm.clients.SecretHasher"><em>SecretHasher</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>clock</strong> (<a class="reference internal" href="fracm.storage.html#fracm.storage.Clock" title="fracm.storage.Clock"><em>Clock</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>on_listener_error</strong> (<a class="reference internal" href="#fracm.clients.ListenerErrorHandler" title="fracm.clients.ListenerErrorHandler"><em>ListenerErrorHandler</em></a><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.ClientService.create">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">create</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">draft</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">actor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">origin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">RegistrationOrigin.ADMINISTRATIVE</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">secret_lifetime</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uow</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/clients/service.html#ClientService.create"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.ClientService.create" title="Link to this definition">#</a></dt>
+<dd><p>Validate and register a new client.</p>
+<p>A symmetric client receives a secret, which is returned here once and stored only as
+an Argon2id verifier.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>draft</strong> (<a class="reference internal" href="#fracm.clients.ClientDraft" title="fracm.clients.ClientDraft"><em>ClientDraft</em></a>) – The requested registration.</p></li>
+<li><p><strong>actor</strong> (<em>str</em><em> | </em><em>None</em>) – Who performed the change, for lifecycle events.</p></li>
+<li><p><strong>origin</strong> (<a class="reference internal" href="#fracm.clients.RegistrationOrigin" title="fracm.clients.RegistrationOrigin"><em>RegistrationOrigin</em></a>) – Administrative or dynamic registration.</p></li>
+<li><p><strong>secret_lifetime</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.timedelta" title="(in Python v3.15)"><em>timedelta</em></a><em> | </em><em>None</em>) – The secret’s lifetime. None means it never expires.</p></li>
+<li><p><strong>uow</strong> (<a class="reference internal" href="fracm.storage.html#fracm.storage.UnitOfWork" title="fracm.storage.UnitOfWork"><em>UnitOfWork</em></a><em> | </em><em>None</em>) – Join an existing unit of work instead of opening one. Events are then the
+caller’s responsibility; use <a class="reference internal" href="#fracm.clients.ClientService.emit_created" title="fracm.clients.ClientService.emit_created"><code class="xref py py-meth docutils literal notranslate"><span class="pre">emit_created()</span></code></a> after committing.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference internal" href="#fracm.clients.ClientValidationError" title="fracm.clients.ClientValidationError"><strong>ClientValidationError</strong></a> – If the draft is invalid.</p></li>
+<li><p><a class="reference internal" href="fracm.storage.html#fracm.storage.DuplicateClientError" title="fracm.storage.DuplicateClientError"><strong>DuplicateClientError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">draft.client_id</span></code> is taken.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>tuple</em>[<a class="reference internal" href="#fracm.clients.Client" title="fracm.clients.Client"><em>Client</em></a>, <a class="reference internal" href="#fracm.clients.IssuedSecret" title="fracm.clients.IssuedSecret"><em>IssuedSecret</em></a> | <em>None</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.ClientService.emit_created">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">emit_created</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">actor</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/clients/service.html#ClientService.emit_created"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.ClientService.emit_created" title="Link to this definition">#</a></dt>
+<dd><p>Emit the <code class="docutils literal notranslate"><span class="pre">created</span></code> event for a client created inside a caller’s unit of work.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>client</strong> (<a class="reference internal" href="#fracm.clients.Client" title="fracm.clients.model.Client"><em>Client</em></a>)</p></li>
+<li><p><strong>actor</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.ClientService.emit_deleted">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">emit_deleted</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">actor</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/clients/service.html#ClientService.emit_deleted"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.ClientService.emit_deleted" title="Link to this definition">#</a></dt>
+<dd><p>Emit the <code class="docutils literal notranslate"><span class="pre">deleted</span></code> event for a client deleted inside a caller’s unit of work.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>client</strong> (<a class="reference internal" href="#fracm.clients.Client" title="fracm.clients.model.Client"><em>Client</em></a>)</p></li>
+<li><p><strong>actor</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.ClientService.get">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/clients/service.html#ClientService.get"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.ClientService.get" title="Link to this definition">#</a></dt>
+<dd><p>Return a client in any state. Raises <a class="reference internal" href="#fracm.clients.ClientNotFound" title="fracm.clients.ClientNotFound"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClientNotFound</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>client_id</strong> (<em>str</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fracm.clients.Client" title="fracm.clients.model.Client"><em>Client</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.ClientService.list">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">list</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">client_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">limit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">50</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cursor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/clients/service.html#ClientService.list"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.ClientService.list" title="Link to this definition">#</a></dt>
+<dd><p>Return one page of clients ordered by creation time.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#fracm.clients.InvalidCursorError" title="fracm.clients.InvalidCursorError"><strong>InvalidCursorError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">cursor</span></code> is malformed.</p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>status</strong> (<a class="reference internal" href="#fracm.clients.ClientStatus" title="fracm.clients.model.ClientStatus"><em>ClientStatus</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>client_type</strong> (<a class="reference internal" href="#fracm.clients.ClientType" title="fracm.oauth.ClientType"><em>ClientType</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>limit</strong> (<em>int</em>)</p></li>
+<li><p><strong>cursor</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#fracm.clients.Page" title="fracm.clients.model.Page"><em>Page</em></a>[<a class="reference internal" href="#fracm.clients.Client" title="fracm.clients.model.Client"><em>Client</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.ClientService.replace">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">replace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">draft</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">expected_version</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">actor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uow</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/clients/service.html#ClientService.replace"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.ClientService.replace" title="Link to this definition">#</a></dt>
+<dd><p>Replace a client’s registration (full update).</p>
+<p>The client type cannot change. Create a new client instead.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference internal" href="#fracm.clients.ClientNotFound" title="fracm.clients.ClientNotFound"><strong>ClientNotFound</strong></a> – If the client does not exist.</p></li>
+<li><p><a class="reference internal" href="#fracm.clients.ClientValidationError" title="fracm.clients.ClientValidationError"><strong>ClientValidationError</strong></a> – If the draft is invalid or changes the client type.</p></li>
+<li><p><a class="reference internal" href="fracm.storage.html#fracm.storage.ClientConflictError" title="fracm.storage.ClientConflictError"><strong>ClientConflictError</strong></a> – If the client is no longer at <code class="docutils literal notranslate"><span class="pre">expected_version</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>client_id</strong> (<em>str</em>)</p></li>
+<li><p><strong>draft</strong> (<a class="reference internal" href="#fracm.clients.ClientDraft" title="fracm.clients.ClientDraft"><em>ClientDraft</em></a>)</p></li>
+<li><p><strong>expected_version</strong> (<em>int</em>)</p></li>
+<li><p><strong>actor</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>uow</strong> (<a class="reference internal" href="fracm.storage.html#fracm.storage.UnitOfWork" title="fracm.storage.UnitOfWork"><em>UnitOfWork</em></a><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#fracm.clients.Client" title="fracm.clients.Client"><em>Client</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.ClientService.patch">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">patch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">changes</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">expected_version</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">actor</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/clients/service.html#ClientService.patch"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.ClientService.patch" title="Link to this definition">#</a></dt>
+<dd><p>Apply a JSON Merge Patch (RFC 7396) to the client’s metadata, then re-validate.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#fracm.clients.ClientNotFound" title="fracm.clients.ClientNotFound"><strong>ClientNotFound</strong></a><strong>, </strong><a class="reference internal" href="#fracm.clients.ClientValidationError" title="fracm.clients.ClientValidationError"><strong>ClientValidationError</strong></a><strong>, </strong><a class="reference internal" href="fracm.storage.html#fracm.storage.ClientConflictError" title="fracm.storage.ClientConflictError"><strong>ClientConflictError</strong></a> – As for <a class="reference internal" href="#fracm.clients.ClientService.replace" title="fracm.clients.ClientService.replace"><code class="xref py py-meth docutils literal notranslate"><span class="pre">replace()</span></code></a>.</p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>client_id</strong> (<em>str</em>)</p></li>
+<li><p><strong>changes</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a><em>[</em><em>str</em><em>, </em><em>JsonValue</em><em>]</em>)</p></li>
+<li><p><strong>expected_version</strong> (<em>int</em>)</p></li>
+<li><p><strong>actor</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#fracm.clients.Client" title="fracm.clients.Client"><em>Client</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.ClientService.set_status">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">set_status</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">actor</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/clients/service.html#ClientService.set_status"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.ClientService.set_status" title="Link to this definition">#</a></dt>
+<dd><p>Enable or disable a client. Raises <a class="reference internal" href="#fracm.clients.ClientNotFound" title="fracm.clients.ClientNotFound"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClientNotFound</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>client_id</strong> (<em>str</em>)</p></li>
+<li><p><strong>status</strong> (<a class="reference internal" href="#fracm.clients.ClientStatus" title="fracm.clients.model.ClientStatus"><em>ClientStatus</em></a>)</p></li>
+<li><p><strong>actor</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fracm.clients.Client" title="fracm.clients.model.Client"><em>Client</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.ClientService.rotate_secret">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">rotate_secret</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client_id</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">grace_period</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">timedelta(0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lifetime</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">actor</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/clients/service.html#ClientService.rotate_secret"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.ClientService.rotate_secret" title="Link to this definition">#</a></dt>
+<dd><p>Issue a new secret for a symmetric client.</p>
+<p>During <code class="docutils literal notranslate"><span class="pre">grace_period</span></code> the previous secret also verifies. With no grace period, it
+stops verifying at once.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference internal" href="#fracm.clients.ClientNotFound" title="fracm.clients.ClientNotFound"><strong>ClientNotFound</strong></a> – If the client does not exist.</p></li>
+<li><p><a class="reference internal" href="#fracm.clients.ClientValidationError" title="fracm.clients.ClientValidationError"><strong>ClientValidationError</strong></a> – If the client is not symmetric (code
+    <code class="docutils literal notranslate"><span class="pre">auth-method-mismatch</span></code>).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>client_id</strong> (<em>str</em>)</p></li>
+<li><p><strong>grace_period</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.timedelta" title="(in Python v3.15)"><em>timedelta</em></a>)</p></li>
+<li><p><strong>lifetime</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.timedelta" title="(in Python v3.15)"><em>timedelta</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>actor</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#fracm.clients.IssuedSecret" title="fracm.clients.model.IssuedSecret"><em>IssuedSecret</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.ClientService.delete">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">delete</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client_id</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">actor</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/clients/service.html#ClientService.delete"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.ClientService.delete" title="Link to this definition">#</a></dt>
+<dd><p>Delete a client and its registration access token. Raises <a class="reference internal" href="#fracm.clients.ClientNotFound" title="fracm.clients.ClientNotFound"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClientNotFound</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>client_id</strong> (<em>str</em>)</p></li>
+<li><p><strong>actor</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.ClientService.get_active">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_active</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/clients/service.html#ClientService.get_active"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.ClientService.get_active" title="Link to this definition">#</a></dt>
+<dd><p>Return an active client (FR-018).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#fracm.clients.ClientUnavailable" title="fracm.clients.ClientUnavailable"><strong>ClientUnavailable</strong></a> – If the client is unknown, disabled or deleted. The cases are
+    deliberately indistinguishable.</p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>client_id</strong> (<em>str</em>)</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#fracm.clients.Client" title="fracm.clients.model.Client"><em>Client</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.ClientService.verify_secret">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">verify_secret</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">presented</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/clients/service.html#ClientService.verify_secret"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.ClientService.verify_secret" title="Link to this definition">#</a></dt>
+<dd><p>Verify a symmetric client’s secret in constant time (FR-014).</p>
+<p>The current secret is tried first (unless it has expired), then the previous one while
+its grace period lasts. On success, a verifier made with outdated parameters is
+rehashed. Unknown, disabled and non-symmetric clients simply fail.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>client_id</strong> (<em>str</em>)</p></li>
+<li><p><strong>presented</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>bool</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.clients.ClientStatus">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.clients.</span></span><span class="sig-name descname"><span class="pre">ClientStatus</span></span><a class="reference internal" href="../../../_modules/fracm/clients/model.html#ClientStatus"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.ClientStatus" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/enum.html#enum.StrEnum" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></a></p>
+<p>Lifecycle state of a client. Deletion is terminal and has no state.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.ClientStatus.__new__">
+<span class="sig-name descname"><span class="pre">__new__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.clients.ClientStatus.__new__" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.clients.ClientType">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.clients.</span></span><span class="sig-name descname"><span class="pre">ClientType</span></span><a class="reference internal" href="../../../_modules/fracm/oauth.html#ClientType"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.ClientType" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/enum.html#enum.StrEnum" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></a></p>
+<p>SMART client types (the <code class="docutils literal notranslate"><span class="pre">client-*.html</span></code> pages of the IG).</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.clients.ClientType.PUBLIC">
+<span class="sig-name descname"><span class="pre">PUBLIC</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'public'</span></span><a class="headerlink" href="#fracm.clients.ClientType.PUBLIC" title="Link to this definition">#</a></dt>
+<dd><p>No client authentication (<code class="docutils literal notranslate"><span class="pre">client-public</span></code>).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.clients.ClientType.CONFIDENTIAL_SYMMETRIC">
+<span class="sig-name descname"><span class="pre">CONFIDENTIAL_SYMMETRIC</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'confidential-symmetric'</span></span><a class="headerlink" href="#fracm.clients.ClientType.CONFIDENTIAL_SYMMETRIC" title="Link to this definition">#</a></dt>
+<dd><p>Shared secret (<code class="docutils literal notranslate"><span class="pre">client-confidential-symmetric</span></code>).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.clients.ClientType.CONFIDENTIAL_ASYMMETRIC">
+<span class="sig-name descname"><span class="pre">CONFIDENTIAL_ASYMMETRIC</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'confidential-asymmetric'</span></span><a class="headerlink" href="#fracm.clients.ClientType.CONFIDENTIAL_ASYMMETRIC" title="Link to this definition">#</a></dt>
+<dd><p>Private key JWT (<code class="docutils literal notranslate"><span class="pre">client-confidential-asymmetric</span></code>).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.ClientType.__new__">
+<span class="sig-name descname"><span class="pre">__new__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.clients.ClientType.__new__" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.clients.ClientValidationCode">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.clients.</span></span><span class="sig-name descname"><span class="pre">ClientValidationCode</span></span><a class="reference internal" href="../../../_modules/fracm/clients/validation.html#ClientValidationCode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.ClientValidationCode" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/enum.html#enum.StrEnum" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></a></p>
+<p>Stable, machine-readable reasons for rejecting a client (public contract).</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.ClientValidationCode.__new__">
+<span class="sig-name descname"><span class="pre">__new__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.clients.ClientValidationCode.__new__" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.clients.ClientValidationIssue">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.clients.</span></span><span class="sig-name descname"><span class="pre">ClientValidationIssue</span></span><a class="reference internal" href="../../../_modules/fracm/clients/validation.html#ClientValidationIssue"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.ClientValidationIssue" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>One problem with a client registration.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.ClientValidationIssue.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">code</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.clients.ClientValidationIssue.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>field</strong> (<em>str</em>)</p></li>
+<li><p><strong>code</strong> (<a class="reference internal" href="#fracm.clients.ClientValidationCode" title="fracm.clients.validation.ClientValidationCode"><em>ClientValidationCode</em></a>)</p></li>
+<li><p><strong>message</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.clients.GrantType">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.clients.</span></span><span class="sig-name descname"><span class="pre">GrantType</span></span><a class="reference internal" href="../../../_modules/fracm/oauth.html#GrantType"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.GrantType" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/enum.html#enum.StrEnum" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></a></p>
+<p>OAuth grant types that SMART uses.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.GrantType.__new__">
+<span class="sig-name descname"><span class="pre">__new__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.clients.GrantType.__new__" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.clients.IssuedSecret">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.clients.</span></span><span class="sig-name descname"><span class="pre">IssuedSecret</span></span><a class="reference internal" href="../../../_modules/fracm/clients/model.html#IssuedSecret"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.IssuedSecret" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>A newly issued client secret. It is returned once and never stored in clear.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.IssuedSecret.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expires_at</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.clients.IssuedSecret.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> (<a class="reference internal" href="#fracm.clients.Secret" title="fracm.clients.Secret"><em>Secret</em></a>)</p></li>
+<li><p><strong>expires_at</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.clients.ListenerErrorHandler">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.clients.</span></span><span class="sig-name descname"><span class="pre">ListenerErrorHandler</span></span><a class="reference internal" href="../../../_modules/fracm/clients/service.html#ListenerErrorHandler"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.ListenerErrorHandler" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Protocol" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code></a></p>
+<p>Called when a lifecycle listener raises.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.ListenerErrorHandler.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.clients.ListenerErrorHandler.__init__" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.clients.Page">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.clients.</span></span><span class="sig-name descname"><span class="pre">Page</span></span><a class="reference internal" href="../../../_modules/fracm/clients/model.html#Page"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.Page" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Generic" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Generic</span></code></a>[<code class="xref py py-obj docutils literal notranslate"><span class="pre">T</span></code>]</p>
+<p>One page of a keyset-paginated listing.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.Page.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">items</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">next_cursor</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.clients.Page.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>items</strong> (<em>tuple</em><em>[</em><em>T</em><em>, </em><em>...</em><em>]</em>)</p></li>
+<li><p><strong>next_cursor</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.clients.RegistrationOrigin">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.clients.</span></span><span class="sig-name descname"><span class="pre">RegistrationOrigin</span></span><a class="reference internal" href="../../../_modules/fracm/clients/model.html#RegistrationOrigin"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.RegistrationOrigin" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/enum.html#enum.StrEnum" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></a></p>
+<p>How a client was registered.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.RegistrationOrigin.__new__">
+<span class="sig-name descname"><span class="pre">__new__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.clients.RegistrationOrigin.__new__" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.clients.Secret">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.clients.</span></span><span class="sig-name descname"><span class="pre">Secret</span></span><a class="reference internal" href="../../../_modules/fracm/clients/model.html#Secret"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.Secret" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></p>
+<p>A credential value whose <code class="docutils literal notranslate"><span class="pre">str</span></code> and <code class="docutils literal notranslate"><span class="pre">repr</span></code> are masked (SC-008).</p>
+<p>Use <a class="reference internal" href="#fracm.clients.Secret.reveal" title="fracm.clients.Secret.reveal"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reveal()</span></code></a> to read the actual value, for example to put it in the single response
+that hands it to the client.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.Secret.reveal">
+<span class="sig-name descname"><span class="pre">reveal</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/clients/model.html#Secret.reveal"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.Secret.reveal" title="Link to this definition">#</a></dt>
+<dd><p>Return the real value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.clients.SecretHasher">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.clients.</span></span><span class="sig-name descname"><span class="pre">SecretHasher</span></span><a class="reference internal" href="../../../_modules/fracm/clients/secrets.html#SecretHasher"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.SecretHasher" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Protocol" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code></a></p>
+<p>Hashes and verifies client secrets. Implementations must be constant-time.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.SecretHasher.hash">
+<span class="sig-name descname"><span class="pre">hash</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">secret</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/clients/secrets.html#SecretHasher.hash"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.SecretHasher.hash" title="Link to this definition">#</a></dt>
+<dd><p>Return a non-reversible verifier for <code class="docutils literal notranslate"><span class="pre">secret</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>secret</strong> (<em>str</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>str</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.SecretHasher.verify">
+<span class="sig-name descname"><span class="pre">verify</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">secret</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verifier</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/clients/secrets.html#SecretHasher.verify"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.SecretHasher.verify" title="Link to this definition">#</a></dt>
+<dd><p>Return whether <code class="docutils literal notranslate"><span class="pre">secret</span></code> matches <code class="docutils literal notranslate"><span class="pre">verifier</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>secret</strong> (<em>str</em>)</p></li>
+<li><p><strong>verifier</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>bool</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.SecretHasher.needs_rehash">
+<span class="sig-name descname"><span class="pre">needs_rehash</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">verifier</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/clients/secrets.html#SecretHasher.needs_rehash"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.SecretHasher.needs_rehash" title="Link to this definition">#</a></dt>
+<dd><p>Return whether <code class="docutils literal notranslate"><span class="pre">verifier</span></code> was made with outdated parameters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>verifier</strong> (<em>str</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>bool</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.SecretHasher.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.clients.SecretHasher.__init__" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.clients.SecretState">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.clients.</span></span><span class="sig-name descname"><span class="pre">SecretState</span></span><a class="reference internal" href="../../../_modules/fracm/clients/model.html#SecretState"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.SecretState" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>The stored verifiers of a symmetric client’s secret (FR-014).</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.SecretState.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">verifier</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expires_at</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">previous_verifier</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">previous_valid_until</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.clients.SecretState.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>verifier</strong> (<em>str</em>)</p></li>
+<li><p><strong>expires_at</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>previous_verifier</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>previous_valid_until</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.clients.TokenEndpointAuthMethod">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.clients.</span></span><span class="sig-name descname"><span class="pre">TokenEndpointAuthMethod</span></span><a class="reference internal" href="../../../_modules/fracm/oauth.html#TokenEndpointAuthMethod"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.TokenEndpointAuthMethod" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/enum.html#enum.StrEnum" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></a></p>
+<p>Token endpoint client authentication methods (RFC 7591 §2, RFC 7523).</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.TokenEndpointAuthMethod.__new__">
+<span class="sig-name descname"><span class="pre">__new__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.clients.TokenEndpointAuthMethod.__new__" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="exceptions">
+<h2>Exceptions<a class="headerlink" href="#exceptions" title="Link to this heading">#</a></h2>
+<dl class="py exception">
+<dt class="sig sig-object py" id="fracm.clients.ClientNotFound">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.clients.</span></span><span class="sig-name descname"><span class="pre">ClientNotFound</span></span><a class="reference internal" href="../../../_modules/fracm/clients/errors.html#ClientNotFound"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.ClientNotFound" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="fracm.errors.html#fracm.errors.FracmError" title="fracm.errors.FracmError"><code class="xref py py-class docutils literal notranslate"><span class="pre">FracmError</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">LookupError</span></code></p>
+<p>No client with this identifier exists (administrative lookups).</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.ClientNotFound.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/clients/errors.html#ClientNotFound.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.ClientNotFound.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>client_id</strong> (<em>str</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="fracm.clients.ClientUnavailable">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.clients.</span></span><span class="sig-name descname"><span class="pre">ClientUnavailable</span></span><a class="reference internal" href="../../../_modules/fracm/clients/errors.html#ClientUnavailable"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.ClientUnavailable" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="fracm.errors.html#fracm.errors.FracmError" title="fracm.errors.FracmError"><code class="xref py py-class docutils literal notranslate"><span class="pre">FracmError</span></code></a></p>
+<p>The client cannot be used (FR-018).</p>
+<p>The same error is raised whether the client is unknown, disabled or deleted, so callers
+outside the registry cannot tell these cases apart.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.ClientUnavailable.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/clients/errors.html#ClientUnavailable.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.ClientUnavailable.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="fracm.clients.ClientValidationError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.clients.</span></span><span class="sig-name descname"><span class="pre">ClientValidationError</span></span><a class="reference internal" href="../../../_modules/fracm/clients/validation.html#ClientValidationError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.ClientValidationError" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="fracm.errors.html#fracm.errors.FracmError" title="fracm.errors.FracmError"><code class="xref py py-class docutils literal notranslate"><span class="pre">FracmError</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></p>
+<p>A client registration was rejected. <code class="docutils literal notranslate"><span class="pre">issues</span></code> lists every problem found.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.clients.ClientValidationError.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">issues</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/clients/validation.html#ClientValidationError.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.ClientValidationError.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>issues</strong> (<em>tuple</em><em>[</em><a class="reference internal" href="#fracm.clients.ClientValidationIssue" title="fracm.clients.validation.ClientValidationIssue"><em>ClientValidationIssue</em></a><em>, </em><em>...</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="fracm.clients.InvalidCursorError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.clients.</span></span><span class="sig-name descname"><span class="pre">InvalidCursorError</span></span><a class="reference internal" href="../../../_modules/fracm/clients/errors.html#InvalidCursorError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.InvalidCursorError" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="fracm.errors.html#fracm.errors.FracmError" title="fracm.errors.FracmError"><code class="xref py py-class docutils literal notranslate"><span class="pre">FracmError</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></p>
+<p>A pagination cursor could not be decoded.</p>
+</dd></dl>
+
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="fracm.clients.apply_merge_patch">
+<span class="sig-prename descclassname"><span class="pre">fracm.clients.</span></span><span class="sig-name descname"><span class="pre">apply_merge_patch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">patch</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/clients/service.html#apply_merge_patch"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.apply_merge_patch" title="Link to this definition">#</a></dt>
+<dd><p>Apply a JSON Merge Patch (RFC 7396) to <code class="docutils literal notranslate"><span class="pre">target</span></code> and return the result.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>target</strong> (<em>JsonValue</em>)</p></li>
+<li><p><strong>patch</strong> (<em>JsonValue</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>JsonValue</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fracm.clients.client_to_metadata">
+<span class="sig-prename descclassname"><span class="pre">fracm.clients.</span></span><span class="sig-name descname"><span class="pre">client_to_metadata</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">admin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/clients/metadata.html#client_to_metadata"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.client_to_metadata" title="Link to this definition">#</a></dt>
+<dd><p>Return the client as RFC 7591 metadata.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>client</strong> (<a class="reference internal" href="#fracm.clients.Client" title="fracm.clients.Client"><em>Client</em></a>) – The client.</p></li>
+<li><p><strong>admin</strong> (<em>bool</em>) – Also include fracm’s administrative fields (<code class="docutils literal notranslate"><span class="pre">client_type</span></code>, <code class="docutils literal notranslate"><span class="pre">status</span></code>,
+<code class="docutils literal notranslate"><span class="pre">origin</span></code>, timestamps, <code class="docutils literal notranslate"><span class="pre">version</span></code> and <code class="docutils literal notranslate"><span class="pre">fracm_pre_authorized</span></code>).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A JSON object. It never contains secrets or verifiers.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>dict</em>[<em>str</em>, <em>JsonValue</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fracm.clients.draft_from_metadata">
+<span class="sig-prename descclassname"><span class="pre">fracm.clients.</span></span><span class="sig-name descname"><span class="pre">draft_from_metadata</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">client_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">admin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/clients/metadata.html#draft_from_metadata"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.draft_from_metadata" title="Link to this definition">#</a></dt>
+<dd><p>Build a <a class="reference internal" href="#fracm.clients.ClientDraft" title="fracm.clients.ClientDraft"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClientDraft</span></code></a> from RFC 7591 metadata (plus fracm’s admin fields).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a><em>[</em><em>str</em><em>, </em><em>JsonValue</em><em>]</em>) – The decoded JSON object.</p></li>
+<li><p><strong>client_type</strong> (<a class="reference internal" href="#fracm.clients.ClientType" title="fracm.clients.ClientType"><em>ClientType</em></a><em> | </em><em>None</em>) – Force a client type. Otherwise it comes from <code class="docutils literal notranslate"><span class="pre">client_type</span></code> or is
+derived from <code class="docutils literal notranslate"><span class="pre">token_endpoint_auth_method</span></code>: <code class="docutils literal notranslate"><span class="pre">none</span></code> means public, the
+<code class="docutils literal notranslate"><span class="pre">client_secret_*</span></code> methods mean symmetric, and <code class="docutils literal notranslate"><span class="pre">private_key_jwt</span></code> means
+asymmetric. Without either, a client that sends keys is asymmetric and any other
+client is public.</p></li>
+<li><p><strong>admin</strong> (<em>bool</em>) – Accept administrator-only fields such as <code class="docutils literal notranslate"><span class="pre">fracm_pre_authorized</span></code> and
+<code class="docutils literal notranslate"><span class="pre">fracm_app_state_trust</span></code>. Otherwise they are rejected.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fracm.clients.ClientValidationError" title="fracm.clients.ClientValidationError"><strong>ClientValidationError</strong></a> – When a field has the wrong JSON type or a server-managed field
+    is present. Semantic validation happens later, in
+    <a class="reference internal" href="#fracm.clients.validate_client" title="fracm.clients.validate_client"><code class="xref py py-func docutils literal notranslate"><span class="pre">validate_client()</span></code></a>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#fracm.clients.ClientDraft" title="fracm.clients.ClientDraft"><em>ClientDraft</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fracm.clients.generate_client_id">
+<span class="sig-prename descclassname"><span class="pre">fracm.clients.</span></span><span class="sig-name descname"><span class="pre">generate_client_id</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/clients/secrets.html#generate_client_id"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.generate_client_id" title="Link to this definition">#</a></dt>
+<dd><p>Return an unguessable, URL-safe client identifier with 128 bits of entropy.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fracm.clients.generate_secret">
+<span class="sig-prename descclassname"><span class="pre">fracm.clients.</span></span><span class="sig-name descname"><span class="pre">generate_secret</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/clients/secrets.html#generate_secret"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.generate_secret" title="Link to this definition">#</a></dt>
+<dd><p>Return a URL-safe random secret with 256 bits of entropy (43 characters).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>str</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fracm.clients.redirect_uri_problem">
+<span class="sig-prename descclassname"><span class="pre">fracm.clients.</span></span><span class="sig-name descname"><span class="pre">redirect_uri_problem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">uri</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/clients/validation.html#redirect_uri_problem"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.redirect_uri_problem" title="Link to this definition">#</a></dt>
+<dd><p>Return why <code class="docutils literal notranslate"><span class="pre">uri</span></code> is not an acceptable redirect URI, or None if it is acceptable.</p>
+<p>Accepted forms are <code class="docutils literal notranslate"><span class="pre">https</span></code> URLs, <code class="docutils literal notranslate"><span class="pre">http</span></code> loopback URLs (native and development apps),
+and reverse-domain private-use schemes for native apps (RFC 8252 §7).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>uri</strong> (<em>str</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fracm.clients.ClientValidationCode" title="fracm.clients.validation.ClientValidationCode"><em>ClientValidationCode</em></a> | <em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fracm.clients.token_digest">
+<span class="sig-prename descclassname"><span class="pre">fracm.clients.</span></span><span class="sig-name descname"><span class="pre">token_digest</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">token</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/clients/secrets.html#token_digest"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.token_digest" title="Link to this definition">#</a></dt>
+<dd><p>Return the SHA-256 digest used to store and look up a bearer token.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>token</strong> (<em>str</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>bytes</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fracm.clients.validate_client">
+<span class="sig-prename descclassname"><span class="pre">fracm.clients.</span></span><span class="sig-name descname"><span class="pre">validate_client</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">draft</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">settings</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">now</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">origin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">RegistrationOrigin.ADMINISTRATIVE</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">created_at</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">secret_expires_at</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/clients/validation.html#validate_client"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.clients.validate_client" title="Link to this definition">#</a></dt>
+<dd><p>Validate <code class="docutils literal notranslate"><span class="pre">draft</span></code> against SMART and OAuth rules and return the normalised client.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>draft</strong> (<a class="reference internal" href="#fracm.clients.ClientDraft" title="fracm.clients.ClientDraft"><em>ClientDraft</em></a>) – The requested registration.</p></li>
+<li><p><strong>settings</strong> (<a class="reference internal" href="fracm.config.html#fracm.config.AuthorizationServerSettings" title="fracm.config.AuthorizationServerSettings"><em>AuthorizationServerSettings</em></a>) – The server settings (advertised methods, algorithms, endpoints).</p></li>
+<li><p><strong>now</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a>) – The current time, used for <code class="docutils literal notranslate"><span class="pre">updated_at</span></code> and as the default <code class="docutils literal notranslate"><span class="pre">created_at</span></code>.</p></li>
+<li><p><strong>origin</strong> (<a class="reference internal" href="#fracm.clients.RegistrationOrigin" title="fracm.clients.RegistrationOrigin"><em>RegistrationOrigin</em></a>) – How the client is being registered.</p></li>
+<li><p><strong>created_at</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a><em> | </em><em>None</em>) – The original creation time, when replacing an existing client.</p></li>
+<li><p><strong>version</strong> (<em>int</em>) – The version to give the validated client.</p></li>
+<li><p><strong>secret_expires_at</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a><em> | </em><em>None</em>) – The expiry of the client’s current secret, if any.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The validated client. Allowed scopes are canonical (feature 001), audiences are
+normalised, and a <code class="docutils literal notranslate"><span class="pre">client_id</span></code> is generated when none was supplied.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#fracm.clients.ClientValidationError" title="fracm.clients.ClientValidationError"><strong>ClientValidationError</strong></a> – Listing every problem found.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fracm.clients.Client" title="fracm.clients.Client"><em>Client</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="constants-and-type-aliases">
+<h2>Constants and type aliases<a class="headerlink" href="#constants-and-type-aliases" title="Link to this heading">#</a></h2>
+<dl class="py data">
+<dt class="sig sig-object py" id="fracm.clients.REDIRECT_CODES">
+<span class="sig-prename descclassname"><span class="pre">fracm.clients.</span></span><span class="sig-name descname"><span class="pre">REDIRECT_CODES</span></span><a class="headerlink" href="#fracm.clients.REDIRECT_CODES" title="Link to this definition">#</a></dt>
+<dd><p>Codes that RFC 7591 reports as <code class="docutils literal notranslate"><span class="pre">invalid_redirect_uri</span></code>.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="fracm.clients.SERVER_MANAGED_FIELDS">
+<span class="sig-prename descclassname"><span class="pre">fracm.clients.</span></span><span class="sig-name descname"><span class="pre">SERVER_MANAGED_FIELDS</span></span><a class="headerlink" href="#fracm.clients.SERVER_MANAGED_FIELDS" title="Link to this definition">#</a></dt>
+<dd><p>Fields a caller may never set. They are produced by the server.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="fracm.clients.SessionProvider">
+<span class="sig-prename descclassname"><span class="pre">fracm.clients.</span></span><span class="sig-name descname"><span class="pre">SessionProvider</span></span><a class="headerlink" href="#fracm.clients.SessionProvider" title="Link to this definition">#</a></dt>
+<dd><p>alias of <a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Callable</span></code></a>[[], <a class="reference external" href="https://docs.python.org/3/library/contextlib.html#contextlib.AbstractAsyncContextManager" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">AbstractAsyncContextManager</span></code></a>[<a class="reference internal" href="fracm.storage.html#fracm.storage.UnitOfWork" title="fracm.storage.ports.UnitOfWork"><code class="xref py py-class docutils literal notranslate"><span class="pre">UnitOfWork</span></code></a>]]</p>
+</dd></dl>
+
+</section>
+<section id="re-exported-names">
+<h2>Re-exported names<a class="headerlink" href="#re-exported-names" title="Link to this heading">#</a></h2>
+<p>These names are importable from <code class="docutils literal notranslate"><span class="pre">fracm.clients</span></code> and documented where they are defined.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ClientConflictError</span></code>: <a class="reference internal" href="fracm.storage.html#fracm.storage.ClientConflictError" title="fracm.storage.ClientConflictError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fracm.storage.ClientConflictError</span></code></a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ClientEventListener</span></code>: <a class="reference internal" href="fracm.storage.html#fracm.storage.ClientEventListener" title="fracm.storage.ClientEventListener"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fracm.storage.ClientEventListener</span></code></a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ClientRepository</span></code>: <a class="reference internal" href="fracm.storage.html#fracm.storage.ClientRepository" title="fracm.storage.ClientRepository"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fracm.storage.ClientRepository</span></code></a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Clock</span></code>: <a class="reference internal" href="fracm.storage.html#fracm.storage.Clock" title="fracm.storage.Clock"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fracm.storage.Clock</span></code></a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DuplicateClientError</span></code>: <a class="reference internal" href="fracm.storage.html#fracm.storage.DuplicateClientError" title="fracm.storage.DuplicateClientError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fracm.storage.DuplicateClientError</span></code></a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">InMemorySessionProvider</span></code>: <a class="reference internal" href="fracm.storage.html#fracm.storage.InMemorySessionProvider" title="fracm.storage.InMemorySessionProvider"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fracm.storage.InMemorySessionProvider</span></code></a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">InMemoryStore</span></code>: <a class="reference internal" href="fracm.storage.html#fracm.storage.InMemoryStore" title="fracm.storage.InMemoryStore"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fracm.storage.InMemoryStore</span></code></a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">InitialAccessToken</span></code>: <a class="reference internal" href="fracm.storage.html#fracm.storage.InitialAccessToken" title="fracm.storage.InitialAccessToken"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fracm.storage.InitialAccessToken</span></code></a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">InitialAccessTokenRepository</span></code>: <a class="reference internal" href="fracm.storage.html#fracm.storage.InitialAccessTokenRepository" title="fracm.storage.InitialAccessTokenRepository"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fracm.storage.InitialAccessTokenRepository</span></code></a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RegistrationTokenRepository</span></code>: <a class="reference internal" href="fracm.storage.html#fracm.storage.RegistrationTokenRepository" title="fracm.storage.RegistrationTokenRepository"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fracm.storage.RegistrationTokenRepository</span></code></a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SystemClock</span></code>: <a class="reference internal" href="fracm.storage.html#fracm.storage.SystemClock" title="fracm.storage.SystemClock"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fracm.storage.SystemClock</span></code></a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">UnitOfWork</span></code>: <a class="reference internal" href="fracm.storage.html#fracm.storage.UnitOfWork" title="fracm.storage.UnitOfWork"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fracm.storage.UnitOfWork</span></code></a></p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="fracm.discovery.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">fracm.discovery</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="fracm.storage.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">fracm.storage</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classes">Classes</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.Argon2idHasher"><code class="docutils literal notranslate"><span class="pre">Argon2idHasher</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.Argon2idHasher.__init__"><code class="docutils literal notranslate"><span class="pre">Argon2idHasher.__init__()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.Argon2idHasher.hash"><code class="docutils literal notranslate"><span class="pre">Argon2idHasher.hash()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.Argon2idHasher.verify"><code class="docutils literal notranslate"><span class="pre">Argon2idHasher.verify()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.Argon2idHasher.needs_rehash"><code class="docutils literal notranslate"><span class="pre">Argon2idHasher.needs_rehash()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.Client"><code class="docutils literal notranslate"><span class="pre">Client</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.Client.client_id"><code class="docutils literal notranslate"><span class="pre">Client.client_id</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.Client.client_type"><code class="docutils literal notranslate"><span class="pre">Client.client_type</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.Client.token_endpoint_auth_method"><code class="docutils literal notranslate"><span class="pre">Client.token_endpoint_auth_method</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.Client.grant_types"><code class="docutils literal notranslate"><span class="pre">Client.grant_types</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.Client.redirect_uris"><code class="docutils literal notranslate"><span class="pre">Client.redirect_uris</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.Client.launch_uri"><code class="docutils literal notranslate"><span class="pre">Client.launch_uri</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.Client.allowed_scopes"><code class="docutils literal notranslate"><span class="pre">Client.allowed_scopes</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.Client.allowed_audiences"><code class="docutils literal notranslate"><span class="pre">Client.allowed_audiences</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.Client.jwks_uri"><code class="docutils literal notranslate"><span class="pre">Client.jwks_uri</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.Client.jwks"><code class="docutils literal notranslate"><span class="pre">Client.jwks</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.Client.token_endpoint_auth_signing_alg"><code class="docutils literal notranslate"><span class="pre">Client.token_endpoint_auth_signing_alg</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.Client.client_name"><code class="docutils literal notranslate"><span class="pre">Client.client_name</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.Client.metadata"><code class="docutils literal notranslate"><span class="pre">Client.metadata</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.Client.status"><code class="docutils literal notranslate"><span class="pre">Client.status</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.Client.origin"><code class="docutils literal notranslate"><span class="pre">Client.origin</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.Client.created_at"><code class="docutils literal notranslate"><span class="pre">Client.created_at</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.Client.updated_at"><code class="docutils literal notranslate"><span class="pre">Client.updated_at</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.Client.version"><code class="docutils literal notranslate"><span class="pre">Client.version</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.Client.secret_expires_at"><code class="docutils literal notranslate"><span class="pre">Client.secret_expires_at</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.Client.pre_authorized"><code class="docutils literal notranslate"><span class="pre">Client.pre_authorized</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.Client.app_state_trust"><code class="docutils literal notranslate"><span class="pre">Client.app_state_trust</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.Client.is_backend_service"><code class="docutils literal notranslate"><span class="pre">Client.is_backend_service</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.Client.__init__"><code class="docutils literal notranslate"><span class="pre">Client.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientDraft"><code class="docutils literal notranslate"><span class="pre">ClientDraft</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientDraft.__init__"><code class="docutils literal notranslate"><span class="pre">ClientDraft.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientEvent"><code class="docutils literal notranslate"><span class="pre">ClientEvent</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientEvent.__init__"><code class="docutils literal notranslate"><span class="pre">ClientEvent.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientEventType"><code class="docutils literal notranslate"><span class="pre">ClientEventType</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientEventType.__new__"><code class="docutils literal notranslate"><span class="pre">ClientEventType.__new__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientService"><code class="docutils literal notranslate"><span class="pre">ClientService</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientService.__init__"><code class="docutils literal notranslate"><span class="pre">ClientService.__init__()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientService.create"><code class="docutils literal notranslate"><span class="pre">ClientService.create()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientService.emit_created"><code class="docutils literal notranslate"><span class="pre">ClientService.emit_created()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientService.emit_deleted"><code class="docutils literal notranslate"><span class="pre">ClientService.emit_deleted()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientService.get"><code class="docutils literal notranslate"><span class="pre">ClientService.get()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientService.list"><code class="docutils literal notranslate"><span class="pre">ClientService.list()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientService.replace"><code class="docutils literal notranslate"><span class="pre">ClientService.replace()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientService.patch"><code class="docutils literal notranslate"><span class="pre">ClientService.patch()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientService.set_status"><code class="docutils literal notranslate"><span class="pre">ClientService.set_status()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientService.rotate_secret"><code class="docutils literal notranslate"><span class="pre">ClientService.rotate_secret()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientService.delete"><code class="docutils literal notranslate"><span class="pre">ClientService.delete()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientService.get_active"><code class="docutils literal notranslate"><span class="pre">ClientService.get_active()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientService.verify_secret"><code class="docutils literal notranslate"><span class="pre">ClientService.verify_secret()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientStatus"><code class="docutils literal notranslate"><span class="pre">ClientStatus</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientStatus.__new__"><code class="docutils literal notranslate"><span class="pre">ClientStatus.__new__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientType"><code class="docutils literal notranslate"><span class="pre">ClientType</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientType.PUBLIC"><code class="docutils literal notranslate"><span class="pre">ClientType.PUBLIC</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientType.CONFIDENTIAL_SYMMETRIC"><code class="docutils literal notranslate"><span class="pre">ClientType.CONFIDENTIAL_SYMMETRIC</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientType.CONFIDENTIAL_ASYMMETRIC"><code class="docutils literal notranslate"><span class="pre">ClientType.CONFIDENTIAL_ASYMMETRIC</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientType.__new__"><code class="docutils literal notranslate"><span class="pre">ClientType.__new__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientValidationCode"><code class="docutils literal notranslate"><span class="pre">ClientValidationCode</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientValidationCode.__new__"><code class="docutils literal notranslate"><span class="pre">ClientValidationCode.__new__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientValidationIssue"><code class="docutils literal notranslate"><span class="pre">ClientValidationIssue</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientValidationIssue.__init__"><code class="docutils literal notranslate"><span class="pre">ClientValidationIssue.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.GrantType"><code class="docutils literal notranslate"><span class="pre">GrantType</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.GrantType.__new__"><code class="docutils literal notranslate"><span class="pre">GrantType.__new__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.IssuedSecret"><code class="docutils literal notranslate"><span class="pre">IssuedSecret</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.IssuedSecret.__init__"><code class="docutils literal notranslate"><span class="pre">IssuedSecret.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ListenerErrorHandler"><code class="docutils literal notranslate"><span class="pre">ListenerErrorHandler</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ListenerErrorHandler.__init__"><code class="docutils literal notranslate"><span class="pre">ListenerErrorHandler.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.Page"><code class="docutils literal notranslate"><span class="pre">Page</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.Page.__init__"><code class="docutils literal notranslate"><span class="pre">Page.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.RegistrationOrigin"><code class="docutils literal notranslate"><span class="pre">RegistrationOrigin</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.RegistrationOrigin.__new__"><code class="docutils literal notranslate"><span class="pre">RegistrationOrigin.__new__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.Secret"><code class="docutils literal notranslate"><span class="pre">Secret</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.Secret.reveal"><code class="docutils literal notranslate"><span class="pre">Secret.reveal()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.SecretHasher"><code class="docutils literal notranslate"><span class="pre">SecretHasher</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.SecretHasher.hash"><code class="docutils literal notranslate"><span class="pre">SecretHasher.hash()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.SecretHasher.verify"><code class="docutils literal notranslate"><span class="pre">SecretHasher.verify()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.SecretHasher.needs_rehash"><code class="docutils literal notranslate"><span class="pre">SecretHasher.needs_rehash()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.SecretHasher.__init__"><code class="docutils literal notranslate"><span class="pre">SecretHasher.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.SecretState"><code class="docutils literal notranslate"><span class="pre">SecretState</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.SecretState.__init__"><code class="docutils literal notranslate"><span class="pre">SecretState.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.TokenEndpointAuthMethod"><code class="docutils literal notranslate"><span class="pre">TokenEndpointAuthMethod</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.TokenEndpointAuthMethod.__new__"><code class="docutils literal notranslate"><span class="pre">TokenEndpointAuthMethod.__new__()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exceptions">Exceptions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientNotFound"><code class="docutils literal notranslate"><span class="pre">ClientNotFound</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientNotFound.__init__"><code class="docutils literal notranslate"><span class="pre">ClientNotFound.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientUnavailable"><code class="docutils literal notranslate"><span class="pre">ClientUnavailable</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientUnavailable.__init__"><code class="docutils literal notranslate"><span class="pre">ClientUnavailable.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientValidationError"><code class="docutils literal notranslate"><span class="pre">ClientValidationError</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.ClientValidationError.__init__"><code class="docutils literal notranslate"><span class="pre">ClientValidationError.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.InvalidCursorError"><code class="docutils literal notranslate"><span class="pre">InvalidCursorError</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.apply_merge_patch"><code class="docutils literal notranslate"><span class="pre">apply_merge_patch()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.client_to_metadata"><code class="docutils literal notranslate"><span class="pre">client_to_metadata()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.draft_from_metadata"><code class="docutils literal notranslate"><span class="pre">draft_from_metadata()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.generate_client_id"><code class="docutils literal notranslate"><span class="pre">generate_client_id()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.generate_secret"><code class="docutils literal notranslate"><span class="pre">generate_secret()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.redirect_uri_problem"><code class="docutils literal notranslate"><span class="pre">redirect_uri_problem()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.token_digest"><code class="docutils literal notranslate"><span class="pre">token_digest()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.validate_client"><code class="docutils literal notranslate"><span class="pre">validate_client()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#constants-and-type-aliases">Constants and type aliases</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.REDIRECT_CODES"><code class="docutils literal notranslate"><span class="pre">REDIRECT_CODES</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.SERVER_MANAGED_FIELDS"><code class="docutils literal notranslate"><span class="pre">SERVER_MANAGED_FIELDS</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.clients.SessionProvider"><code class="docutils literal notranslate"><span class="pre">SessionProvider</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#re-exported-names">Re-exported names</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager/edit/main/docs/reference/api/_autosummary/fracm.clients.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright fhir-resource-access-control-manager contributors, Apache-2.0.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-09.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Reference for fracm.tokens: every name it exports, with signatures, types and docstrings." name="description" />
+
+    <title>fracm.tokens &#8212; fracm</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/fracm.css?v=c649f096" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=08e7b316"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/api/_autosummary/fracm.tokens';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://nazrul.dk/fhir-resource-access-control-manager/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/fracm-a11y.js?v=71861e05"></script>
+    <link rel="canonical" href="https://nazrul.dk/fhir-resource-access-control-manager/0.1/reference/api/_autosummary/fracm.tokens.html" />
+    <link rel="icon" href="../../../_static/logo.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="fracm.token_endpoint" href="fracm.token_endpoint.html" />
+    <link rel="prev" title="fracm.authz" href="fracm.authz.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1" />
+    <meta name="docbuild:last-update" content="2026-12-09"/>
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  
+
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">fracm</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">Python API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="fracm.scopes.html">fracm.scopes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.config.html">fracm.config</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.server.html">fracm.server</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.discovery.html">fracm.discovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.clients.html">fracm.clients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.storage.html">fracm.storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.admin.html">fracm.admin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.registration.html">fracm.registration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.authz.html">fracm.authz</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">fracm.tokens</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.token_endpoint.html">fracm.token_endpoint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.keys.html">fracm.keys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.jose.html">fracm.jose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.introspection.html">fracm.introspection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.revocation.html">fracm.revocation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.resource_servers.html">fracm.resource_servers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.guard.html">fracm.guard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.guard.testing.html">fracm.guard.testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.appstate.html">fracm.appstate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.brands.html">fracm.brands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.db.html">fracm.db</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.fhir.html">fracm.fhir</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.ui.html">fracm.ui</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.web.html">fracm.web</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fracm.errors.html">fracm.errors</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../protocols.html">Extension points</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../settings.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../endpoints.html">HTTP endpoints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../errors.html">Errors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command-line tools</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Python API</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">fracm.tokens</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-fracm.tokens">
+<span id="fracm-tokens"></span><h1>fracm.tokens<a class="headerlink" href="#module-fracm.tokens" title="Link to this heading">#</a></h1>
+<p>Tokens: RFC 9068 access tokens, OpenID Connect ID tokens and their revocable records.</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.tokens.GrantContext" title="fracm.tokens.GrantContext"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GrantContext</span></code></a></p></td>
+<td><p>What a grant carries besides scopes: the launch context and the <code class="docutils literal notranslate"><span class="pre">fhirUser</span></code> reference.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.tokens.InspectedAccessToken" title="fracm.tokens.InspectedAccessToken"><code class="xref py py-obj docutils literal notranslate"><span class="pre">InspectedAccessToken</span></code></a></p></td>
+<td><p>One of this server's access tokens: verified claims and its stored record.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.tokens.InspectedRefreshToken" title="fracm.tokens.InspectedRefreshToken"><code class="xref py py-obj docutils literal notranslate"><span class="pre">InspectedRefreshToken</span></code></a></p></td>
+<td><p>One of this server's refresh tokens with its family (grant).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.tokens.InspectedToken" title="fracm.tokens.InspectedToken"><code class="xref py py-obj docutils literal notranslate"><span class="pre">InspectedToken</span></code></a></p></td>
+<td><p>What <a class="reference internal" href="#fracm.tokens.TokenInspector.inspect" title="fracm.tokens.TokenInspector.inspect"><code class="xref py py-meth docutils literal notranslate"><span class="pre">TokenInspector.inspect()</span></code></a> can find.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.tokens.IssuedTokens" title="fracm.tokens.IssuedTokens"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IssuedTokens</span></code></a></p></td>
+<td><p>The result of a token request (app-launch.html#response-5).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.tokens.MintedToken" title="fracm.tokens.MintedToken"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MintedToken</span></code></a></p></td>
+<td><p>A signed JWT and its identifiers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.tokens.RedeemedCode" title="fracm.tokens.RedeemedCode"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RedeemedCode</span></code></a></p></td>
+<td><p>A successfully redeemed authorization code: everything needed to issue tokens.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.tokens.RefreshError" title="fracm.tokens.RefreshError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RefreshError</span></code></a></p></td>
+<td><p>A refresh request failed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.tokens.TokenInspector" title="fracm.tokens.TokenInspector"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TokenInspector</span></code></a></p></td>
+<td><p>Finds this server's tokens and reports what they are (framework-free).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.tokens.TokenService" title="fracm.tokens.TokenService"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TokenService</span></code></a></p></td>
+<td><p>Mints access and ID tokens, manages refresh-token families, and keeps revocable records.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.tokens.TokenTypeHint" title="fracm.tokens.TokenTypeHint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TokenTypeHint</span></code></a></p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">token_type_hint</span></code> values of RFC 7009 §2.1 and RFC 7662 §2.1.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.tokens.at_hash" title="fracm.tokens.at_hash"><code class="xref py py-obj docutils literal notranslate"><span class="pre">at_hash</span></code></a></p></td>
+<td><p>Return the left half of SHA-256 of the token, base64url without padding (RS256).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fracm.tokens.mint_access_token" title="fracm.tokens.mint_access_token"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mint_access_token</span></code></a></p></td>
+<td><p>Sign an access token with header <code class="docutils literal notranslate"><span class="pre">typ:</span> <span class="pre">at+jwt</span></code> (RFC 9068 §2.1).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fracm.tokens.mint_id_token" title="fracm.tokens.mint_id_token"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mint_id_token</span></code></a></p></td>
+<td><p>Sign an ID token for <code class="docutils literal notranslate"><span class="pre">client_id</span></code> (its <code class="docutils literal notranslate"><span class="pre">aud</span></code> and <code class="docutils literal notranslate"><span class="pre">azp</span></code>).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.tokens.GrantContext">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.tokens.</span></span><span class="sig-name descname"><span class="pre">GrantContext</span></span><a class="reference internal" href="../../../_modules/fracm/tokens/model.html#GrantContext"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.tokens.GrantContext" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>What a grant carries besides scopes: the launch context and the <code class="docutils literal notranslate"><span class="pre">fhirUser</span></code> reference.</p>
+<p>It is stored in the <code class="docutils literal notranslate"><span class="pre">context</span></code> column of codes, refresh families and token records.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.tokens.GrantContext.to_json">
+<span class="sig-name descname"><span class="pre">to_json</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/tokens/model.html#GrantContext.to_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.tokens.GrantContext.to_json" title="Link to this definition">#</a></dt>
+<dd><p>Return the stored form.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>dict</em>[<em>str</em>, <em>JsonValue</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.tokens.GrantContext.from_json">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/tokens/model.html#GrantContext.from_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.tokens.GrantContext.from_json" title="Link to this definition">#</a></dt>
+<dd><p>Read the stored form.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>JsonValue</em><em>]</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fracm.tokens.GrantContext" title="fracm.tokens.GrantContext"><em>GrantContext</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.tokens.GrantContext.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">launch</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fhir_user</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.tokens.GrantContext.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>launch</strong> (<a class="reference internal" href="fracm.authz.html#fracm.authz.LaunchContext" title="fracm.context.LaunchContext"><em>LaunchContext</em></a>)</p></li>
+<li><p><strong>fhir_user</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.tokens.InspectedAccessToken">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.tokens.</span></span><span class="sig-name descname"><span class="pre">InspectedAccessToken</span></span><a class="reference internal" href="../../../_modules/fracm/tokens/inspection.html#InspectedAccessToken"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.tokens.InspectedAccessToken" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>One of this server’s access tokens: verified claims and its stored record.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.tokens.InspectedAccessToken.record">
+<span class="sig-name descname"><span class="pre">record</span></span><a class="headerlink" href="#fracm.tokens.InspectedAccessToken.record" title="Link to this definition">#</a></dt>
+<dd><p>The stored metadata (scopes, audience, launch context, revocation time).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>AccessTokenRecord</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.tokens.InspectedAccessToken.claims">
+<span class="sig-name descname"><span class="pre">claims</span></span><a class="headerlink" href="#fracm.tokens.InspectedAccessToken.claims" title="Link to this definition">#</a></dt>
+<dd><p>The verified JWT claims.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a>[<em>str</em>, <em>JsonValue</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.tokens.InspectedAccessToken.client_active">
+<span class="sig-name descname"><span class="pre">client_active</span></span><a class="headerlink" href="#fracm.tokens.InspectedAccessToken.client_active" title="Link to this definition">#</a></dt>
+<dd><p>Whether the token’s client still exists and is active.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>bool</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.tokens.InspectedAccessToken.is_active">
+<span class="sig-name descname"><span class="pre">is_active</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">now</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/tokens/inspection.html#InspectedAccessToken.is_active"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.tokens.InspectedAccessToken.is_active" title="Link to this definition">#</a></dt>
+<dd><p>Return whether the token may still be used (FR-010).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>now</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>bool</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.tokens.InspectedAccessToken.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">record</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">claims</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">client_active</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.tokens.InspectedAccessToken.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>record</strong> (<em>AccessTokenRecord</em>)</p></li>
+<li><p><strong>claims</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a><em>[</em><em>str</em><em>, </em><em>JsonValue</em><em>]</em>)</p></li>
+<li><p><strong>client_active</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.tokens.InspectedRefreshToken">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.tokens.</span></span><span class="sig-name descname"><span class="pre">InspectedRefreshToken</span></span><a class="reference internal" href="../../../_modules/fracm/tokens/inspection.html#InspectedRefreshToken"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.tokens.InspectedRefreshToken" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>One of this server’s refresh tokens with its family (grant).</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.tokens.InspectedRefreshToken.token">
+<span class="sig-name descname"><span class="pre">token</span></span><a class="headerlink" href="#fracm.tokens.InspectedRefreshToken.token" title="Link to this definition">#</a></dt>
+<dd><p>The stored token record (digest, idle expiry, rotation time).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>RefreshTokenRecord</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.tokens.InspectedRefreshToken.family">
+<span class="sig-name descname"><span class="pre">family</span></span><a class="headerlink" href="#fracm.tokens.InspectedRefreshToken.family" title="Link to this definition">#</a></dt>
+<dd><p>The grant the token belongs to.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>RefreshFamily</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fracm.tokens.InspectedRefreshToken.client_active">
+<span class="sig-name descname"><span class="pre">client_active</span></span><a class="headerlink" href="#fracm.tokens.InspectedRefreshToken.client_active" title="Link to this definition">#</a></dt>
+<dd><p>Whether the grant’s client still exists and is active.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>bool</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.tokens.InspectedRefreshToken.expires_at">
+<span class="sig-name descname"><span class="pre">expires_at</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/tokens/inspection.html#InspectedRefreshToken.expires_at"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.tokens.InspectedRefreshToken.expires_at" title="Link to this definition">#</a></dt>
+<dd><p>Return when this token stops working: its idle expiry or the grant’s end.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.tokens.InspectedRefreshToken.is_active">
+<span class="sig-name descname"><span class="pre">is_active</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">now</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/tokens/inspection.html#InspectedRefreshToken.is_active"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.tokens.InspectedRefreshToken.is_active" title="Link to this definition">#</a></dt>
+<dd><p>Return whether the token may still be exchanged (FR-011).</p>
+<p>A rotated token is no longer usable, even though its family may be.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>now</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>bool</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.tokens.InspectedRefreshToken.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">token</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">family</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">client_active</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.tokens.InspectedRefreshToken.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>token</strong> (<em>RefreshTokenRecord</em>)</p></li>
+<li><p><strong>family</strong> (<em>RefreshFamily</em>)</p></li>
+<li><p><strong>client_active</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.tokens.IssuedTokens">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.tokens.</span></span><span class="sig-name descname"><span class="pre">IssuedTokens</span></span><a class="reference internal" href="../../../_modules/fracm/tokens/model.html#IssuedTokens"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.tokens.IssuedTokens" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>The result of a token request (app-launch.html#response-5).</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.tokens.IssuedTokens.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">access_token</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expires_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scope</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">refresh_token</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id_token</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">token_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Bearer'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.tokens.IssuedTokens.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>access_token</strong> (<em>str</em>)</p></li>
+<li><p><strong>expires_in</strong> (<em>int</em>)</p></li>
+<li><p><strong>scope</strong> (<em>str</em>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="fracm.authz.html#fracm.authz.LaunchContext" title="fracm.context.LaunchContext"><em>LaunchContext</em></a>)</p></li>
+<li><p><strong>refresh_token</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>id_token</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>token_type</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.tokens.IssuedTokens.to_response">
+<span class="sig-name descname"><span class="pre">to_response</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/tokens/model.html#IssuedTokens.to_response"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.tokens.IssuedTokens.to_response" title="Link to this definition">#</a></dt>
+<dd><p>Return the JSON token response body, including the launch context parameters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>dict</em>[<em>str</em>, <em>JsonValue</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.tokens.MintedToken">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.tokens.</span></span><span class="sig-name descname"><span class="pre">MintedToken</span></span><a class="reference internal" href="../../../_modules/fracm/tokens/model.html#MintedToken"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.tokens.MintedToken" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>A signed JWT and its identifiers.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.tokens.MintedToken.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">token</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">jti</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">issued_at</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expires_at</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.tokens.MintedToken.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>token</strong> (<em>str</em>)</p></li>
+<li><p><strong>jti</strong> (<em>str</em>)</p></li>
+<li><p><strong>issued_at</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a>)</p></li>
+<li><p><strong>expires_at</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.tokens.RedeemedCode">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.tokens.</span></span><span class="sig-name descname"><span class="pre">RedeemedCode</span></span><a class="reference internal" href="../../../_modules/fracm/tokens/model.html#RedeemedCode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.tokens.RedeemedCode" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>A successfully redeemed authorization code: everything needed to issue tokens.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.tokens.RedeemedCode.from_record">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_record</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">record</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/tokens/model.html#RedeemedCode.from_record"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.tokens.RedeemedCode.from_record" title="Link to this definition">#</a></dt>
+<dd><p>Build from the stored code.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>record</strong> (<em>AuthorizationCodeRecord</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fracm.tokens.RedeemedCode" title="fracm.tokens.RedeemedCode"><em>RedeemedCode</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.tokens.RedeemedCode.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">client_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">user_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">session_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">aud</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scopes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auth_time</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">requested_syntax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nonce</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fracm.tokens.RedeemedCode.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>code_id</strong> (<a class="reference external" href="https://docs.python.org/3/library/uuid.html#uuid.UUID" title="(in Python v3.15)"><em>UUID</em></a>)</p></li>
+<li><p><strong>client_id</strong> (<em>str</em>)</p></li>
+<li><p><strong>user_id</strong> (<em>str</em>)</p></li>
+<li><p><strong>session_id</strong> (<a class="reference external" href="https://docs.python.org/3/library/uuid.html#uuid.UUID" title="(in Python v3.15)"><em>UUID</em></a>)</p></li>
+<li><p><strong>aud</strong> (<em>str</em>)</p></li>
+<li><p><strong>scopes</strong> (<a class="reference internal" href="fracm.scopes.html#fracm.scopes.ScopeSet" title="fracm.scopes.ScopeSet"><em>ScopeSet</em></a>)</p></li>
+<li><p><strong>context</strong> (<a class="reference internal" href="#fracm.tokens.GrantContext" title="fracm.tokens.GrantContext"><em>GrantContext</em></a>)</p></li>
+<li><p><strong>auth_time</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a>)</p></li>
+<li><p><strong>requested_syntax</strong> (<a class="reference internal" href="fracm.scopes.html#fracm.scopes.ScopeSyntax" title="fracm.scopes.ScopeSyntax"><em>ScopeSyntax</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>nonce</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.tokens.TokenInspector">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.tokens.</span></span><span class="sig-name descname"><span class="pre">TokenInspector</span></span><a class="reference internal" href="../../../_modules/fracm/tokens/inspection.html#TokenInspector"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.tokens.TokenInspector" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Finds this server’s tokens and reports what they are (framework-free).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>settings</strong> – The server settings; <code class="docutils literal notranslate"><span class="pre">issuer</span></code> is required.</p></li>
+<li><p><strong>keys</strong> – The key provider whose published keys verify access tokens.</p></li>
+<li><p><strong>sessions</strong> – The storage holding token records.</p></li>
+<li><p><strong>clock</strong> – The time source.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="fracm.config.html#fracm.config.ConfigurationError" title="fracm.config.ConfigurationError"><strong>ConfigurationError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">settings.issuer</span></code> is unset.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.tokens.TokenInspector.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">settings</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sessions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clock</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/tokens/inspection.html#TokenInspector.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.tokens.TokenInspector.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>settings</strong> (<a class="reference internal" href="fracm.config.html#fracm.config.AuthorizationServerSettings" title="fracm.config.AuthorizationServerSettings"><em>AuthorizationServerSettings</em></a>)</p></li>
+<li><p><strong>keys</strong> (<a class="reference internal" href="fracm.keys.html#fracm.keys.KeyProvider" title="fracm.keys.KeyProvider"><em>KeyProvider</em></a>)</p></li>
+<li><p><strong>sessions</strong> (<a class="reference internal" href="fracm.clients.html#fracm.clients.SessionProvider" title="fracm.clients.SessionProvider"><em>SessionProvider</em></a>)</p></li>
+<li><p><strong>clock</strong> (<a class="reference internal" href="fracm.storage.html#fracm.storage.Clock" title="fracm.storage.Clock"><em>Clock</em></a><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.tokens.TokenInspector.inspect">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">inspect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">token</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">hint</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/tokens/inspection.html#TokenInspector.inspect"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.tokens.TokenInspector.inspect" title="Link to this definition">#</a></dt>
+<dd><p>Return the token’s description, or None if it is not one of this server’s tokens.</p>
+<p>The result is returned whether or not the token is still active; call <code class="docutils literal notranslate"><span class="pre">is_active</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>token</strong> (<em>str</em>) – The presented token string.</p></li>
+<li><p><strong>hint</strong> (<em>str</em><em> | </em><em>None</em>) – <code class="docutils literal notranslate"><span class="pre">token_type_hint</span></code>. Accepted for interface compatibility; the token’s shape
+already decides its type (see the module docstring).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fracm.tokens.InspectedAccessToken" title="fracm.tokens.inspection.InspectedAccessToken"><em>InspectedAccessToken</em></a> | <a class="reference internal" href="#fracm.tokens.InspectedRefreshToken" title="fracm.tokens.inspection.InspectedRefreshToken"><em>InspectedRefreshToken</em></a> | <em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fracm.tokens.TokenService">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.tokens.</span></span><span class="sig-name descname"><span class="pre">TokenService</span></span><a class="reference internal" href="../../../_modules/fracm/tokens/service.html#TokenService"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.tokens.TokenService" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Mints access and ID tokens, manages refresh-token families, and keeps revocable records.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>settings</strong> – The server settings (<code class="docutils literal notranslate"><span class="pre">issuer</span></code> is required).</p></li>
+<li><p><strong>keys</strong> – The signing key provider.</p></li>
+<li><p><strong>sessions</strong> – The storage.</p></li>
+<li><p><strong>clock</strong> – The time source.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.tokens.TokenService.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">settings</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sessions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clock</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/tokens/service.html#TokenService.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.tokens.TokenService.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>settings</strong> (<a class="reference internal" href="fracm.config.html#fracm.config.AuthorizationServerSettings" title="fracm.config.AuthorizationServerSettings"><em>AuthorizationServerSettings</em></a>)</p></li>
+<li><p><strong>keys</strong> (<a class="reference internal" href="fracm.keys.html#fracm.keys.KeyProvider" title="fracm.keys.KeyProvider"><em>KeyProvider</em></a>)</p></li>
+<li><p><strong>sessions</strong> (<a class="reference internal" href="fracm.clients.html#fracm.clients.SessionProvider" title="fracm.clients.SessionProvider"><em>SessionProvider</em></a>)</p></li>
+<li><p><strong>clock</strong> (<a class="reference internal" href="fracm.storage.html#fracm.storage.Clock" title="fracm.storage.Clock"><em>Clock</em></a><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.tokens.TokenService.issue_for_code">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">issue_for_code</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grant</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">client</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/tokens/service.html#TokenService.issue_for_code"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.tokens.TokenService.issue_for_code" title="Link to this definition">#</a></dt>
+<dd><p>Issue the tokens for a redeemed authorization code.</p>
+<p>Records are stored with the code id, so a replayed code can revoke them (FR-016). An
+ID token is added when <code class="docutils literal notranslate"><span class="pre">openid</span></code> was granted, and a refresh token when
+<code class="docutils literal notranslate"><span class="pre">offline_access</span></code> or <code class="docutils literal notranslate"><span class="pre">online_access</span></code> was granted and the endpoint allows it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>grant</strong> (<a class="reference internal" href="#fracm.tokens.RedeemedCode" title="fracm.tokens.RedeemedCode"><em>RedeemedCode</em></a>)</p></li>
+<li><p><strong>client</strong> (<a class="reference internal" href="fracm.clients.html#fracm.clients.Client" title="fracm.clients.Client"><em>Client</em></a>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fracm.tokens.IssuedTokens" title="fracm.tokens.IssuedTokens"><em>IssuedTokens</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.tokens.TokenService.issue_for_client">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">issue_for_client</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">aud</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scopes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">syntax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/tokens/service.html#TokenService.issue_for_client"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.tokens.TokenService.issue_for_client" title="Link to this definition">#</a></dt>
+<dd><p>Issue a backend-service access token (backend-services.html#response).</p>
+<p>The client is the subject (RFC 9068 §2.2). The token carries no user, launch context
+or <code class="docutils literal notranslate"><span class="pre">auth_time</span></code>, lives <code class="docutils literal notranslate"><span class="pre">tokens.backend_access_token_lifetime</span></code> seconds (at most 300),
+and comes without a refresh token or ID token. Its record is revocable and
+introspectable like any other access token (FR-006).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>client</strong> (<a class="reference internal" href="fracm.clients.html#fracm.clients.Client" title="fracm.clients.Client"><em>Client</em></a>)</p></li>
+<li><p><strong>aud</strong> (<em>str</em>)</p></li>
+<li><p><strong>scopes</strong> (<a class="reference internal" href="fracm.scopes.html#fracm.scopes.ScopeSet" title="fracm.scopes.ScopeSet"><em>ScopeSet</em></a>)</p></li>
+<li><p><strong>syntax</strong> (<a class="reference internal" href="fracm.scopes.html#fracm.scopes.ScopeSyntax" title="fracm.scopes.ScopeSyntax"><em>ScopeSyntax</em></a><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fracm.tokens.IssuedTokens" title="fracm.tokens.IssuedTokens"><em>IssuedTokens</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.tokens.TokenService.refresh">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">refresh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">refresh_token</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">client</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scope</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/tokens/service.html#TokenService.refresh"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.tokens.TokenService.refresh" title="Link to this definition">#</a></dt>
+<dd><p>Rotate a refresh token and issue new tokens (app-launch.html#refresh-access-token).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#fracm.tokens.RefreshError" title="fracm.tokens.RefreshError"><strong>RefreshError</strong></a> – <code class="docutils literal notranslate"><span class="pre">invalid_grant</span></code> for unknown, expired, revoked, replayed or
+    another client’s tokens (a replay or a foreign client revokes the family);
+    <code class="docutils literal notranslate"><span class="pre">invalid_scope</span></code> when <code class="docutils literal notranslate"><span class="pre">scope</span></code> is not a subset of the original grant.</p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>refresh_token</strong> (<em>str</em>)</p></li>
+<li><p><strong>client</strong> (<a class="reference internal" href="fracm.clients.html#fracm.clients.Client" title="fracm.clients.Client"><em>Client</em></a>)</p></li>
+<li><p><strong>scope</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#fracm.tokens.IssuedTokens" title="fracm.tokens.IssuedTokens"><em>IssuedTokens</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.tokens.TokenService.revoke_for_code">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">revoke_for_code</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/tokens/service.html#TokenService.revoke_for_code"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.tokens.TokenService.revoke_for_code" title="Link to this definition">#</a></dt>
+<dd><p>Revoke every token derived from a code (replay, FR-016); return the access count.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>code_id</strong> (<a class="reference external" href="https://docs.python.org/3/library/uuid.html#uuid.UUID" title="(in Python v3.15)"><em>UUID</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>int</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.tokens.TokenService.end_session">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">end_session</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">session_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/tokens/service.html#TokenService.end_session"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.tokens.TokenService.end_session" title="Link to this definition">#</a></dt>
+<dd><p>Revoke the <code class="docutils literal notranslate"><span class="pre">online_access</span></code> grants of an ended session; return the families revoked.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>session_id</strong> (<a class="reference external" href="https://docs.python.org/3/library/uuid.html#uuid.UUID" title="(in Python v3.15)"><em>UUID</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>int</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.tokens.TokenService.revoke_access_token">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">revoke_access_token</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">jti</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/tokens/service.html#TokenService.revoke_access_token"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.tokens.TokenService.revoke_access_token" title="Link to this definition">#</a></dt>
+<dd><p>Revoke one access token (RFC 7009 §2.1); return False if unknown or already revoked.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>jti</strong> (<em>str</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>bool</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.tokens.TokenService.revoke_grant">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">revoke_grant</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">family_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/tokens/service.html#TokenService.revoke_grant"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.tokens.TokenService.revoke_grant" title="Link to this definition">#</a></dt>
+<dd><p>Revoke a refresh family and every access token issued from it (RFC 7009 §2.1).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>False if the family is unknown or was already revoked.</p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>family_id</strong> (<a class="reference external" href="https://docs.python.org/3/library/uuid.html#uuid.UUID" title="(in Python v3.15)"><em>UUID</em></a>)</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>bool</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="exceptions">
+<h2>Exceptions<a class="headerlink" href="#exceptions" title="Link to this heading">#</a></h2>
+<dl class="py exception">
+<dt class="sig sig-object py" id="fracm.tokens.RefreshError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.tokens.</span></span><span class="sig-name descname"><span class="pre">RefreshError</span></span><a class="reference internal" href="../../../_modules/fracm/tokens/refresh.html#RefreshError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.tokens.RefreshError" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="fracm.errors.html#fracm.errors.FracmError" title="fracm.errors.FracmError"><code class="xref py py-class docutils literal notranslate"><span class="pre">FracmError</span></code></a></p>
+<p>A refresh request failed. <code class="docutils literal notranslate"><span class="pre">error</span></code> is <code class="docutils literal notranslate"><span class="pre">invalid_grant</span></code> or <code class="docutils literal notranslate"><span class="pre">invalid_scope</span></code>.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fracm.tokens.RefreshError.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">error</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/tokens/refresh.html#RefreshError.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.tokens.RefreshError.__init__" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>error</strong> (<em>str</em>)</p></li>
+<li><p><strong>description</strong> (<em>str</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="fracm.tokens.at_hash">
+<span class="sig-prename descclassname"><span class="pre">fracm.tokens.</span></span><span class="sig-name descname"><span class="pre">at_hash</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">access_token</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/tokens/id_token.html#at_hash"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.tokens.at_hash" title="Link to this definition">#</a></dt>
+<dd><p>Return the left half of SHA-256 of the token, base64url without padding (RS256).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>access_token</strong> (<em>str</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>str</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fracm.tokens.mint_access_token">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.tokens.</span></span><span class="sig-name descname"><span class="pre">mint_access_token</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">keys</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">issuer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subject</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">audience</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">client_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scope</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">issued_at</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lifetime</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auth_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">patient</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">encounter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fhir_user</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/tokens/access.html#mint_access_token"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.tokens.mint_access_token" title="Link to this definition">#</a></dt>
+<dd><p>Sign an access token with header <code class="docutils literal notranslate"><span class="pre">typ:</span> <span class="pre">at+jwt</span></code> (RFC 9068 §2.1).</p>
+<p><code class="docutils literal notranslate"><span class="pre">aud</span></code> is the FHIR base URL. The full <code class="docutils literal notranslate"><span class="pre">fhirContext</span></code> is not put in the token, to keep it
+small; it is in the token response and the token record.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>keys</strong> (<a class="reference internal" href="fracm.keys.html#fracm.keys.KeyProvider" title="fracm.keys.KeyProvider"><em>KeyProvider</em></a>)</p></li>
+<li><p><strong>issuer</strong> (<em>str</em>)</p></li>
+<li><p><strong>subject</strong> (<em>str</em>)</p></li>
+<li><p><strong>audience</strong> (<em>str</em>)</p></li>
+<li><p><strong>client_id</strong> (<em>str</em>)</p></li>
+<li><p><strong>scope</strong> (<em>str</em>)</p></li>
+<li><p><strong>issued_at</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a>)</p></li>
+<li><p><strong>lifetime</strong> (<em>int</em>)</p></li>
+<li><p><strong>auth_time</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>patient</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>encounter</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>fhir_user</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fracm.tokens.MintedToken" title="fracm.tokens.MintedToken"><em>MintedToken</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fracm.tokens.mint_id_token">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fracm.tokens.</span></span><span class="sig-name descname"><span class="pre">mint_id_token</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">keys</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">issuer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subject</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">client_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">issued_at</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lifetime</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auth_time</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nonce</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fhir_user</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">access_token</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/fracm/tokens/id_token.html#mint_id_token"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#fracm.tokens.mint_id_token" title="Link to this definition">#</a></dt>
+<dd><p>Sign an ID token for <code class="docutils literal notranslate"><span class="pre">client_id</span></code> (its <code class="docutils literal notranslate"><span class="pre">aud</span></code> and <code class="docutils literal notranslate"><span class="pre">azp</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>keys</strong> (<a class="reference internal" href="fracm.keys.html#fracm.keys.KeyProvider" title="fracm.keys.KeyProvider"><em>KeyProvider</em></a>)</p></li>
+<li><p><strong>issuer</strong> (<em>str</em>)</p></li>
+<li><p><strong>subject</strong> (<em>str</em>)</p></li>
+<li><p><strong>client_id</strong> (<em>str</em>)</p></li>
+<li><p><strong>issued_at</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a>)</p></li>
+<li><p><strong>lifetime</strong> (<em>int</em>)</p></li>
+<li><p><strong>auth_time</strong> (<a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><em>datetime</em></a>)</p></li>
+<li><p><strong>nonce</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>fhir_user</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>access_token</strong> (<em>str</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#fracm.tokens.MintedToken" title="fracm.tokens.MintedToken"><em>MintedToken</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="constants-and-type-aliases">
+<h2>Constants and type aliases<a class="headerlink" href="#constants-and-type-aliases" title="Link to this heading">#</a></h2>
+<dl class="py data">
+<dt class="sig sig-object py" id="fracm.tokens.InspectedToken">
+<span class="sig-prename descclassname"><span class="pre">fracm.tokens.</span></span><span class="sig-name descname"><span class="pre">InspectedToken</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">fracm.tokens.inspection.InspectedAccessToken</span> <span class="pre">|</span> <span class="pre">fracm.tokens.inspection.InspectedRefreshToken</span></span><a class="headerlink" href="#fracm.tokens.InspectedToken" title="Link to this definition">#</a></dt>
+<dd><p>What <a class="reference internal" href="#fracm.tokens.TokenInspector.inspect" title="fracm.tokens.TokenInspector.inspect"><code class="xref py py-meth docutils literal notranslate"><span class="pre">TokenInspector.inspect()</span></code></a> can find.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="fracm.tokens.TokenTypeHint">
+<span class="sig-prename descclassname"><span class="pre">fracm.tokens.</span></span><span class="sig-name descname"><span class="pre">TokenTypeHint</span></span><a class="headerlink" href="#fracm.tokens.TokenTypeHint" title="Link to this definition">#</a></dt>
+<dd><p>The <code class="docutils literal notranslate"><span class="pre">token_type_hint</span></code> values of RFC 7009 §2.1 and RFC 7662 §2.1.</p>
+<p>alias of <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a>[‘access_token’, ‘refresh_token’]</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="fracm.authz.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">fracm.authz</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="fracm.token_endpoint.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">fracm.token_endpoint</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classes">Classes</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.GrantContext"><code class="docutils literal notranslate"><span class="pre">GrantContext</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.GrantContext.to_json"><code class="docutils literal notranslate"><span class="pre">GrantContext.to_json()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.GrantContext.from_json"><code class="docutils literal notranslate"><span class="pre">GrantContext.from_json()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.GrantContext.__init__"><code class="docutils literal notranslate"><span class="pre">GrantContext.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.InspectedAccessToken"><code class="docutils literal notranslate"><span class="pre">InspectedAccessToken</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.InspectedAccessToken.record"><code class="docutils literal notranslate"><span class="pre">InspectedAccessToken.record</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.InspectedAccessToken.claims"><code class="docutils literal notranslate"><span class="pre">InspectedAccessToken.claims</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.InspectedAccessToken.client_active"><code class="docutils literal notranslate"><span class="pre">InspectedAccessToken.client_active</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.InspectedAccessToken.is_active"><code class="docutils literal notranslate"><span class="pre">InspectedAccessToken.is_active()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.InspectedAccessToken.__init__"><code class="docutils literal notranslate"><span class="pre">InspectedAccessToken.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.InspectedRefreshToken"><code class="docutils literal notranslate"><span class="pre">InspectedRefreshToken</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.InspectedRefreshToken.token"><code class="docutils literal notranslate"><span class="pre">InspectedRefreshToken.token</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.InspectedRefreshToken.family"><code class="docutils literal notranslate"><span class="pre">InspectedRefreshToken.family</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.InspectedRefreshToken.client_active"><code class="docutils literal notranslate"><span class="pre">InspectedRefreshToken.client_active</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.InspectedRefreshToken.expires_at"><code class="docutils literal notranslate"><span class="pre">InspectedRefreshToken.expires_at()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.InspectedRefreshToken.is_active"><code class="docutils literal notranslate"><span class="pre">InspectedRefreshToken.is_active()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.InspectedRefreshToken.__init__"><code class="docutils literal notranslate"><span class="pre">InspectedRefreshToken.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.IssuedTokens"><code class="docutils literal notranslate"><span class="pre">IssuedTokens</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.IssuedTokens.__init__"><code class="docutils literal notranslate"><span class="pre">IssuedTokens.__init__()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.IssuedTokens.to_response"><code class="docutils literal notranslate"><span class="pre">IssuedTokens.to_response()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.MintedToken"><code class="docutils literal notranslate"><span class="pre">MintedToken</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.MintedToken.__init__"><code class="docutils literal notranslate"><span class="pre">MintedToken.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.RedeemedCode"><code class="docutils literal notranslate"><span class="pre">RedeemedCode</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.RedeemedCode.from_record"><code class="docutils literal notranslate"><span class="pre">RedeemedCode.from_record()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.RedeemedCode.__init__"><code class="docutils literal notranslate"><span class="pre">RedeemedCode.__init__()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.TokenInspector"><code class="docutils literal notranslate"><span class="pre">TokenInspector</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.TokenInspector.__init__"><code class="docutils literal notranslate"><span class="pre">TokenInspector.__init__()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.TokenInspector.inspect"><code class="docutils literal notranslate"><span class="pre">TokenInspector.inspect()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.TokenService"><code class="docutils literal notranslate"><span class="pre">TokenService</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.TokenService.__init__"><code class="docutils literal notranslate"><span class="pre">TokenService.__init__()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.TokenService.issue_for_code"><code class="docutils literal notranslate"><span class="pre">TokenService.issue_for_code()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.TokenService.issue_for_client"><code class="docutils literal notranslate"><span class="pre">TokenService.issue_for_client()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.TokenService.refresh"><code class="docutils literal notranslate"><span class="pre">TokenService.refresh()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.TokenService.revoke_for_code"><code class="docutils literal notranslate"><span class="pre">TokenService.revoke_for_code()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.TokenService.end_session"><code class="docutils literal notranslate"><span class="pre">TokenService.end_session()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.TokenService.revoke_access_token"><code class="docutils literal notranslate"><span class="pre">TokenService.revoke_access_token()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.TokenService.revoke_grant"><code class="docutils literal notranslate"><span class="pre">TokenService.revoke_grant()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exceptions">Exceptions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.RefreshError"><code class="docutils literal notranslate"><span class="pre">RefreshError</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.RefreshError.__init__"><code class="docutils literal notranslate"><span class="pre">RefreshError.__init__()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.at_hash"><code class="docutils literal notranslate"><span class="pre">at_hash()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.mint_access_token"><code class="docutils literal notranslate"><span class="pre">mint_access_token()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.mint_id_token"><code class="docutils literal notranslate"><span class="pre">mint_id_token()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#constants-and-type-aliases">Constants and type aliases</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.InspectedToken"><code class="docutils literal notranslate"><span class="pre">InspectedToken</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fracm.tokens.TokenTypeHint"><code class="docutils literal notranslate"><span class="pre">TokenTypeHint</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager/edit/main/docs/reference/api/_autosummary/fracm.tokens.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright fhir-resource-access-control-manager contributors, Apache-2.0.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-09.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

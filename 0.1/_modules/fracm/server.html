@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>fracm.server &#8212; fracm</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/fracm.css?v=c649f096" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=08e7b316"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/fracm/server';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://nazrul.dk/fhir-resource-access-control-manager/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../_static/fracm-a11y.js?v=71861e05"></script>
+    <link rel="canonical" href="https://nazrul.dk/fhir-resource-access-control-manager/0.1/_modules/fracm/server.html" />
+    <link rel="icon" href="../../_static/logo.svg"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1" />
+    <meta name="docbuild:last-update" content="2026-12-09"/>
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  
+
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">fracm</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">fracm.server</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for fracm.server</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""One-call wiring of a SMART authorization server (convenience over the individual routers).</span>
+
+<span class="sd">Example:</span>
+<span class="sd">    .. code-block:: python</span>
+
+<span class="sd">        server = smart_server(</span>
+<span class="sd">            settings=settings,</span>
+<span class="sd">            sessions=session_provider(engine),</span>
+<span class="sd">            keys=DatabaseKeyProvider(settings=settings.keys, sessions=sessions),</span>
+<span class="sd">            authenticator=MyAuthenticator(),</span>
+<span class="sd">            directory=MyDirectory(),</span>
+<span class="sd">        )</span>
+<span class="sd">        app = FastAPI(lifespan=server.lifespan)</span>
+<span class="sd">        for router in server.routers:</span>
+<span class="sd">            app.include_router(router)</span>
+
+<span class="sd">Mounting endpoints individually (FR-021):</span>
+<span class="sd">    Every endpoint is also available on its own: ``token_router`` with</span>
+<span class="sd">    ``GrantHandler(..., client_credentials=ClientCredentialsGrant(...))`` for backend services,</span>
+<span class="sd">    :func:`fracm.introspection.router.introspection_router` and</span>
+<span class="sd">    :func:`fracm.revocation.router.revocation_router`. Discovery advertises</span>
+<span class="sd">    ``introspection_endpoint`` and ``revocation_endpoint`` whenever the settings name them, so</span>
+<span class="sd">    set those URLs only for endpoints you actually mount. :func:`smart_server` follows that rule</span>
+<span class="sd">    automatically.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">asynccontextmanager</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">timedelta</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">urllib.parse</span><span class="w"> </span><span class="kn">import</span> <span class="n">urlsplit</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">anyio</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.appstate</span><span class="w"> </span><span class="kn">import</span> <span class="n">AppStateService</span><span class="p">,</span> <span class="n">app_state_router</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.authz</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthorizationService</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.brands</span><span class="w"> </span><span class="kn">import</span> <span class="n">BrandPublisher</span><span class="p">,</span> <span class="n">BrandService</span><span class="p">,</span> <span class="n">brand_bundle_router</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.clients</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClientService</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConfigurationError</span><span class="p">,</span> <span class="n">GuardEndpoint</span><span class="p">,</span> <span class="n">GuardSettings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.discovery</span><span class="w"> </span><span class="kn">import</span> <span class="n">discovery_router</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.guard</span><span class="w"> </span><span class="kn">import</span> <span class="n">Guard</span><span class="p">,</span> <span class="n">InProcessValidator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.introspection</span><span class="w"> </span><span class="kn">import</span> <span class="n">IntrospectionService</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.introspection.router</span><span class="w"> </span><span class="kn">import</span> <span class="n">introspection_router</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.jose</span><span class="w"> </span><span class="kn">import</span> <span class="n">JwksFetcher</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.jose.resolver</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClientKeyResolver</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.keys.router</span><span class="w"> </span><span class="kn">import</span> <span class="n">jwks_router</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.resource_servers</span><span class="w"> </span><span class="kn">import</span> <span class="n">ResourceServerService</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.revocation</span><span class="w"> </span><span class="kn">import</span> <span class="n">GrantAdministration</span><span class="p">,</span> <span class="n">RevocationService</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.revocation.router</span><span class="w"> </span><span class="kn">import</span> <span class="n">revocation_router</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.scopes</span><span class="w"> </span><span class="kn">import</span> <span class="n">NegotiationPolicy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.token_endpoint</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ClientAuthenticator</span><span class="p">,</span>
+    <span class="n">ClientCredentialsGrant</span><span class="p">,</span>
+    <span class="n">GrantHandler</span><span class="p">,</span>
+    <span class="n">PrivateKeyJwtVerifier</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.token_endpoint.router</span><span class="w"> </span><span class="kn">import</span> <span class="n">token_router</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.tokens</span><span class="w"> </span><span class="kn">import</span> <span class="n">TokenInspector</span><span class="p">,</span> <span class="n">TokenService</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.ui.environment</span><span class="w"> </span><span class="kn">import</span> <span class="n">UiState</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.ui.launch_router</span><span class="w"> </span><span class="kn">import</span> <span class="n">launch_router</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.ui.router</span><span class="w"> </span><span class="kn">import</span> <span class="n">ui_router</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">AsyncGenerator</span><span class="p">,</span> <span class="n">Sequence</span>
+
+    <span class="kn">import</span><span class="w"> </span><span class="nn">httpx</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">APIRouter</span><span class="p">,</span> <span class="n">FastAPI</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.admin.router</span><span class="w"> </span><span class="kn">import</span> <span class="n">AdminAuthorizer</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.appstate</span><span class="w"> </span><span class="kn">import</span> <span class="n">AppStateEventListener</span><span class="p">,</span> <span class="n">AppStateStore</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.authz</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+        <span class="n">AuthorizationEventListener</span><span class="p">,</span>
+        <span class="n">ConsentPolicy</span><span class="p">,</span>
+        <span class="n">LaunchAuthorizer</span><span class="p">,</span>
+        <span class="n">ScopePolicy</span><span class="p">,</span>
+        <span class="n">UserAuthenticator</span><span class="p">,</span>
+        <span class="n">UserDirectory</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.brands</span><span class="w"> </span><span class="kn">import</span> <span class="n">BrandEventListener</span><span class="p">,</span> <span class="n">BrandStore</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthorizationServerSettings</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.guard</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+        <span class="n">GuardEventListener</span><span class="p">,</span>
+        <span class="n">OperationPolicy</span><span class="p">,</span>
+        <span class="n">SharedResourcePolicy</span><span class="p">,</span>
+        <span class="n">UserAccessPolicy</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.keys</span><span class="w"> </span><span class="kn">import</span> <span class="n">KeyProvider</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.storage.ports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Clock</span><span class="p">,</span> <span class="n">SessionProvider</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.token_endpoint</span><span class="w"> </span><span class="kn">import</span> <span class="n">AssertionVerifier</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"SmartServer"</span><span class="p">,</span> <span class="s2">"smart_server"</span><span class="p">]</span>
+
+<span class="n">_log</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"fracm.server"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_path</span><span class="p">(</span><span class="n">url</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">url</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"smart_server requires AuthorizationServerSettings.</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">raise</span> <span class="n">ConfigurationError</span><span class="p">((</span><span class="n">msg</span><span class="p">,))</span>
+    <span class="k">return</span> <span class="n">urlsplit</span><span class="p">(</span><span class="n">url</span><span class="p">)</span><span class="o">.</span><span class="n">path</span> <span class="ow">or</span> <span class="s2">"/"</span>
+
+
+<div class="viewcode-block" id="SmartServer">
+<a class="viewcode-back" href="../../reference/api/_autosummary/fracm.server.html#fracm.server.SmartServer">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SmartServer</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The wired services and routers of a SMART authorization server.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        key_check_interval: How often :meth:`lifespan` calls the key provider's</span>
+<span class="sd">            ``ensure_current`` (rotation and retirement). None disables the timer.</span>
+<span class="sd">        inspector: Recognises this server's tokens (shared by introspection, revocation and</span>
+<span class="sd">            resource-server guards).</span>
+<span class="sd">        resource_servers: The resource-server registry; set when ``introspection_endpoint``</span>
+<span class="sd">            is configured. Pass it to :func:`fracm.admin.admin_router` to manage it.</span>
+<span class="sd">        revocation: Client-initiated revocation (RFC 7009), framework-free.</span>
+<span class="sd">        grants: Administrative grant listing and bulk revocation; pass it to</span>
+<span class="sd">            :func:`fracm.admin.admin_router`.</span>
+<span class="sd">        settings: The settings the server was built with (used by :meth:`guard`).</span>
+<span class="sd">        app_state: SMART App State (experimental, feature 006); set when</span>
+<span class="sd">            ``settings.app_state.enabled``. Schedule its ``cleanup()`` daily.</span>
+<span class="sd">        brands: User-access brand administration (feature 008); set when</span>
+<span class="sd">            ``settings.brands.enabled``. Pass it to :func:`fracm.admin.admin_router`.</span>
+<span class="sd">        brand_publisher: Publishes the Brand Bundles; set when ``settings.brands.enabled``.</span>
+<span class="sd">    """</span>
+
+    <span class="n">clients</span><span class="p">:</span> <span class="n">ClientService</span>
+    <span class="n">tokens</span><span class="p">:</span> <span class="n">TokenService</span>
+    <span class="n">authz</span><span class="p">:</span> <span class="n">AuthorizationService</span>
+    <span class="n">keys</span><span class="p">:</span> <span class="n">KeyProvider</span>
+    <span class="n">ui</span><span class="p">:</span> <span class="n">UiState</span>
+    <span class="n">routers</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">APIRouter</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">[</span><span class="s2">"APIRouter"</span><span class="p">])</span>
+    <span class="n">key_check_interval</span><span class="p">:</span> <span class="n">timedelta</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">hours</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">inspector</span><span class="p">:</span> <span class="n">TokenInspector</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">resource_servers</span><span class="p">:</span> <span class="n">ResourceServerService</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">revocation</span><span class="p">:</span> <span class="n">RevocationService</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">grants</span><span class="p">:</span> <span class="n">GrantAdministration</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">settings</span><span class="p">:</span> <span class="n">AuthorizationServerSettings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">app_state</span><span class="p">:</span> <span class="n">AppStateService</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">brands</span><span class="p">:</span> <span class="n">BrandService</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">brand_publisher</span><span class="p">:</span> <span class="n">BrandPublisher</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+
+<div class="viewcode-block" id="SmartServer.guard">
+<a class="viewcode-back" href="../../reference/api/_autosummary/fracm.server.html#fracm.server.SmartServer.guard">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">guard</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">endpoints</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">GuardEndpoint</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">operation_policy</span><span class="p">:</span> <span class="n">OperationPolicy</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">user_access_policy</span><span class="p">:</span> <span class="n">UserAccessPolicy</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">shared_resource_policy</span><span class="p">:</span> <span class="n">SharedResourcePolicy</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">events</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">GuardEventListener</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Guard</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return a resource-server guard validating against this server's own token records.</span>
+
+<span class="sd">        Validation is in process (feature 004 ``TokenInspector``), so revocation is immediate.</span>
+<span class="sd">        Wrap the FHIR application with :class:`fracm.guard.GuardMiddleware` using it.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            endpoints: The FHIR base URLs to protect; defaults to this server's endpoints, with</span>
+<span class="sd">                ``Basic`` excluded where App State is mounted under the FHIR base.</span>
+<span class="sd">            operation_policy: See :class:`fracm.guard.Guard`.</span>
+<span class="sd">            user_access_policy: See :class:`fracm.guard.Guard`.</span>
+<span class="sd">            shared_resource_policy: See :class:`fracm.guard.Guard`.</span>
+<span class="sd">            events: Receive a guard event per decision.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ConfigurationError: If the server was not built by :func:`smart_server`.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">settings</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">inspector</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">issuer</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">"SmartServer.guard requires a server built by smart_server"</span>
+            <span class="k">raise</span> <span class="n">ConfigurationError</span><span class="p">((</span><span class="n">msg</span><span class="p">,))</span>
+        <span class="n">mounted</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="nb">frozenset</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">app_state</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">fhir_base_urls</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">app_state</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">app_state</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">url</span> <span class="ow">is</span> <span class="kc">None</span>
+            <span class="k">else</span> <span class="nb">frozenset</span><span class="p">()</span>
+        <span class="p">)</span>
+        <span class="n">chosen</span> <span class="o">=</span> <span class="n">endpoints</span> <span class="ow">or</span> <span class="nb">tuple</span><span class="p">(</span>
+            <span class="n">GuardEndpoint</span><span class="p">(</span>
+                <span class="n">base_url</span><span class="o">=</span><span class="n">e</span><span class="o">.</span><span class="n">base_url</span><span class="p">,</span>
+                <span class="n">fhir_version</span><span class="o">=</span><span class="n">e</span><span class="o">.</span><span class="n">fhir_version</span><span class="p">,</span>
+                <span class="c1"># App State under the FHIR base enforces its own access control (research R10).</span>
+                <span class="n">excluded_paths</span><span class="o">=</span><span class="p">(</span><span class="s2">"Basic"</span><span class="p">,)</span> <span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">base_url</span> <span class="ow">in</span> <span class="n">mounted</span> <span class="k">else</span> <span class="p">(),</span>
+            <span class="p">)</span>
+            <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">endpoints</span>
+        <span class="p">)</span>
+        <span class="n">guard_settings</span> <span class="o">=</span> <span class="n">GuardSettings</span><span class="p">(</span>
+            <span class="n">issuer</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">issuer</span><span class="p">,</span>
+            <span class="n">endpoints</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">chosen</span><span class="p">),</span>
+            <span class="n">validation</span><span class="o">=</span><span class="s2">"in-process"</span><span class="p">,</span>
+            <span class="n">allow_http_loopback</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">allow_http_loopback</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">Guard</span><span class="p">(</span>
+            <span class="n">settings</span><span class="o">=</span><span class="n">guard_settings</span><span class="p">,</span>
+            <span class="n">validator</span><span class="o">=</span><span class="n">InProcessValidator</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inspector</span><span class="p">),</span>
+            <span class="n">operation_policy</span><span class="o">=</span><span class="n">operation_policy</span><span class="p">,</span>
+            <span class="n">user_access_policy</span><span class="o">=</span><span class="n">user_access_policy</span><span class="p">,</span>
+            <span class="n">shared_resource_policy</span><span class="o">=</span><span class="n">shared_resource_policy</span><span class="p">,</span>
+            <span class="n">events</span><span class="o">=</span><span class="n">events</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">_ensure_keys</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">ensure</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">keys</span><span class="p">,</span> <span class="s2">"ensure_current"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">ensure</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">await</span> <span class="n">ensure</span><span class="p">()</span>
+
+<div class="viewcode-block" id="SmartServer.startup">
+<a class="viewcode-back" href="../../reference/api/_autosummary/fracm.server.html#fracm.server.SmartServer.startup">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">startup</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Load the UI and make sure signing keys exist (fail closed). Call once at startup.</span>
+
+<span class="sd">        With brands enabled, an empty brand store is seeded from ``brands.seed`` and the first</span>
+<span class="sd">        publication runs. Invalid stored brand data does not stop startup: bundles answer 503</span>
+<span class="sd">        and discovery omits the brand fields until the data is fixed (feature 008 R6).</span>
+<span class="sd">        """</span>
+        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
+        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ensure_keys</span><span class="p">()</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">brands</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">brands</span><span class="o">.</span><span class="n">seed_if_empty</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">brands</span><span class="o">.</span><span class="n">seed</span><span class="p">)</span>
+            <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">brands</span><span class="o">.</span><span class="n">publisher</span><span class="o">.</span><span class="n">refresh</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="SmartServer.check_keys_forever">
+<a class="viewcode-back" href="../../reference/api/_autosummary/fracm.server.html#fracm.server.SmartServer.check_keys_forever">[docs]</a>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">check_keys_forever</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Run ``ensure_current`` every ``key_check_interval``; failures are logged, not fatal.</span>
+
+<span class="sd">        At startup a key failure stops the application (fail closed). Later, a failing check</span>
+<span class="sd">        keeps the already-loaded keys and is retried at the next interval.</span>
+<span class="sd">        """</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">key_check_interval</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>  <span class="c1"># noqa: S101</span>
+        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">await</span> <span class="n">anyio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">key_check_interval</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">())</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ensure_keys</span><span class="p">()</span>
+            <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+                <span class="n">_log</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="s2">"periodic signing key check failed"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SmartServer.lifespan">
+<a class="viewcode-back" href="../../reference/api/_autosummary/fracm.server.html#fracm.server.SmartServer.lifespan">[docs]</a>
+    <span class="nd">@asynccontextmanager</span>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">lifespan</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">app</span><span class="p">:</span> <span class="n">FastAPI</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AsyncGenerator</span><span class="p">[</span><span class="kc">None</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""A FastAPI ``lifespan``: :meth:`startup`, the periodic key check and brand refresh."""</span>
+        <span class="k">del</span> <span class="n">app</span>
+        <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">startup</span><span class="p">()</span>
+        <span class="k">async</span> <span class="k">with</span> <span class="n">anyio</span><span class="o">.</span><span class="n">create_task_group</span><span class="p">()</span> <span class="k">as</span> <span class="n">group</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">key_check_interval</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">group</span><span class="o">.</span><span class="n">start_soon</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">check_keys_forever</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">brand_publisher</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">group</span><span class="o">.</span><span class="n">start_soon</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">brand_publisher</span><span class="o">.</span><span class="n">refresh_forever</span><span class="p">)</span>
+            <span class="k">yield</span>
+            <span class="n">group</span><span class="o">.</span><span class="n">cancel_scope</span><span class="o">.</span><span class="n">cancel</span><span class="p">()</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="smart_server">
+<a class="viewcode-back" href="../../reference/api/_autosummary/fracm.server.html#fracm.server.smart_server">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">smart_server</span><span class="p">(</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">settings</span><span class="p">:</span> <span class="n">AuthorizationServerSettings</span><span class="p">,</span>
+    <span class="n">sessions</span><span class="p">:</span> <span class="n">SessionProvider</span><span class="p">,</span>
+    <span class="n">keys</span><span class="p">:</span> <span class="n">KeyProvider</span><span class="p">,</span>
+    <span class="n">authenticator</span><span class="p">:</span> <span class="n">UserAuthenticator</span><span class="p">,</span>
+    <span class="n">directory</span><span class="p">:</span> <span class="n">UserDirectory</span><span class="p">,</span>
+    <span class="n">clients</span><span class="p">:</span> <span class="n">ClientService</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">consent</span><span class="p">:</span> <span class="n">ConsentPolicy</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">scope_policy</span><span class="p">:</span> <span class="n">ScopePolicy</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">launch_authorizer</span><span class="p">:</span> <span class="n">LaunchAuthorizer</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">assertions</span><span class="p">:</span> <span class="n">AssertionVerifier</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">launch_api_authorizer</span><span class="p">:</span> <span class="n">AdminAuthorizer</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">resource_servers</span><span class="p">:</span> <span class="n">ResourceServerService</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">jwks_transport</span><span class="p">:</span> <span class="n">httpx</span><span class="o">.</span><span class="n">AsyncBaseTransport</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">events</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">AuthorizationEventListener</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
+    <span class="n">negotiation_policy</span><span class="p">:</span> <span class="n">NegotiationPolicy</span> <span class="o">=</span> <span class="n">NegotiationPolicy</span><span class="o">.</span><span class="n">LENIENT</span><span class="p">,</span>
+    <span class="n">app_state_store</span><span class="p">:</span> <span class="n">AppStateStore</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">app_state_events</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">AppStateEventListener</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
+    <span class="n">brand_store</span><span class="p">:</span> <span class="n">BrandStore</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">brand_events</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">BrandEventListener</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
+    <span class="n">clock</span><span class="p">:</span> <span class="n">Clock</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SmartServer</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Wire discovery, ``/jwks``, ``/authorize`` with its UI, and ``/token``.</span>
+
+<span class="sd">    Route paths are taken from the configured URLs (``jwks_uri``, ``authorization_endpoint``</span>
+<span class="sd">    and ``token_endpoint``). ``POST /launches`` is added only when ``launch_api_authorizer``</span>
+<span class="sd">    is given. ``private_key_jwt`` is verified with a :class:`PrivateKeyJwtVerifier` unless</span>
+<span class="sd">    ``assertions`` is given; ``jwks_transport`` overrides the SSRF-safe transport used to</span>
+<span class="sd">    fetch client ``jwks_uri`` documents (tests only).</span>
+
+<span class="sd">    The ``client_credentials`` grant is wired when ``settings.backend_services_enabled`` is</span>
+<span class="sd">    true. ``negotiation_policy`` applies to both user-facing and backend scope negotiation.</span>
+
+<span class="sd">    The introspection endpoint is mounted at the path of ``introspection_endpoint`` when it is</span>
+<span class="sd">    set, authenticating callers against ``resource_servers`` (a new in-storage registry by</span>
+<span class="sd">    default). The revocation endpoint is mounted at the path of ``revocation_endpoint`` when it</span>
+<span class="sd">    is set, authenticating clients exactly as ``/token`` does. Discovery advertises exactly the</span>
+<span class="sd">    endpoints mounted here (FR-020).</span>
+
+<span class="sd">    App State (experimental, feature 006) is mounted when ``settings.app_state.enabled``; it</span>
+<span class="sd">    then needs ``app_state_store`` (there is no silent in-memory default for production data).</span>
+
+<span class="sd">    User-access brands (feature 008) are published when ``settings.brands.enabled``; they need</span>
+<span class="sd">    ``brand_store`` (for example :class:`fracm.db.SqlBrandStore`). Discovery then advertises</span>
+<span class="sd">    each linked endpoint's bundle and primary brand.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ConfigurationError: When App State is enabled without ``app_state_store``, or brands</span>
+<span class="sd">            without ``brand_store``.</span>
+<span class="sd">    """</span>
+    <span class="n">registry</span> <span class="o">=</span> <span class="n">clients</span> <span class="ow">or</span> <span class="n">ClientService</span><span class="p">(</span><span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">,</span> <span class="n">sessions</span><span class="o">=</span><span class="n">sessions</span><span class="p">,</span> <span class="n">clock</span><span class="o">=</span><span class="n">clock</span><span class="p">)</span>
+    <span class="n">tokens</span> <span class="o">=</span> <span class="n">TokenService</span><span class="p">(</span><span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">,</span> <span class="n">keys</span><span class="o">=</span><span class="n">keys</span><span class="p">,</span> <span class="n">sessions</span><span class="o">=</span><span class="n">sessions</span><span class="p">,</span> <span class="n">clock</span><span class="o">=</span><span class="n">clock</span><span class="p">)</span>
+    <span class="n">authz</span> <span class="o">=</span> <span class="n">AuthorizationService</span><span class="p">(</span>
+        <span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">,</span>
+        <span class="n">clients</span><span class="o">=</span><span class="n">registry</span><span class="p">,</span>
+        <span class="n">sessions</span><span class="o">=</span><span class="n">sessions</span><span class="p">,</span>
+        <span class="n">tokens</span><span class="o">=</span><span class="n">tokens</span><span class="p">,</span>
+        <span class="n">authenticator</span><span class="o">=</span><span class="n">authenticator</span><span class="p">,</span>
+        <span class="n">directory</span><span class="o">=</span><span class="n">directory</span><span class="p">,</span>
+        <span class="n">consent</span><span class="o">=</span><span class="n">consent</span><span class="p">,</span>
+        <span class="n">scope_policy</span><span class="o">=</span><span class="n">scope_policy</span><span class="p">,</span>
+        <span class="n">launch_authorizer</span><span class="o">=</span><span class="n">launch_authorizer</span><span class="p">,</span>
+        <span class="n">events</span><span class="o">=</span><span class="n">events</span><span class="p">,</span>
+        <span class="n">negotiation_policy</span><span class="o">=</span><span class="n">negotiation_policy</span><span class="p">,</span>
+        <span class="n">clock</span><span class="o">=</span><span class="n">clock</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">assertions</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">fetcher</span> <span class="o">=</span> <span class="n">JwksFetcher</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">jwks_fetch</span><span class="p">,</span> <span class="n">transport</span><span class="o">=</span><span class="n">jwks_transport</span><span class="p">,</span> <span class="n">clock</span><span class="o">=</span><span class="n">clock</span><span class="p">)</span>
+        <span class="n">assertions</span> <span class="o">=</span> <span class="n">PrivateKeyJwtVerifier</span><span class="p">(</span>
+            <span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">,</span>
+            <span class="n">clients</span><span class="o">=</span><span class="n">registry</span><span class="p">,</span>
+            <span class="n">resolver</span><span class="o">=</span><span class="n">ClientKeyResolver</span><span class="p">(</span><span class="n">registry</span><span class="p">,</span> <span class="n">fetcher</span><span class="p">),</span>
+            <span class="n">sessions</span><span class="o">=</span><span class="n">sessions</span><span class="p">,</span>
+            <span class="n">clock</span><span class="o">=</span><span class="n">clock</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="n">backend</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">ClientCredentialsGrant</span><span class="p">(</span>
+            <span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">,</span>
+            <span class="n">tokens</span><span class="o">=</span><span class="n">tokens</span><span class="p">,</span>
+            <span class="n">negotiation_policy</span><span class="o">=</span><span class="n">negotiation_policy</span><span class="p">,</span>
+            <span class="n">events</span><span class="o">=</span><span class="n">events</span><span class="p">,</span>
+            <span class="n">clock</span><span class="o">=</span><span class="n">clock</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">settings</span><span class="o">.</span><span class="n">backend_services_enabled</span>
+        <span class="k">else</span> <span class="kc">None</span>
+    <span class="p">)</span>
+    <span class="n">client_auth</span> <span class="o">=</span> <span class="n">ClientAuthenticator</span><span class="p">(</span><span class="n">clients</span><span class="o">=</span><span class="n">registry</span><span class="p">,</span> <span class="n">assertions</span><span class="o">=</span><span class="n">assertions</span><span class="p">)</span>
+    <span class="n">ui</span> <span class="o">=</span> <span class="n">UiState</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">ui</span><span class="p">)</span>
+    <span class="n">publisher</span><span class="p">,</span> <span class="n">brands</span> <span class="o">=</span> <span class="n">_brands</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="n">brand_store</span><span class="p">,</span> <span class="n">brand_events</span><span class="p">,</span> <span class="n">clock</span><span class="p">)</span>
+    <span class="n">routers</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">discovery_router</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="n">brands</span><span class="o">=</span><span class="n">publisher</span><span class="p">),</span>
+        <span class="n">jwks_router</span><span class="p">(</span><span class="n">keys</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="n">_path</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">jwks_uri</span><span class="p">,</span> <span class="s2">"jwks_uri"</span><span class="p">)),</span>
+        <span class="n">ui_router</span><span class="p">(</span>
+            <span class="n">authz</span><span class="p">,</span> <span class="n">ui</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="n">_path</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">authorization_endpoint</span><span class="p">,</span> <span class="s2">"authorization_endpoint"</span><span class="p">)</span>
+        <span class="p">),</span>
+        <span class="n">token_router</span><span class="p">(</span>
+            <span class="n">GrantHandler</span><span class="p">(</span><span class="n">authz</span><span class="o">=</span><span class="n">authz</span><span class="p">,</span> <span class="n">tokens</span><span class="o">=</span><span class="n">tokens</span><span class="p">,</span> <span class="n">client_credentials</span><span class="o">=</span><span class="n">backend</span><span class="p">),</span>
+            <span class="n">client_auth</span><span class="p">,</span>
+            <span class="n">path</span><span class="o">=</span><span class="n">_path</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">token_endpoint</span><span class="p">,</span> <span class="s2">"token_endpoint"</span><span class="p">),</span>
+        <span class="p">),</span>
+    <span class="p">]</span>
+    <span class="k">if</span> <span class="n">launch_api_authorizer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">routers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">launch_router</span><span class="p">(</span><span class="n">authz</span><span class="o">.</span><span class="n">launches</span><span class="p">,</span> <span class="n">authorize</span><span class="o">=</span><span class="n">launch_api_authorizer</span><span class="p">))</span>
+    <span class="n">inspector</span> <span class="o">=</span> <span class="n">TokenInspector</span><span class="p">(</span><span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">,</span> <span class="n">keys</span><span class="o">=</span><span class="n">keys</span><span class="p">,</span> <span class="n">sessions</span><span class="o">=</span><span class="n">sessions</span><span class="p">,</span> <span class="n">clock</span><span class="o">=</span><span class="n">clock</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">settings</span><span class="o">.</span><span class="n">introspection_endpoint</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">resource_servers</span> <span class="o">=</span> <span class="n">resource_servers</span> <span class="ow">or</span> <span class="n">ResourceServerService</span><span class="p">(</span>
+            <span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">,</span> <span class="n">sessions</span><span class="o">=</span><span class="n">sessions</span><span class="p">,</span> <span class="n">clock</span><span class="o">=</span><span class="n">clock</span>
+        <span class="p">)</span>
+        <span class="n">introspection</span> <span class="o">=</span> <span class="n">IntrospectionService</span><span class="p">(</span>
+            <span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">,</span> <span class="n">inspector</span><span class="o">=</span><span class="n">inspector</span><span class="p">,</span> <span class="n">events</span><span class="o">=</span><span class="n">events</span><span class="p">,</span> <span class="n">clock</span><span class="o">=</span><span class="n">clock</span>
+        <span class="p">)</span>
+        <span class="n">routers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="n">introspection_router</span><span class="p">(</span>
+                <span class="n">introspection</span><span class="p">,</span>
+                <span class="n">resource_servers</span><span class="p">,</span>
+                <span class="n">path</span><span class="o">=</span><span class="n">_path</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">introspection_endpoint</span><span class="p">,</span> <span class="s2">"introspection_endpoint"</span><span class="p">),</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="n">revocation</span> <span class="o">=</span> <span class="n">RevocationService</span><span class="p">(</span><span class="n">inspector</span><span class="o">=</span><span class="n">inspector</span><span class="p">,</span> <span class="n">tokens</span><span class="o">=</span><span class="n">tokens</span><span class="p">,</span> <span class="n">events</span><span class="o">=</span><span class="n">events</span><span class="p">,</span> <span class="n">clock</span><span class="o">=</span><span class="n">clock</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">settings</span><span class="o">.</span><span class="n">revocation_endpoint</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">routers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="n">revocation_router</span><span class="p">(</span>
+                <span class="n">revocation</span><span class="p">,</span>
+                <span class="n">client_auth</span><span class="p">,</span>
+                <span class="n">path</span><span class="o">=</span><span class="n">_path</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">revocation_endpoint</span><span class="p">,</span> <span class="s2">"revocation_endpoint"</span><span class="p">),</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="n">app_state</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">settings</span><span class="o">.</span><span class="n">app_state</span><span class="o">.</span><span class="n">enabled</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">app_state_store</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">msg</span> <span class="o">=</span> <span class="s2">"app_state.enabled requires app_state_store (for example SqlAppStateStore)"</span>
+            <span class="k">raise</span> <span class="n">ConfigurationError</span><span class="p">((</span><span class="n">msg</span><span class="p">,))</span>
+        <span class="n">app_state</span> <span class="o">=</span> <span class="n">AppStateService</span><span class="p">(</span>
+            <span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="o">.</span><span class="n">app_state</span><span class="o">.</span><span class="n">model_copy</span><span class="p">(</span>
+                <span class="n">update</span><span class="o">=</span><span class="p">{</span><span class="s2">"fhir_base_urls"</span><span class="p">:</span> <span class="n">settings</span><span class="o">.</span><span class="n">app_state_bases</span><span class="p">}</span>
+            <span class="p">),</span>
+            <span class="n">store</span><span class="o">=</span><span class="n">app_state_store</span><span class="p">,</span>
+            <span class="n">validator</span><span class="o">=</span><span class="n">InProcessValidator</span><span class="p">(</span><span class="n">inspector</span><span class="p">),</span>
+            <span class="n">clients</span><span class="o">=</span><span class="n">registry</span><span class="p">,</span>
+            <span class="n">events</span><span class="o">=</span><span class="n">app_state_events</span><span class="p">,</span>
+            <span class="n">clock</span><span class="o">=</span><span class="n">clock</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">routers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">app_state_router</span><span class="p">(</span><span class="n">app_state</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">publisher</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">routers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">brand_bundle_router</span><span class="p">(</span><span class="n">publisher</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">SmartServer</span><span class="p">(</span>
+        <span class="n">registry</span><span class="p">,</span>
+        <span class="n">tokens</span><span class="p">,</span>
+        <span class="n">authz</span><span class="p">,</span>
+        <span class="n">keys</span><span class="p">,</span>
+        <span class="n">ui</span><span class="p">,</span>
+        <span class="n">routers</span><span class="p">,</span>
+        <span class="n">inspector</span><span class="o">=</span><span class="n">inspector</span><span class="p">,</span>
+        <span class="n">resource_servers</span><span class="o">=</span><span class="n">resource_servers</span><span class="p">,</span>
+        <span class="n">revocation</span><span class="o">=</span><span class="n">revocation</span><span class="p">,</span>
+        <span class="n">grants</span><span class="o">=</span><span class="n">GrantAdministration</span><span class="p">(</span><span class="n">sessions</span><span class="o">=</span><span class="n">sessions</span><span class="p">,</span> <span class="n">events</span><span class="o">=</span><span class="n">events</span><span class="p">,</span> <span class="n">clock</span><span class="o">=</span><span class="n">clock</span><span class="p">),</span>
+        <span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">,</span>
+        <span class="n">app_state</span><span class="o">=</span><span class="n">app_state</span><span class="p">,</span>
+        <span class="n">brands</span><span class="o">=</span><span class="n">brands</span><span class="p">,</span>
+        <span class="n">brand_publisher</span><span class="o">=</span><span class="n">publisher</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_brands</span><span class="p">(</span>
+    <span class="n">settings</span><span class="p">:</span> <span class="n">AuthorizationServerSettings</span><span class="p">,</span>
+    <span class="n">store</span><span class="p">:</span> <span class="n">BrandStore</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">events</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">BrandEventListener</span><span class="p">],</span>
+    <span class="n">clock</span><span class="p">:</span> <span class="n">Clock</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">BrandPublisher</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">BrandService</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]:</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">settings</span><span class="o">.</span><span class="n">brands</span><span class="o">.</span><span class="n">enabled</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">store</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">msg</span> <span class="o">=</span> <span class="s2">"brands.enabled requires brand_store (for example SqlBrandStore)"</span>
+        <span class="k">raise</span> <span class="n">ConfigurationError</span><span class="p">((</span><span class="n">msg</span><span class="p">,))</span>
+    <span class="n">publisher</span> <span class="o">=</span> <span class="n">BrandPublisher</span><span class="p">(</span><span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">,</span> <span class="n">store</span><span class="o">=</span><span class="n">store</span><span class="p">,</span> <span class="n">events</span><span class="o">=</span><span class="n">events</span><span class="p">,</span> <span class="n">clock</span><span class="o">=</span><span class="n">clock</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">publisher</span><span class="p">,</span> <span class="n">BrandService</span><span class="p">(</span><span class="n">publisher</span><span class="o">=</span><span class="n">publisher</span><span class="p">,</span> <span class="n">store</span><span class="o">=</span><span class="n">store</span><span class="p">,</span> <span class="n">events</span><span class="o">=</span><span class="n">events</span><span class="p">,</span> <span class="n">clock</span><span class="o">=</span><span class="n">clock</span><span class="p">)</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright fhir-resource-access-control-manager contributors, Apache-2.0.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-09.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

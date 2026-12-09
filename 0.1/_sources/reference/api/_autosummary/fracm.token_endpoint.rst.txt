@@ -1,0 +1,65 @@
+﻿fracm.token\_endpoint
+=====================
+
+.. meta::
+   :description: Reference for fracm.token_endpoint: every name it exports, with signatures, types and docstrings.
+
+.. automodule:: fracm.token_endpoint
+   :no-members:
+
+.. currentmodule:: fracm.token_endpoint
+
+
+.. autosummary::
+   :nosignatures:
+
+   JWT_BEARER
+   AssertionVerifier
+   ClientAuthenticator
+   ClientCredentialsGrant
+   GrantHandler
+   PresentedMethod
+   PrivateKeyJwtVerifier
+   backend_scopes
+
+
+
+Classes
+-------
+
+
+.. autoclass:: AssertionVerifier
+   :members:
+   :show-inheritance:
+
+.. autoclass:: ClientAuthenticator
+   :members:
+   :show-inheritance:
+
+.. autoclass:: ClientCredentialsGrant
+   :members:
+   :show-inheritance:
+
+.. autoclass:: GrantHandler
+   :members:
+   :show-inheritance:
+
+.. autoclass:: PresentedMethod
+   :members:
+   :show-inheritance:
+
+.. autoclass:: PrivateKeyJwtVerifier
+   :members:
+   :show-inheritance:
+
+Functions
+---------
+
+
+.. autofunction:: backend_scopes
+
+Constants and type aliases
+--------------------------
+
+
+.. autodata:: JWT_BEARER

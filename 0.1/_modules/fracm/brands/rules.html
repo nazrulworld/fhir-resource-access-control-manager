@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>fracm.brands.rules &#8212; fracm</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/fracm.css?v=c649f096" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=08e7b316"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/fracm/brands/rules';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://nazrul.dk/fhir-resource-access-control-manager/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.1';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/fracm-a11y.js?v=71861e05"></script>
+    <link rel="canonical" href="https://nazrul.dk/fhir-resource-access-control-manager/0.1/_modules/fracm/brands/rules.html" />
+    <link rel="icon" href="../../../_static/logo.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1" />
+    <meta name="docbuild:last-update" content="2026-12-09"/>
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  
+
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">fracm</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guides/index.html">
+    Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../reference/index.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../conformance/index.html">
+    Conformance and security
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project/index.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/nazrulworld/fhir-resource-access-control-manager" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/fhir-resource-access-control-manager/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">fracm.brands.rules</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for fracm.brands.rules</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Brand validation rules and the published view (brands.html; data-model.md §3; research R8).</span>
+
+<span class="sd">:func:`validate` is pure: it returns every issue, errors and warnings, sorted by ``(path,</span>
+<span class="sd">code)``. Field rules (ids, URLs, names, endpoint fields, references) apply to every stored entity,</span>
+<span class="sd">whatever its status. Rules that depend on what apps will see (identifier uniqueness, the</span>
+<span class="sd">``partOf`` hierarchy, endpoint references, discovery links) apply to the published view: the</span>
+<span class="sd">entities whose status is in ``published_statuses``.</span>
+
+<span class="sd">Two codes of data-model §3 are reported by :mod:`fracm.brands.codec` while decoding, because the</span>
+<span class="sd">model cannot represent the bad value: ``category-unknown`` and ``absent-reason-invalid``.</span>
+
+<span class="sd">Example:</span>
+<span class="sd">    &gt;&gt;&gt; from fracm.brands.model import Brand, BrandBundle, BrandData</span>
+<span class="sd">    &gt;&gt;&gt; data = BrandData(</span>
+<span class="sd">    ...     revision=1,</span>
+<span class="sd">    ...     bundles=(BrandBundle("good-health", "Good Health"),),</span>
+<span class="sd">    ...     brands=(Brand("good-health", "gh", "", "https://www.goodhealth.example.org"),),</span>
+<span class="sd">    ... )</span>
+<span class="sd">    &gt;&gt;&gt; issues = validate(data, served=(), published_statuses=frozenset({"active"}),</span>
+<span class="sd">    ...                   base_url="https://ehr.example.org/brands")</span>
+<span class="sd">    &gt;&gt;&gt; [i.code for i in issues if i.severity == "error"]</span>
+<span class="sd">    ['name-missing', 'access-provider-missing']</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span><span class="p">,</span> <span class="n">defaultdict</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">replace</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Final</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">urllib.parse</span><span class="w"> </span><span class="kn">import</span> <span class="n">urlsplit</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.brands.codec</span><span class="w"> </span><span class="kn">import</span> <span class="n">json_pointer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.brands.model</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Absent</span><span class="p">,</span>
+    <span class="n">Address</span><span class="p">,</span>
+    <span class="n">Brand</span><span class="p">,</span>
+    <span class="n">BrandBundle</span><span class="p">,</span>
+    <span class="n">BrandData</span><span class="p">,</span>
+    <span class="n">BrandEndpoint</span><span class="p">,</span>
+    <span class="n">BrandIssue</span><span class="p">,</span>
+    <span class="n">DiscoveryLink</span><span class="p">,</span>
+    <span class="n">Identifier</span><span class="p">,</span>
+    <span class="n">Logo</span><span class="p">,</span>
+    <span class="n">Portal</span><span class="p">,</span>
+    <span class="n">Severity</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fracm.config.settings</span><span class="w"> </span><span class="kn">import</span> <span class="n">normalize_base_url</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Iterator</span><span class="p">,</span> <span class="n">Sequence</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">FhirEndpointSettings</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fracm.fhir</span><span class="w"> </span><span class="kn">import</span> <span class="n">FhirVersion</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"RECOMMENDED_IDENTIFIER_SYSTEM"</span><span class="p">,</span>
+    <span class="s2">"ServedEndpoint"</span><span class="p">,</span>
+    <span class="s2">"bundle_url"</span><span class="p">,</span>
+    <span class="s2">"published_view"</span><span class="p">,</span>
+    <span class="s2">"served_endpoints"</span><span class="p">,</span>
+    <span class="s2">"validate"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="n">RECOMMENDED_IDENTIFIER_SYSTEM</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="s2">"urn:ietf:rfc:3986"</span>
+<span class="sd">"""The identifier system brands.html recommends (without the page's stray space)."""</span>
+
+<span class="n">_BUNDLE_ID</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^[a-z0-9][a-z0-9-]{0,63}$"</span><span class="p">)</span>
+<span class="n">_FHIR_ID</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^[A-Za-z0-9\-.]{1,64}$"</span><span class="p">)</span>
+<span class="n">_FHIR_VERSION</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^\d+\.\d+\.\d+$"</span><span class="p">)</span>
+<span class="n">_COUNTRY</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^[A-Z]</span><span class="si">{2}</span><span class="s2">$"</span><span class="p">)</span>
+<span class="n">_LOGO_DATA</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"data:image/svg+xml;"</span><span class="p">,</span> <span class="s2">"data:image/svg+xml,"</span><span class="p">,</span> <span class="s2">"data:image/png;"</span><span class="p">)</span>
+<span class="n">_LOOPBACK</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">"localhost"</span><span class="p">,</span> <span class="s2">"127.0.0.1"</span><span class="p">,</span> <span class="s2">"::1"</span><span class="p">})</span>
+<span class="c1"># Address element combinations brands.html lists (country may accompany any of them).</span>
+<span class="n">_ADDRESS_SHAPES</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="nb">frozenset</span><span class="p">({</span><span class="s2">"state"</span><span class="p">}),</span>
+        <span class="nb">frozenset</span><span class="p">({</span><span class="s2">"city"</span><span class="p">,</span> <span class="s2">"state"</span><span class="p">}),</span>
+        <span class="nb">frozenset</span><span class="p">({</span><span class="s2">"postal_code"</span><span class="p">}),</span>
+        <span class="nb">frozenset</span><span class="p">({</span><span class="s2">"city"</span><span class="p">,</span> <span class="s2">"state"</span><span class="p">,</span> <span class="s2">"postal_code"</span><span class="p">}),</span>
+        <span class="nb">frozenset</span><span class="p">({</span><span class="s2">"lines"</span><span class="p">,</span> <span class="s2">"city"</span><span class="p">,</span> <span class="s2">"state"</span><span class="p">,</span> <span class="s2">"postal_code"</span><span class="p">}),</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+
+<span class="n">_E</span><span class="p">,</span> <span class="n">_W</span> <span class="o">=</span> <span class="n">Severity</span><span class="o">.</span><span class="n">ERROR</span><span class="p">,</span> <span class="n">Severity</span><span class="o">.</span><span class="n">WARNING</span>
+
+
+<div class="viewcode-block" id="ServedEndpoint">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.brands.html#fracm.brands.ServedEndpoint">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">slots</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ServedEndpoint</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""What the rules and rendering need from one configured FHIR endpoint.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        base_url: The normalised FHIR base URL.</span>
+<span class="sd">        fhir_version: The FHIR release served there (FR-018).</span>
+<span class="sd">        has_static_brand_fields: The endpoint's settings carry ``user_access_brand_bundle`` or</span>
+<span class="sd">            ``user_access_brand_identifier`` (an externally published bundle, FR-026).</span>
+<span class="sd">    """</span>
+
+    <span class="n">base_url</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">fhir_version</span><span class="p">:</span> <span class="n">FhirVersion</span>
+    <span class="n">has_static_brand_fields</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span></div>
+
+
+
+<div class="viewcode-block" id="served_endpoints">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.brands.html#fracm.brands.served_endpoints">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">served_endpoints</span><span class="p">(</span><span class="n">endpoints</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">FhirEndpointSettings</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">ServedEndpoint</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Return the :class:`ServedEndpoint` of each configured FHIR endpoint."""</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span>
+        <span class="n">ServedEndpoint</span><span class="p">(</span>
+            <span class="n">e</span><span class="o">.</span><span class="n">base_url</span><span class="p">,</span>
+            <span class="n">e</span><span class="o">.</span><span class="n">fhir_version</span><span class="p">,</span>
+            <span class="n">e</span><span class="o">.</span><span class="n">user_access_brand_bundle</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">e</span><span class="o">.</span><span class="n">user_access_brand_identifier</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">endpoints</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="bundle_url">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.brands.html#fracm.brands.bundle_url">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">bundle_url</span><span class="p">(</span><span class="n">bundle</span><span class="p">:</span> <span class="n">BrandBundle</span><span class="p">,</span> <span class="n">base_url</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return the bundle's address: its ``url``, or ``{base_url}/{id}.json`` (FR-001)."""</span>
+    <span class="k">return</span> <span class="n">bundle</span><span class="o">.</span><span class="n">url</span> <span class="ow">or</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">base_url</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s1">'/'</span><span class="p">)</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">bundle</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">.json"</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_brand_path</span><span class="p">(</span><span class="n">brand</span><span class="p">:</span> <span class="n">Brand</span><span class="p">,</span> <span class="o">*</span><span class="n">rest</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">json_pointer</span><span class="p">(</span><span class="s2">"bundles"</span><span class="p">,</span> <span class="n">brand</span><span class="o">.</span><span class="n">bundle_id</span><span class="p">,</span> <span class="s2">"brands"</span><span class="p">,</span> <span class="n">brand</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="o">*</span><span class="n">rest</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_endpoint_path</span><span class="p">(</span><span class="n">endpoint</span><span class="p">:</span> <span class="n">BrandEndpoint</span><span class="p">,</span> <span class="o">*</span><span class="n">rest</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">json_pointer</span><span class="p">(</span><span class="s2">"bundles"</span><span class="p">,</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">bundle_id</span><span class="p">,</span> <span class="s2">"endpoints"</span><span class="p">,</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="o">*</span><span class="n">rest</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_link_path</span><span class="p">(</span><span class="n">link</span><span class="p">:</span> <span class="n">DiscoveryLink</span><span class="p">,</span> <span class="o">*</span><span class="n">rest</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">json_pointer</span><span class="p">(</span><span class="s2">"links"</span><span class="p">,</span> <span class="n">link</span><span class="o">.</span><span class="n">fhir_base_url</span><span class="p">,</span> <span class="o">*</span><span class="n">rest</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="published_view">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.brands.html#fracm.brands.published_view">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">published_view</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">BrandData</span><span class="p">,</span> <span class="n">published_statuses</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">BrandData</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return what is published: entities whose status is in ``published_statuses`` (FR-021).</span>
+
+<span class="sd">    Leaving an endpoint out also removes it from every portal and ``extra_endpoints``; a portal</span>
+<span class="sd">    left without endpoints is dropped (``portal-without-endpoints`` warning). An endpoint that no</span>
+<span class="sd">    published brand references is left out too (``endpoint-unreferenced`` warning), so every</span>
+<span class="sd">    published endpoint has a primary brand (FR-020).</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">_published</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">published_statuses</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_published</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">BrandData</span><span class="p">,</span> <span class="n">statuses</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">BrandData</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">BrandIssue</span><span class="p">]]:</span>
+    <span class="n">warnings</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">BrandIssue</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">endpoints</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">e</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">endpoints</span> <span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">status</span><span class="o">.</span><span class="n">value</span> <span class="ow">in</span> <span class="n">statuses</span><span class="p">)</span>
+    <span class="n">kept</span> <span class="o">=</span> <span class="p">{(</span><span class="n">e</span><span class="o">.</span><span class="n">bundle_id</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">id</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">endpoints</span><span class="p">}</span>
+    <span class="n">brands</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Brand</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">brand</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">brands</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">brand</span><span class="o">.</span><span class="n">status</span><span class="o">.</span><span class="n">value</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">statuses</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">portals</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Portal</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">portal</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">brand</span><span class="o">.</span><span class="n">portals</span><span class="p">):</span>
+            <span class="n">ids</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">e</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">portal</span><span class="o">.</span><span class="n">endpoints</span> <span class="k">if</span> <span class="p">(</span><span class="n">brand</span><span class="o">.</span><span class="n">bundle_id</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span> <span class="ow">in</span> <span class="n">kept</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">ids</span><span class="p">:</span>
+                <span class="n">portals</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">replace</span><span class="p">(</span><span class="n">portal</span><span class="p">,</span> <span class="n">endpoints</span><span class="o">=</span><span class="n">ids</span><span class="p">))</span>
+            <span class="k">elif</span> <span class="n">portal</span><span class="o">.</span><span class="n">endpoints</span><span class="p">:</span>
+                <span class="n">warnings</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                    <span class="n">BrandIssue</span><span class="p">(</span>
+                        <span class="s2">"portal-without-endpoints"</span><span class="p">,</span>
+                        <span class="n">_brand_path</span><span class="p">(</span><span class="n">brand</span><span class="p">,</span> <span class="s2">"portals"</span><span class="p">,</span> <span class="n">index</span><span class="p">),</span>
+                        <span class="s2">"every endpoint of the portal is unpublished; the portal is left out"</span><span class="p">,</span>
+                        <span class="n">_W</span><span class="p">,</span>
+                    <span class="p">)</span>
+                <span class="p">)</span>
+        <span class="n">extra</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">e</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">brand</span><span class="o">.</span><span class="n">extra_endpoints</span> <span class="k">if</span> <span class="p">(</span><span class="n">brand</span><span class="o">.</span><span class="n">bundle_id</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span> <span class="ow">in</span> <span class="n">kept</span><span class="p">)</span>
+        <span class="n">brands</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">replace</span><span class="p">(</span><span class="n">brand</span><span class="p">,</span> <span class="n">portals</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">portals</span><span class="p">),</span> <span class="n">extra_endpoints</span><span class="o">=</span><span class="n">extra</span><span class="p">))</span>
+    <span class="n">referenced</span> <span class="o">=</span> <span class="p">{(</span><span class="n">b</span><span class="o">.</span><span class="n">bundle_id</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">brands</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">b</span><span class="o">.</span><span class="n">endpoint_ids</span><span class="p">}</span>
+    <span class="k">for</span> <span class="n">endpoint</span> <span class="ow">in</span> <span class="n">endpoints</span><span class="p">:</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">endpoint</span><span class="o">.</span><span class="n">bundle_id</span><span class="p">,</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">id</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">referenced</span><span class="p">:</span>
+            <span class="n">warnings</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">BrandIssue</span><span class="p">(</span>
+                    <span class="s2">"endpoint-unreferenced"</span><span class="p">,</span>
+                    <span class="n">_endpoint_path</span><span class="p">(</span><span class="n">endpoint</span><span class="p">),</span>
+                    <span class="s2">"no published brand references the endpoint; it is left out"</span><span class="p">,</span>
+                    <span class="n">_W</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+    <span class="n">endpoints</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">e</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">endpoints</span> <span class="k">if</span> <span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">bundle_id</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">id</span><span class="p">)</span> <span class="ow">in</span> <span class="n">referenced</span><span class="p">)</span>
+    <span class="n">view</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">brands</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="n">brands</span><span class="p">),</span> <span class="n">endpoints</span><span class="o">=</span><span class="n">endpoints</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">view</span><span class="p">,</span> <span class="n">warnings</span>
+
+
+<div class="viewcode-block" id="validate">
+<a class="viewcode-back" href="../../../reference/api/_autosummary/fracm.brands.html#fracm.brands.validate">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">validate</span><span class="p">(</span>
+    <span class="n">data</span><span class="p">:</span> <span class="n">BrandData</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">served</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">ServedEndpoint</span><span class="p">],</span>
+    <span class="n">published_statuses</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">base_url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">allow_http_loopback</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">BrandIssue</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Return every issue of ``data``, sorted by ``(path, code)`` (data-model.md §3).</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        data: The snapshot to check (stored data, or data as it would be after a change).</span>
+<span class="sd">        served: This deployment's FHIR endpoints.</span>
+<span class="sd">        published_statuses: Brand and endpoint statuses that are published.</span>
+<span class="sd">        base_url: ``brands.base_url``, which resolves bundles without their own ``url``.</span>
+<span class="sd">        allow_http_loopback: Accept ``http://localhost`` URLs (development only).</span>
+<span class="sd">    """</span>
+    <span class="n">checker</span> <span class="o">=</span> <span class="n">_Checker</span><span class="p">(</span><span class="n">served</span><span class="p">,</span> <span class="n">base_url</span><span class="p">,</span> <span class="n">allow_http_loopback</span><span class="p">)</span>
+    <span class="n">checker</span><span class="o">.</span><span class="n">structural</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+    <span class="n">view</span><span class="p">,</span> <span class="n">warnings</span> <span class="o">=</span> <span class="n">_published</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">published_statuses</span><span class="p">)</span>
+    <span class="n">checker</span><span class="o">.</span><span class="n">issues</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">warnings</span><span class="p">)</span>
+    <span class="n">checker</span><span class="o">.</span><span class="n">published</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">view</span><span class="p">)</span>
+    <span class="n">checker</span><span class="o">.</span><span class="n">links</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">view</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">checker</span><span class="o">.</span><span class="n">issues</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">i</span><span class="p">:</span> <span class="p">(</span><span class="n">i</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">i</span><span class="o">.</span><span class="n">code</span><span class="p">))</span></div>
+
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_Checker</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">served</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">ServedEndpoint</span><span class="p">],</span> <span class="n">base_url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">allow_http_loopback</span><span class="p">:</span> <span class="nb">bool</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">served</span> <span class="o">=</span> <span class="p">{</span><span class="n">s</span><span class="o">.</span><span class="n">base_url</span><span class="p">:</span> <span class="n">s</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">served</span><span class="p">}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">base_url</span> <span class="o">=</span> <span class="n">base_url</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">loopback</span> <span class="o">=</span> <span class="n">allow_http_loopback</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">issues</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">BrandIssue</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">code</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">message</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">severity</span><span class="p">:</span> <span class="n">Severity</span> <span class="o">=</span> <span class="n">_E</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">issues</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">BrandIssue</span><span class="p">(</span><span class="n">code</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="n">severity</span><span class="p">))</span>
+
+    <span class="c1"># ------------------------------------------------------------------ URLs</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">url_ok</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">logo</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">logo</span> <span class="ow">and</span> <span class="n">url</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">_LOGO_DATA</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">True</span>
+        <span class="n">parts</span> <span class="o">=</span> <span class="n">urlsplit</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">parts</span><span class="o">.</span><span class="n">scheme</span> <span class="o">==</span> <span class="s2">"https"</span> <span class="ow">and</span> <span class="n">parts</span><span class="o">.</span><span class="n">netloc</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">True</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">loopback</span> <span class="ow">and</span> <span class="n">parts</span><span class="o">.</span><span class="n">scheme</span> <span class="o">==</span> <span class="s2">"http"</span> <span class="ow">and</span> <span class="p">(</span><span class="n">parts</span><span class="o">.</span><span class="n">hostname</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span> <span class="ow">in</span> <span class="n">_LOOPBACK</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">url</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">url</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Absent</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">logo</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">url_ok</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">logo</span><span class="o">=</span><span class="n">logo</span><span class="p">):</span>
+            <span class="n">message</span> <span class="o">=</span> <span class="s2">"expected an absolute https URL"</span>
+            <span class="k">if</span> <span class="n">logo</span><span class="p">:</span>
+                <span class="n">message</span> <span class="o">+=</span> <span class="s2">" or a data:image/svg+xml or data:image/png URL"</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"url-invalid"</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">message</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">logo</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">logo</span><span class="p">:</span> <span class="n">Logo</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">logo</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">url</span><span class="p">(</span><span class="n">logo</span><span class="o">.</span><span class="n">url</span><span class="p">,</span> <span class="n">path</span> <span class="o">+</span> <span class="s2">"/url"</span><span class="p">,</span> <span class="n">logo</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">url</span><span class="p">(</span><span class="n">logo</span><span class="o">.</span><span class="n">license_url</span><span class="p">,</span> <span class="n">path</span> <span class="o">+</span> <span class="s2">"/license_url"</span><span class="p">)</span>
+
+    <span class="c1"># ------------------------------------------------------------------ structural (stored)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">structural</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">BrandData</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bundles</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">bundles</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">duplicates</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+        <span class="n">endpoint_ids</span> <span class="o">=</span> <span class="p">{(</span><span class="n">e</span><span class="o">.</span><span class="n">bundle_id</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">id</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">endpoints</span><span class="p">}</span>
+        <span class="n">brand_ids</span> <span class="o">=</span> <span class="p">{(</span><span class="n">b</span><span class="o">.</span><span class="n">bundle_id</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">id</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">brands</span><span class="p">}</span>
+        <span class="k">for</span> <span class="n">brand</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">brands</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">brand</span><span class="p">(</span><span class="n">brand</span><span class="p">,</span> <span class="n">endpoint_ids</span><span class="p">,</span> <span class="n">brand_ids</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">endpoint</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">endpoints</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">endpoint</span><span class="p">(</span><span class="n">endpoint</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">bundles</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bundles</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">BrandBundle</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">urls</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">bundle</span> <span class="ow">in</span> <span class="n">bundles</span><span class="p">:</span>
+            <span class="n">path</span> <span class="o">=</span> <span class="n">json_pointer</span><span class="p">(</span><span class="s2">"bundles"</span><span class="p">,</span> <span class="n">bundle</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">_BUNDLE_ID</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">bundle</span><span class="o">.</span><span class="n">id</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"id-invalid"</span><span class="p">,</span> <span class="n">path</span> <span class="o">+</span> <span class="s2">"/id"</span><span class="p">,</span> <span class="s2">"expected lowercase letters, digits and -"</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">url</span><span class="p">(</span><span class="n">bundle</span><span class="o">.</span><span class="n">url</span><span class="p">,</span> <span class="n">path</span> <span class="o">+</span> <span class="s2">"/url"</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">url</span><span class="p">(</span><span class="n">bundle</span><span class="o">.</span><span class="n">resource_base</span><span class="p">,</span> <span class="n">path</span> <span class="o">+</span> <span class="s2">"/resource_base"</span><span class="p">)</span>
+            <span class="n">resolved</span> <span class="o">=</span> <span class="n">normalize_base_url</span><span class="p">(</span><span class="n">bundle_url</span><span class="p">(</span><span class="n">bundle</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">base_url</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">resolved</span> <span class="ow">in</span> <span class="n">urls</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"bundle-url-duplicate"</span><span class="p">,</span> <span class="n">path</span> <span class="o">+</span> <span class="s2">"/url"</span><span class="p">,</span> <span class="s2">"two bundles share an address"</span><span class="p">)</span>
+            <span class="n">urls</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">resolved</span><span class="p">,</span> <span class="n">bundle</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">duplicates</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">BrandData</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">keyed</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="p">(</span><span class="s2">"bundles"</span><span class="p">,</span> <span class="p">(</span><span class="n">json_pointer</span><span class="p">(</span><span class="s2">"bundles"</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">id</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">bundles</span><span class="p">)),</span>
+            <span class="p">(</span><span class="s2">"brands"</span><span class="p">,</span> <span class="p">(</span><span class="n">_brand_path</span><span class="p">(</span><span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">brands</span><span class="p">)),</span>
+            <span class="p">(</span><span class="s2">"endpoints"</span><span class="p">,</span> <span class="p">(</span><span class="n">_endpoint_path</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">endpoints</span><span class="p">)),</span>
+            <span class="p">(</span><span class="s2">"links"</span><span class="p">,</span> <span class="p">(</span><span class="n">_link_path</span><span class="p">(</span><span class="n">link</span><span class="p">)</span> <span class="k">for</span> <span class="n">link</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">links</span><span class="p">)),</span>
+        <span class="p">]</span>
+        <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">paths</span> <span class="ow">in</span> <span class="n">keyed</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">path</span><span class="p">,</span> <span class="n">count</span> <span class="ow">in</span> <span class="n">Counter</span><span class="p">(</span><span class="n">paths</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="k">if</span> <span class="n">count</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"id-invalid"</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="s2">"the id is used more than once"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">brand</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">brand</span><span class="p">:</span> <span class="n">Brand</span><span class="p">,</span> <span class="n">endpoint_ids</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]],</span> <span class="n">brand_ids</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">_brand_path</span><span class="p">(</span><span class="n">brand</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">_FHIR_ID</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">brand</span><span class="o">.</span><span class="n">id</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"id-invalid"</span><span class="p">,</span> <span class="n">path</span> <span class="o">+</span> <span class="s2">"/id"</span><span class="p">,</span> <span class="s2">"expected a FHIR id"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">brand</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"name-missing"</span><span class="p">,</span> <span class="n">path</span> <span class="o">+</span> <span class="s2">"/name"</span><span class="p">,</span> <span class="s2">"a brand needs a name"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">brand</span><span class="o">.</span><span class="n">website</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">brand</span><span class="o">.</span><span class="n">website</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"website-missing"</span><span class="p">,</span> <span class="n">path</span> <span class="o">+</span> <span class="s2">"/website"</span><span class="p">,</span> <span class="s2">"a brand needs a website"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">url</span><span class="p">(</span><span class="n">brand</span><span class="o">.</span><span class="n">website</span><span class="p">,</span> <span class="n">path</span> <span class="o">+</span> <span class="s2">"/website"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">logo</span><span class="p">(</span><span class="n">brand</span><span class="o">.</span><span class="n">logo</span><span class="p">,</span> <span class="n">path</span> <span class="o">+</span> <span class="s2">"/logo"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">related</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">brand</span><span class="o">.</span><span class="n">related_bundles</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">url</span><span class="p">(</span><span class="n">related</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">/related_bundles/</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">portal</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">brand</span><span class="o">.</span><span class="n">portals</span><span class="p">):</span>
+            <span class="n">here</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">/portals/</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">"</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">portal</span><span class="o">.</span><span class="n">endpoints</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"portal-no-endpoints"</span><span class="p">,</span> <span class="n">here</span> <span class="o">+</span> <span class="s2">"/endpoints"</span><span class="p">,</span> <span class="s2">"a portal needs an endpoint"</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">endpoint_id</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">portal</span><span class="o">.</span><span class="n">endpoints</span><span class="p">):</span>
+                <span class="k">if</span> <span class="p">(</span><span class="n">brand</span><span class="o">.</span><span class="n">bundle_id</span><span class="p">,</span> <span class="n">endpoint_id</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">endpoint_ids</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"reference-unknown"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">here</span><span class="si">}</span><span class="s2">/endpoints/</span><span class="si">{</span><span class="n">j</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"no such endpoint"</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">url</span><span class="p">(</span><span class="n">portal</span><span class="o">.</span><span class="n">url</span><span class="p">,</span> <span class="n">here</span> <span class="o">+</span> <span class="s2">"/url"</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">logo</span><span class="p">(</span><span class="n">portal</span><span class="o">.</span><span class="n">logo</span><span class="p">,</span> <span class="n">here</span> <span class="o">+</span> <span class="s2">"/logo"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">endpoint_id</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">brand</span><span class="o">.</span><span class="n">extra_endpoints</span><span class="p">):</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">brand</span><span class="o">.</span><span class="n">bundle_id</span><span class="p">,</span> <span class="n">endpoint_id</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">endpoint_ids</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"reference-unknown"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">/extra_endpoints/</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"no such endpoint"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">brand</span><span class="o">.</span><span class="n">part_of</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span><span class="n">brand</span><span class="o">.</span><span class="n">bundle_id</span><span class="p">,</span> <span class="n">brand</span><span class="o">.</span><span class="n">part_of</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">brand_ids</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"reference-unknown"</span><span class="p">,</span> <span class="n">path</span> <span class="o">+</span> <span class="s2">"/part_of"</span><span class="p">,</span> <span class="s2">"no such brand"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">endpoint</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">endpoint</span><span class="p">:</span> <span class="n">BrandEndpoint</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">_endpoint_path</span><span class="p">(</span><span class="n">endpoint</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">_FHIR_ID</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">endpoint</span><span class="o">.</span><span class="n">id</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"id-invalid"</span><span class="p">,</span> <span class="n">path</span> <span class="o">+</span> <span class="s2">"/id"</span><span class="p">,</span> <span class="s2">"expected a FHIR id"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">served_base_url</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">served_base_url</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">served</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+                    <span class="s2">"endpoint-served-unknown"</span><span class="p">,</span>
+                    <span class="n">path</span> <span class="o">+</span> <span class="s2">"/served_base_url"</span><span class="p">,</span>
+                    <span class="s2">"not a FHIR endpoint configured in settings"</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="k">if</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">address</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">fhir_versions</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+                    <span class="s2">"endpoint-served-overrides"</span><span class="p">,</span>
+                    <span class="n">path</span><span class="p">,</span>
+                    <span class="s2">"a served endpoint takes its address and FHIR version from settings"</span><span class="p">,</span>
+                <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">external</span><span class="p">(</span><span class="n">endpoint</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">configuration_urls</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+                <span class="s2">"endpoint-config-url-missing"</span><span class="p">,</span>
+                <span class="n">path</span> <span class="o">+</span> <span class="s2">"/configuration_urls"</span><span class="p">,</span>
+                <span class="s2">"an endpoint needs a developer configuration URL"</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">url</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">endpoint</span><span class="o">.</span><span class="n">configuration_urls</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">url</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">/configuration_urls/</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">external</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">endpoint</span><span class="p">:</span> <span class="n">BrandEndpoint</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">address</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"url-invalid"</span><span class="p">,</span> <span class="n">path</span> <span class="o">+</span> <span class="s2">"/address"</span><span class="p">,</span> <span class="s2">"an external endpoint needs an address"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">url</span><span class="p">(</span><span class="n">endpoint</span><span class="o">.</span><span class="n">address</span><span class="p">,</span> <span class="n">path</span> <span class="o">+</span> <span class="s2">"/address"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">normalize_base_url</span><span class="p">(</span><span class="n">endpoint</span><span class="o">.</span><span class="n">address</span><span class="p">)</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">served</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+                    <span class="s2">"endpoint-served-as-external"</span><span class="p">,</span>
+                    <span class="n">path</span> <span class="o">+</span> <span class="s2">"/address"</span><span class="p">,</span>
+                    <span class="s2">"the address is served here; use served_base_url instead"</span><span class="p">,</span>
+                <span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">fhir_versions</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+                <span class="s2">"endpoint-version-invalid"</span><span class="p">,</span>
+                <span class="n">path</span> <span class="o">+</span> <span class="s2">"/fhir_versions"</span><span class="p">,</span>
+                <span class="s2">"an external endpoint needs a FHIR version"</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">version</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">endpoint</span><span class="o">.</span><span class="n">fhir_versions</span><span class="p">):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">_FHIR_VERSION</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">version</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+                    <span class="s2">"endpoint-version-invalid"</span><span class="p">,</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">/fhir_versions/</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                    <span class="s2">"expected a FHIR version such as 4.0.1"</span><span class="p">,</span>
+                <span class="p">)</span>
+
+    <span class="c1"># ------------------------------------------------------------------ published view</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">published</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">BrandData</span><span class="p">,</span> <span class="n">view</span><span class="p">:</span> <span class="n">BrandData</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Rules on what apps will see: identifiers, addresses and the hierarchy."""</span>
+        <span class="n">stored</span> <span class="o">=</span> <span class="p">{(</span><span class="n">b</span><span class="o">.</span><span class="n">bundle_id</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">id</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">brands</span><span class="p">}</span>
+        <span class="n">by_bundle</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">Brand</span><span class="p">]]</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">list</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">brand</span> <span class="ow">in</span> <span class="n">view</span><span class="o">.</span><span class="n">brands</span><span class="p">:</span>
+            <span class="n">by_bundle</span><span class="p">[</span><span class="n">brand</span><span class="o">.</span><span class="n">bundle_id</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">brand</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">brands</span> <span class="ow">in</span> <span class="n">by_bundle</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">identifiers</span><span class="p">(</span><span class="n">brands</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">hierarchy</span><span class="p">(</span><span class="n">brands</span><span class="p">,</span> <span class="n">stored</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">identifiers</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">brands</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Brand</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">seen</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="n">Identifier</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">brand</span> <span class="ow">in</span> <span class="n">brands</span><span class="p">:</span>
+            <span class="n">path</span> <span class="o">=</span> <span class="n">_brand_path</span><span class="p">(</span><span class="n">brand</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">identifier</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">brand</span><span class="o">.</span><span class="n">identifiers</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">identifier</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+                        <span class="s2">"identifier-duplicate"</span><span class="p">,</span>
+                        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">/identifiers/</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                        <span class="s2">"another brand in the bundle has this identifier"</span><span class="p">,</span>
+                    <span class="p">)</span>
+                <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">identifier</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">_recommended</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">brand</span><span class="o">.</span><span class="n">identifiers</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+                    <span class="s2">"identifier-not-recommended"</span><span class="p">,</span>
+                    <span class="n">path</span> <span class="o">+</span> <span class="s2">"/identifiers"</span><span class="p">,</span>
+                    <span class="s2">"add an urn:ietf:rfc:3986 identifier holding the brand's https origin"</span><span class="p">,</span>
+                    <span class="n">_W</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">address</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">brand</span><span class="o">.</span><span class="n">addresses</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">address</span><span class="p">(</span><span class="n">address</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">/addresses/</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">address</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">address</span><span class="p">:</span> <span class="n">Address</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">address</span><span class="o">.</span><span class="n">country</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">_COUNTRY</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">address</span><span class="o">.</span><span class="n">country</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+                <span class="s2">"address-country"</span><span class="p">,</span>
+                <span class="n">path</span> <span class="o">+</span> <span class="s2">"/country"</span><span class="p">,</span>
+                <span class="s2">"use an ISO 3166-1 alpha-2 country code"</span><span class="p">,</span>
+                <span class="n">_W</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="n">present</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="n">name</span>
+            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">(</span>
+                <span class="p">(</span><span class="s2">"lines"</span><span class="p">,</span> <span class="n">address</span><span class="o">.</span><span class="n">lines</span><span class="p">),</span>
+                <span class="p">(</span><span class="s2">"city"</span><span class="p">,</span> <span class="n">address</span><span class="o">.</span><span class="n">city</span><span class="p">),</span>
+                <span class="p">(</span><span class="s2">"state"</span><span class="p">,</span> <span class="n">address</span><span class="o">.</span><span class="n">state</span><span class="p">),</span>
+                <span class="p">(</span><span class="s2">"postal_code"</span><span class="p">,</span> <span class="n">address</span><span class="o">.</span><span class="n">postal_code</span><span class="p">),</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">value</span>
+        <span class="p">}</span>
+        <span class="k">if</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">present</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_ADDRESS_SHAPES</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+                <span class="s2">"address-combination"</span><span class="p">,</span>
+                <span class="n">path</span><span class="p">,</span>
+                <span class="s2">"not one of the address combinations brands.html lists"</span><span class="p">,</span>
+                <span class="n">_W</span><span class="p">,</span>
+            <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">hierarchy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">brands</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Brand</span><span class="p">],</span> <span class="n">stored</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">by_id</span> <span class="o">=</span> <span class="p">{</span><span class="n">b</span><span class="o">.</span><span class="n">id</span><span class="p">:</span> <span class="n">b</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">brands</span><span class="p">}</span>
+        <span class="n">children</span> <span class="o">=</span> <span class="p">{</span><span class="n">b</span><span class="o">.</span><span class="n">part_of</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">brands</span> <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">part_of</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">}</span>
+        <span class="k">for</span> <span class="n">brand</span> <span class="ow">in</span> <span class="n">brands</span><span class="p">:</span>
+            <span class="n">path</span> <span class="o">=</span> <span class="n">_brand_path</span><span class="p">(</span><span class="n">brand</span><span class="p">)</span>
+            <span class="n">parent</span> <span class="o">=</span> <span class="n">by_id</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">brand</span><span class="o">.</span><span class="n">part_of</span><span class="p">)</span> <span class="k">if</span> <span class="n">brand</span><span class="o">.</span><span class="n">part_of</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+            <span class="k">if</span> <span class="n">brand</span><span class="o">.</span><span class="n">part_of</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">parent</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">if</span> <span class="p">(</span><span class="n">brand</span><span class="o">.</span><span class="n">bundle_id</span><span class="p">,</span> <span class="n">brand</span><span class="o">.</span><span class="n">part_of</span><span class="p">)</span> <span class="ow">in</span> <span class="n">stored</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"reference-unknown"</span><span class="p">,</span> <span class="n">path</span> <span class="o">+</span> <span class="s2">"/part_of"</span><span class="p">,</span> <span class="s2">"the parent is unpublished"</span><span class="p">)</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="n">_in_cycle</span><span class="p">(</span><span class="n">brand</span><span class="p">,</span> <span class="n">by_id</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"partof-cycle"</span><span class="p">,</span> <span class="n">path</span> <span class="o">+</span> <span class="s2">"/part_of"</span><span class="p">,</span> <span class="s2">"the part_of chain loops"</span><span class="p">)</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="n">brand</span><span class="o">.</span><span class="n">portals</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="n">parent</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">parent</span><span class="o">.</span><span class="n">portals</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="n">parent</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">brand</span><span class="o">.</span><span class="n">id</span> <span class="ow">in</span> <span class="n">children</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+                <span class="s2">"access-provider-missing"</span><span class="p">,</span>
+                <span class="n">path</span> <span class="o">+</span> <span class="s2">"/portals"</span><span class="p">,</span>
+                <span class="s2">"a brand without portals needs a parent with portals"</span><span class="p">,</span>
+            <span class="p">)</span>
+
+    <span class="c1"># ------------------------------------------------------------------ discovery links</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">links</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">BrandData</span><span class="p">,</span> <span class="n">view</span><span class="p">:</span> <span class="n">BrandData</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">bundles</span> <span class="o">=</span> <span class="p">{</span><span class="n">b</span><span class="o">.</span><span class="n">id</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">bundles</span><span class="p">}</span>
+        <span class="n">brands</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">Brand</span><span class="p">]]</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">list</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">brand</span> <span class="ow">in</span> <span class="n">view</span><span class="o">.</span><span class="n">brands</span><span class="p">:</span>
+            <span class="n">brands</span><span class="p">[</span><span class="n">brand</span><span class="o">.</span><span class="n">bundle_id</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">brand</span><span class="p">)</span>
+        <span class="n">published</span> <span class="o">=</span> <span class="p">{(</span><span class="n">e</span><span class="o">.</span><span class="n">bundle_id</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">served_base_url</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">view</span><span class="o">.</span><span class="n">endpoints</span><span class="p">}</span>
+        <span class="n">linked</span> <span class="o">=</span> <span class="p">{(</span><span class="n">link</span><span class="o">.</span><span class="n">bundle_id</span><span class="p">,</span> <span class="n">link</span><span class="o">.</span><span class="n">fhir_base_url</span><span class="p">)</span> <span class="k">for</span> <span class="n">link</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">links</span><span class="p">}</span>
+        <span class="k">for</span> <span class="n">link</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">links</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">link</span><span class="p">(</span><span class="n">link</span><span class="p">,</span> <span class="n">bundles</span><span class="p">,</span> <span class="n">brands</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">link</span><span class="o">.</span><span class="n">bundle_id</span><span class="p">,</span> <span class="p">[]),</span> <span class="n">published</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">endpoint</span> <span class="ow">in</span> <span class="n">view</span><span class="o">.</span><span class="n">endpoints</span><span class="p">:</span>
+            <span class="n">base</span> <span class="o">=</span> <span class="n">endpoint</span><span class="o">.</span><span class="n">served_base_url</span>
+            <span class="k">if</span> <span class="n">base</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span><span class="n">endpoint</span><span class="o">.</span><span class="n">bundle_id</span><span class="p">,</span> <span class="n">base</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">linked</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+                    <span class="s2">"served-endpoint-unlinked"</span><span class="p">,</span>
+                    <span class="n">_endpoint_path</span><span class="p">(</span><span class="n">endpoint</span><span class="p">),</span>
+                    <span class="s2">"discovery of this served endpoint does not link to the bundle"</span><span class="p">,</span>
+                    <span class="n">_W</span><span class="p">,</span>
+                <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">link</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">link</span><span class="p">:</span> <span class="n">DiscoveryLink</span><span class="p">,</span>
+        <span class="n">bundles</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+        <span class="n">brands</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Brand</span><span class="p">],</span>
+        <span class="n">published</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">_link_path</span><span class="p">(</span><span class="n">link</span><span class="p">)</span>
+        <span class="n">served</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">served</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">link</span><span class="o">.</span><span class="n">fhir_base_url</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">served</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"link-endpoint-unknown"</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="s2">"not a FHIR endpoint configured in settings"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">served</span><span class="o">.</span><span class="n">has_static_brand_fields</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+                <span class="s2">"link-external-conflict"</span><span class="p">,</span>
+                <span class="n">path</span><span class="p">,</span>
+                <span class="s2">"the endpoint's settings already name an external brand bundle"</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="n">link</span><span class="o">.</span><span class="n">bundle_id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">bundles</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"link-bundle-unknown"</span><span class="p">,</span> <span class="n">path</span> <span class="o">+</span> <span class="s2">"/bundle_id"</span><span class="p">,</span> <span class="s2">"no such bundle"</span><span class="p">)</span>
+            <span class="k">return</span>
+        <span class="n">identifier</span> <span class="o">=</span> <span class="n">link</span><span class="o">.</span><span class="n">identifier</span>
+        <span class="k">if</span> <span class="n">identifier</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">brands</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+                    <span class="s2">"link-identifier-required"</span><span class="p">,</span>
+                    <span class="n">path</span> <span class="o">+</span> <span class="s2">"/identifier"</span><span class="p">,</span>
+                    <span class="s2">"the bundle has more than one brand; name the primary brand"</span><span class="p">,</span>
+                <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">matches</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">brands</span> <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">_same</span><span class="p">(</span><span class="n">identifier</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">b</span><span class="o">.</span><span class="n">identifiers</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">matches</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+                    <span class="s2">"link-identifier-unmatched"</span><span class="p">,</span>
+                    <span class="n">path</span> <span class="o">+</span> <span class="s2">"/identifier"</span><span class="p">,</span>
+                    <span class="s2">"the identifier must match exactly one published brand"</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="k">if</span> <span class="n">identifier</span><span class="o">.</span><span class="n">system</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+                    <span class="s2">"link-identifier-no-system"</span><span class="p">,</span>
+                    <span class="n">path</span> <span class="o">+</span> <span class="s2">"/identifier/system"</span><span class="p">,</span>
+                    <span class="s2">"an identifier system is recommended"</span><span class="p">,</span>
+                    <span class="n">_W</span><span class="p">,</span>
+                <span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">link</span><span class="o">.</span><span class="n">bundle_id</span><span class="p">,</span> <span class="n">link</span><span class="o">.</span><span class="n">fhir_base_url</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">published</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+                <span class="s2">"link-endpoint-absent"</span><span class="p">,</span>
+                <span class="n">path</span><span class="p">,</span>
+                <span class="s2">"the linked endpoint is not published in the bundle"</span><span class="p">,</span>
+            <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_same</span><span class="p">(</span><span class="n">wanted</span><span class="p">:</span> <span class="n">Identifier</span><span class="p">,</span> <span class="n">candidate</span><span class="p">:</span> <span class="n">Identifier</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">wanted</span><span class="o">.</span><span class="n">system</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">wanted</span><span class="o">.</span><span class="n">value</span> <span class="o">==</span> <span class="n">candidate</span><span class="o">.</span><span class="n">value</span>
+    <span class="k">return</span> <span class="n">wanted</span> <span class="o">==</span> <span class="n">candidate</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_recommended</span><span class="p">(</span><span class="n">identifier</span><span class="p">:</span> <span class="n">Identifier</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">identifier</span><span class="o">.</span><span class="n">system</span> <span class="o">!=</span> <span class="n">RECOMMENDED_IDENTIFIER_SYSTEM</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="n">parts</span> <span class="o">=</span> <span class="n">urlsplit</span><span class="p">(</span><span class="n">identifier</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="n">parts</span><span class="o">.</span><span class="n">scheme</span> <span class="o">==</span> <span class="s2">"https"</span>
+        <span class="ow">and</span> <span class="nb">bool</span><span class="p">(</span><span class="n">parts</span><span class="o">.</span><span class="n">netloc</span><span class="p">)</span>
+        <span class="ow">and</span> <span class="ow">not</span> <span class="n">parts</span><span class="o">.</span><span class="n">netloc</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"www."</span><span class="p">)</span>
+        <span class="ow">and</span> <span class="n">parts</span><span class="o">.</span><span class="n">path</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">""</span><span class="p">,</span> <span class="s2">"/"</span><span class="p">}</span>
+        <span class="ow">and</span> <span class="ow">not</span> <span class="n">parts</span><span class="o">.</span><span class="n">query</span>
+        <span class="ow">and</span> <span class="ow">not</span> <span class="n">parts</span><span class="o">.</span><span class="n">fragment</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_ancestors</span><span class="p">(</span><span class="n">brand</span><span class="p">:</span> <span class="n">Brand</span><span class="p">,</span> <span class="n">by_id</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Brand</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="n">current</span> <span class="o">=</span> <span class="n">brand</span><span class="o">.</span><span class="n">part_of</span>
+    <span class="n">seen</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="k">while</span> <span class="n">current</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">current</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
+        <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">current</span><span class="p">)</span>
+        <span class="k">yield</span> <span class="n">current</span>
+        <span class="n">parent</span> <span class="o">=</span> <span class="n">by_id</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">current</span><span class="p">)</span>
+        <span class="n">current</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">parent</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">parent</span><span class="o">.</span><span class="n">part_of</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_in_cycle</span><span class="p">(</span><span class="n">brand</span><span class="p">:</span> <span class="n">Brand</span><span class="p">,</span> <span class="n">by_id</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Brand</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">brand</span><span class="o">.</span><span class="n">id</span> <span class="ow">in</span> <span class="nb">set</span><span class="p">(</span><span class="n">_ancestors</span><span class="p">(</span><span class="n">brand</span><span class="p">,</span> <span class="n">by_id</span><span class="p">))</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright fhir-resource-access-control-manager contributors, Apache-2.0.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on 2026-12-09.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

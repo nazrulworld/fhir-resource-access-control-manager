@@ -1,0 +1,62 @@
+﻿fracm.revocation
+================
+
+.. meta::
+   :description: Reference for fracm.revocation: every name it exports, with signatures, types and docstrings.
+
+.. automodule:: fracm.revocation
+   :no-members:
+
+.. currentmodule:: fracm.revocation
+
+
+.. autosummary::
+   :nosignatures:
+
+   GrantAdministration
+   GrantFilter
+   GrantKind
+   GrantNotFound
+   GrantView
+   InvalidGrantFilter
+   RevocationService
+
+
+
+Classes
+-------
+
+
+.. autoclass:: GrantAdministration
+   :members:
+   :show-inheritance:
+
+.. autoclass:: GrantFilter
+   :members:
+   :show-inheritance:
+
+.. autoclass:: GrantView
+   :members:
+   :show-inheritance:
+
+.. autoclass:: RevocationService
+   :members:
+   :show-inheritance:
+
+Exceptions
+----------
+
+
+.. autoexception:: GrantNotFound
+   :members:
+   :show-inheritance:
+
+.. autoexception:: InvalidGrantFilter
+   :members:
+   :show-inheritance:
+
+Constants and type aliases
+--------------------------
+
+
+.. autodata:: GrantKind

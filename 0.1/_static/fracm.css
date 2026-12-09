@@ -1,0 +1,53 @@
+/* fracm brand colours. Contrast checked against the theme backgrounds (WCAG 2.1 AA):
+   text ≥ 4.5:1, UI components ≥ 3:1. */
+html[data-theme="light"] {
+  --pst-color-primary: #0b5d4b;          /* 7.6:1 on white */
+  --pst-color-secondary: #8a4b08;        /* 6.0:1 on white */
+  --pst-color-link: #0b5d4b;
+  --pst-color-link-hover: #063b30;
+  --fracm-experimental-bg: #fff4e5;
+  --fracm-experimental-border: #8a4b08;
+}
+
+html[data-theme="dark"] {
+  --pst-color-primary: #5fd3b4;          /* 9.9:1 on #14181e */
+  --pst-color-secondary: #f5b25c;        /* 9.6:1 on #14181e */
+  --pst-color-link: #5fd3b4;
+  --pst-color-link-hover: #a6ecd9;
+  --fracm-experimental-bg: #2b2114;
+  --fracm-experimental-border: #f5b25c;
+}
+
+/* The standard experimental notice (docs/_ext/fracm_notices.py). */
+.admonition.fracm-experimental {
+  border-color: var(--fracm-experimental-border);
+  background-color: var(--fracm-experimental-bg);
+}
+
+.admonition.fracm-experimental > .admonition-title {
+  background-color: transparent;
+  color: var(--pst-color-text-base);
+  font-weight: 700;
+}
+
+.admonition.fracm-experimental > .admonition-title::after {
+  color: var(--fracm-experimental-border);
+  content: "\f0c3"; /* flask */
+}
+
+/* Illustrative fragments that are not executed: a dashed edge tells readers. */
+div.literal-block-wrapper:has(pre.fragment),
+div.fragment.highlight-python {
+  border-left: 3px dashed var(--pst-color-secondary);
+}
+
+/* Home page lead. */
+.fracm-lead {
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+/* Settings and endpoint tables stay readable on phones. */
+.fracm-table-wrap {
+  overflow-x: auto;
+}
