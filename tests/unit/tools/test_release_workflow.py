@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+import re
 from pathlib import Path
 from typing import Any, cast
 
@@ -106,10 +108,8 @@ def test_release_job_order(release: Json) -> None:
 
 def test_jobs_need_every_job_whose_outputs_they_read(release: Json) -> None:
     """``needs.<job>`` is only available for jobs listed in ``needs`` (empty otherwise)."""
-    import re  # noqa: PLC0415
-
     for name, job in jobs(release).items():
-        text = yaml.safe_dump(job)
+        text = json.dumps(job)
         used = set(re.findall(r"needs\.([A-Za-z0-9_-]+)\.", text))
         assert used <= needs(job), (name, used - needs(job))
 
