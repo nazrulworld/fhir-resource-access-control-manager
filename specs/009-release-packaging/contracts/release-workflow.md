@@ -15,7 +15,7 @@ Workflow `permissions: contents: read`; `concurrency: release-<tag>`, not cancel
 |---|---|---|---|---|---|
 | `verify` | – | – | read | strict tag regex; tag commit is an ancestor of `origin/main`; `tools/release_notes.py <v> --check`; on push `pypi-absent <v>`, on dispatch `pypi-present <v>` | any check fails (message names it) |
 | `gates` | verify | – | read | `uses: ./.github/workflows/ci.yml` (lint, types, tests on 3.11–3.14 with coverage, migrations, docs, a11y, traceability, examples bundle check) | any CI job fails |
-| `build` | gates | – | read | `uv build`; both files carry exactly `<v>`; clean-venv install of the wheel prints `<v>`; upload artifact `dist` | version mismatch |
+| `build` | verify, gates | – | read | `uv build`; both files carry exactly `<v>`; clean-venv install of the wheel prints `<v>`; upload artifact `dist` | version mismatch |
 | `testpypi` | build | `testpypi` | `id-token: write` | publish `dist` to TestPyPI (`skip-existing`); smoke project with fracm from TestPyPI only (explicit index), retries ≤ 10 min | upload or smoke check fails |
 | `pypi` | testpypi | `pypi` (required reviewers) | `id-token: write` | publish the same `dist` to PyPI | upload fails; rejected approval stops here |
 | `examples` | verify, pypi | – | read | wait ≤ 10 min for `<v>` on the PyPI simple index; `tools/examples_bundle.py build --version <v>`; upload artifact `examples` | timeout, lock failure, validation failure |
@@ -24,6 +24,10 @@ Workflow `permissions: contents: read`; `concurrency: release-<tag>`, not cancel
 
 ## Re-runs and conditions
 
+- A job may read `needs.<job>.outputs` only for jobs listed in its `needs`; GitHub gives an empty
+  value otherwise. `build`, `testpypi`, `examples`, `examples-verify` and `github-release` all list
+  `verify` for its `tag`/`version` outputs (checked by
+  `test_jobs_need_every_job_whose_outputs_they_read`).
 - `gates`, `build`, `testpypi`, `pypi`: `if: github.event_name == 'push'`.
 - GitHub has no conditional `needs`: `examples` uses
   `if: ${{ !cancelled() && !failure() && needs.verify.result == 'success' && (needs.pypi.result == 'success' || github.event_name == 'workflow_dispatch') }}`;

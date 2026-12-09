@@ -434,3 +434,7 @@ imports and the brands smoke run pass in about 3 s).
   `check` mode.
 - Whether a reusable workflow's top-level `concurrency` behaves as expected when called from
   `release.yml` will only show on the first release run.
+
+## Phase 8: Convergence
+
+- [X] T031 Update the `build` row of `specs/009-release-packaging/contracts/release-workflow.md` to `needs: verify, gates` (the job reads `needs.verify.outputs.version`; GitHub exposes only listed jobs' outputs), matching `.github/workflows/release.yml` and `test_jobs_need_every_job_whose_outputs_they_read` per plan: contracts/release-workflow.md (contradicts)
