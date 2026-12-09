@@ -10,6 +10,7 @@ release build would have (``DOCS_VERSION_LABEL=9.9``), so no second Sphinx build
 
 from __future__ import annotations
 
+import re
 import shutil
 from typing import TYPE_CHECKING
 
@@ -29,8 +30,19 @@ MATCH = "theme_switcher_version_match = 'dev';"
 JSON = "theme_switcher_json_url = '_static/versions.json';"
 
 
-def _stage(built: Path, target: Path, label: str, site_url: str) -> Path:
+def _stage(built: Path, target: Path, label: str, site_url: str, release: str) -> Path:
+    """Copy the build as version ``label``.
+
+    The page version the theme compares (``DOCUMENTATION_OPTIONS.VERSION``) is set to
+    ``release``, so the banner does not depend on the commit the docs were built from: on a
+    release tag that version is final (``0.1.0``), elsewhere it is a ``.devN`` version.
+    """
     shutil.copytree(built, target)
+    options = target / "_static" / "documentation_options.js"
+    options.write_text(
+        re.sub(r"VERSION: '[^']*'", f"VERSION: '{release}'", options.read_text("utf-8")),
+        encoding="utf-8",
+    )
     for page in target.rglob("*.html"):
         text = page.read_text(encoding="utf-8")
         text = text.replace(MATCH, f"theme_switcher_version_match = '{label}';")
@@ -47,11 +59,11 @@ def versions_url(built_html: Path, tmp_path_factory: pytest.TempPathFactory) -> 
     server, url = serve(site)
     publish(
         site,
-        _stage(built_html, root / "dev", "dev", url),
+        _stage(built_html, root / "dev", "dev", url, "9.10.0.dev1"),
         Build("dev", "9.10.0.dev1", "main", "a" * 40),
         f"{url}/",
     )
-    staged = _stage(built_html, root / "9.9", "9.9", url)
+    staged = _stage(built_html, root / "9.9", "9.9", url, "9.9.1")
     (staged / "guides" / "app-state.html").unlink()  # a page this older release does not have
     publish(site, staged, Build("9.9", "9.9.1", "v9.9.1", "b" * 40), f"{url}/")
     yield url
