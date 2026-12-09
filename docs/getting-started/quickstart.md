@@ -11,15 +11,23 @@ code on this page is taken from files the test suite runs.
 
 ## Prerequisites
 
-- Python 3.11+ and [uv](https://docs.astral.sh/uv/) (or pip).
+- Python 3.11+ and [uv](https://docs.astral.sh/uv/).
 - Docker, for PostgreSQL.
-- A checkout of the repository, which holds the `examples/` directory:
+- The examples of a fracm release. Each
+  [GitHub release](https://github.com/nazrulworld/fhir-resource-access-control-manager/releases/latest)
+  has a `fracm-examples-X.Y.Z.zip`: the examples with a `pyproject.toml` pinned to that release
+  and a `uv.lock` of every dependency. Download it from the release page, or with the
+  [GitHub CLI](https://cli.github.com/), then install exactly the locked versions:
 
 ```console
-$ git clone https://github.com/nazrulworld/fhir-resource-access-control-manager.git
-$ cd fhir-resource-access-control-manager
-$ uv sync
+$ gh release download --repo nazrulworld/fhir-resource-access-control-manager --pattern 'fracm-examples-*.zip'
+$ unzip fracm-examples-*.zip
+$ cd fracm-examples-*/
+$ uv sync --locked
 ```
+
+Run every command below from this folder. The bundle's `README.md` lists every example and
+what it needs.
 
 ## 1. Start PostgreSQL and the demo server
 
@@ -30,10 +38,10 @@ $ export FRACM_DEMO_ADMIN_TOKEN=change-me
 $ export FRACM_MASTER_KEY=$(openssl rand -base64 32)
 $ export FRACM_DEMO_USERS='{"alice": {"password": "wonderland", "name": "Dr Alice", "fhirUser": "Practitioner/1", "patients": {"p1": "Ann Smith", "p2": "Bob Jones"}}}'
 $ uv run python -m fracm.db upgrade
-$ uv run uvicorn examples.smart_server:app --port 8000
+$ uv run uvicorn smart_server:app --port 8000
 ```
 
-`examples/smart_server.py` is a complete deployment. Its settings enable every feature:
+`smart_server.py` is a complete deployment. Its settings enable every feature:
 
 ```{literalinclude} ../../examples/smart_server.py
 :language: python
@@ -62,11 +70,11 @@ these is refused or unsafe in production; see {doc}`../guides/deployment`.
 
 ## 2. Run the launch
 
-In a second terminal:
+In a second terminal, in the same folder:
 
 ```console
 $ export FRACM_DEMO_ADMIN_TOKEN=change-me
-$ uv run python examples/quickstart_launch.py
+$ uv run python quickstart_launch.py
 ```
 
 The script follows the three steps every SMART app takes.
