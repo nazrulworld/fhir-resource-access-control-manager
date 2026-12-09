@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+import re
 from pathlib import Path
 from typing import Any, cast
 
@@ -95,13 +97,21 @@ def test_release_job_order(release: Json) -> None:
     ]
     assert needs(j["verify"]) == set()
     assert needs(j["gates"]) == {"verify"}
-    assert needs(j["build"]) == {"gates"}
+    assert needs(j["build"]) == {"verify", "gates"}
     assert "build" in needs(j["testpypi"])
     assert needs(j["pypi"]) == {"testpypi"}
     assert needs(j["examples"]) == {"verify", "pypi"}
     assert "examples" in needs(j["examples-verify"])
     assert "examples-verify" in needs(j["github-release"])
     assert j["gates"]["uses"] == "./.github/workflows/ci.yml"
+
+
+def test_jobs_need_every_job_whose_outputs_they_read(release: Json) -> None:
+    """``needs.<job>`` is only available for jobs listed in ``needs`` (empty otherwise)."""
+    for name, job in jobs(release).items():
+        text = json.dumps(job)
+        used = set(re.findall(r"needs\.([A-Za-z0-9_-]+)\.", text))
+        assert used <= needs(job), (name, used - needs(job))
 
 
 def test_only_the_publish_jobs_get_an_identity_token(release: Json) -> None:
