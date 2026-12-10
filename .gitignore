@@ -41,3 +41,8 @@ docs/reference/api/_autosummary/
 dist-examples/
 release-notes.md
 SHA256SUMS
+
+# Local agent / spec tooling (kept out of git)
+.claude/
+.specify/
+specs/
