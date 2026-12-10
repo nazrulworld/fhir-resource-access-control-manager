@@ -12,7 +12,7 @@ them apart from the stable API.
 ## What experimental means
 
 - The feature is implemented and tested to the same standard as everything else, including its
-  traceability matrix.
+  conformance statements.
 - Its API, settings and storage may change in a **minor** release, not only a major one. Such
   changes are listed in the {doc}`changelog <../project/changelog>`.
 - Every page and API entry that describes it shows this notice:

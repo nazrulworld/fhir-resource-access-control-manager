@@ -1,7 +1,4 @@
-"""Private grammar constants for SMART scopes.
-
-The grammar is documented in ``specs/001-smart-scope-parser/contracts/scope-grammar.md``.
-"""
+"""Private grammar constants for SMART scopes."""
 
 from __future__ import annotations
 

@@ -33,8 +33,6 @@ jobs:
       - run: uv run mypy
       - run: uv run pyright
       - run: uv run python tools/traceability.py --check
-      # The docs publish the committed matrices; they must match the tests.
-      - run: uv run python tools/traceability.py && git diff --exit-code -- 'specs/*/traceability.md'
 
   migrations:
     name: Migrations (alembic check)

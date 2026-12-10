@@ -41,8 +41,8 @@ $ uv run pytest -m docs --no-cov                 # accessibility and search on t
 ## How features are made
 
 fracm uses [Spec Kit](https://github.com/github/spec-kit): every feature has a specification,
-a plan and a task list under `specs/`, written before the code. The project's principles are in
-`.specify/memory/constitution.md`; every plan is checked against them.
+a plan and a task list, written before the code, and every plan is checked against the project's
+principles. These working files are kept out of the repository.
 
 ## Writing documentation
 

@@ -6,7 +6,7 @@ myst:
 # Supported specifications
 
 fracm implements the server side of these specifications. Every SHALL that applies to a
-component fracm provides is implemented and traced to a test ({doc}`traceability/index`).
+component fracm provides is implemented and linked to at least one automated test.
 
 | Specification | Version | What fracm implements | Guide |
 |---|---|---|---|

@@ -1,6 +1,6 @@
 name: Release
 
-# Releases fracm (feature 009, specs/009-release-packaging/contracts/release-workflow.md):
+# Releases fracm:
 #   push tag vMAJOR.MINOR.PATCH -> verify, every CI gate, build once, TestPyPI (+ install check),
 #   approval in the `pypi` environment, PyPI, examples bundle, bundle check, GitHub release.
 #   workflow_dispatch (tag)    -> rebuild the examples bundle and the GitHub release of a
